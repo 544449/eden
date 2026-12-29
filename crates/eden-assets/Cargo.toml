@@ -1,0 +1,35 @@
+[package]
+name = "eden-assets"
+description = "Parsers for the client's asset formats, producing renderer-neutral data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-math = { workspace = true }
+eden-d3d9 = { workspace = true }
+eden-compat = { workspace = true }
+eden-foliage = { workspace = true }
+crc32fast = { workspace = true }
+miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
+
+[dev-dependencies]
+quickcheck = { workspace = true }
+eden-particles = { workspace = true }
+eden-exedata = { workspace = true }
+
+eden-container = { workspace = true }
+eden-compress = { workspace = true }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"

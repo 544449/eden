@@ -1,0 +1,97 @@
+THIRD-PARTY NOTICES FOR THE `eden` BINARY
+
+This file is generated; do not edit it by hand. It lists the third-party
+crates compiled into the `eden` executable (the `eden-cli` package) or the
+Android library (`eden-android`), their normal dependencies on Eden's platform
+targets and on Android, with each licence text
+they carry, followed by material inside those crates that the crate licences
+do not cover. Regenerate it from the repository root with
+`cargo about generate --manifest-path crates/eden-cli/Cargo.toml -c android/about.toml --frozen -o THIRD-PARTY-NOTICES android/about.hbs`
+(`android/build.sh` does so for the APK); it goes with every binary handed out.
+
+Material Eden itself takes from other projects is recorded in `NOTICE`.
+
+================================================================================
+LICENCES USED
+================================================================================
+
+{{#each overview}}
+{{{name}}} ({{{id}}}): {{count}}
+{{/each}}
+
+================================================================================
+EMBEDDED FONTS AND DATA
+================================================================================
+
+egui's default fonts (crate `epaint_default_fonts`). With the features Eden
+enables, three font files are compiled into the binary:
+
+- `Hack-Regular.ttf`: the Hack font, MIT (Source Foundry Authors), derived from
+  DejaVu (public domain) and Bitstream Vera (Bitstream Vera License). Its
+  notice is reproduced below.
+- `Ubuntu-Light.ttf`: the Ubuntu font, Ubuntu Font Licence 1.0; the text is in
+  the list below under Ubuntu-font-1.0, used by `epaint_default_fonts`.
+- `egui-icons.ttf`: five glyphs subset from emoji-icon-font, MIT (Copyright (c)
+  2014 John Slegers); the text is in the list below under MIT, used by
+  `epaint_default_fonts`.
+
+`NotoEmoji-Regular.ttf` (SIL OFL 1.1) and the full `emoji-icon-font.ttf` sit
+behind the crate's `monochrome_emoji_fonts` feature, which Eden does not
+enable; they are not in the binary. The OFL-1.1 text below is listed because
+the crate declares it.
+
+Mozilla's root certificate data (crate `webpki-roots`): the root store, as
+published through the Common CA Database, under the Community Data License
+Agreement - Permissive 2.0; the text is in the list below under
+CDLA-Permissive-2.0, used by `webpki-roots`.
+
+--------------------------------------------------------------------------------
+Hack-Regular.ttf
+--------------------------------------------------------------------------------
+
+The work in the Hack project is Copyright 2018 Source Foundry Authors and licensed under the MIT License
+
+The work in the DejaVu project was committed to the public domain.
+
+Bitstream Vera Sans Mono Copyright 2003 Bitstream Inc. and licensed under the Bitstream Vera License with Reserved Font Names "Bitstream" and "Vera"
+MIT License
+
+Copyright (c) 2018 Source Foundry Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+BITSTREAM VERA LICENSE
+
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+
+The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+
+================================================================================
+CRATE LICENCES
+================================================================================
+{{#each licenses}}
+
+--------------------------------------------------------------------------------
+{{{name}}} ({{{id}}}), used by:
+{{#each used_by}}
+- {{{crate.name}}} {{{crate.version}}}
+{{/each}}
+--------------------------------------------------------------------------------
+
+{{{text}}}
+{{/each}}

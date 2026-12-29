@@ -1,0 +1,3720 @@
+AccountInvBagBackpack	背包
+AccountInvBagBag1	袋子1
+AccountInvBagBag2	袋子2
+AccountInvBagBeltPouch	腰包
+AccountInvBagEquipmentPack	裝備包
+AccountInvBagEquipped	已裝備物品
+AccountInvBagMaterialStorage	材料倉庫
+AccountInvBagPlayer	（玩家）
+AccountInvBagStorage	倉庫%num1%
+AccountInvBagUnclaimed	未領取物品
+AccountInvCharacter	角色
+AccountInvChest	（儲物箱）
+AccountInvFilterCount	篩選   %num1%/%num2% 件物品
+AccountInvGather	收集物品欄
+AccountInvGatherBusy	正在載入帳號物品欄。請不要中斷載入。
+AccountInvGatherDone	物品欄掃描完成
+AccountInvGatherPrompt	為載入所有物品，將依序進入每個角色。角色較多時需要幾分鐘。確定嗎？
+AccountInvGatherTimeout	物品欄掃描逾時
+AccountInvItem	物品
+AccountInvLocation	位置 / 英雄
+AccountInvModelId	模型 ID
+AccountInvTitle	帳號物品欄
+AccountQuantity	帳號數量：%num1%
+AccountQuantityStorage	帳號數量：%num1%（倉庫：%num2%）
+AlcoholTitle	酒精
+AppearanceActive	啟用
+AppearanceAdd	新增
+AppearanceAgentBorder	單位邊框粗細
+AppearanceAgentModifier	單位修飾
+AppearanceAllegiance	陣營
+AppearanceAny	任意
+AppearanceBorderColour	邊框顏色
+AppearanceBorderThickness	邊框粗細
+AppearanceBoss	首領狀態
+AppearanceBossNo	非首領
+AppearanceBossYes	首領
+AppearanceBrightness	亮度
+AppearanceBulk	批次操作
+AppearanceBulkCopy	將此規則的外觀複製到顯示的規則
+AppearanceBulkDisable	停用顯示的規則
+AppearanceBulkEnable	啟用顯示的規則
+AppearanceBulkExport	匯出顯示的規則...
+AppearanceBulkPick	選擇操作
+AppearanceCircleFilled	預設圓形填滿
+AppearanceCircleLine	預設圓形線條粗細
+AppearanceClone	複製
+AppearanceColour	顏色
+AppearanceCombat	戰鬥
+AppearanceDamagedModifier	受傷單位修飾
+AppearanceDead	死亡狀態
+AppearanceDeadNo	存活
+AppearanceDeadYes	死亡
+AppearanceDefaultColour	預設顏色
+AppearanceDefaultShape	預設形狀
+AppearanceDefaultSize	預設大小
+AppearanceDelete	刪除
+AppearanceEncNamePrompt	例如 0x815 0xAE2
+AppearanceEncodedName	編碼名稱
+AppearanceExport	匯出規則...
+AppearanceFilled	填滿
+AppearanceFilterHint	依標籤或群組篩選...
+AppearanceGroup	群組
+AppearanceHasWeapon	持有武器
+AppearanceHexNonePrompt	0xAARRGGBB (留空: 無)
+AppearanceHexPrompt	0xAARRGGBB
+AppearanceIdentifier	識別碼
+AppearanceImport	匯入規則...
+AppearanceInCombat	戰鬥中
+AppearanceLabel	標籤
+AppearanceLanguage	語言
+AppearanceLanguageCurrent	目前語言
+AppearanceLayer	圖層
+AppearanceLayerBack	5（最底層）
+AppearanceLayerPrimary	1（主要）
+AppearanceLineThickness	線條粗細
+AppearanceMaps	地圖
+AppearanceMapsPrompt	以逗號分隔
+AppearanceMarked	已標記 (/marktarget)
+AppearanceMarkedShort	已標記
+AppearanceMatchName	比對名稱
+AppearanceMoveDown	下移
+AppearanceMoveUp	上移
+AppearanceNameTag	名稱標籤
+AppearanceNoWeapon	無武器
+AppearanceNotInCombat	不在戰鬥中
+AppearanceNotTargeted	未被選取
+AppearanceOutpostOnly	僅限據點
+AppearancePreviewAlpha	%str1%（Alpha %num1%%）
+AppearancePreviewBorder	邊框：%str1%    粗細：%str2%
+AppearancePreviewLayer	預覽圖層
+AppearancePreviewMarker	標記：%str1%
+AppearancePreviewNameTag	名稱標籤：%str1%
+AppearancePreviewNameTagGame	名稱標籤：遊戲顏色
+AppearancePreviewNoBorder	邊框：無（透明標記）
+AppearancePreviewNoMarker	此圖層沒有標記。
+AppearancePreviewSize	大小：%str1%    形狀：%str2%
+AppearancePreviewTarget	目標 #%num1%（符合規則：%num2%，已套用：%num3%）
+AppearanceProfession	職業
+AppearanceQuest	任務狀態
+AppearanceQuestNo	非任務發布者
+AppearanceQuestYes	任務發布者
+AppearanceRelation	與玩家的關係
+AppearanceRelationFriend	好友
+AppearanceRelationGuild	公會成員
+AppearanceRelationInParty	在隊伍中
+AppearanceRelationMyParty	我的隊伍
+AppearanceRelationOther	其他玩家
+AppearanceRelationSelf	自己
+AppearanceRestore	還原預設
+AppearanceRestoreConfirm	將所有外觀規則換成預設值？顏色、大小和邊框粗細也會重設。此操作無法復原。
+AppearanceRule	規則
+AppearanceScale	縮放
+AppearanceSelectable	可選取
+AppearanceShape	形狀
+AppearanceShapeCircle	圓形
+AppearanceShapeInherit	繼承
+AppearanceShapeSquare	方形
+AppearanceShapeStar	星形
+AppearanceShapeTear	水滴形
+AppearanceStop	停止處理此圖層
+AppearanceTarget	目標狀態
+AppearanceTargetBorder	目標邊框粗細
+AppearanceTargeted	被選取
+AppearanceTargettable	可選為目標
+AppearanceTargettableNo	不可選為目標
+AppearanceTargettableYes	可選為目標
+AppearanceTextColour	文字顏色
+AppearanceThicknessNonePrompt	0-100 (留空: 無)
+AppearanceTitle	單位外觀
+AppearanceType	單位類型
+AppearanceTypeGadget	裝置
+AppearanceTypeItem	物品
+AppearanceTypeNpc	NPC
+AppearanceTypeOther	其他
+AppearanceTypePlayer	玩家
+AppearanceWeapon	武器
+ArmoryAxes	斧頭
+ArmoryAxesCount	斧頭（%num1%）
+ArmoryBows	弓
+ArmoryBowsCount	弓（%num1%）
+ArmoryCampaignAll	全部
+ArmoryColours	顏色
+ArmoryCopyCommand	複製聊天指令
+ArmoryCostume	時裝
+ArmoryCostumeCount	時裝（%num1%）
+ArmoryCostumeHead	時裝頭飾
+ArmoryCostumeHeadCount	時裝頭飾（%num1%）
+ArmoryDyeSlotTip	染料欄位 %num1%
+ArmoryEmptySlotTip	空欄位
+ArmoryGuessed	類型未確認（%num1%）
+ArmoryGuessedHint	GWToolbox 依多種武器類型共用的骨架猜測了這些類型。
+ArmoryHammers	鎚
+ArmoryHammersCount	鎚（%num1%）
+ArmoryNoSubject	沒有受控制的角色：軍械庫會以本次連線的玩家預覽。
+ArmoryNone	無
+ArmoryReset	重設
+ArmoryResetTip	恢復真實裝備
+ArmoryResultTip	結果
+ArmorySameColour	所有部件使用相同顏色
+ArmorySameColourTip1	選取後，所有護甲部件
+ArmorySameColourTip2	都會染成這種顏色。
+ArmoryScythes	鐮刀
+ArmoryScythesCount	鐮刀（%num1%）
+ArmorySearchHint	搜尋護甲與武器...
+ArmoryShields	盾牌
+ArmoryShieldsCount	盾牌（%num1%）
+ArmoryShowLabels	顯示名稱
+ArmorySpears	矛
+ArmorySpearsCount	矛（%num1%）
+ArmoryStaves	法杖
+ArmoryStavesCount	法杖（%num1%）
+ArmorySwords	劍
+ArmorySwordsCount	劍（%num1%）
+ArmoryTableError	無法載入軍械庫的物品表。
+ArmoryTitle	軍械庫
+ArmoryUnnamed	未命名（%num1%）
+ArmoryWands	手杖
+ArmoryWandsCount	手杖（%num1%）
+AudioBlock	封鎖
+AudioBlocked	已封鎖的遊戲聲音
+AudioClear	清除記錄
+AudioLog	遊戲聲音記錄
+AudioPlay	播放
+AudioStop	停止
+AudioTitle	音效設定
+BackupCreated	已建立備份:
+BackupFailed	無法建立備份。
+BackupNotZip	所選檔案不是有效的 ZIP 壓縮檔。
+BackupPreRestoreFailed	還原前備份失敗；仍繼續還原。
+BackupRestoreFailed	無法從備份還原設定。
+BackupRestored	已從以下位置還原設定:
+BackupRestoredRestart	選項和清單現已生效。其他檔案需重新啟動 Eden 後生效。
+BreakoutObserverExport	觀戰匯出：顯示獨立按鈕
+BreakoutObserverParties	觀戰隊伍：顯示獨立按鈕
+BreakoutObserverPlayer	觀戰玩家：顯示獨立按鈕
+BreakoutObserverTarget	觀戰目標：顯示獨立按鈕
+BugReportCancel	取消
+BugReportClose	關閉
+BugReportCopyPath	複製路徑
+BugReportFailed	未儲存:
+BugReportIncluded	報告內容: 你的說明；含介面的遊戲視窗截圖，以及只有 3D 畫面的截圖；你標記處的物件、角色和效果（未標記時為畫面中央，按 Ctrl+Shift+F9 時為指標處）；地圖、鏡頭、視窗大小、繪製設定和影格時間；Eden 版本、你的顯示卡、處理器和記憶體；以及一行可重新繪製該場景的命令列，你的主資料夾會被隱藏。儲存會在 captures 資料夾寫入一個 .zip 檔；不會傳送任何內容。
+BugReportIncludedLogin	報告內容: 你的說明；帳號和密碼欄位被塗黑的登入畫面截圖；Eden 版本、遊戲版本、你的顯示卡、處理器和記憶體、視窗大小和繪製設定，你的主資料夾會被隱藏。儲存會在 captures 資料夾寫入一個 .zip 檔；不會傳送任何內容。
+BugReportMark	標記位置
+BugReportNote	出了什麼問題？
+BugReportOpenFolder	開啟資料夾
+BugReportOptLog	附加本次執行的記錄（最後 2000 行）: 其中可能有聊天內容、角色名稱和伺服器位址
+BugReportOptSettings	附加 Eden 的設定檔，不含金鑰、權杖和名稱（不含帳號、密碼或登入資料）
+BugReportSave	儲存報告
+BugReportSaved	已儲存為:
+BugReportTitle	錯誤回報
+BugReportWarning	截圖會顯示你螢幕上的內容，包括名稱和聊天。
+BuildsLoad	載入
+BuildsSend	傳送
+BuildsTitle	配置
+CardMemoryShort	警告：其他程式占用了顯示卡的大部分記憶體。Eden 可能會在沒有任何提示的情況下關閉。請關閉其他遊戲和程式。
+CartoDirE	東
+CartoDirN	北
+CartoDirNe	東北
+CartoDirNw	西北
+CartoDirS	南
+CartoDirSe	東南
+CartoDirSw	西南
+CartoDirW	西
+CartoStatusAnotherMap	（另一張地圖）
+CartoStatusArrived	你正站在正確的方格中 - 若未記錄，請走一步或點擊移動
+CartoStatusArrivedPoint	你正站在迷霧點對應的方格中 - 若未記錄，請走一步或點擊移動
+CartoStatusBlocked	（此處的迷霧點無法從可到達處記錄）
+CartoStatusHeading	正前往你的迷霧點，位於%str1%方%num1%.%num2%k單位%str2%
+CartoStatusNoGoal	沒有可到達的方格能記錄你的迷霧點 - 在地圖上按右鍵即可移除
+CartoStatusNothingLeft	本地圖已沒有可揭開的區域
+CartoStatusNothingReachable	這裡已沒有可到達的區域 - 繼續前進，或新增迷霧點
+CartoStatusScanning	正在掃描本地圖的迷霧...
+CartoStatusStandMany	站到%str1%方%num1%.%num2%k單位處的方格可揭開%num3%個方格%str2%
+CartoStatusStandOne	站到%str1%方%num1%.%num2%k單位處的方格可揭開%num3%個方格%str2%
+CartoStatusStandPoint	站到%str1%方%num1%.%num2%k單位處的方格以揭開你的迷霧點
+ChatFontDefault	預設
+ChatFontLarge	大
+ChatFontLarger	較大
+ChatFontLargest	最大
+ChatFriendEntered	%str1% (%str2%) 進入了據點。
+ChatFriendLeft	%str1% (%str2%) 離開了據點。
+ChatFriendLoggedIn	%str1% (%str2%) 剛剛登入。
+ChatFriendLoggedOut	%str1% (%str2%) 剛剛登出。
+ChatJoinedParty	%str1% 加入了隊伍。
+ChatLeftParty	%str1% 離開了隊伍。
+ChatPlayerEntered	%str1% 進入了據點。
+ChatPlayerLeft	%str1% 離開了據點。
+CmdCamDistance	鏡頭距離現為 %num1%
+CmdCamSpeed	鏡頭速度現為 %num1%
+CmdCamSyntaxDistance	'/camera distance [number|default]' 以 gwinches 為單位設定鏡頭最大距離。
+CmdCamSyntaxFog	'/camera fog (on|off)' 開啟或關閉遊戲霧效。
+CmdCamSyntaxLock	'/camera (lock|unlock)' 鎖定或解鎖鏡頭。
+CmdCamSyntaxSpeed	'/camera speed [number|default]' 設定解鎖時的鏡頭速度。
+CmdCamUnlocked	用移動鍵、空白鍵和 Ctrl 移動鏡頭
+CmdDepositSyntax	語法錯誤：'/deposit [數量 (1-65535)] [model_id1 model_id2 ...]' 將以 model_id 指定的 [數量] 個物品從背包存入倉庫。不指定 model_id 時，存入背包中的 [數量][k] 金幣。數量為 'all' 且不指定 model_id 時，將背包中的全部金幣存入倉庫。
+CmdDisableHeroSkillSyntax	'/disableheroskill <hero_index (1-7)> <slot (1-8)> [1|0]' 停用、啟用或切換英雄的技能欄位。\n省略最後一個參數則切換目前狀態。
+CmdDropBuffSyntax	'/dropbuff [skill_id]' 取消第一個維持中的技能/效果
+CmdDropItemExplorable	只能在探索區域丟下物品
+CmdDropItemNone	背包中沒有模型 ID 為 %1 的可丟棄物品
+CmdDropItemSyntax	'/dropitem <model_id> [quantity]' 從背包丟下與該模型 ID 相符的物品。\n未指定數量時丟下所有相符的堆疊。
+CmdFpsNotSet	未設定影格率上限
+CmdFpsSet	影格率上限：%num1%fps
+CmdFpsSyntax	'/fps [上限 (15-400)]' 設定遊戲的影格率上限。'0' 為取消。'/fps' 顯示目前上限。
+CmdHeroSyntax	'/hero [avoid|guard|attack|target] [hero_index] [silent]' 在探索區域設定英雄的行為或目標。\n未提供 hero_index 時調整所有英雄的行為。\n加上 'silent' 可隱藏英雄的聊天訊息。
+CmdHomBadName	名人堂指令的玩家名稱無效
+CmdPcNoResults	找不到交易結果:
+CmdPcSyntax	請輸入 '/pc [物品]'
+CmdPingItemMissing	/pingitem 缺少參數
+CmdPingItemUnknown	無法辨識的 /pingitem %1
+CmdResizeSyntax	格式：/resize 寬 高
+CmdTargetModelId	目標模型 ID (PlayerNumber)：%1
+CmdTargetNone	未選取目標！
+CmdTargetPos	目標座標：(%1, %2)
+CmdTargetPriorityInvalid	無效參數 '%1'，請使用 1 到 %2 的整數
+CmdTargetSyntax	'/target closest' 選取離你最近的目標。\n'/target ee' 選取烏木逃脫的最佳目標。\n'/target hos' 選取毒蛇/暗影之心的最佳目標。\n'/target [name|model_id] [index]' 依名稱或 model_id 選取最近的 NPC。\n   指定 index 時依 ID 選取第 index 個。\n'/target player [name|player_number]' 依名稱或玩家編號選取最近的玩家。\n'/target gadget [name|gadget_id]' 依名稱或 gadget_id 選取最近的可互動物體。\n'/target priority [partymember]' 選取隊員的優先目標。
+CmdTbBadName	這個名稱不能用作設定檔名稱。
+CmdTbDataLeftOut	設定檔中的配置和地圖標記未包含在內: 它們是你的資料，不是設定。
+CmdTbLoadedFiles	選項和清單現已生效；設定檔的其他檔案（%num1%）將在下次啟動 Eden 時生效。
+CmdTbLoadedNow	已載入設定檔: 現已生效。
+CmdTbNoProfile	沒有該名稱的設定檔。
+CmdTbNotApplied	未載入設定檔: Eden 無法備份設定或保留其檔案。
+CmdTbNotPorted	Eden 沒有這個 /tb 指令。
+CmdTbNotSaved	未儲存設定檔: Eden 無法寫入其檔案。
+CmdTbOverwriteAsk	已有同名設定檔。要取代嗎？
+CmdTbReplace	取代
+CmdTbResetAllConfirm	將所有視窗放回預設位置？
+CmdTbResetAllDone	所有視窗已回到預設位置。
+CmdTbSaved	已儲存設定檔。
+CmdTbSavesItself	Eden 會自動儲存設定。要儲存為設定檔，請指定名稱: /tb save <name>
+CmdTitleInvalid	無效的頭銜ID：%num1%
+CmdTitleSyntax	語法：/title [頭銜ID]
+CmdUseSkillSyntax	'/useskill [欄位]' 在技能每次充能完畢時使用它。用技能編號代替 [欄位]（例如 '/useskill 5'）。'/useskill [stop|off|欄位|0]' 停止。
+CmdVolumeSyntax	語法: '/volume [master|music|background|effects|dialog|ui] [數值 (0-100)]'
+CmdWithdrawSyntax	語法錯誤：'/withdraw [數量 (1-65535)] [model_id1 model_id2 ...]' 將以 model_id 指定的物品補足到背包中的最低數量。不指定 model_id 時，從倉庫取出 [數量][k] 金幣。數量為 'all' 且不指定 model_id 時，取出你能攜帶的全部金幣。
+CommandAboutA	在同盟頻道發言
+CommandAboutAddHenchman	將傭兵加入隊伍
+CommandAboutAddHero	將英雄加入隊伍
+CommandAboutAfk	將狀態設為離開
+CommandAboutAge	顯示角色的遊戲時間
+CommandAboutAge2	顯示你在此區域停留的時間
+CommandAboutAlly	在同盟頻道發言
+CommandAboutArmory	試穿防具（僅在本機）
+CommandAboutBonus	向伺服器索取獎勵物品
+CommandAboutBonusItems	向伺服器索取預購物品
+CommandAboutBug	記錄你下一次點擊的位置用於錯誤回報
+CommandAboutButton	依標籤按下螢幕上的按鈕
+CommandAboutCall	向隊伍呼叫你的目標
+CommandAboutCam	解放鏡頭，設定其速度、距離和霧
+CommandAboutChat	開啟聊天頻道
+CommandAboutChest	開啟或關閉倉庫視窗
+CommandAboutClearMarkTarget	清除所有單位外觀標記
+CommandAboutClimate	為天氣效果強制指定氣候
+CommandAboutConfig	讀取或設定 Eden 的設定
+CommandAboutCustomMarker	在世界地圖上放置或移除標記
+CommandAboutDeaths	顯示角色的死亡次數
+CommandAboutDeposit	將金幣或物品存入倉庫
+CommandAboutDialog	向最後一個 NPC 傳送對話回答
+CommandAboutDisableHeroSkill	停用或啟用英雄的技能欄位
+CommandAboutDropBuff	解除你維持的技能
+CommandAboutDropItem	從背包丟棄物品
+CommandAboutDuncan	告訴隊伍你到鄧肯的進度
+CommandAboutEmote	表情
+CommandAboutEnter	開始任務或進入精英區域
+CommandAboutExplore	切換地圖的探索檢視
+CommandAboutExportSkills	將所有技能的文字寫入檔案
+CommandAboutFame	表情: 顯示你的聲望等級
+CommandAboutFavor	顯示諸神恩典還剩多久
+CommandAboutFps	顯示或設定影格率上限
+CommandAboutG	在公會頻道發言
+CommandAboutGuild	表情: 顯示你的公會排名
+CommandAboutHealth	顯示你的生命值
+CommandAboutHelp	開啟說明視窗
+CommandAboutHero	設定英雄的戰鬥方式或目標
+CommandAboutHide	隱藏視窗
+CommandAboutHm	切換到困難模式
+CommandAboutHom	開啟角色的史蹟殿堂頁面
+CommandAboutInvite	邀請玩家加入隊伍
+CommandAboutIp	顯示伺服器位址
+CommandAboutKick	將玩家移出隊伍
+CommandAboutLeave	離開隊伍
+CommandAboutLiteCensus	列出地圖檔案中的光源
+CommandAboutLoad	載入技能範本
+CommandAboutMarkTarget	為單位外觀規則標記你的目標（clear：取消標記，clearall：全部取消）
+CommandAboutMorale	告訴隊伍你的士氣
+CommandAboutNamePet	替你的動物夥伴取名
+CommandAboutNicholas	顯示尼古拉斯的位置
+CommandAboutNm	切換到普通模式
+CommandAboutObfuscate	在你的螢幕上隱藏或顯示角色名稱
+CommandAboutP	在隊伍頻道發言
+CommandAboutPc	在交易頻道查詢價格
+CommandAboutPingBuild	告訴隊伍一個已儲存的配置
+CommandAboutPingItem	告訴隊伍你的裝備
+CommandAboutPref	顯示或設定一項遊戲選項
+CommandAboutQuest	告訴隊伍你目前的任務
+CommandAboutReport	檢舉你選擇的玩家
+CommandAboutReroll	換成你的另一個角色
+CommandAboutResetTimer	重新開始區域計時器
+CommandAboutResign	在戰鬥中認輸
+CommandAboutResize	設定遊戲視窗大小
+CommandAboutRoll	擲一個所有人都看得到的骰子
+CommandAboutScWiki	搜尋速通 wiki
+CommandAboutShow	顯示視窗
+CommandAboutSpecial	顯示特別版的效果
+CommandAboutStuck	解救無法移動的角色
+CommandAboutTarget	選取附近的某人或某物
+CommandAboutTb	顯示或隱藏 Eden 主視窗或其他視窗，或將它們放回原位
+CommandAboutTbSetting	設定 Eden 的一項設定
+CommandAboutTick	切換你在隊伍中的準備標記
+CommandAboutTitle	再次顯示一個頭銜
+CommandAboutToday	顯示今天的任務
+CommandAboutToggle	顯示或隱藏視窗
+CommandAboutTomorrow	顯示明天的任務
+CommandAboutTp	前往據點
+CommandAboutTrade	在交易頻道發言
+CommandAboutTransmo	改變你的外觀（僅在本機）
+CommandAboutTransmoAgent	改變某人的外觀（僅在本機）
+CommandAboutTransmoParty	改變隊伍的外觀（僅在本機）
+CommandAboutTransmoTarget	改變目標的外觀（僅在本機）
+CommandAboutTs	告訴隊伍你的 TeamSpeak 伺服器
+CommandAboutTs3	告訴隊伍你的 TeamSpeak 3 伺服器
+CommandAboutTs5	告訴隊伍你的 TeamSpeak 5 伺服器
+CommandAboutUseSkill	每次技能就緒時使用它
+CommandAboutVanguard	顯示今日的先鋒隊任務
+CommandAboutVersion	顯示 Eden 的版本
+CommandAboutVolume	設定音量
+CommandAboutWanted	顯示今日的閃耀之刃通緝
+CommandAboutWeather	切換天氣效果
+CommandAboutWeekly	顯示每週獎勵
+CommandAboutWhisper	向角色密語
+CommandAboutWiki	搜尋 Guild Wars wiki
+CommandAboutWithdraw	從倉庫取出金幣或物品
+CommandAboutZaishen	表情: 顯示你的戰承等級
+CommandAboutZb	顯示今日的戰承賞金
+CommandAboutZc	顯示今日的戰承競技任務
+CommandAboutZm	顯示今日的戰承任務
+CommandAboutZv	顯示今日的戰承征服
+CommandArgAction	動作
+CommandArgAgent	單位 ID
+CommandArgAmount	數量
+CommandArgArea	區域
+CommandArgBuild	配置
+CommandArgChannel	頻道
+CommandArgCharacter	角色
+CommandArgCharacterMessage	角色, 訊息
+CommandArgClimate	氣候
+CommandArgCondition	條件
+CommandArgDialog	對話 ID
+CommandArgDistrict	地區
+CommandArgDye	染料
+CommandArgFile	檔案
+CommandArgFileId	檔案 ID
+CommandArgFlags	旗標
+CommandArgHeight	高度
+CommandArgHenchman	傭兵
+CommandArgHero	英雄
+CommandArgInStep	步驟內
+CommandArgItem	物品
+CommandArgLabel	標籤
+CommandArgLook	外觀
+CommandArgMap	地圖 ID
+CommandArgMember	隊員
+CommandArgMessage	訊息
+CommandArgModel	模型 ID
+CommandArgModels	模型 ID
+CommandArgName	名稱
+CommandArgNameOrId	名稱或模型 ID
+CommandArgNpc	NPC ID
+CommandArgNumber	編號
+CommandArgOrder	順序
+CommandArgOutpost	據點
+CommandArgPercent	百分比
+CommandArgPiece	部位
+CommandArgPlace	地點
+CommandArgPreference	選項
+CommandArgProfile	設定檔
+CommandArgSection	區段
+CommandArgSetting	設定
+CommandArgSides	面數
+CommandArgSilent	silent
+CommandArgSize	大小
+CommandArgSkill	技能 ID
+CommandArgSlot	欄位
+CommandArgSound	聲音
+CommandArgState	狀態
+CommandArgTarget	目標
+CommandArgTitle	頭銜 ID
+CommandArgValue	值
+CommandArgWhen	時機
+CommandArgWidth	寬度
+CommandArgWindow	視窗
+CommandArgWindows	視窗
+CommandArgWords	詞語
+CommandArgX	x
+CommandArgY	y
+CompletionBonus	獎勵
+CompletionCampaign	%str1% (已完成 %num1%/%num2%) - %num3%%
+CompletionCampaignUnlocked	%str1% (已解除封印 %num1%/%num2%) - %num3%%
+CompletionCharacter	角色
+CompletionCount	%num1%
+CompletionDone	完成
+CompletionEliteSkills	菁英技能
+CompletionHard	困難模式
+CompletionHardBonus	困難模式獎勵
+CompletionHats	帽子: %str1% (已收集 %num1%/%num2%) - %num3%%
+CompletionHeroes	英雄
+CompletionMissions	任務
+CompletionMonument	%str1% (已獲得 %num1%/%num2% 點, 已奉獻 %num3%/%num4%) - %num5%%
+CompletionNext	下一個角色
+CompletionNormal	普通模式
+CompletionOutposts	據點
+CompletionPveSkills	PvE 技能
+CompletionTitle	完成度
+CompletionVanquishes	征服
+DailyCmdLine	%str1%: %str2%
+DailyCmdLineFrom	%str1%, %1 @ %2: %str2%
+DailyDate	日期
+DailyInDay	%num1% 天後
+DailyInDays	%num1% 天後
+DailyInHour	%num1% 小時後
+DailyInHours	%num1% 小時後
+DailyInMinute	%num1% 分鐘後
+DailyInMinutes	%num1% 分鐘後
+DailyInMonth	%num1% 個月後
+DailyInMonths	%num1% 個月後
+DailyInSecond	%num1% 秒後
+DailyInSeconds	%num1% 秒後
+DailyInWeek	%num1% 週後
+DailyInWeeks	%num1% 週後
+DailyInYear	%num1% 年後
+DailyInYears	%num1% 年後
+DailyNicholas	旅行者尼古拉斯
+DailyNicholasWithdraw	取出 %num1% 個 GOTT 所需（%num2% 件物品）
+DailySandford	尼古拉斯·桑福德
+DailyTitle	每日任務
+DailyToday	今天
+DailyTomorrow	明天
+DailyTravelTake	前往接取任務
+DailyVanguard	先鋒任務
+DailyWanted	通緝
+DailyWeeklyPve	每週獎勵 PvE
+DailyWeeklyPvp	每週獎勵 PvP
+DailyZaishenBounty	戰承賞金
+DailyZaishenCombat	戰承競技
+DailyZaishenMission	戰承任務
+DailyZaishenVanquish	戰承征服
+DailyZmAlertLine	今天的戰承任務：%str1%
+DamageTitle	傷害
+DayNightAdvanced	進階
+DayNightAmbience	地區氛圍
+DayNightAurora	北極光
+DayNightAuroraAlways	每晚
+DayNightAuroraAutomatic	僅在極北
+DayNightAuroraNever	從不
+DayNightAuroraStrength	北極光亮度
+DayNightAutomatic	自動
+DayNightChangeTime	改變時刻
+DayNightCharacterShadowDistance	角色陰影距離
+DayNightCharacterShadows	精細的角色陰影
+DayNightClock	時鐘
+DayNightClockCycle	加速循環
+DayNightClockFixed	固定時間
+DayNightClockMap	地圖自己的時間
+DayNightClockSystem	系統時間
+DayNightCloudAltocumulus	高積雲
+DayNightCloudAltostratus	高層雲
+DayNightCloudCirrus	卷雲
+DayNightCloudCumulonimbus	積雨雲
+DayNightCloudCumulus	積雲
+DayNightCloudKind	雲的類型
+DayNightCloudLenticular	莢狀雲
+DayNightCloudSpeed	雲的速度
+DayNightCloudStratus	層雲
+DayNightClouds	自訂雲
+DayNightContrast	對比度
+DayNightCycleMinutes	一天的長度
+DayNightEffects	模組效果
+DayNightExposure	曝光
+DayNightFireCount	同時照明的光源數
+DayNightFireFlicker	火光閃爍
+DayNightFireLights	火焰和發光物的光
+DayNightFireRadius	光照範圍
+DayNightFireShadows	光源投射陰影
+DayNightFireStrength	亮度
+DayNightFixedHour	時刻
+DayNightGalaxyAngle	銀河角度
+DayNightGalaxyStrength	銀河亮度
+DayNightGlowLights	發光裝備和物體的光
+DayNightGrade	調色
+DayNightHaze	遠處薄霧
+DayNightHighResShadows	高解析度陰影
+DayNightHighlights	閃亮裝備上的高光
+DayNightHintChangeTime	用晝夜循環取代遊戲的時間；遊戲自己的天空隨時刻著色。關閉後保持地圖自己的時間，即它的太陽所示的時間。
+DayNightHintClock	時刻的來源：你電腦的時鐘、對所有玩家都相同的縮短的一天、一個永不改變的時間，或地圖的太陽所示的時間。
+DayNightHintCycle	加速循環的一晝夜需要多少真實分鐘。
+DayNightHintFixedHour	設定時刻。固定時間會停在那裡；加速循環會從那裡繼續。
+DayNightHintPlaceSun	將太陽（夜晚為月亮）固定在你選擇的方向和高度，而不跟隨時刻。
+DayNightHintSunAzimuth	自行放置太陽時它的方向。
+DayNightHintSunElevation	自行放置太陽時它在地平線上的高度。
+DayNightHours	%num1% 時
+DayNightLightGlow	火焰和法術周圍的光暈
+DayNightMapCanopy	地圖的樹冠
+DayNightMapClouds	地圖的雲
+DayNightMilkyWay	銀河
+DayNightMoonRays	月亮光束
+DayNightMoonStrength	月亮強度
+DayNightMoonlight	月光
+DayNightNightLight	夜晚亮度
+DayNightPlaceSun	自行放置太陽
+DayNightRegion	氣候
+DayNightRegionAscalon	阿斯卡隆（災變前）
+DayNightRegionCantha	凱珊
+DayNightRegionCrystalDesert	水晶沙漠
+DayNightRegionElona	伊洛那
+DayNightRegionKryta	科瑞塔
+DayNightRegionMaguuma	梅古瑪
+DayNightRegionRingOfFire	火環群島
+DayNightRegionRuinedAscalon	阿斯卡隆（災變後）
+DayNightRegionShiverpeaks	席娃山脈
+DayNightReplaceShadows	取代遊戲自帶的陰影
+DayNightReplaceSky	取代天空
+DayNightShadowDistance	距離
+DayNightShadowHardening	越高越柔和
+DayNightShadowStrength	深淺
+DayNightShadowTint	陰影中的天空顏色
+DayNightShadows	日月陰影
+DayNightSharpen	銳化
+DayNightSharpenStrength	銳化強度
+DayNightSkyStyle	地區天空顏色
+DayNightSpellLights	發光效果的光
+DayNightStars	星星
+DayNightStyleStrength	繪畫般的光
+DayNightSunAndMoon	太陽和月亮
+DayNightSunAzimuth	方向
+DayNightSunElevation	高度
+DayNightSunGlow	太陽光暈
+DayNightSunRays	太陽光束
+DayNightTip	讓天空隨時刻著色，並以晝夜循環、太陽與火焰的陰影和地區色彩重新照亮世界。
+DayNightTitle	晝與夜
+DayNightVibrance	鮮豔度
+DayNightWarmth	暖色
+DayNightWater	改進的河流與湖泊
+DayNightWaterRipples	漣漪
+DayNightWaterSparkle	日月波光
+DayNightWaterSpeed	流速
+DayNightWaterStrength	強度
+DayNightWaterTint	顏色
+DayNightWindowCloudsInPlace	自訂雲取代地圖自己的雲。
+DayNightWindowCustom	自訂
+DayNightWindowDawn	黎明
+DayNightWindowDay	白天
+DayNightWindowDusk	黃昏
+DayNightWindowGameSky	地圖保留自己的時間。要使用晝夜循環，請開啟「改變時刻」（進階，時間）。
+DayNightWindowHeadAtmosphere	大氣
+DayNightWindowHeadClouds	雲
+DayNightWindowHeadColour	顏色
+DayNightWindowHeadImage	畫面品質
+DayNightWindowHeadMoon	月亮與夜晚
+DayNightWindowHeadNightSky	夜空
+DayNightWindowHeadSky	天空
+DayNightWindowHeadSun	太陽
+DayNightWindowHelpCharacterDistance	離鏡頭多遠以內的角色會有精細的陰影。距離越遠，涵蓋的角色越多，但陰影會更柔和，繪製負擔也略高。
+DayNightWindowHelpClimate	「自動」跟隨地圖；有特殊天空的地圖此時保留自己的天空和時間。在此選擇地區後，這類地圖也會有晝夜。室內地圖始終保留自己的天空和時間；光照和陰影在那裡仍然有效。
+DayNightWindowHelpClouds	繪製隨時刻受光的飄動雲層，取代地圖自己的雲。關閉後恢復地圖的雲。
+DayNightWindowHelpFireShadows	畫面內的物體會在火焰和發光物的光照下投射陰影。需要動態陰影或環境光遮蔽：請開啟「取代遊戲自帶的陰影」，或圖形選項中的「環境光遮蔽」。
+DayNightWindowHelpGlow	火焰、火把和發光的法術效果會柔和地映入周圍。
+DayNightWindowHelpHardening	物體接觸地面處的陰影保持清晰，投下陰影的部分越高，陰影越柔和：樹冠的陰影比柵欄柱的更柔和。
+DayNightWindowHelpHighlights	遊戲繪製為可反光的部分，例如拋光的武器和盔甲，會映出火焰、發光物、太陽和月亮的清晰高光。
+DayNightWindowHelpMapCanopy	某些地圖的天空上有樹枝構成的樹冠。關閉後可看到開闊的天空。
+DayNightWindowHelpMapClouds	顯示遊戲在此地圖上繪製的雲。關閉後天空晴朗。
+DayNightWindowHelpPerformance	設定陰影的解析度和距離，以及照亮周圍的光源數量。在進階頁面變更其中任何一項都會顯示「自訂」。
+DayNightWindowHelpReplaceSky	用地區顏色繪製天空，取代地圖自己的天空及其雲和樹冠。關閉後保留地圖的天空，並隨時刻著色。
+DayNightWindowHelpShadeTint	陰影處由藍天而非太陽照亮，因此帶有冷色調，太陽越低越藍。
+DayNightWindowHelpSunAndMoon	在時刻對應的位置繪製太陽（夜晚為月亮），取代遊戲畫在天空上的太陽。
+DayNightWindowHint	晝與夜的設定：時鐘、太陽以及它改變的其他一切。
+DayNightWindowNight	夜晚
+DayNightWindowNoCanopy	此地圖的天空沒有樹冠。
+DayNightWindowOff	效果已關閉。
+DayNightWindowOwnSky	此地圖保留自己的天空和時間（室內或特殊天空）。光照和陰影跟隨遊戲的太陽。
+DayNightWindowPerformance	效能
+DayNightWindowProfileBalanced	平衡
+DayNightWindowProfileQuality	品質
+DayNightWindowProfileSmooth	流暢
+DayNightWindowProfileSpeed	速度
+DayNightWindowReset	重設
+DayNightWindowResetAsk	將晝與夜的所有設定還原為預設值？
+DayNightWindowResetTip	將晝與夜的所有設定還原為預設值。模組效果和進階保持不變。
+DayNightWindowShow	顯示晝與夜視窗
+DayNightWindowSkyReplaced	繪製的天空取代地圖自己的天空。
+DayNightWindowSunLine	太陽方向 %str1% 度，高度 %str2% 度
+DayNightWindowTabAtmosphere	大氣
+DayNightWindowTabImage	畫面
+DayNightWindowTabLights	光源
+DayNightWindowTabShadows	陰影
+DayNightWindowTabSky	天空
+DayNightWindowTabTime	時間
+DayNightWindowTabWater	水
+DayNightWindowThreeHours	3 小時循環
+DayNightWindowTipBalanced	陰影 2048，陰影距離 2400，12 個光源。
+DayNightWindowTipQuality	陰影 4096，陰影距離 2400，16 個光源。
+DayNightWindowTipSmooth	陰影 2048，陰影距離 1800，8 個光源。
+DayNightWindowTipSpeed	陰影 2048，陰影距離 1400，遊戲內建的角色陰影，4 個光源。
+DayNightWindowWaiting	正在等待地圖載入。
+DialogSyntax	「/dialog [對話ID]」（例如「/dialog 0x184」）會向正在交談的NPC送出對話ID。
+DialogSyntaxTake	「/dialog take」會自動接受正在交談的NPC的第一個任務或獎勵。
+DropClear	清除
+DropColAvgValue	平均價值
+DropColCount	筆數
+DropColDamage	傷害範圍
+DropColIcon	圖示
+DropColItem	物品
+DropColQty	數量
+DropColRequirement	需求
+DropColTime	時間
+DropColTotalQty	總數量
+DropColValue	價值(金幣)
+DropColWeaponType	武器類型
+DropDamageBlunt	鈍擊
+DropDamageChaos	混沌
+DropDamageCold	冰冷
+DropDamageDark	黑暗
+DropDamageEarth	大地
+DropDamageFire	火焰
+DropDamageGeneric	通用
+DropDamageHoly	神聖
+DropDamageLightning	閃電
+DropDamageNature	自然
+DropDamagePiercing	穿刺
+DropDamageSacrifice	犧牲
+DropDamageSlashing	劈砍
+DropDisabled	掉落記錄已停用。請在選項中啟用以使用此功能。
+DropGoldTotal	金幣總價值：%num1%
+DropGroupBy	分組：
+DropGroupItemName	物品名稱
+DropGroupMap	地圖
+DropGroupNone	無
+DropGroupRarity	稀有度
+DropGroupType	類型
+DropGroupWeapon	武器
+DropNonWeapon	非武器
+DropRarityBlue	藍色
+DropRarityGold	金色
+DropRarityGreen	綠色
+DropRarityPurple	紫色
+DropRarityWhite	白色
+DropTotal	掉落總數：%num1%
+DropTypeAxe	斧
+DropTypeBag	背包
+DropTypeBoots	靴子
+DropTypeBow	弓
+DropTypeBundle	攜帶物
+DropTypeCcShards	拐杖糖碎片
+DropTypeChestpiece	胸甲
+DropTypeCostume	服裝
+DropTypeCostumeHeadpiece	服裝頭飾
+DropTypeDaggers	匕首
+DropTypeDye	染料
+DropTypeGloves	手套
+DropTypeGold	金幣
+DropTypeHammer	鎚
+DropTypeHeadpiece	頭盔
+DropTypeKey	鑰匙
+DropTypeKit	工具組
+DropTypeLeggings	護腿
+DropTypeMaterials	材料
+DropTypeMinipet	迷你寵物
+DropTypeOffhand	副手
+DropTypePresent	禮物
+DropTypeQuestItem	任務物品
+DropTypeRune	符文/升級
+DropTypeSalvage	可拆解物品
+DropTypeScroll	卷軸
+DropTypeScythe	鐮刀
+DropTypeShield	盾牌
+DropTypeSpear	矛
+DropTypeStaff	法杖
+DropTypeStorybook	故事書
+DropTypeSword	劍
+DropTypeTrophy	戰利品
+DropTypeUnknown	未知
+DropTypeUsable	可使用物品
+DropTypeWand	魔杖
+DropUnknownKey	(未知)
+DupingCounter	%str1%: %num1%
+DupingMinds	心靈
+DupingSouls	靈魂
+DupingWaters	水
+EditKeyNotSent	未傳送存取金鑰。
+EditKeyUnknown	新增存取金鑰時連線中斷: 不知道是否已新增。請檢查你帳號的內容。
+EnterPromptToHard	已在普通模式下完成。切換到困難模式？
+EnterPromptToNormal	已在困難模式下完成。切換到普通模式？
+ExploreConfirm	在您四處查看時,您的角色仍留在此區域並可能受到攻擊。要開啟探索視圖嗎?
+ExploreOff	探索視圖已關閉。
+ExploreOn	探索視圖已開啟。您的角色留在原地;輸入 /explore 返回。
+ExplorePulledBack	探索視圖已結束:您的角色需要您。
+ExploreRefused	載入、觀戰、死亡或過場動畫期間無法使用探索視圖。
+FactionAllegiance	忠誠
+FactionEmpty	進入坎塔的據點以檢視資料
+FactionFaction	陣營
+FactionGuild	公會
+FactionOutpost	據點
+FactionRank	排名
+FactionTitle	陣營排行榜
+FactionWarnKurzickEarned	獲得的庫茲克陣營點數：%num1% / %num2%
+FactionWarnKurzickGreater	獲得的庫茲克陣營點數多於勒克森
+FactionWarnLuxonEarned	獲得的勒克森陣營點數：%num1% / %num2%
+FactionWarnLuxonGreater	獲得的勒克森陣營點數多於庫茲克
+FactionWiki	Wiki
+FriendAliasAppend	附加
+FriendAliasNone	無
+FriendAliasReplace	取代
+GuildWarsWiki	Guild Wars Wiki
+HairTransformNotSent	未套用改造: 外觀變更已關閉。
+HeroBuildsAddTeam	新增團隊配置
+HeroBuildsDate	%num2%年%str1%%num1%日 %str2%
+HeroBuildsTeamName	%str1% 的團隊配置, %str2%
+HeroBuildsTitle	英雄配置
+HeroEditAddHero	新增英雄欄位
+HeroEditAddPlayer	新增玩家欄位
+HeroEditChooseHero	選擇英雄
+HeroEditClose	關閉
+HeroEditConfirmDelete	刪除團隊配置？此操作無法復原。
+HeroEditConfirmReroll	確定嗎？
+HeroEditConfirmSendAll	每個配置各自傳送一則訊息
+HeroEditCopy	複製配置代碼
+HeroEditCopyCode	複製團隊配置代碼
+HeroEditDelete	刪除配置
+HeroEditDeleteTeam	刪除
+HeroEditDown	下
+HeroEditDuplicate	複製
+HeroEditEdit	編輯
+HeroEditGroup	群組
+HeroEditGuard	防守
+HeroEditMode	模式
+HeroEditModeHard	困難模式
+HeroEditModeKeep	不變更
+HeroEditModeNormal	普通模式
+HeroEditMoveDown	下移
+HeroEditMoveUp	上移
+HeroEditPanelHide	面板: 隱藏
+HeroEditPanelShow	面板: 顯示
+HeroEditPcons	消耗品:
+HeroEditSendAll	在聊天中傳送所有配置
+HeroEditSendCode	在聊天中傳送團隊配置代碼
+HeroEditTeamName	英雄配置名稱
+HeroEditTipEdit	編輯配置
+HeroEditTipLoad	載入配置
+HeroEditTipMenu	更多選項
+HeroEditTipReroll	換成 %str1% 並載入配置
+HeroEditTipSend	傳送到團隊頻道
+HeroEditTipStop	停止編輯
+HeroEditUp	上
+HeroEditView	檢視配置
+HintAccountInvDetailedView	在詳細清單和圖示格狀檢視之間切換。
+HintAccountInvGather	顯示「收集背包」按鈕, 它會用每個角色登入一次以讀取其物品。
+HintAccountInvHideEquipment	隱藏目前裝備的物品。
+HintAccountInvHideEquipmentPack	隱藏裝備包中的物品。
+HintAccountInvHideHeroArmor	隱藏英雄穿著的防具。
+HintAccountInvHideOtherAccounts	隱藏不屬於目前帳號的物品。
+HintAccountInvHideUnclaimed	隱藏未領取物品視窗中的物品。
+HintAccountInvMergeStacks	合併相同的物品，包括無法堆疊的物品。
+HintAccountInvWindow	根據儲存在這台電腦上的資料, 在一個視窗中顯示所有角色的物品。
+HintActiveQuestWidget	顯示目前任務的名稱和目標，或任務的目標
+HintAgentAppearanceWindow	開啟單位外觀視窗: 為羅盤上單位圓點著色的規則（需開啟「依單位外觀規則為羅盤單位著色」）。每次編輯都會立即儲存。
+HintAgentShadowCut	Eden 自有設定：距離鏡頭超過 2500 的角色不投射陽光陰影。在擁擠的城鎮中節省時間；遠處的陰影在畫面上很小。預設開啟。
+HintAlcoholOnlyDrunk	沒有酒精作用時隱藏小工具。
+HintAlcoholWidget	以長條顯示你的角色醉酒的程度 (僅限探索區域)。
+HintAmbientOcclusion	使皺褶和表面相接之處變暗。
+HintAoHalf	Eden 獨有: 以一半解析度（四分之一的像素）計算環境光遮蔽。在較弱的顯示卡上更快，陰影略粗糙。預設開啟。立即生效。
+HintAoeColour	Alpha 為 0 時隱藏該側。用於任務地圖和羅盤上的範圍效果圓圈。
+HintArmoryWindow	顯示軍械庫：在角色身上預覽護甲和武器。
+HintAudioWindow	顯示音效設定視窗: 封鎖遊戲的聲音和音樂。
+HintAutoAcceptFrom	立即接受他們的組隊邀請, 無論是否已勾選。
+HintAutoAcceptInvites	當你被邀請加入別人的隊伍時。
+HintAutoAcceptJoin	當有玩家想加入你現有的隊伍時。
+HintAutoAge2	在聊天中顯示 /age 後, Eden 會顯示 /age2 時間。
+HintAutoAgeVanquish	征服一完成, 就向遊戲伺服器傳送 /age, 以取得伺服器端的完成時間。
+HintAutoChestKey	打開上鎖的箱子時自動使用合適的鑰匙。
+HintAutoChestLockpick	打開上鎖的箱子時自動使用開鎖器。
+HintAutoReturnOnDefeat	如果你是隊長, 全隊陣亡時自動將隊伍送回據點。
+HintAutoSetAway	僅當你的狀態為「線上」時。
+HintAutoSetAwayDelay	無操作多少分鐘後你的狀態變為「離開」。
+HintAutoSetOnline	僅當你的狀態為「離開」時。
+HintAutoShot	此項完成時自動截圖。
+HintAutoSkipCinematic	自動跳過過場動畫。
+HintBackupAudioFiles	備份也包含設定資料夾中的聲音。
+HintBackupBrowse	選擇在此建立的 ZIP 壓縮檔，並將其中的檔案寫回設定資料夾。
+HintBackupCreate	將設定資料夾中選定的檔案儲存為一個 ZIP 壓縮檔，位置由你選擇。金鑰和權杖（Twitch、TeamSpeak、語音）不會包含在內；已儲存的聊天會包含，玩家和角色名稱（清單、帳號物品、別名、聊天）也會包含。
+HintBackupImageFiles	備份也包含設定資料夾中的圖片。
+HintBackupTextFiles	備份包含設定資料夾中的文字檔: 設定、清單和記錄。
+HintBindSearchKey	你按下的下一個鍵將開啟設定搜尋。
+HintBlockAvatarForm	使用神秘使者化身精英技能時保持你角色的外觀。
+HintBlockDropSparkle	適用於變更此設定後出現的掉落物。
+HintBlockEnterArea	隱藏載入地圖時在螢幕上顯示的區域名稱與類型。
+HintBlockFloat	隱藏角色上方這類浮動數字。
+HintBlockFx	阻擋這些動畫和聲音。
+HintBlockOthersFx	僅適用於其他玩家。
+HintBlockVanquishPopup	隱藏完成征服時在螢幕上顯示的獎勵畫面。聊天行仍會顯示。
+HintBlockWeaponSkin	隱藏玩家武器上的武器法術外觀。
+HintBondRefrain	僅顯示在你自己和你的英雄身上。遊戲不會告訴你的用戶端其他玩家身上的副歌，因此你在他們身上維持的副歌無法顯示。
+HintBonds	顯示你在每位隊員身上維持的增益魔法。
+HintBondsAllies	「盟友」指出現在隊伍視窗中的那些, 例如召喚石召喚的盟友。
+HintBondsClickCast	在探索區域中，點擊空的連結格會在技能充能後對該隊員施放該連結。
+HintBondsClickDrop	點擊羈絆的作用: 解除增益魔法, 或什麼也不做。
+HintBondsEnabled	當此連結在你的技能欄上時，它會在連結小工具中佔一欄。
+HintBondsLowAttributeOverlay	覆蓋以低於當前屬性等級施放的效果。僅適用於你和你的英雄，不包括紐帶。
+HintBondsOffset	與隊伍視窗的距離
+HintBondsOverlayParty	取消勾選則在隊伍視窗左側（或右側）顯示此小工具。勾選則在隊伍視窗內的生命條上方疊加顯示。
+HintBondsWeaponSpells	顯示技能欄上的武器魔法，例如偉大矮人武力或爆刺武裝。僅顯示在你自己和你的英雄身上: 遊戲不會告訴你的用戶端其他玩家有哪個武器魔法，因此該格保持空白。
+HintBountyKillTextSize	計數器的文字大小（px，16 到 48）。
+HintBountyKillTracker	在生效的懸賞效果圖示上疊加擊殺數，類似困難模式圖示上的征服計數。
+HintBreakoutButton	在畫面上放置一個顯示與隱藏此視窗的小按鈕。將它拖回主視窗即可移除。
+HintBreakoutLock	此分離按鈕無法拖曳；點擊仍會開啟或關閉其視窗。
+HintBreakoutPos	需要顯示分離按鈕，此控制項才能運作
+HintBreakoutSnap	拖曳獨立按鈕時，會在其大小的這個比例內吸附到畫面邊緣與其他按鈕；按住 Shift 則吸附到相同間距的格線。
+HintBuildsAutoLoadPcons	將配置載入角色時自動載入該配置的消耗品。
+HintBuildsHideExplorable	進入探索區域時關閉配置視窗及其展開的團隊配置。
+HintBuildsOneTeam	打開新的團隊配置時關閉其他團隊配置。
+HintBuildsOrderByName	按名稱列出團隊配置；關閉時按配置檔案中的順序。
+HintBuildsSendPcons	在團隊頻道中，於配置範本之後自動傳送第二則訊息，列出該配置使用的消耗品。傳送按鈕會傳送配置本身。
+HintBuildsWindow	顯示配置視窗: 你的團隊配置, 可載入到角色上或傳送到聊天。
+HintCameraMaxDistance	鏡頭最遠能拉多遠，以遊戲單位計（900 是遊戲本身的上限）。
+HintCameraNoSmoothingPad	鏡頭移動預設不是即時的，而是經過平滑。勾選後，在控制器游標模式開啟時關閉平滑。
+HintCameraRotationMultiplier	縮放按住滑鼠右鍵拖曳時鏡頭轉動的速度。與遊戲的鏡頭旋轉速度設定相乘。
+HintCameraSmoothing	用滑鼠移動鏡頭時平順移動, 而不是立即移動。
+HintCartoBirdsEye	鳥瞰羅盤將記錄範圍從每個方向 1 格擴大到 3 格。
+HintCartoEnabled	在世界地圖和任務地圖上提示仍值得探索的世界地圖方格。下次載入地圖時生效。
+HintCartoGateGlitch	將傳送門後的地面視為可到達，適合用暗影步穿過傳送門的玩家。
+HintCartoGrid	繪製方格邊界: 探索以整個方格計入。縮得太遠時隱藏。
+HintCartoQuestMarker	霧點會在應站立的方格放一個自訂任務標記。到達或移除該點後標記會自行清除；手動清除則保持清除。建議的方格不會影響它。
+HintCartoShowFog	繪製本地圖某個方格可以記錄的所有未探索區域。
+HintCartoStandCells	繪製每個值得走入的方格，依站在那裡會計入的霧格數量著色。
+HintCartoUncoverable	標出任何地面都無法記錄的迷霧方格：灰色為無法到達，黃色為僅能透過傳送門漏洞到達。
+HintCartoUnexpected	標出範圍內沒有可站立地面卻已揭開的方格。
+HintCartoWholeContinent	開啟世界地圖時，繪製整個大陸仍值得揭開的方格，而不只是本地圖。
+HintChangeSecondaryForTome	使用你沒有的職業的秘笈時，先詢問是否將其設為副職業，然後使用秘笈。
+HintChatAutoUrl	當你寫以 'http://' 或 'https://' 開頭的訊息時，會被轉換為範本格式
+HintChatBlockInactiveChannels	遊戲的聊天記錄並非無限。\n\n啟用後，遊戲不再記錄你已關閉的頻道中的訊息。
+HintChatByAuthor	隱藏隱藏玩家的所有訊息 (每行一個玩家名稱, 不區分大小寫)。
+HintChatByContent	在勾選的頻道中, 隱藏含有隱藏詞的訊息 (每行一個, 不區分大小寫)。
+HintChatContentChannel	隱藏的詞作用於此頻道。
+HintChatFilter	在聊天中隱藏這些訊息。
+HintChatFilterAway	……因為他/她的狀態設為離開」
+HintChatFilterChallenge	例如「堅持獎勵: +2 分」
+HintChatFilterInvalidTarget	「無效的法術/攻擊目標。」\n「法術失敗。靈魂不受此法術影響。」\n「你看不到目標。」\n「該技能需要其他類型的武器。」\n「目標超出範圍。」\n「目標對流血/疾病/中毒免疫 (沒有血肉)。」
+HintChatFilterItemCannotBeUsed	「該物品只能/不能在城鎮或據點中使用。」\n「該物品不能在此使用。」\n「沒有隊員死亡時無法使用該物品。」\n「此副本中已有召喚石召喚的盟友。」\n「你在過去 10 分鐘內已經使用過召喚石。」\n「該物品已沒有剩餘使用次數。」\n「使用另一瓶藥劑前必須等待。」\n「該物品只能在公會大廳使用。」
+HintChatFilterOpeningChests	「箱子正在被使用」\n「箱子已上鎖。你必須使用開鎖器打開它。」\n「箱子已上鎖。你需要正確的鑰匙或開鎖器。」\n「箱子是空的。」
+HintChatFilterPvp	例如「某技能已針對 PvP 更新!」
+HintChatFilterTargeting	「我正在跟隨 <目標>。」\n「我正在攻擊 <目標>。」\n「我正在瞄準 <目標>。」\n「我正在對 <目標> 使用 <技能>」
+HintChatFontSize	聊天視窗的文字大小。
+HintChatHideFriendlyBubbles	不顯示任何遊戲內對話泡泡
+HintChatHidePlayerBubbles	不在聊天中發訊息的玩家角色頭上顯示對話泡泡
+HintChatNotice	發生這種情況時在聊天中寫一行。
+HintChatOpenLinks	點擊名稱為 URL 的範本會在瀏覽器中開啟該 URL
+HintChatTimestamp24h	聊天時間戳記使用 24 小時制 (需開啟遊戲的時間戳記)。
+HintChatTimestampSeconds	聊天時間戳記也顯示秒 (需開啟遊戲的時間戳記)。
+HintClearChatOnHide	聊天視窗隱藏時清除你正在輸入的訊息。
+HintClock24h	使用 24 小時制而不是上午和下午。
+HintClockSeconds	也顯示秒。
+HintClockTextSize	文字大小 (px)
+HintClockWidget	顯示你電腦上的時間。
+HintCloudSheet	繪製天空中移動的雲層。
+HintCollectorsEdition	僅適用於你自己的角色。
+HintColour	點擊色塊選擇顏色: 在方塊中選擇飽和度與亮度, 在條上選擇色相與不透明度, 或輸入 #RRGGBBAA 後按 Enter。
+HintCombineFloaters	將同一角色上方疊加的傷害/治療數字合併為一個, 以減少介面雜亂。
+HintCommandSuggest	當你輸入以「/」開頭的一行時，列出相符的指令及其後可接的內容。按 Enter 之前不會傳送任何內容。
+HintCompassAoe	在羅盤上繪製你附近範圍效果（陷阱、水漩渦、隕石雨……）的圓圈。
+HintCompassFlagLayout	客戶端按鈕：羅盤上客戶端自己的按鈕（隊伍、英雄 1 到 3、取消）。Eden 列：羅盤下方一列，含全部旗幟、每位英雄一個按鈕與清除。Eden 弧形：同樣的按鈕沿羅盤下緣排列。隱藏：羅盤上不顯示旗幟按鈕（即 GWToolbox 的「Hide GW compass flagging controls」）；任務地圖上的按鈕保留。
+HintCompassRanges	在羅盤上繪製小地圖的範圍圓圈（你自己、暗影之心、仇恨範圍和暗影步伐）。
+HintCompletionHeroPortraits	在完成度視窗中顯示每位英雄的肖像，從 github.com 上的 GWToolbox 儲存庫下載一次並保存在 Eden 的資料夾中。
+HintCompletionHideAchievements	在完成度視窗中不顯示已在史蹟殿堂奉獻的項目。
+HintCompletionHideDone	隱藏已經完成的項目。
+HintCompletionHideHats	在完成度視窗中不顯示此角色已收集的節慶帽子。要更新清單，請與節慶帽子管理者交談並索取新帽子。
+HintCompletionHideMissions	在完成度視窗中不顯示已完成的據點與任務。
+HintCompletionHideSkills	在完成度視窗中不顯示此角色已學會的技能。
+HintCompletionHideUnlocked	在完成度視窗中不顯示你帳號已解鎖的技能。
+HintCompletionHideVanquishes	在完成度視窗中不顯示已完成的征服。
+HintCompletionHomFetch	從 hom.guildwars2.com 讀取所顯示角色的史蹟殿堂（每次工作階段一次），用於完成度視窗。
+HintCompletionShowAsList	每個項目一行並顯示名稱；關閉則以圖示格狀顯示。
+HintCompletionThisAccount	只列出此帳號的角色；關閉則接著列出 Eden 見過的其他帳號的角色。
+HintCompletionWindow	依角色顯示已完成的任務、征服、技能和英雄。
+HintContactShadows	Eden 獨有: 在物體與地面接觸處加上短陰影，疊加到動態陽光陰影上。遊戲本身沒有，因此預設關閉。立即生效。
+HintCorpseOnlyWithSkill	只有當技能列上有此類技能時才顯示小工具。
+HintCorpseRange	屍體被計數的距離 (遊戲單位)。
+HintCorpseWidget	計算你附近可供你的利用屍體技能使用的屍體。
+HintCursorSize	滑鼠游標大小（像素）；遊戲本身為 32。變更立即可見。
+HintDailyColumn	在每日任務視窗中顯示此欄。
+HintDailyDays	視窗向後列出多少天。
+HintDailyNicholasGotts	旅行者尼古拉斯選單的「取出」會為多少份禮物從倉庫取出物品。
+HintDailyOtherSearing	也顯示災變另一側的每日任務。
+HintDailyQuestsWindow	顯示每日任務視窗: 戰承任務、尼古拉斯、通緝和每週獎勵。
+HintDailyZmAlert	進入今日戰承任務的據點時, 在聊天中顯示任務名稱和硬幣獎勵。
+HintDamageBarsLeft	取消勾選時向右延伸
+HintDamageClickPrint	Ctrl+點擊隊員的行會將其排名、職業、名稱和傷害占比傳送到團隊頻道。
+HintDamageOffset	與隊伍視窗的距離
+HintDamageOverlayParty	取消勾選則在隊伍視窗左側（或右側）顯示此小工具。勾選則在隊伍視窗內的生命條上方疊加顯示
+HintDamageShowConditionDps	在傷害欄上方顯示隊伍戰鬥期間對敵人造成的流血、燃燒、中毒和疾病每秒傷害。
+HintDamageShowDamage	顯示每個成員的傷害、其占隊伍傷害的比例和最近傷害條。
+HintDamageShowDps	顯示每個成員在隊伍戰鬥時間內的每秒傷害。
+HintDamageShowHealing	顯示每個成員的治療量，並在條的頂部顯示最近治療條。
+HintDamageTimeout	超過此時間後, 每名玩家的近期傷害/治療條將被重設
+HintDamageWidth	每名玩家傷害條的寬度 (像素)。
+HintDamageWindow	顯示每位隊員造成的傷害。
+HintDangerRingsDistance	距鏡頭焦點比這更遠的環不繪製；越接近該距離越淡。
+HintDangerRingsEnabled	將敵方範圍效果（隕石雨、陷阱……）在遊戲世界的地面上繪製為危險環。顏色為「地圖」下的範圍效果顏色；Alpha 為 0 時隱藏該側。依任務線的遮蔽設定隱藏在地形之後。
+HintDangerRingsFillOpacity	環內部的不透明度。
+HintDangerRingsLift	將環抬高到所覆蓋的表面之上，使其繪製在地形上方而不是與地形閃爍。
+HintDangerRingsPulse	0 = 不脈動。
+HintDangerRingsRimOpacity	環外緣的不透明度。
+HintDangerRingsThickness	地面上每個環外緣的寬度，以遊戲單位計。
+HintDecimals	何時開始顯示小數 (毫秒)。
+HintDefaultChoice	預設:\s
+HintDefaultColour	預設: GWToolbox 的顏色 (名稱標籤為用戶端的顏色)。
+HintDefaultOff	預設: 關。
+HintDefaultOn	預設: 開。
+HintDefaultValue	預設: %num1%。
+HintDistanceWidget	以指南針範圍的百分比和遊戲單位顯示到目標的距離。
+HintDoorMonitorWindow	顯示伺服器在探索區域開關的每一扇門：首次傳送、首次與最後一次開啟和關閉的時間，以及其狀態。門的按鈕只在本機播放下一個動畫（不傳送任何內容）。
+HintDownloadSpeed	檔案下載使用支援的最大 32 KiB 接收區塊，而不是逐步降到較小的區塊。既有連線保持原樣；新連線從最大大小開始。
+HintDropTrackerIconSize	掉落記錄表中每個掉落物品圖示的大小；0 表示不顯示。
+HintDropTrackerWindow	顯示含有已記錄掉落的掉落追蹤器視窗。
+HintDropTracking	記錄你遊玩時掉落的物品 (掉落追蹤器的日誌)。
+HintDropUaOnCast	再次施放不屈光環時將其取消。
+HintDupingCounters	在 Duping 視窗頂部顯示範圍內這些折磨者的數量。
+HintDupingHideEmpty	在 Domain of Anguish 之外，或沒有計數或列出的折磨者時，隱藏 Duping 視窗。
+HintDupingRange	距離你多遠（遊戲單位）的折磨者會被計數並列出。
+HintDupingThreshold	顯示敵人 Duping 資訊的生命值門檻
+HintDupingWindow	在 Domain of Anguish 中，列出你附近的靈魂、水和心靈折磨者，以及每個施放苦痛召集的次數和距今多久。
+HintDurationPaint	依長/中/短持續時間的顏色改變技能的顏色。
+HintEffectDurations	在效果監視器中顯示你的效果剩餘時間。
+HintEffectMaxSeconds	持續時間超過此秒數的效果不顯示倒數。
+HintEffectTrackSpirits	在效果監視器上顯示你召喚的靈（血歌、瀝血等）的剩餘時間，直到靈死亡。
+HintEffectVanquishCounter	征服時，在效果監視器的困難模式圖示上顯示已擊殺的敵人數和總數。
+HintEffectsColourBackground	效果監視器剩餘時間後面的方框；完全透明則不繪製。
+HintEffectsColourShadow	效果監視器剩餘時間後面的陰影，向右下偏移一個像素；完全透明則不繪製。
+HintEffectsColourText	效果監視器圖示上剩餘時間的顏色。
+HintEnemyHpPercent	低於此體力時顯示敵人資訊
+HintEnemyLastSkill	顯示每個敵人最後使用的技能。
+HintEnemyLastSkillMs	敵人的最後技能在其名字旁保留的時間 (毫秒)。
+HintEnemyLevel	顯示每個敵人的等級。
+HintEnemyRange	敵人被列出的距離 (遊戲單位)。
+HintEnemyWindow	列出你附近的敵人及其體力、等級和最後使用的技能。
+HintEnterPrompt	玩家有時會在開始任務時忘記設定困難模式/普通模式。\nEden 可以發現這一點, 檢查你目前角色的成就,\n如果你要進行一個已在所選模式下完成的任務,\n會詢問「你確定嗎?」。
+HintFactionLeaderboardWindow	從你所在的據點顯示佔據坎塔據點的公會及其陣營。
+HintFactionWarn	在挑戰任務或精英任務的據點中顯示。
+HintFactionWarnPercent	顯示警告時陣營上限的百分比。
+HintFavorAutoCheck	每 30 秒傳送 /favor 以檢查諸神恩典。它要求的回答會從聊天中隱藏。
+HintFavorCheckNow	立即傳送 /favor；其回答會從聊天中隱藏。
+HintFavorHideNone	當你的世界沒有恩典時隱藏此顯示。
+HintFavorSound	當你的世界開始諸神恩典時播放聲音。
+HintFavorSoundFile	恩典開始時播放的聲音，以遊戲資料中的檔案編號表示。
+HintFavorSoundPlay	立即播放恩典聲音。
+HintFavorSoundReset	將恩典聲音還原為預設。
+HintFavorTextColour	恩典疊加層文字的顏色。
+HintFavorTextSize	恩典小工具剩餘時間的大小；其標籤以略大於一半的大小繪製。
+HintFavorWidget	依世界顯示諸神恩典, 取自對 /favor 的回應。
+HintFlashEvent	發生這種情況時閃爍工作列圖示, 在下方允許的情況下。
+HintFlashGroup	僅當遊戲不是作用中視窗時觸發。
+HintFocusGroup	啟用後, 當發生進入副本等重要事件時,\nEden 可以自動將最小化的\n視窗還原。
+HintFpsTextColour	FPS 小工具文字的顏色。
+HintFpsWidget	顯示用戶端目前的影格率
+HintFrameCap	GWToolbox 的 '/fps'：每秒 15-400 影格的固定上限，設定後取代影格率限制器。0 為取消。
+HintFreeCamKeepHeight	使用自由鏡頭時, 向前移動會保持高度, 而不是沿著其傾斜方向。
+HintFreeCamSmoothing	平滑自由鏡頭的加速和減速。
+HintFreeCamSpeed	自由鏡頭（Ctrl+Shift+F）的飛行速度倍率: 1000 為原速。
+HintFriendAliasWhisper	僅當好友的別名與其角色名稱不同時。
+HintFriendsAddOfflineWhispered	當你密語的人離線時，Eden 會將其加入好友名單，以查看其是否在另一個角色上線上。如果線上，你的密語會改傳給那個角色。之後再將該玩家從好友名單中移除。
+HintFriendsExplorableShowAs	好友視窗在探索區域中的顯示方式: 視窗、小工具（無標題列和背景）或隱藏。
+HintFriendsHoverColour	指標下方的好友小工具行。
+HintFriendsLockMove	以小工具顯示時好友視窗無法移動。
+HintFriendsLockSize	以小工具顯示時好友視窗無法調整大小。
+HintFriendsOutpostShowAs	好友視窗在據點中的顯示方式: 視窗、小工具（無標題列和背景）或隱藏。
+HintFriendsShowMyStatus	例如「你: 線上」
+HintGamePreferencesWindow	顯示遊戲儲存的視窗位置：每個介面視窗的名稱、是否顯示、位置與大小。
+HintGoldTextColour	金幣小工具文字的顏色。
+HintGoldWidget	顯示角色攜帶及倉庫中存放的白金和金幣
+HintHealthBarHeight	角色頭頂體力條的高度。100% 為遊戲原本的大小。體力條向上變高，目標箭頭隨之上移。
+HintHealthBarWidth	角色頭頂體力條的寬度。100% 為遊戲原本的大小。目標的體力條按相同比例變大。
+HintHealthClickPrint	Ctrl+點擊小工具會將目標的生命值傳送到團隊頻道: 「<name> 的生命值為 <hp> / <max>（<percent>%）。」
+HintHealthWidget	以百分比和點數顯示目標的體力。
+HintHeatHaze	使熔岩和火焰等熱源上方的空氣產生扭曲。
+HintHeroBuildsFilterProfession	只列出第一個配置為你主職業的英雄團隊配置。
+HintHeroBuildsHideExplorable	進入探索區域時關閉英雄配置視窗及其展開的團隊配置。
+HintHeroBuildsSortProfession	在團隊編輯器中依職業、再依名稱排序英雄清單。
+HintHeroBuildsWindow	顯示英雄配置視窗: 你的英雄的配置。
+HintHeroFlagNumbers	羅盤、任務地圖和旗幟游標上英雄 4 到 7 的旗幟帶有各自的編號。關閉則為用戶端的樣子: 羅盤和游標上用英雄 1 的旗幟，任務地圖上不顯示。
+HintHeroPanelByHero	每位英雄保留其面板位置, 位置會隨英雄在隊伍欄位和角色之間移動。
+HintHeroPanelSnap	將英雄命令面板拖到另一個面板的上緣或下緣附近時，會緊貼到其下方或上方。緊貼堆疊的面板合成一個框: 拖曳最上面的面板移動整疊，拖曳下面的面板則將其拉出。
+HintHideCompassPings	其他玩家的標記不會顯示在羅盤上。
+HintHideDrop	隱藏這些掉落在地上的物品。
+HintHideDungeonChestPopup	隱藏開啟地監寶箱時在螢幕上顯示的獎勵畫面。聊天行仍會顯示。
+HintHideInExplorable	進入探索區域時關閉此視窗。
+HintHideItemDesc	在背包或武器組中游標停在物品上時,\n提示中只顯示物品名稱。
+HintHideKnownSkills	雙擊祕笈時, 出現的技能視窗會顯示該職業的所有技能。\n勾選此項以隱藏你目前角色已經擁有的技能。
+HintHideNames	在角色選擇和遊戲中隱藏並取代玩家名稱。\n此變更在下次切換地圖時生效。
+HintHideNamesFriends	隨機替換角色名稱時，好友的角色會顯示好友名單上的名稱（別名），而不是隨機名稱。
+HintHideNamesOthers	也給其他玩家取虛構的名字。
+HintHideNamesSelf	在遊戲中和角色選擇時重新命名你自己。
+HintHideNonElitesOnCapture	捕獲圖章視窗只列出範圍內首領的菁英技能。
+HintHideOutpost	在據點中隱藏。
+HintHideSkillDesc	在遊戲中游標停在技能上時,\n提示中只顯示技能名稱和冷卻時間等。
+HintHideStorePromo	在角色選擇畫面隱藏遊戲內商店的訊息。
+HintHighPriceThreshold	高於此價格 (金幣) 的材料價值會被醒目顯示。
+HintHotkeyAutoTriggers	讓設定為在切換地圖或視窗焦點變化時觸發的快捷鍵無需按鍵即可執行。
+HintHotkeyClicker	開啟時允許連點器快捷鍵反覆點擊滑鼠左鍵。預設關閉。
+HintHotkeyClickerDelay	連點器快捷鍵兩次點擊之間的時間。
+HintHotkeyCoinDrop	開啟時允許在探索區域每半秒丟下1金幣。預設關閉。
+HintHotkeysActiveInHeader	將每個快捷鍵的「啟用」核取方塊放在快捷鍵視窗清單的行上，而不是編輯器中。
+HintHotkeysRunInHeader	在快捷鍵視窗清單的每一行放一個「執行」按鈕，而不是放在編輯器中。
+HintHotkeysWindow	顯示快捷鍵視窗: 用於傳送聊天、使用物品、選擇對話或切換準備勾選的按鍵。
+HintIdentifyAllCtrlClick	Ctrl+點擊鑑定工具包, 用它鑑定所有物品。
+HintIdentifyAllMenu	在鑑定工具包選單中加入「全部鑑定」。
+HintIdentifyGreens	取消勾選則在全部鑑定時跳過綠色物品
+HintInfoSection	在資訊視窗中顯示此區段
+HintInfoWindow	以可複製的欄位顯示鏡頭、玩家、目標、地圖與對話的數值
+HintInventoryMarketSearch	可交易物品的選單會多出「在 GWMarket 搜尋」一行: 以物品的英文名開啟 GWMarket 視窗。
+HintInventoryMenuIn	右鍵點擊物品開啟其選單的場合（工具包的全部鑑定和全部分解、整理物品欄、商人的選項）。
+HintInventoryWholeStacks	按住 Shift 拖曳會詢問數量，不按 Shift 拖曳則直接移動整疊，不詢問數量。
+HintInventoryWikiLink	物品選單會多出「Guild Wars Wiki」一行: 在瀏覽器中以物品英文名搜尋 wiki。
+HintItemHighlight	為背包中你可以使用的物品描邊。
+HintItemOverlayWhere	在據點或探索區域中，為背包裡可用的物品顯示輪廓。
+HintKeepChat	切換角色時保留聊天紀錄和你送出的訊息。
+HintLastToResign	當隊伍中其他所有人都已投降時在聊天中寫一行。
+HintLatencyAverage	同時顯示最近十次延遲的平均值。
+HintLatencyRed	高於此毫秒數的延遲以紅色顯示。
+HintLatencyWidget	顯示你到遊戲伺服器的延遲。
+HintLazyChestLooting	在箱子旁使用「選取最近的物品」鍵\n撿拾東西時, Eden 會嘗試選取附近的\n保留物品。
+HintLimitSignetsOfCapture	如果角色購買了超過10個捕獲圖章，技能視窗中只顯示其中10個。
+HintListChatAuthors	每行一個玩家名稱。不區分大小寫。隱藏玩家開關開啟時生效。
+HintListChatPatterns	每行一個。^...$ 比對整則訊息，/模式/i 不分大小寫。不支援反向參照與環視；不支援 basic、extended、awk 與 grep 語法。
+HintListChatWords	每行一個。不區分大小寫。隱藏詞開關開啟時生效。
+HintListCommandAliases	觸發第一個相符的別名: 輸入 /別名 會逐行送出其命令列 (每行以頻道符號 / # ! @ $ % 開頭)。
+HintListDropsHideParty	保留給隊員時一律封鎖的物品（依模型 ID），不論稀有度設定。
+HintListDropsHideYours	對你一律封鎖的物品（依模型 ID），不論稀有度設定。
+HintListDropsKeepParty	保留給隊員時永不封鎖的物品（依模型 ID）。「一律隱藏」清單優先。
+HintListDropsKeepYours	對你永不封鎖的物品（依模型 ID）。「一律隱藏」清單優先。
+HintListHealth	使用第一個相符的閾值: 低於其百分比時, 目標的體力文字採用其顏色。模型 ID、技能 ID (在你的技能列上) 與地圖 ID 可不填 (0 = 任意)。
+HintListHideNamesOwn	開啟「重新命名自己」時，你和你的角色顯示的名稱。留空則隨機選擇一個名稱。
+HintListLootBeacons	名稱包含此文字的掉落預設獲得其稀有度顏色的光柱，不論價值。比對忽略大小寫，並使用遊戲中顯示的物品名稱，例如 "scroll" 或 "glob of ectoplasm"。用斜線括起的文字則為正規表示式，例如 /^Superb Charr Carving$/ —— 可在結束斜線後加上與聊天過濾相同的旗標（I 重新啟用大小寫區分）。勾選要比對的稀有度（都不勾則停用該規則）。選擇顏色可覆寫預設顏色；透明則使用預設。名稱規則優先檢查；此清單中第一個相符的規則生效。
+HintListMinimapLines	在其地圖的羅盤（和任務地圖）上繪製的線；地圖 0 在所有地圖上繪製。儲存在 GWToolbox 的檔案 Markers.json 中。
+HintListMinimapMarkers	在其地圖的某處於羅盤上繪製的圓；地圖 0 在所有地圖上繪製。儲存在 GWToolbox 的檔案 Markers.json 中。
+HintListMinimapPolygons	在其地圖上經過各點於羅盤上繪製的形狀；地圖 0 在所有地圖上繪製。點是以分號分隔的 x,y 對。儲存在 GWToolbox 的檔案 Markers.json 中。
+HintListMods	取代遊戲材質的 gMod / TexMod 包（.tpf、.zip、.dds）。兩個包取代同一材質時，使用清單中較上方的。將檔案拖放到視窗即可安裝。
+HintListPartySort	依地圖 (0 = 任意) 與隊伍人數 (0 = 任意): 依序填寫 主/副 職業對, W R Mo N Me E A Rt P D 或 Any, 例如 Mo/Any E/Any。
+HintListPcons	低於閾值時, pcon 的數字變為黃色。順序即 Pcons 視窗的順序。未勾選「可見」的 pcon 不會顯示在 Pcons 視窗中, 也不會從倉庫補充。末尾僅供補充的物品起初是隱藏的: 勾選後會在前哨站顯示, 在那裡啟用後會從倉庫補充。
+HintListPreferredSkillOrders	每行一個配置代碼: 當載入（到你或英雄身上）包含相同八個技能的範本時，技能依此行的順序排列。
+HintListRangeCircles	在小地圖上繪製的圓: 每個以玩家或目前目標為中心，指定半徑（遊戲單位）、線寬和顏色。
+HintListRerollExcluded	/reroll 永不選擇的角色，依名稱（忽略大小寫和標點）。更換角色視窗的按鈕仍可使用它們。
+HintListRerollPreferred	為每個職業選擇要換成的角色。不填某職業則使用第一個可用角色。
+HintListSpecialNpcs	僅在探索區域、僅對 NPC 有效 (不含敵人、僕從與靈魂)。地圖 ID 0 = 任意地圖。
+HintListTeamspeak3ApiKey	可在 Teamspeak > Tools > Options > Addons > ClientQuery > Settings 中找到
+HintListTradeAlerts	每行一個：單字在任意位置匹配，不區分大小寫；/模式/ 為正規表示式。
+HintListTransmo	可用於 /transmo [名稱]、/transmotarget [名稱]、/transmoparty [名稱] 的具名 NPC 模型。Eden 保存比例與旗標, 但不繪製。
+HintListTravelAliases	用於 /tp 命令的自訂簡稱。區域可不填。
+HintListTravelDestinations	在旅行視窗中顯示為半寬按鈕的目的地 (也可用 /tp fav1、fav2…)。非目前的區域會取代視窗中的區域。
+HintListTtsKey	服務商給你的金鑰；每一句都會連同它傳送給該服務商。
+HintListTtsNpcVoices	用此聲音說話的 NPC（依 NPC ID）；其他聲音設定來自其地區和性別。
+HintListTwitchChannel	你要連線的頻道主人的 Twitch 使用者名稱。直播時要接收自己頻道的訊息，請在此填入你自己的 Twitch 使用者名稱。
+HintListTwitchToken	用於連線 Twitch。例如 oauth:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+HintLiveSplit	本機的程式 (LiveSplit One、LiveSplit Server 元件) 會收到目標計時器的重設、開始與分段。
+HintLiveSplitFormat	LiveSplit One 讀取 JSON 指令；LiveSplit Server 元件讀取一般指令。
+HintLiveSplitPort	LiveSplit 伺服器監聽的本機連接埠 (預設 9001)。
+HintLockAlliesOnCall	呼叫目標時，你的英雄會鎖定該目標，寵物會設為戰鬥。Eden 會替你傳送這些指令。
+HintLockpickLine	在上鎖的箱子名稱下顯示你攜帶的開鎖器數量。
+HintLoginLogo	點擊登入畫面上的標誌可切換到下一個；顯示的標誌會被記住。
+HintLootBeaconsBeamHeight	掉落物上方光柱的高度，以遊戲單位計。
+HintLootBeaconsBlue	光柱顏色一律與物品名稱標籤一致，因此無法在此變更。
+HintLootBeaconsEnabled	在遊戲世界中為依稀有度、商人價格或自訂物品規則選中的掉落繪製光柱。依任務線的遮蔽設定隱藏在地形之後。
+HintLootBeaconsGold	光柱顏色一律與物品名稱標籤一致，因此無法在此變更。
+HintLootBeaconsGreen	光柱顏色一律與物品名稱標籤一致，因此無法在此變更。
+HintLootBeaconsPurple	光柱顏色一律與物品名稱標籤一致，因此無法在此變更。
+HintLootBeaconsReserved	以暗淡方式繪製。關閉: 僅顯示未保留的掉落和分配給你的掉落。
+HintLootBeaconsValueHigh	商人價格（卡瑪丹）達到門檻的掉落都會獲得光柱，不論稀有度 —— 可抓住心靈之玉、寶石、染料和其他白色稀有度的貴重物品。同時超過兩個門檻的物品使用較高一檔的顏色。
+HintLootBeaconsValueHighColour	此檔掉落的光柱顏色；其 Alpha 為環的不透明度。
+HintLootBeaconsValueHighThreshold	掉落達到此檔所需的商人價格（金幣）。0 關閉此檔。
+HintLootBeaconsValueLow	商人價格（卡瑪丹）達到門檻的掉落都會獲得光柱，不論稀有度 —— 可抓住心靈之玉、寶石、染料和其他白色稀有度的貴重物品。同時超過兩個門檻的物品使用較高一檔的顏色。
+HintLootBeaconsValueLowColour	此檔掉落的光柱顏色；其 Alpha 為環的不透明度。
+HintLootBeaconsValueLowThreshold	掉落達到此檔所需的商人價格（金幣）。0 關閉此檔。
+HintLootBeaconsWhite	光柱顏色一律與物品名稱標籤一致，因此無法在此變更。
+HintLunarsDelay	使用幸運籤後, 等待這麼多毫秒再使用下一個。
+HintMainWindowCentre	將每個按鈕的文字置中。
+HintMainWindowIcons	每一列在名稱前顯示其視窗的圖示。
+HintMainWindowOnePanel	僅影響視窗 (有標題列), 不影響小工具
+HintMainWindowShown	一個按鈕視窗, 用於開啟和關閉在「在主視窗中顯示」中勾選的視窗。
+HintMarketAutoRefresh	視窗開啟時自動重新整理市場列表。
+HintMarketPurchaseReport	在市場訂單上點擊「密語」並在一分鐘內密語該玩家後，將物品、訂單類型和價格傳送到 gwmarket.net。
+HintMarketRefreshInterval	兩次自動重新整理之間的秒數。
+HintMarketWindow	GWToolbox 的 GWMarket 瀏覽器。視窗顯示時會連線 gwmarket.net 取得刊登及其訂單。
+HintMaterialPricesWindow	按分頁顯示 kamadan.gwtoolbox.com 上商人的收購與出售價格，以及每件物品的價格歷史。僅在視窗開啟時取得。
+HintMaterialsManageGold	購買材料時會自動取出和存入金幣
+HintMaterialsUseStock	購買材料時會計入物品欄和倉庫中的材料
+HintMaterialsWindow	在開啟的材料商人處查詢價格、購買和出售材料，一次一筆交易。
+HintMediumThreshold	效果剩餘時間低於此毫秒數時使用中等顏色。
+HintMerchantHideGolds	從出售清單中隱藏金色物品。
+HintMerchantHideUnsellable	從出售清單中隱藏商人不收購的物品。
+HintMerchantHideWeaponSets	從出售清單中隱藏你武器組中的物品和自訂物品。
+HintMerchantPriceInAccord	在梅蘭朵協約中, 顯示材料的固定商人價格, 而不是目前的交易價格。
+HintMinimapAgentAppearance	羅盤圓點的顏色取自 GWToolbox 的單位外觀預設規則（敵人紅、盟友綠、你橙……），而不是遊戲的顏色。
+HintMinimapAllQuests	為任務日誌中的所有任務繪製標記，而不只是目前任務
+HintMinimapBackgroundColour	當尋路地圖取代地形時，尋路地圖後方羅盤圓盤的顏色。
+HintMinimapChainAggroColour	在敵方目標周圍以連鎖仇恨範圍繪製的圓；完全透明則隱藏。
+HintMinimapCompassSymbols	在羅盤上繪製小地圖的任務標記、邊緣箭頭和北向箭頭。
+HintMinimapDrawKey	在羅盤上標記和繪圖。
+HintMinimapDrawingsColour	任務地圖小地圖層上其他玩家繪圖的顏色。
+HintMinimapHeroControlsBackground	羅盤下方英雄旗幟按鈕後面的顏色。
+HintMinimapHeroFlagColour	在羅盤上每個英雄旗幟周圍以及（更大的）隊伍旗幟周圍繪製的圓。
+HintMinimapHeroFlagThickness	線條粗細（像素）
+HintMinimapHideCompassAgents	隱藏遊戲本身羅盤上的單位圓點。
+HintMinimapHideCompassDrawings	其他玩家的繪圖不會顯示在羅盤上
+HintMinimapHideQuestMarker	隱藏遊戲本身羅盤上的任務標記。
+HintMinimapHosColour	暗影之心的圓和線，在它或毒蛇防禦位於技能欄上時繪製。
+HintMinimapMarkerColour	本身顏色為透明的自訂標記在羅盤和地面上的顏色。
+HintMinimapMaxRangeBegin	回歸線開始變為最大距離顏色的位置，以羅盤範圍的千分比計。
+HintMinimapMaxRangeEnd	回歸線完全變為最大距離顏色的位置，以羅盤範圍的千分比計。
+HintMinimapMoveToKey	讓角色開始走向所選位置。
+HintMinimapNorthColour	小地圖符號繪製的北向箭頭的顏色。
+HintMinimapPingsColour	Alpha 值也用於遊戲的標記
+HintMinimapReducePingSpam	對同一單位的額外標記會延長現有標記的持續時間，而不是新建一個。
+HintMinimapResAggroColour	在探索區域中，圍繞你選取的已死亡盟友繪製的仇恨圓。
+HintMinimapShadowStepColour	在你暗影步伐離開的地點（暗影迅速、暗影微步）周圍、效果持續期間繪製的仇恨圓。
+HintMinimapShadowStepLineColour	羅盤上從該地點到你、以及從你到回歸目標的線。
+HintMinimapShadowStepLineMaxColour	目標接近羅盤範圍時回歸線的顏色。
+HintMinimapShadowStepMarkColour	在你暗影步伐離開的地點（暗影迅速、暗影微步）、效果持續期間於羅盤上繪製的點。
+HintMinimapShowHiddenNpcs	顯示通常不在小地圖上顯示的 NPC，例如迷你寵物、隱形 NPC
+HintMinimapSymbolModifier	在北向箭頭中心加上的明暗；0 繪製為純色，值越高明暗越強。
+HintMinimapTargetGadgets	允許點擊小地圖選取裝置（例如寶箱、路標）以及活著的單位。
+HintMinimapTargetKey	點擊以選取單位。
+HintMissionMapAgents	在任務地圖上將每個單位繪製為圓點。
+HintMissionMapClickTarget	在任務地圖上左鍵點擊（不拖曳）以選取最近的單位
+HintMissionMapEffects	在任務地圖上繪製你附近範圍效果（陷阱、水漩渦、隕石雨……）的圓圈。
+HintMissionMapMinimap	在任務地圖上繪製小地圖的各層。
+HintMissionMapPings	在任務地圖上繪製羅盤的標記和繪圖。
+HintMissionMapRanges	在任務地圖上圍繞你繪製小地圖的範圍圓: 仇恨、施法、靈、延伸靈和羅盤範圍。
+HintMissionMapSymbols	在任務地圖上繪製小地圖的任務標記、邊緣箭頭和北向箭頭。
+HintMissionMapWalkBorder	任務地圖上可行走地形的輪廓。
+HintMissionMapWalkShade	任務地圖上不可行走地形的陰影。
+HintMissionMapWalkable	將地圖上不可行走的部分塗灰，並勾勒可行走地形的輪廓。\n與征服疊加層無關——沒有敵人追蹤、霧或導航。
+HintNavmeshConnectionColour	導航網格疊加層連接的顏色: 與下一個可行走區域共用的邊。
+HintNavmeshOverlay	在你附近的地面上以正確的地形高度（包括橋）繪製導航網格多邊形的邊。
+HintNavmeshSampleSpacing	疊加層將邊貼合地面時取樣地形高度的間隔（遊戲單位）。越低線條越貼合地面和台階，但要產生和繪製的頂點越多。
+HintNavmeshWallColour	導航網格疊加層牆的顏色: 不與任何可行走區域相接的邊。
+HintNavmeshWorldWidth	導航網格疊加層在世界地圖上的線條寬度：gwinch 隨地圖縮放變化，像素保持不變。
+HintNotImplemented	尚未實作。
+HintNotepad	顯示一個記事本視窗; 其內容會在工作階段之間保留。
+HintNpcBubblesAsChat	NPC 與英雄的對話泡泡會以表情訊息出現在聊天中
+HintNpcDialogToEmote	原本顯示在畫面上與隊伍聊天的 NPC 訊息改為轉到表情頻道
+HintObjectiveAutoAge	最終目標一完成, 就向遊戲伺服器傳送 /age, 以取得伺服器端的完成時間。
+HintObjectiveColumn	在目標計時器中顯示此欄。
+HintObjectiveCurrentRunWindow	目前的流程也會顯示在獨立的小工具中。
+HintObjectiveDebugEvents	會在聊天中大量輸出目標計時器使用的事件。用於除錯，以及要求加入更多內容。
+HintObjectiveDecimal	在時間中顯示十分之一秒。
+HintObjectiveDetailed	目前僅影響苦痛之地的目標。
+HintObjectivePastRuns	在目標計時器視窗中顯示之前幾天的流程。
+HintObjectiveSaveRuns	將流程記錄儲存到磁碟，並在 Eden 啟動時從磁碟載入過去的流程。
+HintObjectiveStartDate	在時間前顯示流程的開始時間（不是同一天則附日期）。
+HintObjectiveTimer	顯示目標計時器: 任務和地監的分段時間。
+HintObsPartyAttacksDealt	加入每行對其他隊伍發動的攻擊。
+HintObsPartyAttacksReceived	加入每行從其他隊伍受到的攻擊。
+HintObsPartyCancels	加入每行取消的技能。
+HintObsPartyCritsDealt	加入每行對其他隊伍造成的致命一擊。
+HintObsPartyCritsReceived	加入每行從其他隊伍受到的致命一擊。
+HintObsPartyDamageDealt	顯示每行造成的傷害。
+HintObsPartyDamageReceived	顯示每行受到的傷害。
+HintObsPartyDeaths	加入每行的死亡次數。
+HintObsPartyGuildRank	加入每個隊員公會的天梯排名。
+HintObsPartyGuildRating	加入每個隊員公會的評分。
+HintObsPartyGuildTag	加入每個隊員的公會標籤（[TAG]）。
+HintObsPartyHealingDealt	加入每行的治療量。
+HintObsPartyHealingReceived	加入每行受到的治療量。
+HintObsPartyInterrupts	加入每行的中斷次數。
+HintObsPartyKdr	加入每行的擊殺/死亡比。
+HintObsPartyKills	加入每行的擊殺數。
+HintObsPartyKnockdowns	加入每行的擊倒次數。
+HintObsPartyMaxHp	加入每個隊員的最大生命值（最後一次看到的值）。
+HintObsPartyPlayerNumber	為每個隊員的行編號（# 1.、# 2.、...）。
+HintObsPartyProfession	加入每個隊員的職業（W/Mo）。
+HintObsPartySkillsDealt	加入每行對其他隊伍使用的技能。
+HintObsPartySkillsReceived	加入其他隊伍對每行使用的技能。
+HintObsPartySkillsUsed	加入每行使用的技能。
+HintObsPlayerAttempts	加入每個技能開始的次數。
+HintObsPlayerCancels	加入每個技能被取消的次數。
+HintObsPlayerComparison	列出被觀察玩家對比較玩家使用的技能，以及兩者之間的統計。
+HintObsPlayerDamage	加入每個技能造成的傷害。
+HintObsPlayerDamageDetails	顯示傷害與治療摘要、盟友與對手表格，以及與比較玩家的統計。
+HintObsPlayerFinishes	加入每個技能完成的次數。
+HintObsPlayerIntegrity	加入尚未結束的開始次數（除錯用）。
+HintObsPlayerInterrupts	加入每個技能被打斷的次數。
+HintObsPlayerOnSelf	比較玩家就是被觀察玩家時也進行比較。
+HintObsPlayerTracking	列出被觀察玩家使用的技能。
+HintObserverExplorable	也在探索區域收集觀察者資料 (實驗性)。
+HintObserverExport	將所觀察比賽的統計資料寫入 JSON 檔案。
+HintObserverModule	啟用觀察者模式下的資料收集。\n如果不使用此功能, 請將其停用, 以免在觀察者模式下佔用額外的 CPU 和記憶體。
+HintObserverTrimHench	在觀戰視窗和觀戰匯出中去掉傭兵名稱的括號部分（"[Henchman]"）。
+HintObserverWindow	請確認觀察者模組已啟用。
+HintOit	依正確順序繪製樹葉、水面和特效等重疊的透明表面。
+HintOnlyShowHintsOnce	Eden 不會多次顯示遊戲的提示（例如「反覆命令角色攻擊」）。
+HintPacketLoggerTimestamp	每行記錄的開頭：不顯示時間、本地時間，或副本開始後經過的時間。
+HintPacketLoggerTimestampPart	在每行記錄的時間戳記中包含此部分。
+HintPacketLoggerWindow	顯示封包記錄器：遊戲伺服器的收發訊息，每則一行，只顯示在視窗中（不寫入檔案）。
+HintParticles	繪製法術、煙霧和火花等粒子效果。
+HintPartyBroadcast	在據點自動將本區的組隊搜尋 (含隊長名稱) 傳送到 party.gwtoolbox.com。
+HintPartyEliteSummons	天狗或皇家衛兵召喚物的隊伍條顯示其菁英技能的名稱。
+HintPartyPlayerNumbers	在探索區域（非 PvP）中，每個玩家的隊伍條在名稱後顯示玩家編號。
+HintPartyRemoveDeadImperials	死亡的皇家衛兵召喚物的隊伍條在其屍體消失時移除。
+HintPartySearchWindow	顯示尋找隊伍視窗: 在這裡招募成員的隊伍。
+HintPartySort	依職業和/或地圖自動排序隊伍視窗中的玩家。
+HintPartySpecialNpcs	將指南針範圍內的特殊 NPC 加入隊伍視窗的盟友部分。
+HintPathingMapCompass	羅盤上的 GWToolbox 尋路地圖（可行走的梯形），灰色帶投影；橋等高起平面帶輪廓。「在地形上」繪製在羅盤的地形影像上；「取代地形」繪製在黑色圓盤上。
+HintPathingMapContourStep	尋路地圖上兩條等高線之間的高度，以遊戲單位計。
+HintPathingMapContours	在尋路地圖的地面上繪製等高線，每 200 單位高度畫一條較深的線。
+HintPathingMapDimBlocked	在尋路地圖上以淡色繪製遊戲已關閉的平面（關閉的門、升起的橋）；關閉此項則看起來與開放平面相同。
+HintPathingMapFillColour	羅盤、任務地圖和世界地圖上尋路地圖的填色；使用高度漸層時其 Alpha 仍然適用。
+HintPathingMapGradient	在羅盤、任務地圖和世界地圖上依高度為尋路地圖著色: 低處深灰，高處淺灰；橋和其他高起平面取其本身高度的灰色。
+HintPathingMapMissionMap	任務地圖上的 GWToolbox 尋路地圖（可行走的梯形），灰色帶投影；橋等高起平面帶輪廓。
+HintPathingMapOutlineColour	尋路地圖上橋和其他高起平面周圍繪製的邊框。
+HintPathingMapShadowColour	尋路地圖的投影。
+HintPathingMapWorldMap	你所在地圖的尋路地圖（可行走的梯形），只繪製在世界地圖上你的區域之上，灰色帶投影；橋等高起平面帶輪廓。
+HintPconsByCharacter	勾選則依角色記住消耗品的啟用/停用。取消勾選則不論目前角色統一啟用/停用。
+HintPconsDelay	使用 pcon 後, Eden 在這段時間內不會再次使用它。\n這是為了防止 Eden 在 pcon 生效前使用兩次。\n如果你的延遲低而且常常死亡, 請減少此值。
+HintPconsDisableNotFound	如果在背包中找不到某個 pcon, Eden 會將其停用。
+HintPconsHideAirText	隱藏角色頭上優越之息的對話泡泡。
+HintPconsHideCity	在探索區域時，在 Pcons 視窗中隱藏城鎮加速。
+HintPconsHideDrunkEffect	角色喝醉或受到新春運勢影響時，螢幕不再模糊、變色或搖晃。
+HintPconsHideDrunkEmotes	喝醉時你的角色不會跪下、顯得無聊、呻吟、秀肌肉、揮拳或咆哮。建議改用 1 級酒來防止醉酒表情。
+HintPconsHideDrunkText	隱藏你和其他角色頭上的醉酒和新春訊息
+HintPconsHideLunarSkills	在效果監視器中隱藏這些技能
+HintPconsOffCinematic	過場動畫開始時關閉消耗品視窗的總開關。
+HintPconsOffDungeon	完成地監時關閉你的 pcons。
+HintPconsOffFinalRoom	在爾果的養殖場和深處到達最後一個房間時停用消耗品
+HintPconsOffMapChange	離開探索區域時 Eden 將停用 pcons
+HintPconsOffMission	完成最終目標時停用消耗品。
+HintPconsOffObjectives	完成最終目標時停用消耗品
+HintPconsOffVanquish	完成征服時停用消耗品。
+HintPconsPerRow	Pcons 視窗每列容納的 pcon 數量。
+HintPconsRefill	低於門檻時 Eden 會從倉庫補充消耗品
+HintPconsShiftCategory	勾選後，按住 Shift 點擊消耗品會啟用/停用同一類別的全部\n類別: Conset、Rock Candy、Kabob+Soup+Salad
+HintPconsShowAutoOff	在精英區域時於消耗品視窗顯示一個核取方塊
+HintPconsShowEnableButton	在 Pcons 視窗頂部顯示開關 pcons 的按鈕。
+HintPconsShowStorage	在每個消耗品圖示底部顯示一個數字，表示倉庫中的總數量。\n僅在據點中顯示。
+HintPconsSize	介面中每個 Pcon 圖示的大小
+HintPconsTickWithPcons	啟用或停用消耗品時，也會在隊伍清單中勾選或取消準備標記
+HintPconsTitleStatus	視窗收合時，在標題列上疊加綠色勾或紅色叉圖示
+HintPconsWindow	顯示 Pcons 視窗; 在探索區域中, 它會自行使用你在其中啟用的消耗品。
+HintPerformanceSlowThreshold	平均更新與繪製時間合計達到此微秒數的階段，名稱會以紅色顯示。
+HintPerformanceStreamCsv	效能視窗開啟時，將每秒的計時附加到 Eden 設定資料夾中的 performance_log_<build>.csv；在比較分頁載入兩個檔案即可比較版本。
+HintPerformanceWindow	顯示效能視窗：最近五秒內 Eden 每個畫格階段與繪製階段所花的時間（微秒）。
+HintPlaybookDraw	在此處開啟的每個表面上繪製此地圖已啟用的 Playbooks（線、圓、多邊形）。
+HintPlaybookShowButton	小工具右上角的 Playbooks 按鈕會開啟 Playbooks 視窗。
+HintPlaybookShowDistance	顯示你距指令地點有多遠。
+HintPlaybookShowEmpty	沒有適用的 Playbook 時，顯示「此地圖或配置沒有 Playbook」並保留小工具。
+HintPlaybookTextColour	小工具文字的顏色；背景透明。
+HintPlaybookTextSize	小工具文字的大小（像素）。
+HintPlaybookWidget	顯示此處適用的 Playbook 中你所站位置的指令: Playbook 資料夾中的依地圖指南（GWToolbox 的檔案）。
+HintPlaybooksWindow	顯示 Playbooks 視窗: 每個 Playbook 及其地圖、隊伍人數、職業和技能；可啟用、排序、新增或刪除。
+HintPlaystyleEnforce	關閉以保留設定檔但不再封鎖任何內容
+HintPlaystyleWindow	顯示玩法限制視窗: 挑戰流程的規則，儲存在 Eden 自己的檔案中。
+HintQuestDoubleClickTravel	在任務日誌中雙擊任務, 前往離其標記最近的據點。
+HintQuestFetchMissing	每次載入地圖後, 查詢任務日誌中缺少詳細資訊的任務。
+HintQuestKeepCurrent	預設情況下, 遊戲會把你選取的任務切換為剛從 NPC 處接到的任務。\n如果你沒注意到任務標記現在指向別處, 這會很惱人!\n勾選此項, 新任務加入日誌時目前的任務不會改變。
+HintQuestLineColour	地面上任務路徑的顏色。
+HintQuestLineDistance	在遊戲地形上繪製任務路徑的最大距離。
+HintQuestLineFog	路徑在該距離中淡出的比例：0（關閉）到 100。
+HintQuestLineLerp	插值的點數。影響繪製的平滑度。
+HintQuestLineLift	將任務路徑抬高到其所貼表面之上，使其繪製在地形上方而不是與地形閃爍。
+HintQuestLineOcclude	使用遊戲的深度緩衝，將牆壁、建築和地形後的任務路徑隱藏。
+HintQuestPath	在下方勾選的地圖上繪製從你到目前任務標記的路徑。
+HintQuestPathAllQuests	規劃到任務日誌中每個任務的路徑，而不只是目前任務。
+HintQuestPathDotted	將地面上的任務路徑畫成虛線。
+HintQuestPathRecalc	重新計算已繪製的任務路徑前你必須移動的距離 (遊戲單位)。越低反應越快但負擔越重; 重新計算的頻率也限制在每秒約 30 次。
+HintQuestPathThickness	在地圖和地面上繪製任務路徑的寬度：gwinch 隨地圖縮放變化，像素保持不變。
+HintQuestPathWhere	也在這裡繪製任務路徑。
+HintReflectionProbe	Eden 自有設定：將周圍的世界擷取為反射，供光亮和潮濕的表面映出。移動時每格畫面會有少量負擔。預設關閉。
+HintRememberOnlineStatus	遊戲在你返回角色選擇畫面時不會記住你的好友清單狀態,\n並在你選擇要遊玩的角色時將其設為「線上」。\n勾選此項, 切換角色時就不必再去變更。
+HintRemoveMinSkillWarmup	施放技能時，遊戲的施法條只在施法時間超過1.5秒時顯示。\n勾選後無論施法時間多長都顯示施法條。
+HintRenderScale	Eden 獨有：以更高的解析度繪製世界，再縮小到視窗大小，使所有邊緣平滑（超級取樣）。會佔用 GPU 時間：200% 繪製四倍的像素。介面維持視窗大小。
+HintRerollWindow	顯示重擲視窗: 用另一個角色遊玩後再回來。
+HintRetryMapTravel	使用 /tp stop 停止重試。
+HintReuseIdKit	不右鍵點擊而使用鑑定工具包時，\n每鑑定一件物品後，工具包會立即準備好「再次使用」。
+HintReuseSalvageKit	不右鍵點擊而使用分解工具包時，\n每分解一件物品後，工具包會立即準備好「再次使用」。
+HintRoundUp	將倒數無條件進位到整秒。
+HintSalvageAllCtrlClick	Ctrl+點擊分解工具包, 開啟「全部分解」視窗。
+HintSalvageAllMenu	在分解工具包選單中加入「全部分解」。
+HintSalvageFromBag	全部分解從中取物品的背包。
+HintSalvageNicholasItems	取消勾選則在檢查可分解物品時跳過旅行者尼古拉斯收集的物品
+HintSalvageRareMats	取消勾選則在檢查可分解物品時跳過可分解的稀有材料
+HintSaveChat	依帳號將聊天紀錄存到磁碟, 並在下次啟動時重新載入。
+HintSaveLocationData	Toolbox 會每秒將你的位置儲存到設定資料夾中的一個檔案。
+HintScreenLight	火焰、法術等發光物只要在畫面內，就會照亮周圍的表面。
+HintServerInfoWidget	顯示遊戲伺服器的位址和你所在的區。
+HintServerLocation	將遊戲伺服器位址送到 api.ipgeolocation.io，並在伺服器資訊列顯示其城市與國家。
+HintShadowFarHalf	Eden 自有設定：除最近的一級外，每一級陽光陰影都以一半解析度繪製。在大螢幕上約快 1-2 毫秒；中距離的陰影邊緣略顯粗糙，最近的陰影不變。預設關閉。立即生效。
+HintShadowSize	Eden 獨有：動態陽光陰影每一級的解析度。2048：約快 1-2 毫秒，細小物體的陰影邊緣略柔和。3072：介於兩者之間。立即生效。
+HintShadowTransmit	Eden 獨有: 玻璃、樹葉等透光物體會投下帶顏色的動態陽光陰影；關閉則投下普通的暗色陰影。遊戲本身沒有。使用獨立顯示卡時預設開啟，內建顯示晶片或手機上預設關閉。立即生效。
+HintShadows	動態: Eden 自己的陰影貼圖。預先計算: 用戶端烘焙的陰影。關閉: 無陰影。
+HintShareExport	將你選擇的設定寫入一個可以給別人的檔案。不會傳送任何內容。
+HintShareImport	讀取設定檔。你會先看到每一項變更；按下「匯入」之前不會有任何改變。
+HintShareUndo	將設定還原到上次匯入之前的樣子。
+HintShoreFoam	在水與岸相接處繪製泡沫。
+HintShortThreshold	效果剩餘時間低於此毫秒數時使用短顏色。
+HintShorthandItemPing	按住 Ctrl 點擊武器組時，附帶所裝備武器的簡要說明
+HintShowAccountInventory	顯示帳號數量、倉庫數量以及持有此物品的角色
+HintShowInMainWindow	在主視窗中為此視窗提供一個按鈕。
+HintShowNicholasInfo	滑鼠停留在尼古拉斯收集的物品上時，顯示他何時收集以及要多少個。
+HintShowSalvageInfo	游標停在可分解物品上時, 顯示能分解出哪些普通和稀有材料。
+HintSkillEffectBarColour	依長/中/短持續時間的顏色改變進度條的顏色。
+HintSkillEffectFlipOrder	最新的效果顯示在最後而不是最前。
+HintSkillEffectMonitor	在技能欄旁的方框中顯示每個技能效果的剩餘時間。
+HintSkillEffectMultiple	顯示所施放增益的疊加效果，例如危難遮蔽與暗影形態。
+HintSkillEffectOffset	效果相對其技能在上方或下方（直向技能欄則為左右）的距離。低於 200 為負值: 在上方。
+HintSkillEffectSize	效果監視器上單個效果的高度（直向技能欄為寬度），以像素計。
+HintSkillEffectSymmetric	在兩行或兩列的技能欄上，前一半的效果顯示在另一側。
+HintSkillEffectTextColour	依長/中/短持續時間的顏色改變文字的顏色。
+HintSkillEffectTextSize	效果剩餘時間的文字大小（像素）。
+HintSkillListWindow	顯示遊戲技能表中的每個技能：ID、圖示、名稱、屬性、職業與類型，附搜尋與每個技能的維基連結。
+HintSkillMonitorAllies	也顯示隊伍以外的盟友。
+HintSkillMonitorBorder	每個技能結果顏色邊框的寬度。設為 0 以停用。
+HintSkillMonitorFlip	最新的技能放在左邊緣而不是右邊緣。
+HintSkillMonitorHideOutpost	在據點中隱藏技能監視器。
+HintSkillMonitorIndicatorHeight	沿生命條底部的施法指示器的高度（像素）。
+HintSkillMonitorLength	每個隊員顯示多少個技能。
+HintSkillMonitorOffset	與隊伍視窗的距離。低於 500 為負偏移: 在另一側。
+HintSkillMonitorOverlay	取消勾選則在隊伍視窗左側（或右側）顯示此小工具。勾選則疊加在隊伍生命條上方。
+HintSkillMonitorThreshold	技能顯示指示器所需的最短施法時間。瞬發技能從不顯示。
+HintSkillMonitorTimeout	技能從技能歷史中移除前經過的時間。設為 0 以停用。
+HintSkillMonitorWidget	在隊伍視窗旁顯示每個隊員最近的技能，每個都以其結果的顏色加框。
+HintSkillRecharge	在技能列上顯示正在冷卻的技能剩餘秒數。
+HintSkillRingsAoeColour	技能範圍效果環的顏色。
+HintSkillRingsAtTarget	用於帶範圍效果的指定目標技能。關閉: 總是在你周圍。
+HintSkillRingsDistance	距鏡頭焦點比這更遠的環不繪製；在此之前逐漸變淡。
+HintSkillRingsEarshotColour	吶喊、聖歌和迴響的聽力範圍環的顏色。
+HintSkillRingsEffectColour	技能持續效果環的顏色，例如靈的範圍。
+HintSkillRingsEnabled	將滑鼠停留技能的效果範圍（範圍效果半徑、聽力範圍、靈的範圍）以環的形式顯示在遊戲世界的地面上。
+HintSkillRingsLift	將環抬高到所覆蓋的表面之上，使其繪製在地形上方而不是與地形閃爍。
+HintSkillRingsOpacity	環的不透明度。
+HintSkillRingsThickness	地面上每個環的寬度，以遊戲單位計。
+HintSkillStatsAbsValues	顯示每個技能的使用次數。
+HintSkillStatsClickPrint	Ctrl+點擊隊員的行會將其使用的每個技能及次數傳送到團隊頻道，每個一行。
+HintSkillStatsPercValues	顯示每個技能在該成員技能使用中所佔的比例。
+HintSkillStatsWindow	顯示每位隊員使用每個技能的次數。
+HintSkillTextSize	技能列上倒數文字的大小 (像素)。
+HintSkipFactionDonateName	陣營捐獻信會自動簽上你的名字：只要陣營點數足夠即可簽署。
+HintSkipGoldSellConfirm	停用 2019 年 2 月 5 日更新中\n引入的出售金色和綠色物品時的\n確認要求。
+HintSnowGlint	Eden 自有設定，遊戲本身沒有：天氣在地面上積下的雪中，單顆冰晶會在陽光下閃爍，並隨鏡頭移動而變化。只對天氣帶來的雪有效，對地圖自帶的雪無效。預設關閉。立即生效。
+HintSortEquipmentPack	整理物品欄時也整理裝備包（關閉: 僅背包到背包 2）。
+HintSortInventoryMenu	在物品選單中加入「整理背包」。
+HintSpawnBlockedDrops	顯示被過濾器隱藏的掉落；數字為其數量。
+HintStageClamp	像 Direct3D 9 一樣限制材質混合階段, 讓場景與用戶端一樣明亮。
+HintStopScreenShake	例如餘震、大地震撼、雪崩。
+HintStorageCtrlClick	Ctrl+點擊物品可在背包和開啟的倉庫之間移動它。
+HintStorageMaterials	將材料移到目前開啟的倉庫分頁, 而不是材料倉庫。
+HintStorageToCurrentPane	將物品移到目前開啟的倉庫分頁, 而不是第一個有空間的分頁。
+HintStringDecoderWindow	顯示字串解碼器：輸入字串 ID、編碼單元或地圖 ID，解碼後的文字會顯示在聊天中（不傳送任何內容）。
+HintTargetInfoAutoHide	未選取活著的角色時隱藏目標資訊
+HintTargetInfoWindow	顯示目前目標的資訊，包括 GWW 的註記
+HintTbAutoSize	視窗保持其內容的大小，無法調整大小。
+HintTbCollapseResize	收合或展開此視窗時自動調整大小
+HintTbCollapsedSize	標題列收合時的寬度和高度；0 = 保持目前
+HintTbExpandedSize	視窗展開時的寬度和高度；0 = 保持目前
+HintTbGeometry	需要顯示視窗，此控制項才能運作
+HintTbLockPosition	視窗無法拖曳；其位置顯示為灰色。
+HintTbLockSize	視窗無法調整大小；其大小顯示為灰色。
+HintTbSettingHelp	這些指令讓你在遊戲時直接切換或變更 Toolbox 內的值。
+HintTbShowClose	視窗標題列中的關閉按鈕。
+HintTbShowTitlebar	視窗的標題列。沒有它，視窗就沒有關閉按鈕，也無法收合；拖曳其背景來移動它。
+HintTbSnapOffset	相對於吸附的遊戲框架左上角的像素偏移
+HintTbSnapToFrame	此視窗跟隨的用戶端框架: 它停留在框架左上角加上吸附偏移的位置。選擇框架時它保持原位。鎖定位置開啟時顯示為灰色（小工具則在小工具鎖定時）。
+HintTbWidgetGeometry	需要顯示小工具，此控制項才能運作
+HintTbWidgetLockPosition	小工具無法拖曳；其位置和吸附到框架顯示為灰色。「全部解鎖移動」仍可釋放它。
+HintTbWidgetLockSize	小工具無法調整大小；其大小顯示為灰色。「全部解鎖移動」仍可釋放它。
+HintTeamspeak3Enabled	允許 Eden 從 Teamspeak 3 取得資訊
+HintTeamspeak3Status	點擊連線；再次點擊中斷連線
+HintTeamspeak5Enabled	允許 Eden 從 Teamspeak 5 取得資訊
+HintTerrainGloss	讓潮濕和光滑的地面產生光澤。
+HintTextSize	文字大小 (像素)。
+HintTextSizeNotDrawn	文字大小 (像素); 「不繪製」會隱藏該行。
+HintTickIsToggle	在隊伍視窗中勾選會直接切換, 而不是開啟選單。
+HintTimerAlsoInstance	在現實時間計時器下方顯示副本時間。
+HintTimerClickPrint	Ctrl+點擊計時器會在聊天中顯示時間（除非 /age 已顯示）並傳送 /age。
+HintTimerDecimals	計時器顯示的小數位數。
+HintTimerExtra	在小工具中顯示這個額外的計時器。
+HintTimerInstance	勾選: 副本自身的時間。不勾選: 現實時間, 在探索區域之間切換時不會重設。
+HintTimerNeverReset	進入據點、(從據點進入的) 探索區域和地監時不重設。\n適合為較長的流程計時。\n需要上方的「副本計時器」未勾選。
+HintTimerPrintObjective	完成最終目標時在聊天中寫出時間。
+HintTimerPrintZoning	離開探索區域時在聊天中寫出時間。
+HintTimerSpirit	開啟「顯示靈魂計時器」時，計時器小工具顯示此靈對你的效果剩餘的秒數。
+HintTimerSpirits	靈魂消失前的秒數。
+HintTimerStopObjective	完成最終目標時停止計時器。
+HintTimerWidget	顯示一個計時器。
+HintTitleAutoMap	例如在阿蘇拉區域, 顯示阿蘇拉頭銜的進度。
+HintTitleBarHeight	每個頭銜進度條的高度 (像素)。
+HintTitleHeroSort	依進度排序英雄視窗中的頭銜。
+HintTitleHideCompleted	隱藏你已達到最高的頭銜。
+HintTitleShow	選擇追蹤器顯示的頭銜。
+HintTitleTierProgress	進度條顯示目前等級內的進度, 而不是到最高級的進度。
+HintTitleTracker	顯示你的頭銜進度條。
+HintToastChangeTitle	未取得焦點時, 視窗標題顯示簡短說明, 例如「(PM) Eden」。\n讓視窗取得焦點後還原原標題。
+HintToastEvent	發生這種情況時傳送桌面通知, 在下方允許的情況下。
+HintToastTest	不論上方設定如何，立即傳送一則通知，以檢查此系統是否會顯示通知。如果不能，下方一行會說明。Eden 獨有；GWToolbox 沒有此按鈕。
+HintToastWhen	當遊戲處於此狀態時允許通知。
+HintToastWhere	在此類區域中允許通知。
+HintToolboxAlpha	Toolbox 視窗的不透明度，從 20% 到完全不透明。
+HintToolboxClampWindows	每個 Toolbox 視窗在比剩餘空間大時保持在螢幕內；空間足夠後回到自己的位置。
+HintToolboxCloseExplorable	探索區域中 Toolbox 視窗的關閉按鈕。
+HintToolboxCloseOutpost	據點中 Toolbox 視窗的關閉按鈕。
+HintToolboxCogExplorable	在每個視窗的標題列顯示齒輪按鈕。\n點擊可快速開啟該視窗的設定。
+HintToolboxCogOutpost	在每個視窗的標題列顯示齒輪按鈕。\n點擊可快速開啟該視窗的設定。
+HintToolboxHideOnLoading	開: 載入畫面會蓋住 Toolbox 視窗。關: 它們保持繪製在載入畫面上方。
+HintToolboxShotExplorable	在每個視窗的標題列顯示相機按鈕。\n點擊可將僅該視窗的 PNG 儲存到 Captures 資料夾。\n用於為文件或錯誤回報擷取畫面。
+HintToolboxShotOutpost	在每個視窗的標題列顯示相機按鈕。\n點擊可將僅該視窗的 PNG 儲存到 Captures 資料夾。\n用於為文件或錯誤回報擷取畫面。
+HintTradeClick	與其他玩家交易時, 通常需要把物品從背包拖到交易視窗。啟用下方的選項可以更方便。
+HintTradeFeedAscalon	僅在交易頻道顯示時；不包括遊戲已顯示的災變前阿斯卡隆美洲第 1 區。
+HintTradeFeedKamadan	僅在交易頻道顯示時；不包括遊戲已顯示的卡瑪丹美洲第 1 區。
+HintTradeFilterAlerts	傳送到交易頻道的卡瑪丹 / 阿斯卡隆交易訊息必須符合交易提醒中的一行。
+HintTradeFilterLocal	啟用後，聊天中只顯示與提醒相符的交易訊息。
+HintTradeWindow	顯示交易動態並可搜尋；開啟時會保持連線到 GWToolbox 的交易動態。
+HintTraderPrices	在物品提示中顯示 GWToolbox 價格服務提供的符文、徽記與改造部件的目前價格。
+HintTraderValueForMats	顯示分解材料的交易價值, 資料來自 GWToolbox 的價格服務。
+HintTravelCloseOnTravel	點擊旅行目的地時關閉旅行視窗。
+HintTravelCollapseOnTravel	點擊旅行目的地時收合旅行視窗
+HintTravelSearchEnglish	取消勾選後，/tp 指令將使用目前語言的地圖名稱。
+HintTravelWindow	顯示旅行視窗: 一鍵前往據點。
+HintTravelZaishenButtons	在旅行視窗中顯示 戰承 懸賞、任務、征服和戰鬥的旅行按鈕。
+HintTtsBubbleRange	處理 NPC 對話泡泡的範圍。設為 0 以停用。
+HintTtsBubblesParty	啟用後，也會處理對話泡泡範圍內隊員的技能泡泡和台詞。
+HintTtsDialogs	用 TTS 服務商的聲音朗讀 NPC 對話。每一句會傳送到「TTS 服務」下選擇的服務商。
+HintTtsExplorable	啟用後, 處理泡泡範圍內的技能泡泡以及敵人和盟友的台詞。
+HintTtsFirstDialog	啟用後, 只處理與 NPC 交談的第一段對話。
+HintTtsFirstSentence	啟用後, 只處理 NPC 對話的第一句話。
+HintTtsGoodbyes	啟用後，關閉對話時 NPC 會隨機說一句告別語。僅支援英語。
+HintTtsInExplorable	在探索區域中朗讀 NPC 的話。
+HintTtsInOutposts	在據點中朗讀 NPC 的話。
+HintTtsNonFriendly	也朗讀敵對 NPC 說的話。
+HintTtsOutposts	啟用後, 處理據點中 NPC 頭頂的對話泡泡。
+HintTtsProvider	NPC 台詞傳送去朗讀的地方。GWDevHub TTS 免費；其他需要你自己的金鑰。
+HintTtsRace	朗讀此種族 NPC 說的話。
+HintTtsSignup	在瀏覽器中開啟所選服務商的頁面，在那裡取得其 API 金鑰。
+HintTtsStopOnClose	關閉對話時停止朗讀。
+HintTtsVendors	注意: 某些類型的商人目前僅支援英語。
+HintTwitchColour	聊天視窗中 Twitch 傳送者名稱的顏色。
+HintTwitchEnabled	允許 Eden 透過遊戲內聊天視窗收發 Twitch 訊息。
+HintTwitchGetToken	在瀏覽器中開啟 Twitch 登入頁面；核准後權杖會自動填入。
+HintTwitchNotifyJoin	觀眾加入 Twitch 頻道時在聊天視窗中收到訊息
+HintTwitchNotifyLeave	觀眾離開 Twitch 頻道時在聊天視窗中收到訊息
+HintTwitchShowMessages	在聊天視窗中顯示 Twitch 頻道的訊息。
+HintVanquishColourAlive	視野內的敵人，或留在你之後沒去過的地方的敵人的標記。
+HintVanquishColourBorder	征服疊加層上可行走區域的輪廓。
+HintVanquishColourCompass	在羅盤範圍（5000）圍繞你的圓。
+HintVanquishColourFog	覆蓋本實例中你未曾靠近的地圖部分的霧。
+HintVanquishColourFrontier	已探索區域與未探索區域的交界線。
+HintVanquishColourInaccessible	征服疊加層對你無法到達的地圖部分的著色。
+HintVanquishColourOutline	每個敵人標記下方繪製的輪廓。
+HintVanquishColourStale	已從你上次看到的位置消失的敵人的標記。
+HintVanquishCompass	也在羅盤上繪製征服疊加層: 圓盤內的霧、交界線和敵人標記。
+HintVanquishMarkerSize	地圖上每個敵人標記的半徑（像素）。
+HintVanquishMissionMap	在任務地圖上繪製征服疊加層（GWToolbox 唯一的繪製面）。
+HintVanquishOverlay	顯示征服中敵人的位置: 見過的敵人為藍色標記，從最後已知位置消失的為橙色；用霧覆蓋本實例中你未曾靠近的地圖部分，並畫出明亮的交界線。僅限探索區域。任務地圖上的骷髏按鈕也可切換。
+HintVanquishWidget	顯示困難模式探索區域中已擊殺和剩餘的敵人。
+HintVanquishWorldMap	在世界地圖上你所在區域之上繪製征服疊加層。
+HintWaterDepth	Eden 自有設定，遊戲本身沒有：水越深越暗，在岸邊柔和地開始，並在水底投下流動的光紋。需要支援此功能的顯示卡，否則保留遊戲的水面。預設開啟，手機上預設關閉。立即生效。
+HintWaterReflections	在水中反射場景。
+HintWeather	Eden 自帶的天氣（遊戲本身沒有）：雨、雪、霧和沙塵；之後地面會在一段時間內保持潮濕、積雪或積塵。預設關閉。
+HintWeatherAuto	根據地圖的氣候選擇天氣，並每隔幾分鐘重新選擇。開啟時，由氣候決定顯示哪種天氣。
+HintWeatherChance	在此氣候中每次自動天氣抽選時選中此天氣的機率。剩餘部分為晴天。
+HintWeatherChangeMax	自動天氣重新選擇前的最長等待時間（分鐘）。
+HintWeatherChangeMin	自動天氣重新選擇前的最短等待時間（分鐘）。
+HintWeatherClimate	自動天氣無論你在哪裡都從此氣候抽選，而不是地圖的氣候。與 GWToolbox 的 /climate <name> 相同。
+HintWeatherCondition	讓自動天氣和 /weather 使用此天氣。
+HintWeatherFog	霧會遮擋周圍的視野，因此預設關閉。
+HintWeatherHideMapOwn	顯示某種天氣時，自帶雨雪的地圖（例如冬季節日期間的城鎮）會停止降雨降雪，只顯示此天氣。預設開啟。
+HintWeatherSandstorm	沙塵暴會遮擋周圍的視野，因此預設關閉。
+HintWeatherVolumetric	Eden 自有設定：空氣中的霧、塵土和雪保存在光線可以穿過的三維體積中。需要支援此功能的顯示卡，否則保留較簡單的霧。預設關閉。
+HintWeatherWindow	每種天氣條件的設定和每種氣候的機率，與 GWToolbox 天氣設定中顯示的一樣。
+HintWhisperEchoToWhisper	送出的密語通常以全域頻道的顏色（綠色）顯示。\n此設定讓它們像收到的訊息一樣以藍色顯示，名稱前加上 ->。
+HintWidgetsUnlocked	允許移動所有小工具和視窗並調整其大小
+HintWindowTitle	遊戲視窗標題顯示你正在遊玩的角色名稱。
+HintWorldMapEliteLocations	在世界地圖上標出每個菁英技能的頭目所在位置。將游標移到標記上可查看頭目、技能和地區。
+HintWorldMapLockedColour	此角色未解鎖區域的疊加顏色。
+HintWorldMapQuestActiveColour	目前任務的疊加顏色。
+HintWorldMapQuestMenu	在世界地圖上按右鍵點選任務目的地以開啟其選單。
+HintWorldMapQuestOtherColour	非目前任務的疊加顏色。
+HintWorldMapWheelZoom	開啟：在總覽上向上滾動於游標處放大，放大時向下滾動縮小。關閉：如遊戲中，滾輪平移已放大的地圖。
+HintXpProgress	20 級以後, 經驗條顯示到下一個技能點的經驗, 而不是等級。
+HotkeysActionChest	開啟桑萊倉庫
+HotkeysActionDropGold	丟下一枚金幣
+HotkeysActionEnter	進入挑戰
+HotkeysActionPrompt	動作
+HotkeysActionTitle	重新套用合適的頭銜
+HotkeysActive	啟用
+HotkeysActiveGroupTip	Shift+點擊以啟用/停用此群組中的所有快捷鍵
+HotkeysActiveTip	僅在選取時快捷鍵才能觸發
+HotkeysAddAction	執行...
+HotkeysAddChat	傳送聊天
+HotkeysAddClicker	切換連點器
+HotkeysAddCoinDrop	切換丟金幣
+HotkeysAddCommandPet	命令寵物
+HotkeysAddDialog	對話
+HotkeysAddDropUseBuff	取消或使用增益
+HotkeysAddEquipItem	裝備物品
+HotkeysAddFlagHero	插旗英雄
+HotkeysAddGameKey	激戰按鍵
+HotkeysAddItem	使用物品
+HotkeysAddMove	移動到
+HotkeysAddTarget	目標
+HotkeysAddTick	切換準備
+HotkeysAnyInstance	任意區域
+HotkeysBagPrompt	背包 (1-5)
+HotkeysBlockKey	在遊戲中封鎖按鍵
+HotkeysBlockOthers	封鎖其他快捷鍵
+HotkeysBuffHolyVeil	神聖遮罩
+HotkeysBuffOther	其他
+HotkeysBuffRecall	回歸
+HotkeysBuffUnyieldingAura	堅毅靈氣
+HotkeysClearKeys	清除按鍵
+HotkeysControllerMode	使用遊戲控制器時觸發快捷鍵
+HotkeysCreate	建立快捷鍵...
+HotkeysCreateGroup	快捷鍵群組
+HotkeysCreateToggle	切換...
+HotkeysDegreePrompt	角度
+HotkeysDelete	刪除
+HotkeysDesktopMode	使用鍵盤/滑鼠時觸發快捷鍵
+HotkeysDialogNamePrompt	對話名稱
+HotkeysDialogPrompt	對話 ID
+HotkeysDistancePrompt	距離
+HotkeysDuplicate	複製
+HotkeysEquipCancel	取消
+HotkeysEquipEdit	編輯
+HotkeysEquipNone	未選擇物品
+HotkeysExcludeMaps	排除地圖
+HotkeysExcludeMapsCaption	在所選地圖中不觸發:
+HotkeysExplorable	探索區域
+HotkeysFromPrompt	與位置的距離
+HotkeysGroupDesc	群組:
+HotkeysGroupUnnamed	（未命名）
+HotkeysHeroPrompt	英雄
+HotkeysIncludeMaps	包含地圖
+HotkeysIncludeMapsCaption	僅在所選地圖中觸發:
+HotkeysIncludeMapsHelp	可選擇多個地圖。不選擇則允許任何地圖。
+HotkeysItemNamePrompt	物品名稱
+HotkeysKeyUp	放開按鍵時觸發
+HotkeysLabelPrompt	使用描述作為標籤
+HotkeysMessagePrompt	訊息
+HotkeysModelPrompt	物品模型 ID
+HotkeysMoveDown	下移
+HotkeysMoveLocation	位置
+HotkeysMoveNamePrompt	名稱
+HotkeysMoveUp	上移
+HotkeysMsgEquipFailed	裝備物品失敗
+HotkeysMsgEquipSlotFailed	裝備背包格中的物品失敗
+HotkeysMsgInvalidSlot	無效的背包格 %1/%2！
+HotkeysMsgItemNotFound	找不到物品 #%1！
+HotkeysMsgMovingTo	正在移動到 %1
+HotkeysMsgNamedNotFound	找不到 %1！
+HotkeysMsgNoEquippable	沒有與快捷鍵相符的可裝備物品
+HotkeysMsgNoEquippableInSlot	背包 %1 第 %2 格中沒有可裝備物品
+HotkeysMsgNoItemInSlot	背包 %1 第 %2 格中沒有物品！
+HotkeysMsgSentDialog	已傳送對話 %1（%2）
+HotkeysMsgTriggeredTarget	已觸發目標 %1
+HotkeysNewGroup	新群組
+HotkeysNoGroup	（無群組）
+HotkeysNoKeys	（無按鍵）
+HotkeysNpcRangePrompt	範圍內（單位）
+HotkeysOnExplorable	進入探索區域時觸發
+HotkeysOnGainFocus	視窗獲得焦點時觸發
+HotkeysOnLoseFocus	視窗失去焦點時觸發
+HotkeysOnOutpost	進入據點時觸發
+HotkeysOnPvp	允許 PvP 角色使用
+HotkeysOutpost	據點
+HotkeysPetAvoid	避免戰鬥
+HotkeysPetFight	戰鬥
+HotkeysPetGuard	防守
+HotkeysPlayerNamesPrompt	角色名稱，以逗號分隔（留空: 任何）
+HotkeysRangeNpcPrompt	距 NPC ID
+HotkeysRangePrompt	僅在範圍內觸發
+HotkeysRun	執行
+HotkeysSaveKeys	儲存按鍵
+HotkeysSetKeys	設定按鍵
+HotkeysShowError	失敗時顯示錯誤訊息
+HotkeysShowMessage	觸發時顯示訊息
+HotkeysSkillPrompt	技能 ID
+HotkeysSlotPrompt	格子 (1-25)
+HotkeysStop	停止
+HotkeysStrict	僅按下這些按鍵
+HotkeysTargetItem	物品
+HotkeysTargetItemPrompt	物品模型 ID 或名稱
+HotkeysTargetLabelPrompt	快捷鍵標籤（選填）
+HotkeysTargetNpc	NPC
+HotkeysTargetNpcPrompt	模型 ID 或名稱
+HotkeysTargetSignpost	路標
+HotkeysTargetSignpostPrompt	裝置 ID 或名稱
+HotkeysTitle	快捷鍵
+HotkeysUseByItem	物品
+HotkeysUseBySlot	欄位
+HotkeysXPrompt	x
+HotkeysYPrompt	y
+IdentifyAll	鑑定所有物品
+IdentifyAllGold	鑑定所有金色物品
+IdentifyAllPurple	鑑定所有紫色物品
+ItemMenuSearchOnMarket	在 GWMarket 搜尋
+ItemMenuSellOnMarket	在 GWMarket 出售物品
+ItemMenuWiki	Guild Wars Wiki
+LineWidthGwinches	gwinch
+LineWidthPixels	像素
+ListAdd	新增
+ListAddTarget	新增目前目標
+ListColActive	啟用
+ListColAlias	別名
+ListColApiKey	API 金鑰
+ListColBlue	藍
+ListColBuildCode	配置代碼
+ListColColour	顏色
+ListColCommand	命令
+ListColDistrict	區域
+ListColDistrictNumber	區號
+ListColFilled	填滿
+ListColFlags	旗標
+ListColGold	金
+ListColGreen	綠
+ListColItemName	物品名稱
+ListColMap	地圖 ID
+ListColModel	模型 ID
+ListColModelFile	模型檔案
+ListColModelFileId	模型檔案 ID
+ListColName	名稱
+ListColNpcId	NPC ID
+ListColOrder	排序
+ListColOrigin	原點
+ListColPack	材質包
+ListColPartySize	隊伍人數
+ListColPattern	模式
+ListColPcon	Pcon
+ListColPercent	百分比
+ListColPlayer	玩家名稱
+ListColPoints	點
+ListColProfession	職業
+ListColPurple	紫
+ListColRadius	半徑
+ListColRarities	稀有度
+ListColScale	比例
+ListColShape	形狀
+ListColSize	大小
+ListColSkill	技能 ID
+ListColTerrain	地形
+ListColTextures	材質
+ListColThreshold	閾值
+ListColTwitchChannel	頻道
+ListColTwitchToken	權杖
+ListColUnit	單位
+ListColUserId	使用者 ID
+ListColVisible	可見
+ListColVoiceId	聲音 ID
+ListColWhite	白
+ListColWidth	寬度
+ListColWord	詞
+ListColX	X
+ListColX1	X1
+ListColX2	X2
+ListColY	Y
+ListColY1	Y1
+ListColY2	Y2
+ListDelete	刪除
+ListDown	下移
+ListFlagsNone	無
+ListHideSecret	隱藏
+ListMapAny	任意地圖
+ListOriginPlayer	玩家
+ListOriginTarget	目標
+ListPatternInvalid	無效的模式：已略過
+ListPatternSyntax	不支援的語法旗標：已略過
+ListReset	還原預設
+ListResetConfirm	再按一次以還原
+ListShapeFullCircle	實心圓
+ListShapeLineCircle	線圓
+ListShowSecret	顯示
+ListSort	排序
+ListUp	上移
+LoginFailedEden	登入失敗。(EDEN-%num1%)
+MainBoxObserverExport	觀戰匯出：在主視窗中顯示
+MainBoxObserverParties	觀戰隊伍：在主視窗中顯示
+MainBoxObserverPlayer	觀戰玩家：在主視窗中顯示
+MainBoxObserverTarget	觀戰目標：在主視窗中顯示
+MainObjectives	目標
+MainSettings	設定
+MainWindowTitle	工具箱
+MapCartoAdd	在此新增迷霧點
+MapCartoClear	清除全部 %num1% 個迷霧點
+MapCartoLeft	本地圖還剩 %num1% 個方格待揭開
+MapCartoNever	不再建議此處
+MapCartoRemove	移除迷霧點
+MapCartoRemoveThis	移除此迷霧點
+MapCartoSkip	略過此建議
+MapPickerAnyMap	任何地圖
+MapPickerClear	清除選擇
+MapPickerCount	已選擇 %num1% 個地圖
+MapPickerMap	地圖 %num1%
+MapPickerNoMatch	沒有相符的地圖
+MapPickerNone	無
+MapPickerSearch	搜尋名稱或 ID
+MapPickerSelect	選擇地圖...
+MapPickerUnavailable	（無法使用）
+MapPlaceMarker	放置標記
+MapQuestWiki	Guild Wars Wiki
+MapRemoveMarker	移除標記
+MapSetActiveQuest	設為目前任務
+MapTravelNearest	前往最近的據點
+MapVanquishNavigate	導航到最近的敵人
+MapVanquishStop	停止導航
+MarketAll	全部
+MarketBuyOrders	收購訂單:
+MarketBuyers	%num1% 個買家
+MarketConnected	已連線
+MarketConnecting	連線中...
+MarketDisconnected	已中斷
+MarketItem	物品: %str1%
+MarketMostRecent	最新
+MarketMyShop	我的商店
+MarketRefresh	重新整理
+MarketSelectItem	選擇物品
+MarketSellOrders	出售訂單:
+MarketSellers	%num1% 個賣家
+MarketSellersBuyers	%num1% 個賣家, %num2% 個買家
+MarketShopAddItem	新增物品
+MarketShopAddTitle	新增商店物品
+MarketShopArms	Arms
+MarketShopCancel	取消
+MarketShopClose	關閉
+MarketShopCurrency	貨幣
+MarketShopDescription	描述
+MarketShopEcto	Ecto
+MarketShopEdit	編輯
+MarketShopEditTitle	編輯商店物品
+MarketShopEmpty	商店中沒有物品
+MarketShopEnterName	輸入物品名稱以檢視市場價格
+MarketShopInscribable	可銘刻
+MarketShopItemName	物品名稱
+MarketShopLoading	載入中...
+MarketShopNoOrders	沒有有效訂單
+MarketShopNotVerified	商店狀態: 未驗證
+MarketShopPlatinum	白金
+MarketShopPrice	價格
+MarketShopPricePer	單價
+MarketShopPricesFor	市場價格:
+MarketShopQuantity	數量
+MarketShopQuantityCell	x%num1%
+MarketShopRemove	移除物品
+MarketShopRequirement	需求 %num1% %str1%
+MarketShopSave	儲存
+MarketShopVerified	商店狀態: 已驗證
+MarketShopZkeys	Zkeys
+MarketShow	顯示:
+MarketSortCurrency	貨幣
+MarketVerifyShop	驗證商店
+MarketWantsToBuy	想以 %str1% 收購 %num1% 個 (每個 %str2%)
+MarketWantsToSell	想以 %str1% 出售 %num1% 個 (每個 %str2%)
+MarketWhisper	密語
+MarketWindowTitle	GWMarket
+MarketWtb	WTB
+MarketWts	WTS
+MatPricesBack	返回
+MatPricesBuy	收購
+MatPricesCommon	普通材料
+MatPricesDyes	染料
+MatPricesEarlier	更早
+MatPricesHistory	價格歷史
+MatPricesItem	物品
+MatPricesLater	更晚
+MatPricesPer100k	(100k = %num1%)
+MatPricesRare	稀有材料
+MatPricesRunes	符文
+MatPricesSell	出售
+MatPricesTitle	材料價格
+MatPricesUpdated	更新於
+MatPricesWaiting	正在等待價格...
+MaterialsBuy	購買
+MaterialsCancel	取消
+MaterialsCancelTip	取消目前的操作佇列
+MaterialsConsetPrice	整套 Conset 價格：%str1%
+MaterialsNotAvailable	（暫無此材料）
+MaterialsPrice	價格：%str1%
+MaterialsPriceCheck	查詢價格
+MaterialsPriceQueued	計算中（排隊中）
+MaterialsPriceSent	計算中（已送出請求）
+MaterialsReady	就緒 [%num1% / %num2%]
+MaterialsSell	出售
+MaterialsWorking	處理中 [%num1% / %num2%]
+MercenaryNotSent	未傳送任何內容: 登記和移除傭兵已關閉。
+MerchantHideWhenSelling	出售時隱藏
+MerchantShowWhenSelling	出售時顯示
+ModsAdd	新增...
+ModsApplyNote	變更會立即顯示在介面圖像上，並在幾秒內顯示在已載入地圖的地形、物體、植物和生物上。天空和水面在下次載入地圖時改變。
+ModsInstalled	已安裝材質包：{}（已啟用）
+ModsListHeld	未加入 {}：無法讀取 mods.txt
+ModsNotCopied	未新增 {}：無法複製檔案
+ModsRefused	不是材質包：{}
+ModsTitle	材質包（上方優先）
+ModuleBackup	備份
+ModuleCameraUnlock	鏡頭解鎖
+ModuleCartographer	製圖
+ModuleChatFilter	聊天過濾
+ModuleDangerRings	危險環
+ModuleDiscord	Discord
+ModuleDownloadSpeed	下載速度
+ModuleGamepad	遊戲控制器
+ModuleHints	提示
+ModuleInGameRendering	遊戲內繪製
+ModuleItemFilter	物品過濾
+ModuleItemTooltip	物品提示
+ModuleLogin	登入
+ModuleLootBeacons	戰利品光柱
+ModuleMouseSettings	滑鼠設定
+ModuleNotifications	通知
+ModuleObfuscator	名稱隱藏
+ModuleObserver	觀戰
+ModulePartyBroadcast	隊伍廣播
+ModulePartyWindow	隊伍視窗
+ModulePathfinding	尋路
+ModulePriceChecker	價格查詢
+ModuleQuest	任務
+ModuleResignLog	認輸記錄
+ModuleSkillRangeRings	技能範圍環
+ModuleTeamspeak3	Teamspeak 3
+ModuleTeamspeak5	Teamspeak 5
+ModuleTipBackup	建立和還原 GWToolbox 設定檔的 ZIP 壓縮檔
+ModuleTipCameraUnlock	透過 /cam unlock 提供自由移動鏡頭等鏡頭相關功能
+ModuleTipCartographer	算出為驅散你周圍的霧需要站在哪些 32x32 的世界地圖方格中，並在世界地圖和任務地圖上繪製出來。
+ModuleTipDangerRings	將敵方範圍效果（隕石雨、陷阱……）在遊戲世界的地面上繪製為危險環。
+ModuleTipDownloadSpeed	強制 Gw.dat 下載使用支援的最大 32 KiB 區塊大小，而不是降到較小的區塊。
+ModuleTipGamepad	允許用遊戲控制器操作 Toolbox
+ModuleTipInGameRendering	將自訂標記、線和多邊形繪製到 3D 遊戲世界中——被地形遮蔽，並繪製在遊戲介面之下。
+ModuleTipLogin	修正以角色名稱參數啟動 GW 時無法重新連線的問題。
+ModuleTipLootBeacons	在遊戲世界中為依稀有度、商人價格或自訂物品規則選中的掉落繪製光柱。
+ModuleTipMouseSettings	 - 修正在遊戲中環顧時偶爾出現的鏡頭異常\n - 新增縮放游標大小的選項
+ModuleTipNotifications	遊戲內發生事件時顯示桌面通知。
+ModuleTipPartyBroadcast	將隊伍搜尋廣播到 https://party.gwtoolbox.com
+ModuleTipPartyWindow	包括以下功能:\n在探索區域中為隊伍視窗加上玩家編號\n可將其他 NPC 加入隊伍視窗
+ModuleTipQuest	一組改進任務日誌及相關行為的便利功能
+ModuleTipResignLog	在探索區域中追蹤玩家的認輸狀態，新增 /resignlog 指令
+ModuleTipSkillRangeRings	將滑鼠停留技能的效果範圍（範圍效果半徑、聽力範圍、靈的範圍）以環的形式顯示在遊戲世界的地面上。
+ModuleTipTeamspeak3	啟用 /teamspeak 指令，將目前 Teamspeak 3 伺服器資訊傳送到聊天
+ModuleTipTeamspeak5	啟用 /teamspeak 指令，將目前 Teamspeak 5 伺服器資訊傳送到聊天
+ModuleTipTts	使用 ElevenLabs 或 OpenAI TTS 為 NPC 產生 AI 語音，並最佳化成本
+ModuleTipTwitch	 - 在聊天中直接顯示正在進行的 Twitch 直播的即時聊天。\n - 密語 'Twitch' 即可從遊戲向 Twitch 傳送訊息
+ModuleTipWeather	將跟隨鏡頭的雨繪製到 3D 遊戲世界中——合成在遊戲介面之下，並被地形遮蔽。
+ModuleTts	文字轉語音
+ModuleTwitch	Twitch
+ModuleVanquishOverlay	征服疊加層
+ModuleWeather	天氣
+NestActiveQuest	目前任務
+NestAudio	音訊
+NestAutoActions	自動動作
+NestBackup	備份
+NestBountyKills	懸賞擊殺計數器
+NestClock	時鐘
+NestCommands	指令與別名
+NestDialogs	對話與 NPC
+NestDiscord	Discord
+NestDownloadSpeed	下載速度
+NestDrops	掉落
+NestEffects	效果
+NestFavor	諸神恩典
+NestFilter	過濾
+NestFloaters	浮動文字
+NestFps	FPS
+NestFpsWidget	FPS 小工具
+NestFriendList	好友名單
+NestGameEffects	遊戲特效
+NestGameplay	遊戲
+NestGeneral	一般
+NestGold	金幣
+NestHeroPanels	英雄面板
+NestHideNames	隱藏名稱
+NestHints	提示
+NestLatency	延遲
+NestMinimap	小地圖
+NestMods	模組
+NestNameTags	名稱標籤
+NestNotifications	通知
+NestObserver	觀戰
+NestParty	隊伍與配置
+NestPartyBroadcast	隊伍廣播
+NestPartyWindow	隊伍視窗
+NestPathfinding	尋路
+NestPriceChecker	價格查詢
+NestRenderer	渲染器
+NestServerInfo	伺服器資訊
+NestSkillMonitor	技能監視器
+NestSkillbar	技能欄
+NestSpeech	文字轉語音
+NestTeamspeak	Teamspeak
+NestTeamspeak3	Teamspeak 3
+NestTeamspeak5	Teamspeak 5
+NestTimer	計時器
+NestTitleTracker	頭銜追蹤
+NestToolboxWindows	Toolbox 視窗
+NestTooltip	提示框
+NestTrackers	追蹤器
+NestTransmo	變身
+NestTwitch	Twitch
+NestWeather	天氣
+NestWidgets	小工具
+NestWindowFocus	視窗與焦點
+NestWindows	視窗
+NestWorldMap	世界地圖
+NestWorldRender	遊戲內繪製
+NicholasCollects	%str2%，%str1%收集 %num1% 個此物品！
+NicholasCraft	收集 %num1% 個此物品，可製作 %num2% 個旅行者尼古拉斯所需的物品（%str1%）！
+NicholasNow	現在
+ObjectiveFailed	 [失敗]
+ObjectiveLevel	第 %num1% 層
+ObjectiveStartDay	%str1%%num1%日 %str2%
+ObsAgent	單位 %num1%
+ObsHeadAttacksDealt	A+
+ObsHeadAttacksReceived	A-
+ObsHeadAttempts	Atm
+ObsHeadCancels	C
+ObsHeadCritsDealt	Cr+
+ObsHeadCritsReceived	Cr-
+ObsHeadDamage	傷害
+ObsHeadDamageDealt	Dmg+
+ObsHeadDamageReceived	Dmg-
+ObsHeadDeaths	D
+ObsHeadFinishes	F
+ObsHeadGuildRank	Rnk
+ObsHeadGuildRating	Rtg
+ObsHeadGuildTag	Tag
+ObsHeadHealingDealt	Heal+
+ObsHeadHealingReceived	Heal-
+ObsHeadIntegrity	Dbg
+ObsHeadInterrupts	I
+ObsHeadKdr	KDR
+ObsHeadKills	K
+ObsHeadKnockdowns	Kd
+ObsHeadMaxHp	MaxHP
+ObsHeadName	名稱
+ObsHeadNumber	#
+ObsHeadPlayer	玩家
+ObsHeadProfession	Prf
+ObsHeadSkillsDealt	Sk+
+ObsHeadSkillsReceived	Sk-
+ObsHeadSkillsUsed	Sk
+ObsKdr	%num1%.%num2%%num3%
+ObsNumber	%num1%
+ObsPlayerAllies	盟友:
+ObsPlayerDamageDealt	造成傷害: %num1%
+ObsPlayerDamageReceived	受到傷害: %num1%
+ObsPlayerHealingDealt	治療量: %num1%
+ObsPlayerHealingReceived	受到治療: %num1%
+ObsPlayerHp	生命值: %num1% / %num2%
+ObsPlayerNumber	# %num1%.
+ObsPlayerOpponents	對手:
+ObsPlayerSkills	技能:
+ObsPlayerSkillsUsedOn	技能使用對象:
+ObsPlayerStatsWith	統計對象
+ObsPlayerSummary	傷害與治療摘要:
+ObsPlayerTotalDamageDealt	造成傷害總計: %num1%
+ObsPlayerTotalDamageReceived	受到傷害總計: %num1%
+ObsPlayerTotalHealingDealt	治療量總計: %num1%
+ObsPlayerTotalHealingReceived	受到治療總計: %num1%
+ObsSkill	技能 %num1%
+OptionsAccountInvDetailedView	詳細檢視
+OptionsAccountInvGather	顯示「收集物品欄」按鈕（每個角色各進入遊戲一次）
+OptionsAccountInvHideEquipment	隱藏裝備
+OptionsAccountInvHideEquipmentPack	隱藏裝備包
+OptionsAccountInvHideHeroArmor	隱藏英雄防具
+OptionsAccountInvHideOtherAccounts	隱藏其他帳號
+OptionsAccountInvHideUnclaimed	隱藏未領取物品
+OptionsAccountInvMergeStacks	合併堆疊
+OptionsAccountInvWindow	顯示帳號物品欄（每個角色的物品，儲存在本機）
+OptionsActiveQuestWidget	目前任務資訊
+OptionsAgentAppearanceWindow	單位外觀
+OptionsAgentShadowCut	省略遠處角色的陰影
+OptionsAlcoholOnlyDrunk	僅在醉酒時顯示
+OptionsAlcoholWidget	顯示酒精小工具（僅限探索區域）
+OptionsAmbientOcclusion	環境光遮蔽
+OptionsAoHalf	環境光遮蔽：半解析度
+OptionsAoeAllyColour	我方範圍效果
+OptionsAoeEnemyColour	敵方範圍效果
+OptionsAudioWindow	顯示音效設定視窗 (封鎖遊戲聲音)
+OptionsAutoAcceptAlliance	總是接受同盟成員的隊伍邀請
+OptionsAutoAcceptFriends	總是接受好友的隊伍邀請
+OptionsAutoAcceptGuild	總是接受公會成員的隊伍邀請
+OptionsAutoAcceptInvites	已準備時自動接受隊伍邀請
+OptionsAutoAcceptJoinRequests	已準備時自動接受入隊請求
+OptionsAutoAge2OnAge	/age 後自動 /age2
+OptionsAutoAgeOnVanquish	征服完成時自動 /age
+OptionsAutoChestKey	開啟上鎖的寶箱時自動使用已有的鑰匙
+OptionsAutoChestLockpick	開啟上鎖的寶箱時自動使用開鎖器
+OptionsAutoReturnOnDefeat	全滅時自動返回據點 (擔任隊長時)
+OptionsAutoSetAway	無操作後自動設為「離開」
+OptionsAutoSetAwayDelay	設為「離開」前的無操作分鐘數
+OptionsAutoSetOnline	有輸入後自動設為「線上」
+OptionsAutoSkipCinematic	自動跳過過場動畫
+OptionsBackupAndRestore	備份與還原
+OptionsBackupAskFirst	要先為目前設定建立備份嗎？
+OptionsBackupAudioFiles	音訊檔（.mp3, .wav, .ogg）
+OptionsBackupAuto	在你選擇先備份的還原之前，會自動建立文字檔備份。
+OptionsBackupBrowse	瀏覽備份...
+OptionsBackupCancel	取消
+OptionsBackupCreate	立即建立備份...
+OptionsBackupFolder	自動備份資料夾:
+OptionsBackupImageFiles	圖片檔（.png, .jpg, .bmp, .dds）
+OptionsBackupKinds	備份中包含的檔案類型:
+OptionsBackupOverwrite	這會覆寫現有的 Eden 設定。
+OptionsBackupRestoreFrom	還原來源:
+OptionsBackupRestoreHeading	從之前建立的備份壓縮檔還原:
+OptionsBackupRestoreNow	立即還原
+OptionsBackupTextFiles	文字檔（.ini, .json, .txt, .csv, .tsv, .xml, .toml）
+OptionsBlockAvatarForm	阻止神喚使化身精英技能改變你角色的外觀
+OptionsBlockBottleRocketFx	屏蔽其他玩家瓶裝火箭的動畫和聲音
+OptionsBlockDamageDealtFloat	隱藏浮動的造成傷害
+OptionsBlockDamageReceivedFloat	隱藏浮動的承受傷害
+OptionsBlockDropSparkle	封鎖掉落物品的閃光效果
+OptionsBlockEnterArea	進入新區域時隱藏全螢幕訊息
+OptionsBlockFactionFloat	隱藏浮動的陣營點數獲得
+OptionsBlockFireworkFx	屏蔽煙火的動畫和聲音
+OptionsBlockHealGivenFloat	隱藏浮動的給予治療
+OptionsBlockHealReceivedFloat	隱藏浮動的受到治療
+OptionsBlockPartyPopperFx	屏蔽派對拉炮的動畫和聲音
+OptionsBlockSnowmanFx	屏蔽其他玩家雪人召喚器的動畫和聲音
+OptionsBlockSweetFx	屏蔽其他玩家糖果的動畫和聲音
+OptionsBlockTonicFx	屏蔽其他玩家補品的動畫和聲音
+OptionsBlockVanquishPopup	完成征服時隱藏全螢幕彈窗
+OptionsBlockWeaponSkin	不在玩家武器上顯示武器咒語外觀
+OptionsBlockXpFloat	隱藏浮動的經驗值獲得
+OptionsBlockZeroFloat	隱藏浮動的零傷害、治療與能量
+OptionsBlockZeroXpFloat	隱藏浮動的 0 經驗值獲得
+OptionsBonds	連結
+OptionsBondsAllies	顯示盟友的連結
+OptionsBondsBackground	羈絆小工具: 背景顏色
+OptionsBondsClickCast	點擊施放連結
+OptionsBondsClickDrop	點擊以取消連結
+OptionsBondsEnabled	連結監視器啟用的技能:
+OptionsBondsLowAttributeOverlay	紐帶：低屬性覆蓋
+OptionsBondsOffset	羈絆小工具: 與隊伍視窗的間距
+OptionsBondsOverlayParty	顯示在生命條上方
+OptionsBondsWeaponSpells	顯示武器魔法
+OptionsBountyKillColourBackground	背景
+OptionsBountyKillColourShadow	文字陰影
+OptionsBountyKillColourText	文字顏色
+OptionsBountyKillTracker	顯示懸賞擊殺計數器
+OptionsBreakoutButton	顯示獨立按鈕
+OptionsBreakoutLock	鎖定分離按鈕位置
+OptionsBreakoutSnap	獨立按鈕的吸附距離與格線
+OptionsBreakoutSnapHalf	1/2 按鈕
+OptionsBreakoutSnapQuarter	1/4 按鈕
+OptionsBreakoutSnapThird	1/3 按鈕
+OptionsBreakoutX	分離按鈕位置 X
+OptionsBreakoutY	分離按鈕位置 Y
+OptionsBuildsAutoLoadPcons	自動載入消耗品
+OptionsBuildsHideExplorable	進入探索區域時隱藏配置視窗
+OptionsBuildsOneTeam	一次只顯示一個團隊配置
+OptionsBuildsOrderByName	按名稱排列團隊配置
+OptionsBuildsSendPcons	告知配置時傳送消耗品
+OptionsBuildsWindow	配置視窗
+OptionsCameraHeader	鏡頭
+OptionsCameraMaxDistance	鏡頭最大距離
+OptionsCameraNoSmoothingPad	使用控制器時停用鏡頭平滑
+OptionsCameraRotationMultiplier	鏡頭速度倍率（%）
+OptionsCameraSmoothing	鏡頭平滑
+OptionsCartoBirdsEye	正在使用鳥瞰羅盤
+OptionsCartoEnabled	啟用
+OptionsCartoGateGlitch	計入傳送門漏洞
+OptionsCartoGrid	顯示製圖格線
+OptionsCartoHeader	製圖師
+OptionsCartoQuestMarker	在霧點設定任務標記
+OptionsCartoShowFog	顯示剩餘迷霧
+OptionsCartoStandCells	顯示應站立的方格
+OptionsCartoUncoverable	顯示無法揭開的方格
+OptionsCartoUnexpected	顯示意外的已探索方格
+OptionsCartoWholeContinent	顯示整個大陸
+OptionsCategoryMaps	地圖
+OptionsCategorySystem	系統
+OptionsChangeSecondaryForTome	使用秘笈時提示更換副職業
+OptionsChatAutoUrl	自動將網址轉換為配置範本。
+OptionsChatBlockInactiveChannels	封鎖已關閉聊天頻道的訊息
+OptionsChatByAuthor	過濾: 隱藏隱藏玩家的訊息
+OptionsChatByContent	過濾: 隱藏含有隱藏詞的訊息
+OptionsChatColoursHeader	聊天顏色
+OptionsChatContentAlliance	隱藏的詞: 同盟
+OptionsChatContentEmotes	隱藏的詞: 表情
+OptionsChatContentGuild	隱藏的詞: 公會
+OptionsChatContentLocal	隱藏的詞: 本地
+OptionsChatContentTeam	隱藏的詞: 隊伍
+OptionsChatContentTrade	隱藏的詞: 交易
+OptionsChatFontSize	聊天視窗字型大小
+OptionsChatHideAllyDropCommon	隱藏聊天：盟友掉落普通物品
+OptionsChatHideAllyDropRare	隱藏聊天：盟友掉落稀有物品
+OptionsChatHideAllyPickupCommon	隱藏聊天：盟友撿起普通物品
+OptionsChatHideAllyPickupRare	隱藏聊天：盟友撿起稀有物品
+OptionsChatHideAlreadyIdentified	隱藏聊天：物品已鑑定
+OptionsChatHideAshes	隱藏聊天：骨灰掉落訊息
+OptionsChatHideAway	隱藏聊天：「玩家 x 可能不會回覆…」
+OptionsChatHideChallenge	隱藏聊天：挑戰任務訊息
+OptionsChatHideFaction	隱藏聊天：「你獲得 x 點陣營」
+OptionsChatHideFavor	隱藏聊天：諸神恩典公告
+OptionsChatHideFriendlyBubbles	隱藏所有友方對話泡泡
+OptionsChatHideGuildAnnouncement	隱藏聊天：公會公告
+OptionsChatHideHoh	隱藏聊天：英雄之殿優勝者
+OptionsChatHideInvalidTarget	隱藏聊天：無效的目標
+OptionsChatHideInventoryFull	隱藏聊天：「物品欄已滿」
+OptionsChatHideItemCannotBeUsed	隱藏聊天：無法使用物品
+OptionsChatHideLunars	隱藏聊天：新年籤詩訊息
+OptionsChatHideNineRings	隱藏聊天：九環訊息
+OptionsChatHideNoOneHears	隱藏聊天：「沒有人聽見你…」
+OptionsChatHideNotEnoughEnergy	隱藏聊天：腎上腺素/能量不足
+OptionsChatHideOpeningChests	隱藏聊天：開啟寶箱
+OptionsChatHidePlayerBubbles	隱藏玩家聊天對話泡泡
+OptionsChatHidePlayerPickupCommon	隱藏聊天：你撿起普通物品
+OptionsChatHidePlayerPickupRare	隱藏聊天：你撿起稀有物品
+OptionsChatHidePlayingFor	隱藏聊天：「你已經玩了…」
+OptionsChatHidePvp	隱藏聊天：PvP 訊息
+OptionsChatHideSalvage	隱藏聊天：拆解訊息
+OptionsChatHideSelfDropCommon	隱藏聊天：你掉落普通物品
+OptionsChatHideSelfDropRare	隱藏聊天：你掉落稀有物品
+OptionsChatHideSkillPoints	隱藏聊天：獲得技能點數
+OptionsChatHideTargetingMine	隱藏聊天：我的目標訊息
+OptionsChatHideTargetingOthers	隱藏聊天：他人的目標訊息
+OptionsChatHideTitle	隱藏聊天：「玩家 x 已獲得頭銜…」
+OptionsChatLogHeader	聊天記錄
+OptionsChatMessageAlliance	同盟：訊息顏色
+OptionsChatMessageEmotes	表情：訊息顏色
+OptionsChatMessageGuild	公會：訊息顏色
+OptionsChatMessageLocal	本地：訊息顏色
+OptionsChatMessageOther	其他：訊息顏色
+OptionsChatMessageTeam	隊伍：訊息顏色
+OptionsChatMessageTrade	交易：訊息顏色
+OptionsChatMessageWhispers	密語：訊息顏色
+OptionsChatOpenLinks	開啟範本中的網頁連結
+OptionsChatSenderAlliance	同盟：發送者顏色
+OptionsChatSenderEmotes	表情：發送者顏色
+OptionsChatSenderGuild	公會：發送者顏色
+OptionsChatSenderLocal	本地：發送者顏色
+OptionsChatSenderOther	其他：發送者顏色
+OptionsChatSenderTeam	隊伍：發送者顏色
+OptionsChatSenderTrade	交易：發送者顏色
+OptionsChatSenderWhispers	密語：發送者顏色
+OptionsChatTimestamp24h	聊天時間：24 小時制
+OptionsChatTimestampColour	時間戳顏色
+OptionsChatTimestampSeconds	聊天時間：顯示秒數
+OptionsChatTokenCinName	CinName
+OptionsChatTokenColoursHeader	聊天標記顏色
+OptionsChatTokenItemAssign	ItemAssign
+OptionsChatTokenItemBasic	ItemBasic
+OptionsChatTokenItemBonus	ItemBonus
+OptionsChatTokenItemCommon	ItemCommon
+OptionsChatTokenItemCustom	ItemCustom
+OptionsChatTokenItemDull	ItemDull
+OptionsChatTokenItemEnhance	ItemEnhance
+OptionsChatTokenItemRare	ItemRare
+OptionsChatTokenItemRestrict	ItemRestrict
+OptionsChatTokenItemSell	ItemSell
+OptionsChatTokenItemUncommon	ItemUncommon
+OptionsChatTokenItemUnique	ItemUnique
+OptionsChatTokenItemUniquePvp	ItemUniquePvp
+OptionsChatTokenLabel	Label
+OptionsChatTokenQuest	Quest
+OptionsChatTokenSkillDull	SkillDull
+OptionsChatTokenWarning	Warning
+OptionsClearChatOnHide	隱藏聊天視窗時清除聊天訊息
+OptionsClickKeyAlt	Alt
+OptionsClickKeyCtrl	Ctrl
+OptionsClickKeyDisabled	停用
+OptionsClickKeyNone	無
+OptionsClickKeyShift	Shift
+OptionsClock24h	使用 24 小時制時鐘
+OptionsClockSeconds	顯示秒數
+OptionsClockTextSize	時鐘文字大小（像素）：
+OptionsClockWidget	顯示時鐘（時鐘小工具）
+OptionsCloudSheet	雲層
+OptionsCollectorsEditionEmotes	在玩家跳舞時套用典藏版動畫
+OptionsCombineFloaters	合併角色上方的浮動數字
+OptionsCommandSuggest	輸入時提示聊天指令
+OptionsCompassAoe	羅盤上的範圍效果
+OptionsCompassFlagArc	Eden 弧形
+OptionsCompassFlagClient	客戶端按鈕
+OptionsCompassFlagHidden	隱藏
+OptionsCompassFlagLayout	羅盤旗幟按鈕
+OptionsCompassFlagRow	Eden 列
+OptionsCompassRanges	羅盤上的範圍圓
+OptionsCompletionHeroPortraits	完成度視窗: 英雄肖像 (從 github.com 下載)
+OptionsCompletionHideAchievements	隱藏已解鎖的成就
+OptionsCompletionHideDone	在完成度視窗中隱藏已完成的項目
+OptionsCompletionHideHats	隱藏已收集的帽子
+OptionsCompletionHideMissions	隱藏已完成的任務
+OptionsCompletionHideSkills	隱藏已學會的技能
+OptionsCompletionHideUnlocked	隱藏已解鎖的技能
+OptionsCompletionHideVanquishes	隱藏已完成的征服
+OptionsCompletionHomFetch	從 hom.guildwars2.com 讀取史蹟殿堂
+OptionsCompletionShowAsList	以清單檢視
+OptionsCompletionThisAccount	此帳號
+OptionsCompletionWindow	顯示完成度視窗 (每個角色的任務、征服、技能和英雄)
+OptionsContactShadows	接觸陰影
+OptionsCorpseOnlyWithSkill	只在你有利用屍體的技能時顯示
+OptionsCorpseRange	可利用屍體: 範圍
+OptionsCorpseWidget	可利用的屍體
+OptionsCorpsesTextSize	可利用的屍體: 文字大小
+OptionsCursorSize	遊戲游標大小
+OptionsDailyDays	顯示今後 N 天的每日任務：
+OptionsDailyNicholasGotts	取出物品所需的 GOTT 數量（尼古拉斯）
+OptionsDailyOther	同時顯示災變另一側的每日任務
+OptionsDailyQuests	顯示每日任務視窗（戰承、尼古拉斯、通緝、每週獎勵）
+OptionsDailyZmAlert	進入今天戰承任務的據點時提醒
+OptionsDamageBarsLeft	傷害統計: 條向左
+OptionsDamageClickPrint	Ctrl+點擊顯示玩家傷害
+OptionsDamageColourBackground	傷害統計: 背景
+OptionsDamageColourDamage	傷害統計: 傷害
+OptionsDamageColourHealing	傷害統計: 治療
+OptionsDamageColourRecent	傷害統計: 最近傷害
+OptionsDamageHideOutpost	在據點時隱藏傷害統計
+OptionsDamageOffset	隊伍視窗偏移
+OptionsDamageOverlayParty	顯示在生命條上方
+OptionsDamageShowConditionDps	顯示狀態 DPS
+OptionsDamageShowDamage	傷害統計: 顯示傷害
+OptionsDamageShowDps	傷害統計: 顯示 DPS
+OptionsDamageShowHealing	傷害統計: 顯示治療
+OptionsDamageTimeout	傷害統計: 逾時 (毫秒)
+OptionsDamageWidth	傷害統計: 條寬
+OptionsDamageWindow	顯示隊伍傷害統計
+OptionsDangerRingsDistance	繪製距離
+OptionsDangerRingsEnabled	將敵方範圍效果顯示為危險環
+OptionsDangerRingsFillOpacity	填色不透明度（%）
+OptionsDangerRingsHeader	危險環
+OptionsDangerRingsLift	抬高高度
+OptionsDangerRingsPulse	脈動速度
+OptionsDangerRingsRimOpacity	邊緣不透明度（%）
+OptionsDangerRingsThickness	環的粗細
+OptionsDecimalThreshold	低於此值顯示小數（0 到 10 秒）：
+OptionsDiscordEnabled	啟用 Discord 整合
+OptionsDiscordHideOffline	顯示為離線時隱藏遊戲內資訊
+OptionsDiscordShowCharacter	顯示角色資訊
+OptionsDiscordShowLocation	顯示遊戲內位置資訊
+OptionsDiscordShowParty	顯示隊伍資訊
+OptionsDistanceColourAdjacent	距離小工具: 相鄰範圍顏色
+OptionsDistanceColourArea	距離小工具: 區域範圍顏色
+OptionsDistanceColourCast	距離小工具: 施法範圍顏色
+OptionsDistanceColourCompass	距離小工具: 羅盤範圍顏色
+OptionsDistanceColourEarshot	距離小工具: 聽覺範圍顏色
+OptionsDistanceColourNearby	距離小工具: 附近範圍顏色
+OptionsDistanceColourSpirit	距離小工具: 靈魂範圍顏色
+OptionsDistanceTextAbsolute	距離小工具: 絕對值文字大小
+OptionsDistanceTextHeader	距離小工具: 標題文字大小
+OptionsDistanceTextPercent	距離小工具: 百分比文字大小
+OptionsDistanceWidget	顯示與目標的距離（距離小工具）
+OptionsDoorMonitorWindow	門監視器
+OptionsDownloadSpeed	下載速度: 最大下載區塊大小（32 KiB）
+OptionsDropTrackerIconSize	物品圖示大小
+OptionsDropTrackerWindow	掉落記錄
+OptionsDropTracking	啟用掉落記錄
+OptionsDropUaOnCast	重新施放堅定靈氣時自動取消
+OptionsDupingHideEmpty	Duping: 沒有可顯示內容時隱藏
+OptionsDupingMindsPercent	Duping 門檻: 心靈
+OptionsDupingRange	Duping 視窗範圍
+OptionsDupingShowMinds	Duping: 顯示心靈
+OptionsDupingShowSouls	Duping: 顯示靈魂
+OptionsDupingShowWaters	Duping: 顯示水
+OptionsDupingSoulsPercent	Duping 門檻: 靈魂
+OptionsDupingWatersPercent	Duping 門檻: 水
+OptionsDupingWindow	Duping
+OptionsDurationPaint	依效果持續時間為技能著色
+OptionsEffectDurations	在效果上顯示持續時間倒數
+OptionsEffectMaxSeconds	不顯示長於此值的效果持續時間（最多 3600 秒）：
+OptionsEffectTrackSpirits	追蹤附近靈的計時器（血歌、瀝血等）
+OptionsEffectVanquishCounter	在困難模式效果圖示上顯示征服計數
+OptionsEffectsColourBackground	效果時間背景
+OptionsEffectsColourShadow	效果時間文字陰影
+OptionsEffectsColourText	效果時間文字顏色
+OptionsEffectsHeader	GWToolbox 效果持續時間
+OptionsEffectsTextSize	效果監視器: 文字大小
+OptionsEnemyHpPercent	敵人視窗: 體力門檻 (%)
+OptionsEnemyLastSkill	顯示敵人最後使用的技能
+OptionsEnemyLastSkillMs	敵人視窗: 最後技能顯示時間 (毫秒)
+OptionsEnemyLevel	顯示等級
+OptionsEnemyRange	敵人視窗: 範圍
+OptionsEnemyWindow	敵人視窗
+OptionsEnterPrompt	進入已完成的任務時提示
+OptionsEnvNote	由環境變數固定的設定會顯示為灰色。
+OptionsExperienceHeader	經驗值
+OptionsFactionLeaderboardWindow	陣營排行榜視窗
+OptionsFactionWarn	當獲得的勒克森或庫茲克陣營點數達到下方百分比時發出警告（在其精英與挑戰據點）
+OptionsFactionWarnPercent	陣營警告百分比：
+OptionsFavorAutoCheck	啟用恩典追蹤
+OptionsFavorCheckNow	立即檢查
+OptionsFavorHideNone	世界沒有恩典時隱藏恩典指示
+OptionsFavorMessage	恩典訊息
+OptionsFavorSound	恩典開始時播放聲音
+OptionsFavorSoundFile	聲音檔案 ID
+OptionsFavorSoundFileCheck	恩典聲音檔案檢查
+OptionsFavorSoundFileInvalid	檔案 ID %num1% 不是有效的聲音檔案
+OptionsFavorSoundFileValid	檔案 ID %num1% 是有效的聲音檔案
+OptionsFavorSoundPlay	播放
+OptionsFavorSoundReset	重設
+OptionsFavorSoundResetConfirm	確定要繼續嗎？
+OptionsFavorTextColour	恩典小工具: 文字顏色
+OptionsFavorTextSize	恩典小工具: 文字大小
+OptionsFavorWidget	顯示諸神恩典指示
+OptionsFlashCinematic	過場動畫開始或結束時閃爍工作列
+OptionsFlashNamePing	隊伍成員提及你的名字時閃爍工作列
+OptionsFlashTrade	玩家與你開始交易時閃爍工作列
+OptionsFlashZoning	進入新地圖時閃爍工作列
+OptionsFocusLaunch	Eden 啟動時將視窗置於前景
+OptionsFocusTrade	玩家與你開始交易時將視窗置於前景
+OptionsFocusZoning	進入探索區域時將視窗置於前景
+OptionsFpsTextColour	FPS 小工具: 文字顏色
+OptionsFpsTextSize	FPS 小工具: 文字大小
+OptionsFpsWidget	FPS
+OptionsFrameCap	影格率上限 ('/fps'):
+OptionsFreeCamKeepHeight	自由鏡頭：向前移動時保持高度
+OptionsFreeCamSmoothing	自由鏡頭: 移動平滑
+OptionsFreeCamSpeed	自由鏡頭: 速度
+OptionsFriendAlias	在密語中顯示好友別名：
+OptionsFriendJoinOutpost	好友進入你的據點時顯示聊天訊息
+OptionsFriendLeaveOutpost	好友離開你的據點時顯示聊天訊息
+OptionsFriendLogin	好友登入時顯示聊天訊息
+OptionsFriendLogout	好友登出時顯示聊天訊息
+OptionsFriendsAddOfflineWhispered	暫時將你密語的離線玩家加為好友
+OptionsFriendsExplorableShowAs	好友: 探索區域中顯示為
+OptionsFriendsHoverColour	小工具背景停留顏色
+OptionsFriendsLockMove	作為小工具時鎖定移動
+OptionsFriendsLockSize	作為小工具時鎖定大小
+OptionsFriendsOutpostShowAs	好友: 據點中顯示為
+OptionsFriendsShowAsHidden	隱藏
+OptionsFriendsShowAsWidget	小工具
+OptionsFriendsShowAsWindow	視窗
+OptionsFriendsShowMyStatus	顯示我的狀態
+OptionsGamePreferencesWindow	激戰偏好設定
+OptionsGoldTextColour	金幣小工具: 文字顏色
+OptionsGoldTextSize	金幣小工具: 文字大小
+OptionsGoldWidget	金幣
+OptionsGraphicsHeader	Eden 圖形選項
+OptionsGwtbHeader	GWToolbox 功能
+OptionsHealthBarHeight	體力條高度
+OptionsHealthBarWidth	體力條寬度
+OptionsHealthClickPrint	Ctrl+點擊顯示目標生命值
+OptionsHealthTextAbsolute	體力小工具: 絕對值文字大小
+OptionsHealthTextHeader	體力小工具: 標題文字大小
+OptionsHealthTextPercent	體力小工具: 百分比文字大小
+OptionsHealthWidget	顯示目標的體力（體力小工具）
+OptionsHeatHaze	熱浪扭曲
+OptionsHeroBuildsFilterProfession	按主職業篩選
+OptionsHeroBuildsHideExplorable	進入探索區域時隱藏英雄配置視窗
+OptionsHeroBuildsSortProfession	依職業排序英雄
+OptionsHeroBuildsWindow	英雄配置視窗
+OptionsHeroFlagNumbers	英雄 4-7 的旗幟
+OptionsHeroPanelByHero	依英雄而非隊伍位置記住英雄指令面板的位置
+OptionsHeroPanelSnap	英雄命令面板相互吸附
+OptionsHideCompassPings	隱藏羅盤標記
+OptionsHideDropBlue	隱藏你可以拾取的藍色掉落物
+OptionsHideDropGold	隱藏你可以拾取的金色掉落物
+OptionsHideDropGreen	隱藏你可以拾取的綠色掉落物
+OptionsHideDropPartyBlue	隱藏分配給隊友的藍色掉落物
+OptionsHideDropPartyGold	隱藏分配給隊友的金色掉落物
+OptionsHideDropPartyGreen	隱藏分配給隊友的綠色掉落物
+OptionsHideDropPartyPurple	隱藏分配給隊友的紫色掉落物
+OptionsHideDropPartyWhite	隱藏分配給隊友的白色掉落物
+OptionsHideDropPurple	隱藏你可以拾取的紫色掉落物
+OptionsHideDropWhite	隱藏你可以拾取的白色掉落物
+OptionsHideDungeonChestPopup	開啟地監寶箱時隱藏全螢幕彈窗
+OptionsHideInExplorable	進入探索區域時隱藏選項
+OptionsHideInOutpost	在據點中隱藏
+OptionsHideItemDescExplorable	在探索區域隱藏物品說明（按住 Alt 顯示）
+OptionsHideItemDescOutpost	在據點中隱藏物品說明（按住 Alt 顯示）
+OptionsHideKnownSkills	使用秘笈、擷取技能或與技能訓練師交談時隱藏已知技能
+OptionsHideNames	隨機替換畫面上的角色名稱
+OptionsHideNamesFriends	將好友改名為其別名
+OptionsHideNamesOthers	重新命名其他玩家
+OptionsHideNamesSelf	重新命名自己
+OptionsHideNonElitesOnCapture	捕獲技能時隱藏所有非菁英技能
+OptionsHideSkillDescExplorable	在探索區域隱藏技能說明（按住 Alt 顯示）
+OptionsHideSkillDescOutpost	在據點中隱藏技能說明（按住 Alt 顯示）
+OptionsHideStorePromo	在角色選擇畫面隱藏商城訊息
+OptionsHighPriceThreshold	物品提示: 高價閾值
+OptionsHotkeyAutoTriggers	允許快捷鍵自行觸發（切換地圖、視窗焦點）
+OptionsHotkeyClicker	連點器快捷鍵
+OptionsHotkeyClickerDelay	連點間隔 (毫秒)
+OptionsHotkeyCoinDrop	丟金幣快捷鍵
+OptionsHotkeysActiveInHeader	在標題列顯示「啟用」核取方塊
+OptionsHotkeysRunInHeader	在標題列顯示「執行」按鈕
+OptionsHotkeysWindow	快捷鍵視窗
+OptionsIdentifyAllCtrlClick	Ctrl+點擊全部鑑定
+OptionsIdentifyAllMenu	工具組選單中的「鑑定所有」
+OptionsIdentifyGreens	鑑定綠色物品
+OptionsInfoShowDialog	顯示對話
+OptionsInfoShowItem	顯示物品
+OptionsInfoShowMap	顯示地圖
+OptionsInfoShowMobcount	顯示敵人數量
+OptionsInfoShowOpenChest	顯示「開啟桑萊保險箱」按鈕
+OptionsInfoShowPlayer	顯示玩家
+OptionsInfoShowQuest	顯示任務
+OptionsInfoShowResignlog	顯示投降記錄
+OptionsInfoShowTarget	顯示目標
+OptionsInfoShowWidgets	顯示小工具開關
+OptionsInfoWindow	資訊
+OptionsInterfaceHeader	Eden 介面選項
+OptionsInventoryMarketSearch	在物品選單中顯示「在 GWMarket 搜尋」
+OptionsInventoryMenuExplorable	探索區域中的物品選單
+OptionsInventoryMenuOutpost	據點中的物品選單
+OptionsInventoryWholeStacks	預設移動整疊
+OptionsInventoryWikiLink	在物品選單中顯示「Guild Wars Wiki」
+OptionsItemHighlight	在物品欄中描邊可用物品
+OptionsItemOverlayExplorable	在探索區域顯示輪廓
+OptionsItemOverlayOutpost	在據點顯示輪廓
+OptionsKeepChat	更換角色時保留聊天記錄與已送出的訊息
+OptionsLastToResign	你是最後一位未投降的玩家時顯示聊天訊息
+OptionsLatencyAverage	顯示平均延遲
+OptionsLatencyRedThreshold	紅色延遲閾值
+OptionsLatencyTextSize	延遲小工具: 文字大小
+OptionsLatencyWidget	顯示延遲
+OptionsLazyChestLooting	懶人開寶箱
+OptionsLimitSignetsOfCapture	技能視窗中的捕獲圖章最多顯示10個
+OptionsListChatAuthors	聊天過濾: 隱藏的玩家
+OptionsListChatPatterns	以及符合正規表示式的訊息：
+OptionsListChatWords	聊天過濾: 隱藏的詞
+OptionsListCommandAliases	聊天命令別名
+OptionsListDropsHideParty	對隊員一律隱藏的物品（模型 ID）
+OptionsListDropsHideYours	對你一律隱藏的物品（模型 ID）
+OptionsListDropsKeepParty	對隊員不隱藏的物品（模型 ID）
+OptionsListDropsKeepYours	對你不隱藏的物品（模型 ID）
+OptionsListHealth	體力小工具: 閾值
+OptionsListHideNamesOwn	設定自己的角色名稱
+OptionsListLootBeacons	自訂物品光柱
+OptionsListMinimapLines	小地圖線條
+OptionsListMinimapMarkers	小地圖標記
+OptionsListMinimapPolygons	小地圖多邊形
+OptionsListPartySort	自訂隊伍視窗排序
+OptionsListPcons	Pcons: 閾值與順序
+OptionsListPreferredSkillOrders	偏好技能順序
+OptionsListRangeCircles	範圍圓
+OptionsListRerollExcluded	/reroll 指令排除的角色
+OptionsListRerollPreferred	各職業偏好角色
+OptionsListSpecialNpcs	隊伍視窗中的特殊 NPC
+OptionsListTeamspeak3ApiKey	Teamspeak 3 ClientQuery API 金鑰
+OptionsListTradeAlerts	交易提醒：
+OptionsListTransmo	變形 NPC 清單
+OptionsListTravelAliases	/tp 的據點別名
+OptionsListTravelDestinations	旅行視窗: 自訂目的地
+OptionsListTtsKeyElevenLabs	ElevenLabs API 金鑰:
+OptionsListTtsKeyGoogle	Google Cloud API 金鑰:
+OptionsListTtsKeyKokoro	Kokoro（自架）API 金鑰:
+OptionsListTtsKeyOpenAi	OpenAI API 金鑰:
+OptionsListTtsKeyPlayHt	Play.ht API 金鑰:
+OptionsListTtsNpcVoices	目前自訂聲音指派:
+OptionsListTwitchChannel	Twitch 頻道
+OptionsListTwitchToken	Twitch OAuth 權杖
+OptionsLiveSplit	目標計時器的 LiveSplit 伺服器 (127.0.0.1)
+OptionsLiveSplitFormat	LiveSplit 格式 (0: LiveSplit One JSON，1: 伺服器指令)
+OptionsLiveSplitPort	LiveSplit 伺服器連接埠
+OptionsLockAlliesOnCall	自動將英雄和寵物鎖定到你呼叫的目標
+OptionsLockpickLine	在上鎖寶箱的名稱下方顯示「你有 N 個開鎖器」
+OptionsLoginLogo	登入畫面標誌
+OptionsLootBeaconsBeamHeight	光柱高度
+OptionsLootBeaconsBlue	藍色物品
+OptionsLootBeaconsEnabled	在掉落上顯示戰利品光柱
+OptionsLootBeaconsGold	金色物品
+OptionsLootBeaconsGreen	綠色物品
+OptionsLootBeaconsHeader	戰利品光柱
+OptionsLootBeaconsPurple	紫色物品
+OptionsLootBeaconsReserved	在保留給其他隊員的物品上也顯示光柱
+OptionsLootBeaconsValueHigh	依金幣價值顯示光柱: 較高一檔
+OptionsLootBeaconsValueHighColour	較高一檔: 顏色
+OptionsLootBeaconsValueHighThreshold	較高一檔（金幣）
+OptionsLootBeaconsValueLow	依金幣價值顯示光柱: 較低一檔
+OptionsLootBeaconsValueLowColour	較低一檔: 顏色
+OptionsLootBeaconsValueLowThreshold	較低一檔（金幣）
+OptionsLootBeaconsWhite	白色物品
+OptionsLunarsDelay	幸運餅間隔（毫秒）：
+OptionsMainWindow	主視窗
+OptionsMainWindowCentre	文字置中對齊
+OptionsMainWindowIcons	顯示圖示
+OptionsMainWindowOnePanel	開啟新視窗時關閉其他視窗
+OptionsMainWindowShown	顯示主視窗
+OptionsMapModsHeader	地圖模組
+OptionsMapModsNone	未安裝地圖模組。
+OptionsMarketAutoRefresh	自動重新整理
+OptionsMarketPurchaseReport	GWMarket: 密語後回報購買 (gwmarket.net)
+OptionsMarketRefreshInterval	間隔（秒）
+OptionsMarketWindow	GWMarket 視窗 (gwmarket.net)
+OptionsMaterialPricesWindow	顯示材料價格視窗
+OptionsMaterialsManageGold	自動管理金幣
+OptionsMaterialsUseStock	使用庫存
+OptionsMaterialsWindow	材料
+OptionsMediumThreshold	中等持續時間顏色低於（最多 180 秒）：
+OptionsMerchantHideGolds	在商人視窗隱藏金色物品
+OptionsMerchantHideUnsellable	在商人視窗隱藏無法出售的物品
+OptionsMerchantHideWeaponSets	在商人視窗隱藏武器組與專屬物品
+OptionsMerchantPriceInAccord	在 Melandru's Accord 中顯示商人固定價格而非交易商價格
+OptionsMinimapAgentAppearance	依單位外觀規則為羅盤單位著色
+OptionsMinimapAllQuests	繪製所有任務標記
+OptionsMinimapBackgroundColour	地圖背景
+OptionsMinimapChainAggroColour	連鎖仇恨範圍（敵方目標）
+OptionsMinimapCompassSymbols	在羅盤上繪製小地圖符號
+OptionsMinimapDrawKey	繪圖鍵
+OptionsMinimapDrawingsColour	繪圖
+OptionsMinimapHeroControlsBackground	英雄旗幟控制背景
+OptionsMinimapHeroFlagColour	英雄旗幟圓圈顏色
+OptionsMinimapHeroFlagThickness	英雄旗幟圓圈粗細
+OptionsMinimapHideCompassAgents	隱藏羅盤單位
+OptionsMinimapHideCompassDrawings	隱藏羅盤繪圖
+OptionsMinimapHideQuestMarker	隱藏羅盤任務標記
+OptionsMinimapHosColour	暗影之心範圍
+OptionsMinimapMarkerColour	自訂標記顏色
+OptionsMinimapMaxRangeBegin	最大距離起點
+OptionsMinimapMaxRangeEnd	最大距離終點
+OptionsMinimapMoveToKey	移動鍵
+OptionsMinimapNorthColour	北方標記
+OptionsMinimapPingsColour	玩家標記
+OptionsMinimapReducePingSpam	減少單位標記洗版
+OptionsMinimapResAggroColour	復活仇恨範圍（已死亡盟友目標）
+OptionsMinimapShadowStepColour	暗影步伐範圍
+OptionsMinimapShadowStepLineColour	暗影步伐線
+OptionsMinimapShadowStepLineMaxColour	暗影步伐線（最大距離）
+OptionsMinimapShadowStepMarkColour	暗影步伐標記
+OptionsMinimapShowHiddenNpcs	顯示隱藏的 NPC
+OptionsMinimapSymbolModifier	符號修飾
+OptionsMinimapTargetGadgets	選取裝置
+OptionsMinimapTargetKey	選取鍵
+OptionsMissionMapAgents	單位
+OptionsMissionMapClickTarget	點擊選取
+OptionsMissionMapEffects	效果
+OptionsMissionMapMinimap	在任務地圖上顯示小地圖
+OptionsMissionMapPings	標記與繪圖
+OptionsMissionMapRanges	範圍環
+OptionsMissionMapSymbols	符號
+OptionsMissionMapWalkBorder	可行走邊界
+OptionsMissionMapWalkShade	不可行走陰影
+OptionsMissionMapWalkable	顯示可行走地形
+OptionsModulesHeader	啟用以下功能:
+OptionsModulesNote	取消勾選將完全禁止該功能初始化和執行。
+OptionsNameTagColoursPointer	單位與名牌顏色：Eden > 圖形 > 單位外觀
+OptionsNavmeshConnectionColour	連接顏色（地面）
+OptionsNavmeshConnectionColourHi	連接顏色（其他平面）
+OptionsNavmeshOverlay	導航網格疊加層
+OptionsNavmeshSampleSpacing	地形取樣間隔
+OptionsNavmeshWallColour	牆壁顏色（地面）
+OptionsNavmeshWallColourHi	牆壁顏色（其他平面）
+OptionsNavmeshWorldWidth	世界地圖線條寬度：
+OptionsNavmeshWorldWidthUnit	單位：
+OptionsNicholasColour	尼古拉斯資訊文字顏色
+OptionsNotepad	顯示記事本視窗
+OptionsNotepadTextSize	記事本: 文字大小
+OptionsNpcBubblesAsChat	在表情頻道顯示 NPC 對話泡泡
+OptionsNpcDialogToEmote	將 NPC 對話轉到表情頻道
+OptionsObjectiveAutoAge	完成後自動發送 /age
+OptionsObjectiveCurrentRunWindow	在獨立視窗中顯示目前流程
+OptionsObjectiveDebugEvents	除錯: 記錄事件
+OptionsObjectiveDecimal	顯示小數
+OptionsObjectiveDetailed	顯示詳細目標
+OptionsObjectiveEndColumn	顯示「結束」欄
+OptionsObjectivePastRuns	顯示過去的流程
+OptionsObjectiveSaveRuns	將流程儲存到磁碟/從磁碟載入
+OptionsObjectiveStartColumn	顯示「開始」欄
+OptionsObjectiveStartDate	顯示流程開始日期/時間
+OptionsObjectiveTimeColumn	顯示「時間」欄
+OptionsObjectiveTimer	顯示目標計時器
+OptionsObsPartyAttacksDealt	顯示對其他隊伍的攻擊（A+）
+OptionsObsPartyAttacksReceived	顯示來自其他隊伍的攻擊（A-）
+OptionsObsPartyCancels	顯示取消（C）
+OptionsObsPartyCritsDealt	顯示對其他隊伍的致命一擊（Cr+）
+OptionsObsPartyCritsReceived	顯示來自其他隊伍的致命一擊（Cr-）
+OptionsObsPartyDamageDealt	顯示造成的傷害（Dmg+）
+OptionsObsPartyDamageReceived	顯示受到的傷害（Dmg-）
+OptionsObsPartyDeaths	顯示死亡（D）
+OptionsObsPartyGuildRank	顯示玩家公會排名（Rnk）
+OptionsObsPartyGuildRating	顯示玩家公會評分（Rtg）
+OptionsObsPartyGuildTag	顯示玩家公會標籤（Tag）
+OptionsObsPartyHealingDealt	顯示治療量（Heal+）
+OptionsObsPartyHealingReceived	顯示受到的治療（Heal-）
+OptionsObsPartyInterrupts	顯示中斷（I）
+OptionsObsPartyKdr	顯示 KDR（KDR）
+OptionsObsPartyKills	顯示擊殺（K）
+OptionsObsPartyKnockdowns	顯示擊倒（Kd）
+OptionsObsPartyMaxHp	顯示最大生命值（MaxHP）
+OptionsObsPartyPlayerNumber	顯示玩家編號（#）
+OptionsObsPartyProfession	顯示職業（Prf）
+OptionsObsPartySkillsDealt	顯示對其他隊伍使用的技能（Sk+）
+OptionsObsPartySkillsReceived	顯示來自其他隊伍的技能（Sk-）
+OptionsObsPartySkillsUsed	顯示使用的技能（Sk）
+OptionsObsPlayerAttempts	顯示嘗試次數 (Atm)
+OptionsObsPlayerCancels	顯示取消次數 (C)
+OptionsObsPlayerComparison	顯示玩家比較
+OptionsObsPlayerDamage	顯示傷害
+OptionsObsPlayerDamageDetails	顯示傷害詳情
+OptionsObsPlayerFinishes	顯示完成次數 (F)
+OptionsObsPlayerIntegrity	顯示完整性 (Dbg)
+OptionsObsPlayerInterrupts	顯示打斷次數 (I)
+OptionsObsPlayerOnSelf	顯示對自己使用的技能
+OptionsObsPlayerTracking	顯示追蹤玩家
+OptionsObserverExplorable	在所有探索區域啟用(實驗性,不受支援)
+OptionsObserverExportWindow	觀戰匯出
+OptionsObserverModule	在觀戰模式下收集資料
+OptionsObserverPartyWindow	觀戰隊伍
+OptionsObserverPlayerWindow	觀戰玩家
+OptionsObserverTargetWindow	觀戰目標
+OptionsObserverTrimHench	精簡傭兵名稱
+OptionsOit	順序無關透明
+OptionsOnlyShowHintsOnce	提示只顯示一次
+OptionsPacketLoggerShowHours	顯示小時
+OptionsPacketLoggerShowMillis	顯示毫秒
+OptionsPacketLoggerShowMinutes	顯示分鐘
+OptionsPacketLoggerShowSeconds	顯示秒
+OptionsPacketLoggerTimestamp	時間戳記
+OptionsPacketLoggerWindow	封包記錄器
+OptionsParticles	粒子
+OptionsPartyBroadcast	Party Broadcast: 上傳據點的組隊搜尋 (party.gwtoolbox.com)
+OptionsPartyEliteSummons	將天狗和皇家衛兵盟友召喚物改名為各自的菁英技能
+OptionsPartyPlayerNumbers	在隊伍視窗中加上玩家編號
+OptionsPartyRemoveDeadImperials	移除死亡的皇家衛兵盟友
+OptionsPartySearchShown	隊伍搜尋: 顯示的類型
+OptionsPartySearchWindow	隊伍搜尋視窗
+OptionsPartySort	依職業排列隊伍視窗中的玩家（規則見 party-sort.txt）
+OptionsPartySpecialNpcs	將特殊NPC加入隊伍視窗
+OptionsPathingMapCompass	羅盤上的尋路地圖
+OptionsPathingMapContourStep	等高線間隔
+OptionsPathingMapContours	等高線
+OptionsPathingMapDimBlocked	在尋路地圖上淡化已關閉的平面
+OptionsPathingMapFillColour	尋路地圖顏色
+OptionsPathingMapGradient	尋路地圖高度漸層
+OptionsPathingMapMissionMap	任務地圖上的尋路地圖
+OptionsPathingMapOff	關
+OptionsPathingMapOutlineColour	尋路地圖輪廓
+OptionsPathingMapOver	在地形上
+OptionsPathingMapReplace	取代地形
+OptionsPathingMapShadowColour	尋路地圖投影
+OptionsPathingMapWorldMap	世界地圖上的尋路地圖
+OptionsPconsByCharacter	依角色切換消耗品
+OptionsPconsDelay	消耗品間隔（毫秒）：
+OptionsPconsDisableNotFound	找不到時停用該消耗品
+OptionsPconsEnabledColour	Pcons: 啟用時的背景
+OptionsPconsHideAirText	抑制優越之息文字
+OptionsPconsHideCity	在探索區域隱藏城鎮 Pcons
+OptionsPconsHideDrunkEffect	抑制新春和醉酒的後製效果
+OptionsPconsHideDrunkEmotes	抑制醉酒表情
+OptionsPconsHideDrunkText	抑制新春和醉酒文字
+OptionsPconsHideLunarSkills	隱藏魔音穿腦和幸運靈氣
+OptionsPconsOffCinematic	過場動畫開始時關閉消耗品
+OptionsPconsOffDungeon	完成地監後關閉消耗品
+OptionsPconsOffFinalRoom	在爾果的養殖場/深處的最後房間自動停用
+OptionsPconsOffMapChange	切換地圖時停用
+OptionsPconsOffMission	完成任務後關閉消耗品
+OptionsPconsOffObjectives	完成最終目標時自動停用
+OptionsPconsOffVanquish	完成征服後關閉消耗品
+OptionsPconsPerRow	Pcons: 每列物品數
+OptionsPconsRefill	從倉庫補充
+OptionsPconsShiftCategory	Shift+點擊切換類別
+OptionsPconsShowAutoOff	顯示消耗品自動停用核取方塊
+OptionsPconsShowEnableButton	顯示啟用/停用按鈕
+OptionsPconsShowStorage	在據點顯示倉庫數量
+OptionsPconsSize	Pcons: 圖示大小
+OptionsPconsTickWithPcons	隨消耗品勾選準備標記
+OptionsPconsTitleStatus	在收合的標題列上顯示勾/叉圖示
+OptionsPconsWindow	顯示消耗品視窗（會自動使用已啟用的消耗品）
+OptionsPerformanceSlowThreshold	慢模組門檻 (us)
+OptionsPerformanceStreamCsv	將計時寫入 CSV
+OptionsPerformanceWindow	效能
+OptionsPlaybookDrawMinimap	在羅盤上繪製 Playbooks
+OptionsPlaybookDrawMissionMap	在任務地圖上繪製 Playbooks
+OptionsPlaybookDrawWorld	在遊戲世界中繪製 Playbooks
+OptionsPlaybookDrawWorldMap	在世界地圖上繪製 Playbooks
+OptionsPlaybookShowButton	顯示 Playbooks 按鈕
+OptionsPlaybookShowDistance	顯示距離
+OptionsPlaybookShowEmpty	即使沒有啟用 Playbook 也顯示小工具
+OptionsPlaybookTextColour	Playbook 小工具: 文字顏色
+OptionsPlaybookTextSize	Playbook 小工具: 文字大小
+OptionsPlaybookWidget	目前 Playbook
+OptionsPlaybooksWindow	Playbooks
+OptionsPlayerJoinOutpost	玩家進入你的據點時顯示聊天訊息
+OptionsPlayerJoinParty	玩家加入你的隊伍時顯示聊天訊息
+OptionsPlayerLeaveOutpost	玩家離開你的據點時顯示聊天訊息
+OptionsPlayerLeaveParty	玩家離開你的隊伍時顯示聊天訊息
+OptionsPlaystyleEnforce	強制執行此設定檔
+OptionsPlaystyleWindow	顯示玩法限制視窗（挑戰流程的規則）
+OptionsPriceColour	商人價格文字顏色
+OptionsQolHeader	GWToolbox：便利功能
+OptionsQuestDoubleClickTravel	在任務日誌中雙擊任務以前往最近的據點
+OptionsQuestFetchMissing	每次載入地圖後取得缺少的任務詳情
+OptionsQuestKeepCurrent	接受新任務時保持目前任務
+OptionsQuestLineColour	任務線顏色
+OptionsQuestLineDistance	任務線繪製距離：
+OptionsQuestLineFog	任務線霧化（百分比）：
+OptionsQuestLineLerp	任務線插值粒度：
+OptionsQuestLineLift	任務線抬高：
+OptionsQuestLineOcclude	在地形後隱藏任務線
+OptionsQuestPath	繪製前往目前任務標記的路徑
+OptionsQuestPathAllQuests	顯示到所有任務的路徑
+OptionsQuestPathCompass	在羅盤上
+OptionsQuestPathDotted	地面上的任務路徑顯示為虛線
+OptionsQuestPathMissionMap	在任務地圖上
+OptionsQuestPathRecalc	移動後重新計算（遊戲單位）：
+OptionsQuestPathTerrain	在世界中的地面上
+OptionsQuestPathThickness	線條粗細：
+OptionsQuestPathWidthUnit	單位：
+OptionsQuestPathWorldMap	在世界地圖上
+OptionsReflectionProbe	反射探針
+OptionsRememberOnlineStatus	在角色選擇時記住我的線上狀態
+OptionsRemoveMinSkillWarmup	取消施法條顯示的1.5秒下限。
+OptionsRenderScale	渲染比例：
+OptionsRenderScale150	150%
+OptionsRenderScale200	200%
+OptionsRenderScaleOff	100%（關閉）
+OptionsRerollRejoinParty	更換後重新加入隊伍
+OptionsRerollReturnOnFail	失敗時返回原角色
+OptionsRerollTravelBack	更換後前往相同地點
+OptionsRerollWindow	更換角色視窗
+OptionsRestartNote	陰影、透明度、環境光遮蔽、水面反射、粒子與階段限制立即生效；其餘在下次載入地圖時生效。
+OptionsRetryMapTravel	區域已滿時自動重試
+OptionsReuseIdKit	自動重複使用鑑定工具包
+OptionsReuseSalvageKit	自動重複使用分解工具包
+OptionsRoundUp	整數無條件進位
+OptionsSalvageAllCtrlClick	Ctrl+點擊全部拆解
+OptionsSalvageAllMenu	工具組選單中的「拆解所有」
+OptionsSalvageColour	物品提示: 拆解資訊顏色
+OptionsSalvageFromBackpack	全部分解: 從背包
+OptionsSalvageFromBag1	全部分解: 從背包 1
+OptionsSalvageFromBag2	全部分解: 從背包 2
+OptionsSalvageFromBeltPouch	全部分解: 從腰包
+OptionsSalvageNicholasItems	分解尼古拉斯物品
+OptionsSalvageRareMats	分解稀有材料
+OptionsSaveChat	將聊天記錄儲存到磁碟（依帳號）
+OptionsSaveLocationData	儲存位置資料
+OptionsScreenLight	螢幕空間光照
+OptionsSearchHint	搜尋選項
+OptionsSearchKey	設定搜尋鍵
+OptionsSearchNone	沒有符合的選項
+OptionsServerInfoWidget	伺服器資訊小工具
+OptionsServerLocation	顯示伺服器的城市與國家 (查詢 api.ipgeolocation.io)
+OptionsShadowFarHalf	遠處陰影層級：半解析度
+OptionsShadowSize	陰影貼圖尺寸:
+OptionsShadowSize2048	2048
+OptionsShadowSize3072	3072
+OptionsShadowSize4096	4096
+OptionsShadowTransmit	透光物體的彩色陰影
+OptionsShadows	陰影：
+OptionsShadowsBaked	烘焙（用戶端）
+OptionsShadowsDynamic	動態
+OptionsShadowsOff	關閉
+OptionsShareExport	匯出設定...
+OptionsShareImport	匯入設定...
+OptionsShareUndo	復原上次匯入
+OptionsShoreFoam	岸邊泡沫
+OptionsShortThreshold	短持續時間顏色低於（最多 180 秒）：
+OptionsShorthandItemPing	武器組提醒時附帶物品簡述
+OptionsShotOnBossKill	擊敗首領時自動擷取畫面
+OptionsShotOnDungeon	地監完成時自動截圖
+OptionsShotOnMission	任務完成時自動截圖
+OptionsShotOnTitleMaxed	頭銜滿級時自動擷取畫面
+OptionsShotOnVanquish	征服完成時自動截圖
+OptionsShowAccountInventory	在物品提示中顯示帳號庫存
+OptionsShowInMainWindow	在主視窗中顯示
+OptionsShowNicholasInfo	在物品提示中顯示旅行者尼古拉斯的資訊
+OptionsShowSalvageInfo	在物品提示中顯示拆解材料
+OptionsSkillColourBorder	技能列: 邊框顏色
+OptionsSkillColourLong	技能列: 長效果顏色
+OptionsSkillColourMedium	技能列: 中等效果顏色
+OptionsSkillColourOutline	技能列: 文字描邊顏色
+OptionsSkillColourShort	技能列: 短效果顏色
+OptionsSkillColourText	技能列: 文字顏色
+OptionsSkillEffectBarColour	技能欄效果: 依效果持續時間著色
+OptionsSkillEffectColourBackground	技能欄效果: 背景顏色
+OptionsSkillEffectColourBorder	技能欄效果: 邊框顏色
+OptionsSkillEffectColourProgress	技能欄效果: 進度條顏色
+OptionsSkillEffectColourText	技能欄效果: 文字顏色
+OptionsSkillEffectFlipOrder	技能欄效果: 反轉效果順序
+OptionsSkillEffectMonitor	技能欄: 顯示效果監視器
+OptionsSkillEffectMultiple	技能欄效果: 顯示多個效果
+OptionsSkillEffectOffset	技能欄效果: 偏移（200 = 0）
+OptionsSkillEffectSize	技能欄效果: 效果高度
+OptionsSkillEffectSymmetric	技能欄效果: 在技能欄兩側顯示效果
+OptionsSkillEffectTextColour	技能欄效果: 依效果持續時間為文字著色
+OptionsSkillEffectTextSize	技能欄效果: 文字大小
+OptionsSkillListWindow	技能列表
+OptionsSkillMonitorAllies	技能監視器: 顯示非隊員（盟友）
+OptionsSkillMonitorBackground	技能監視器: 背景
+OptionsSkillMonitorBorder	技能監視器: 狀態邊框粗細
+OptionsSkillMonitorCancelled	技能監視器: 已取消
+OptionsSkillMonitorCasting	技能監視器: 施放中
+OptionsSkillMonitorCompleted	技能監視器: 已完成
+OptionsSkillMonitorFlip	技能監視器: 反轉歷史方向（左/右）
+OptionsSkillMonitorHideOutpost	技能監視器: 在據點隱藏
+OptionsSkillMonitorIndicatorColour	技能監視器: 施法指示器顏色
+OptionsSkillMonitorIndicatorHeight	技能監視器: 施法指示器高度
+OptionsSkillMonitorInterrupted	技能監視器: 被中斷
+OptionsSkillMonitorLength	技能監視器: 歷史長度
+OptionsSkillMonitorOffset	技能監視器: 隊伍視窗偏移（500 = 0）
+OptionsSkillMonitorOverlay	技能監視器: 顯示在生命條上方
+OptionsSkillMonitorThreshold	技能監視器: 施法指示器門檻（毫秒）
+OptionsSkillMonitorTimeout	技能監視器: 歷史逾時（毫秒）
+OptionsSkillMonitorWidget	顯示技能監視器
+OptionsSkillRecharge	在技能上顯示冷卻倒數
+OptionsSkillRingsAoeColour	範圍效果半徑
+OptionsSkillRingsAtTarget	在目前目標處顯示範圍效果環
+OptionsSkillRingsDistance	繪製距離
+OptionsSkillRingsEarshotColour	聽力範圍（吶喊、聖歌）
+OptionsSkillRingsEffectColour	持續效果
+OptionsSkillRingsEnabled	在地面上顯示滑鼠停留技能的範圍
+OptionsSkillRingsHeader	技能範圍環
+OptionsSkillRingsLift	抬高高度
+OptionsSkillRingsOpacity	不透明度（%）
+OptionsSkillRingsThickness	環的粗細
+OptionsSkillStatsAbsValues	顯示技能使用次數
+OptionsSkillStatsClickPrint	Ctrl+左鍵點擊顯示技能統計
+OptionsSkillStatsPercValues	顯示技能使用百分比
+OptionsSkillStatsWindow	顯示隊伍技能統計視窗
+OptionsSkillbarHeader	GWToolbox 技能列
+OptionsSkipFactionDonateName	捐獻陣營點數時略過輸入角色名稱
+OptionsSkipGoldSellConfirm	關閉出售金色/綠色物品時的確認
+OptionsSnowGlint	雪在陽光下閃爍
+OptionsSortEquipmentPack	包括裝備包
+OptionsSortInventoryMenu	物品選單中的「整理物品欄」
+OptionsSpawnBlockedDrops	顯示所有被封鎖的物品（%num1%）
+OptionsStageClamp	限制材質階段（Direct3D 9）
+OptionsStopScreenShake	停止技能或效果造成的螢幕震動
+OptionsStorageCtrlClick	以 Ctrl+點擊將物品移入/移出倉庫
+OptionsStorageMaterialsToPane	點擊時將材料移到目前開啟的倉庫分頁
+OptionsStorageToPane	點擊時將物品移到目前開啟的倉庫分頁
+OptionsStringDecoderWindow	字串解碼器
+OptionsTabEden	Eden
+OptionsTabGraphics	Eden 圖形
+OptionsTabInterface	Eden 介面
+OptionsTargetInfoAutoHide	未選取目標時自動隱藏
+OptionsTargetInfoWindow	目標資訊
+OptionsTbAutoSize	自動大小
+OptionsTbCollapseResize	收合/展開時自動調整大小
+OptionsTbCollapsedH	收合高度
+OptionsTbCollapsedW	收合寬度
+OptionsTbExpandedH	展開高度
+OptionsTbExpandedW	展開寬度
+OptionsTbLayout	視窗配置
+OptionsTbLockPosition	鎖定位置
+OptionsTbLockSize	鎖定大小
+OptionsTbPositionX	位置 X
+OptionsTbPositionY	位置 Y
+OptionsTbSettingFilterHint	篩選設定...
+OptionsTbSettingHelp	Toolbox 設定的聊天指令
+OptionsTbShowClose	顯示關閉按鈕
+OptionsTbShowTitlebar	顯示標題列
+OptionsTbSizeH	大小高度
+OptionsTbSizeW	大小寬度
+OptionsTbSnapCompass	羅盤
+OptionsTbSnapEffects	技能效果
+OptionsTbSnapInventory	裝備視窗
+OptionsTbSnapMissionMap	任務地圖
+OptionsTbSnapNone	無
+OptionsTbSnapOffsetX	吸附偏移 X
+OptionsTbSnapOffsetY	吸附偏移 Y
+OptionsTbSnapQuestLog	任務表單
+OptionsTbSnapSkillbar	技能欄位
+OptionsTbSnapTarget	目標
+OptionsTbSnapToFrame	吸附到框架
+OptionsTbSnapUpkeep	魔法維持
+OptionsTbSnapWeaponBar	武器搭配欄位
+OptionsTeamspeak3Enabled	啟用 Teamspeak 3 整合
+OptionsTeamspeak3Host	主機:
+OptionsTeamspeak3Note	使用 /ts3 指令將你目前的伺服器資訊傳送到聊天
+OptionsTeamspeak3Server	伺服器:
+OptionsTeamspeak3Users	使用者:
+OptionsTeamspeak5Enabled	啟用 Teamspeak 5 整合
+OptionsTeamspeak5Note	使用 /ts5 指令將你目前的伺服器資訊傳送到聊天
+OptionsTerrainGloss	地形光澤
+OptionsTextSize	文字大小
+OptionsTickIsToggle	準備勾選為開關
+OptionsTimerAlsoInstance	同時顯示副本計時器
+OptionsTimerClickPrint	Ctrl+點擊計時器顯示時間
+OptionsTimerDecimals	小數位數
+OptionsTimerDeep	深淵的形態
+OptionsTimerDoa	DoA 洞穴
+OptionsTimerExtraTextSize	計時器小工具: 額外計時器文字大小
+OptionsTimerHideOutpost	在據點中隱藏
+OptionsTimerInstance	副本計時器（否則為實時）
+OptionsTimerNeverReset	從不重置
+OptionsTimerPrintObjective	目標完成時輸出時間
+OptionsTimerPrintZoning	離開探索區域時輸出時間
+OptionsTimerSpiritDisplacement	偏移
+OptionsTimerSpiritEoe	EoE
+OptionsTimerSpiritFamine	飢荒
+OptionsTimerSpiritFrozenSoil	凍土
+OptionsTimerSpiritLife	生命
+OptionsTimerSpiritQz	QZ
+OptionsTimerSpiritRecuperation	復原
+OptionsTimerSpiritShelter	庇護
+OptionsTimerSpiritSymbiosis	共生
+OptionsTimerSpiritUnion	聯合
+OptionsTimerSpiritWinds	風
+OptionsTimerSpiritWinnowing	吹拂之風
+OptionsTimerSpirits	顯示靈魂計時器
+OptionsTimerStopAtObjective	目標完成時停止計時器
+OptionsTimerTextSize	計時器小工具: 文字大小
+OptionsTimerTraps	地監陷阱
+OptionsTimerUrgoz	爾果斯之門
+OptionsTimerWidget	顯示計時器
+OptionsTitleAutoMap	顯示目前地圖的頭銜（如阿蘇拉地區的阿蘇拉）
+OptionsTitleBarHeight	頭銜進度條高度（像素）：
+OptionsTitleColourBackground	頭銜追蹤: 進度條背景顏色
+OptionsTitleColourBar	頭銜追蹤: 進度條顏色
+OptionsTitleColourLabel	頭銜追蹤: 頭銜名稱顏色
+OptionsTitleColourOverlay	頭銜追蹤: 進度條上文字顏色
+OptionsTitleColourTier	頭銜追蹤: 等級顏色
+OptionsTitleCommandDefault	'/title' 命令的預設動作
+OptionsTitleHeroSort	依進度排序英雄視窗的頭銜
+OptionsTitleHideCompleted	隱藏已完成的頭銜
+OptionsTitleTierProgress	依目前等級顯示頭銜進度
+OptionsTitleTracker	顯示頭銜進度
+OptionsToastAllowHeader	遊戲處於下列狀態時允許這些通知
+OptionsToastBackground	在背景
+OptionsToastChangeTitle	收到通知時變更視窗標題
+OptionsToastEveryoneTicked	全員準備
+OptionsToastExplorable	在探索區域
+OptionsToastFlashHeader	閃爍工作列的時機
+OptionsToastFocus	在前景
+OptionsToastHeader	傳送桌面通知的時機
+OptionsToastLastToTick	最後一個準備
+OptionsToastMinimised	最小化
+OptionsToastOutpost	在據點
+OptionsToastResurrection	復活
+OptionsToastTest	傳送測試通知
+OptionsToastTestOutcome	測試通知
+OptionsToastWhisper	密語
+OptionsToolboxAlpha	Toolbox 視窗不透明度（%）
+OptionsToolboxClampWindows	將變大的視窗限制在螢幕範圍內
+OptionsToolboxCloseExplorable	顯示關閉按鈕: 探索區域
+OptionsToolboxCloseOutpost	顯示關閉按鈕: 據點
+OptionsToolboxCogExplorable	顯示齒輪: 探索區域
+OptionsToolboxCogOutpost	顯示齒輪: 據點
+OptionsToolboxHideOnLoading	在載入畫面中隱藏 Toolbox
+OptionsToolboxShotExplorable	顯示擷取畫面按鈕: 探索區域
+OptionsToolboxShotOutpost	顯示擷取畫面按鈕: 據點
+OptionsTradeFeedAscalon	將災變前阿斯卡隆 AE1 交易聊天傳送到你的交易聊天 (連線至 ascalon.gwtoolbox.com)
+OptionsTradeFeedKamadan	將卡瑪丹 AE1 交易聊天傳送到你的交易聊天 (連線至 kamadan.gwtoolbox.com)
+OptionsTradeFilterAlerts	僅顯示包含交易提醒的訊息
+OptionsTradeFilterLocal	將交易過濾套用於本地交易訊息
+OptionsTradeOnAltClick	Alt+點擊將物品放入交易
+OptionsTradeOnDoubleClick	雙擊將物品放入交易
+OptionsTradeWindow	交易視窗 (開啟時搜尋 kamadan.gwtoolbox.com)
+OptionsTraderPrices	在物品提示中顯示交易商價格 (取得 GWToolbox 的報價)
+OptionsTraderValueForMats	在拆解材料旁顯示交易商價格 (下載 GWToolbox 的報價)
+OptionsTravelCloseOnTravel	旅行時關閉
+OptionsTravelCollapseOnTravel	旅行時收合
+OptionsTravelSearchEnglish	使用英文地圖名稱
+OptionsTravelWindow	旅行視窗
+OptionsTravelZaishenButtons	顯示 戰承 任務按鈕
+OptionsTtsApiConfig	API 設定:
+OptionsTtsBubbleRange	NPC 對話泡泡範圍
+OptionsTtsBubblesExplorable	在探索區域中播放對話泡泡
+OptionsTtsBubblesOutpost	在據點中播放對話泡泡
+OptionsTtsBubblesParty	播放其他隊員的對話泡泡
+OptionsTtsDialogs	朗讀 NPC 對話
+OptionsTtsExplorable	在探索區域朗讀
+OptionsTtsFirstDialog	只處理 NPC 的第一段對話
+OptionsTtsFirstSentence	只處理對話的第一句
+OptionsTtsFirstSentenceNote	注意: 使用所選的 TTS API 時，只處理 NPC 對話的第一句。
+OptionsTtsGoodbyes	關閉 NPC 對話時播放告別語
+OptionsTtsNonFriendly	播放非友方 NPC 的話
+OptionsTtsNoteGoogle	注意: 請確認在你的 Google Cloud 專案中啟用 Text-to-Speech API
+OptionsTtsNoteGwDevHub	這是由 GWDevHub 提供、專為 Guild Wars 玩家準備的免費 TTS 服務
+OptionsTtsNoteKokoro	在 API 金鑰欄中填入你的 Kokoro-FastAPI 伺服器網址（預設: http://localhost:8880）
+OptionsTtsNotePlayHt	注意: Play.ht 需要 API 金鑰和使用者 ID
+OptionsTtsOutposts	在據點朗讀
+OptionsTtsProvider	TTS 服務
+OptionsTtsProviderElevenLabs	ElevenLabs
+OptionsTtsProviderGoogle	Google Cloud
+OptionsTtsProviderGwDevHub	GWDevHub TTS
+OptionsTtsProviderHeading	TTS 服務商:
+OptionsTtsProviderKokoro	Kokoro（自架）
+OptionsTtsProviderOpenAi	OpenAI
+OptionsTtsProviderPlayHt	Play.ht
+OptionsTtsRaceAsura	播放種族的話: 阿蘇拉
+OptionsTtsRaceCentaur	播放種族的話: 半人馬
+OptionsTtsRaceCharr	播放種族的話: 夏爾
+OptionsTtsRaceDwarf	播放種族的話: 矮人
+OptionsTtsRaceHuman	播放種族的話: 人類
+OptionsTtsRaceNorn	播放種族的話: 諾恩
+OptionsTtsRaceTengu	播放種族的話: 天狗
+OptionsTtsSignup	點擊此處取得 %str1% API 憑證
+OptionsTtsStopOnClose	關閉對話視窗時停止朗讀
+OptionsTtsVendors	播放商人的問候語
+OptionsTtsVoiceLog	最近活動:
+OptionsTtsVoiceLogEmpty	沒有最近活動
+OptionsTtsVoicesHeading	自訂 NPC 聲音指派:
+OptionsTtsVoicesHelp1	依 NPC ID 為個別 NPC 指派特定聲音。
+OptionsTtsVoicesHelp2	聲音設定（穩定性、相似度等）將繼承自 NPC 的地區/性別。
+OptionsTtsWarning	警告: 處理的對話行越多，消耗的 API 額度越多！
+OptionsTwitchColour	Twitch 顏色
+OptionsTwitchEnabled	啟用 Twitch 整合
+OptionsTwitchGetToken	點擊此處取得 Twitch OAuth 權杖
+OptionsTwitchNote	變更後重新連線才會使用新資訊
+OptionsTwitchNotifyJoin	使用者加入時通知
+OptionsTwitchNotifyLeave	使用者離開時通知
+OptionsTwitchShowMessages	在聊天視窗中顯示訊息
+OptionsValueDays	%num1% 天
+OptionsValueDecimal	.
+OptionsValueDegrees	%num1%°
+OptionsValueFps	%num1% FPS
+OptionsValueHz	%num1% Hz
+OptionsValueMinutes	%num1% 分鐘
+OptionsValueMs	%num1% 毫秒
+OptionsValuePercent	%num1%%
+OptionsValuePx	%num1% 像素
+OptionsValueSeconds	%num1% 秒
+OptionsVanquishColourAlive	敵人（存活）
+OptionsVanquishColourBorder	地圖邊界
+OptionsVanquishColourCompass	羅盤範圍
+OptionsVanquishColourFog	未探索的霧
+OptionsVanquishColourFrontier	交界線
+OptionsVanquishColourInaccessible	無法到達的區域
+OptionsVanquishColourOutline	敵人輪廓
+OptionsVanquishColourStale	敵人（最後已知位置）
+OptionsVanquishCompass	在羅盤上
+OptionsVanquishMarkerSize	敵人標記大小
+OptionsVanquishMissionMap	在任務地圖上
+OptionsVanquishOverlay	征服疊加層
+OptionsVanquishWidget	顯示征服小工具
+OptionsVanquishWorldMap	在世界地圖上
+OptionsWaterDepth	水深與光紋
+OptionsWaterReflections	水面反射
+OptionsWeather	顯示天氣（雨、雪、霧、沙塵）
+OptionsWeatherAshfall	允許火山灰
+OptionsWeatherAuto	自動天氣（跟隨地圖氣候）
+OptionsWeatherBlizzard	允許暴風雪
+OptionsWeatherChanceAshfall	火山灰機率
+OptionsWeatherChanceBlizzard	暴風雪機率
+OptionsWeatherChanceFog	霧機率
+OptionsWeatherChanceHeavyRain	大雨機率
+OptionsWeatherChanceLightRain	小雨機率
+OptionsWeatherChanceSandstorm	沙塵暴機率
+OptionsWeatherChanceSnow	雪機率
+OptionsWeatherChangeMax	天氣變化的最長間隔（分鐘）
+OptionsWeatherChangeMin	天氣變化的最短間隔（分鐘）
+OptionsWeatherClear	晴天: %num1%%
+OptionsWeatherClimate	強制指定氣候
+OptionsWeatherClimateArid	天氣機率: 乾旱
+OptionsWeatherClimateDesertous	天氣機率: 沙漠
+OptionsWeatherClimateMountainous	天氣機率: 山地
+OptionsWeatherClimateNameArid	乾旱
+OptionsWeatherClimateNameDesertous	沙漠
+OptionsWeatherClimateNameMountainous	山地
+OptionsWeatherClimateNameTemperate	溫帶
+OptionsWeatherClimateNameTropical	熱帶
+OptionsWeatherClimateNameVolcanic	火山
+OptionsWeatherClimateNone	無（地圖的氣候）
+OptionsWeatherClimateTemperate	天氣機率: 溫帶
+OptionsWeatherClimateTropical	天氣機率: 熱帶
+OptionsWeatherClimateVolcanic	天氣機率: 火山
+OptionsWeatherClimatesHeader	氣候
+OptionsWeatherConditionsHeader	天氣條件
+OptionsWeatherFog	允許霧
+OptionsWeatherHeavyRain	允許大雨
+OptionsWeatherHideMapOwn	隱藏遊戲自帶的雨和雪
+OptionsWeatherLightRain	允許小雨
+OptionsWeatherSandstorm	允許沙塵暴
+OptionsWeatherSnow	允許下雪
+OptionsWeatherVolumetric	體積霧
+OptionsWeatherWindow	顯示天氣設定視窗
+OptionsWhisperEchoToWhisper	將送出的密語轉到密語頻道
+OptionsWidgetsUnlocked	全部解鎖移動
+OptionsWindowTitle	將視窗標題設為目前角色的名稱
+OptionsWorldMapEliteLocations	顯示菁英技能捕捉地點
+OptionsWorldMapLockedColour	鎖定的區域
+OptionsWorldMapQuestActiveColour	目前任務
+OptionsWorldMapQuestMenu	在世界地圖上右鍵點擊任務目的地以顯示任務操作
+OptionsWorldMapQuestOtherColour	其他任務
+OptionsWorldMapWheelZoom	滑鼠滾輪縮放世界地圖
+OptionsXpProgress	在經驗條上顯示經驗進度而非目前等級
+PacketLoggerInstanceTimestamp	副本時間
+PacketLoggerLocalTimestamp	本地時間
+PacketLoggerNoTimestamp	無時間戳記
+PadActionBack	返回（關閉、取消目標）
+PadActionCursor	手把游標
+PadActionInteract	使用所選互動
+PadActionInventory	物品欄
+PadActionNames	顯示名稱
+PadActionNextInteraction	下一個互動
+PadActionNextOnScreen	畫面上的下一個
+PadActionNextWeaponSet	下一套武器
+PadActionParty	隊伍視窗
+PadActionPrevOnScreen	畫面上的上一個
+PadActionPrevWeaponSet	上一套武器
+PadActionStartMenu	開始選單
+PadActionTargetCycle	循環同類目標
+PadButtonBack	Back
+PadButtonDpadDown	方向鍵下
+PadButtonDpadLeft	方向鍵左
+PadButtonDpadRight	方向鍵右
+PadButtonDpadUp	方向鍵上
+PadButtonLeftStick	左搖桿按下
+PadButtonRightStick	右搖桿按下
+PadButtonStart	Start
+PadHeader	手把按鍵
+PadHold	按住
+PadNone	（無）
+PadPress	按下
+PadSet	按鍵組合：
+PadSetLt	按住 LT
+PadSetNone	無扳機
+PadSetRt	按住 RT
+PartyBroadcastNotice	隊伍廣播已開啟: 在據點中，Eden 會將本地區的隊伍搜尋（每位隊長的名稱和訊息）以及附近組隊玩家的名稱傳送到 party.gwtoolbox.com。選項中的「隊伍廣播」可將其關閉。
+PartySearchDescription	說明
+PartySearchDistrict	區域
+PartySearchGuild	公會
+PartySearchHardMode	困難模式
+PartySearchHunting	狩獵
+PartySearchLeader	隊長
+PartySearchLocal	本地
+PartySearchMission	任務
+PartySearchQuest	支線任務
+PartySearchSize	人數
+PartySearchTitle	隊伍搜尋
+PartySearchTrade	交易
+PconAlcohol	酒精
+PconApple	蘋果
+PconArmor	護甲
+PconBirdsEye	鳥瞰
+PconBlueRock	藍糖
+PconCity	城鎮加速
+PconCorn	玉米
+PconCupcake	杯子蛋糕
+PconEgg	金蛋
+PconEssence	精華
+PconFeast	盛宴
+PconGrail	聖杯
+PconGreenRock	綠糖
+PconKabob	烤肉串
+PconLunars	幸運餅
+PconPie	派
+PconRedRock	紅糖
+PconRefillAmber	Amber
+PconRefillArctic	Arctic
+PconRefillCelestial	Celest
+PconRefillChitinous	Chitin
+PconRefillDemonic	Demon
+PconRefillFossilized	Fossil
+PconRefillFrosty	Frosty
+PconRefillGelatinous	Gel
+PconRefillGhastly	Ghast
+PconRefillGhostInTheBox	Ghost
+PconRefillHoneycomb	蜂巢
+PconRefillImperialGuard	Guard
+PconRefillJadeite	Jade
+PconRefillLockpick	開鎖
+PconRefillMercantile	Merch
+PconRefillMischievous	Mischf
+PconRefillMobstopper	Mob
+PconRefillMysterious	Myst
+PconRefillMystical	Mystic
+PconRefillNameAmber	Amber Summoning Stone
+PconRefillNameArctic	Arctic Summoning Stone
+PconRefillNameCelestial	Celestial Summoning Stone
+PconRefillNameChitinous	Chitinous Summoning Stone
+PconRefillNameDemonic	Demonic Summoning Stone
+PconRefillNameFossilized	Fossilized Summoning Stone
+PconRefillNameFrosty	Frosty Summoning Stone
+PconRefillNameGelatinous	Gelatinous Summoning Stone
+PconRefillNameGhastly	Ghastly Summoning Stone
+PconRefillNameGhostInTheBox	Ghost in the Box
+PconRefillNameHoneycomb	蜂巢
+PconRefillNameImperialGuard	Imperial Guard Reinforcement Order
+PconRefillNameJadeite	Jadeite Summoning Stone
+PconRefillNameLockpick	開鎖道具
+PconRefillNameMercantile	Mercantile Summoning Stone
+PconRefillNameMischievous	Mischievous Summoning Stone
+PconRefillNameMobstopper	Everlasting Mobstopper
+PconRefillNameMysterious	Mysterious Summoning Stone
+PconRefillNameMystical	Mystical Summoning Stone
+PconRefillNamePowerstone	Powerstone of Courage
+PconRefillNamePumpkinCookie	Pumpkin Cookie
+PconRefillNameResScroll	Scroll of Resurrection
+PconRefillNameSeal	Seal of the Dragon Empire
+PconRefillNameTengu	Tengu Support Flare
+PconRefillNameWarHorn	Shining Blade War Horn
+PconRefillNameZaishen	Zaishen Summoning Stone
+PconRefillPowerstone	Pstone
+PconRefillPumpkinCookie	Cookie
+PconRefillResScroll	Res
+PconRefillSeal	Seal
+PconRefillTengu	Tengu
+PconRefillWarHorn	Horn
+PconRefillZaishen	Zaish
+PconSalad	沙拉
+PconScroll	經驗卷軸
+PconSoup	湯
+PconStalker	追獵者
+PconTrifecta	三連
+PconWarSupply	戰爭補給
+PconsDisabled	已停用
+PconsEnabled	已啟用
+PconsLow	{} 不足
+PconsNoMore	找不到更多 {} 物品
+PconsOffBoss	首領時關閉
+PconsOffEnd	結束時關閉
+PconsTitle	消耗品
+PhoneBackAgain	再按一次返回鍵退出
+PickerAllCampaigns	所有資料片
+PickerAllProfessions	所有職業
+PickerByCampaign	依資料片
+PickerByProfession	依職業
+PickerClear	清除
+PickerNoMatch	沒有相符的技能
+PickerNoProfession	無職業
+PickerProfessionsTitle	職業
+PickerSearch	搜尋技能
+PickerSelected	已選擇 %num1% 個
+PickerSkillsTitle	技能
+PlaybookAway	相距 %num1%
+PlaybookEditorAddCorner	新增角點
+PlaybookEditorAddEntry	新增項目
+PlaybookEditorArrowSize	大小
+PlaybookEditorArrowSpacing	間距
+PlaybookEditorAuthor	作者
+PlaybookEditorCaption	Playbook: %str1%
+PlaybookEditorCentre	中心
+PlaybookEditorColour	顏色
+PlaybookEditorCorner	角點
+PlaybookEditorDirection	方向箭頭
+PlaybookEditorDrawOnMap	在地圖上繪製
+PlaybookEditorEnd	終點
+PlaybookEditorEntries	%num1% 個項目
+PlaybookEditorExclude	……但你的技能欄上沒有以下任何技能
+PlaybookEditorFileExists	已存在名為 %str1% 的檔案
+PlaybookEditorFilled	填滿
+PlaybookEditorGwinchesOf	gwinch 以內:
+PlaybookEditorInclude	……當你的技能欄上有以下技能時
+PlaybookEditorLines	指令（每行一條）
+PlaybookEditorLoadFailed	無法讀取該 Playbook
+PlaybookEditorMap	地圖
+PlaybookEditorName	名稱
+PlaybookEditorNoTitle	請為 Playbook 設定標題
+PlaybookEditorNone	無
+PlaybookEditorPicked	已選 %num1% 個
+PlaybookEditorProfessions	……且你的主職業為
+PlaybookEditorRadius	半徑
+PlaybookEditorRemoveCorner	x
+PlaybookEditorRemoveEntry	移除項目
+PlaybookEditorReset	放棄未儲存的變更並從磁碟重新載入此 Playbook
+PlaybookEditorResetConfirm	捨棄未儲存的變更？
+PlaybookEditorSave	將此 Playbook 儲存到磁碟
+PlaybookEditorSaveFailed	無法儲存該 Playbook
+PlaybookEditorStart	起點
+PlaybookEditorTeam	……隊伍人數介於
+PlaybookEditorTeamAnd	和
+PlaybookEditorTeamPlayers	名玩家之間
+PlaybookEditorThickness	粗細
+PlaybookEditorTitle	Playbook
+PlaybookEditorTitleField	標題
+PlaybookEditorTitleTaken	已有另一個 Playbook 名為 %str1%
+PlaybookEditorTrigger	在以下情況觸發 Playbook:
+PlaybookEditorUnnamed	（未命名）
+PlaybookEditorWithin	範圍
+PlaybookMapAddEntry	新增項目
+PlaybookMapCircleHint	先點擊中心，再點擊邊緣上的一點。Esc 取消。
+PlaybookMapColourTip	地圖顏色和不透明度
+PlaybookMapDrawCircle	畫圓
+PlaybookMapDrawLine	畫線
+PlaybookMapDrawPolygon	畫多邊形
+PlaybookMapLineHint	點擊線的起點和終點。Esc 取消。
+PlaybookMapNoWalkable	找不到此地圖的可行走資料
+PlaybookMapPolygonHint	依序點擊每個角點。點擊第一個角點或按 Enter 完成。Esc 取消。
+PlaybookMapResetTip	重設縮放和旋轉
+PlaybookNoEntry	沒有 Playbook 項目
+PlaybookNone	此地圖或配置沒有 Playbook
+PlaybooksAny	任何
+PlaybooksColEntries	項目
+PlaybooksColMap	地圖
+PlaybooksColName	名稱
+PlaybooksColProfessions	職業
+PlaybooksColSkills	技能
+PlaybooksColTeam	隊伍
+PlaybooksDelete	刪除
+PlaybooksDeleteConfirm	刪除此 Playbook？
+PlaybooksDown	下移
+PlaybooksEdit	編輯 Playbook
+PlaybooksNew	新增 Playbook
+PlaybooksOpenFolder	開啟 Playbooks 資料夾
+PlaybooksSkillCount	%num1% 個技能
+PlaybooksTeamRange	%num1%-%num2%
+PlaybooksTitle	Playbooks
+PlaybooksUp	上移
+PlaystyleAuthor	作者
+PlaystyleBlockedModels	封鎖的物品模型 ID
+PlaystyleBonuses	任務還需完成獎勵目標
+PlaystyleCampaignLine	%num1%. %str1%
+PlaystyleCampaignOrder	強制資料片順序
+PlaystyleCampaignSection	資料片進度
+PlaystyleDenyBlockedItem	[玩法限制] 已阻止: 該物品在你設定檔的封鎖清單中
+PlaystyleDenyCampaign	[玩法限制] 已阻止: 依你設定檔的資料片順序，%str1% 尚未解鎖
+PlaystyleDenyConsumable	[玩法限制] 已阻止: 你的設定檔禁止消耗品
+PlaystyleDenyEliteTome	[玩法限制] 已阻止: 你的設定檔禁止菁英書
+PlaystyleDenyHeroBlocked	[玩法限制] 已阻止: 該英雄在你設定檔的封鎖清單中
+PlaystyleDenyHeroCampaign	[玩法限制] 已阻止: 該英雄的資料片尚未解鎖
+PlaystyleDenyHeroCap	[玩法限制] 已阻止: 你的設定檔限制了英雄人數
+PlaystyleDenyLockpick	[玩法限制] 已阻止: 你的設定檔只允許在困難模式中使用開鎖道具
+PlaystyleDenyPreSearing	[玩法限制] 已阻止: 你的設定檔要求在離開災變前的阿斯卡隆之前獲得更多頭銜
+PlaystyleDenyRune	[玩法限制] 已阻止: 你的設定檔只允許作為戰利品撿到的大型/高級符文
+PlaystyleDenyScroll	[玩法限制] 已阻止: 你的設定檔禁止卷軸
+PlaystyleDenyXunlai	[玩法限制] 已阻止: 你的設定檔禁止桑萊倉庫
+PlaystyleDenyZaishenCoin	[玩法限制] 已阻止: 你的設定檔禁止購買戰承幣
+PlaystyleHardMode	任務也須在困難模式中完成才計入
+PlaystyleHeroAllow	一律允許的英雄
+PlaystyleHeroBlock	永不允許的英雄
+PlaystyleHeroCampaigns	英雄限於已解鎖的資料片
+PlaystyleHeroesSection	英雄
+PlaystyleItemsSection	物品和裝備
+PlaystyleLockBar	完全鎖定技能欄
+PlaystyleLockHeroBars	鎖定英雄技能欄
+PlaystyleLockpicksHardMode	開鎖道具僅限困難模式
+PlaystyleMaxHeroes	隊伍中英雄的最大數量
+PlaystyleMinLevel	限制區域的最低等級
+PlaystyleName	設定檔名稱
+PlaystyleNoConsumables	禁止消耗品
+PlaystyleNoEliteTomes	禁止菁英書
+PlaystyleNoRunes	禁止購買大型/高級符文
+PlaystyleNoScrolls	禁止卷軸
+PlaystyleNoXunlai	禁止桑萊倉庫
+PlaystyleNoZaishenCoins	禁止購買戰承幣
+PlaystyleNotes	備註
+PlaystyleOneAttribute	僅一個屬性系
+PlaystylePreSearing	離開災變前的阿斯卡隆之前需要頭銜
+PlaystyleRevertAttribute	[玩法限制] 已還原: 你的設定檔只允許一個屬性系
+PlaystyleRevertCampaign	[玩法限制] 已還原: 該技能欄使用了尚未解鎖的 %str1% 技能
+PlaystyleRevertHeroLocked	[玩法限制] 已還原: 你的設定檔鎖定了英雄技能欄
+PlaystyleRevertLocked	[玩法限制] 已還原: 你的設定檔鎖定了技能欄
+PlaystyleSkillCampaigns	技能限於已解鎖的資料片
+PlaystyleSkillsSection	技能
+PlaystyleStorageSection	倉庫
+PlaystyleStoryOrder	任務必須依劇情順序完成
+PlaystyleTitle	玩法限制
+PlaystyleTitlesMaxed	還要求上一個資料片的頭銜滿級
+QolClickerOff	連點器已停用
+QolClickerOn	連點器已啟用
+QolClockAm	上午
+QolClockPm	下午
+QolCoinDropOff	丟金幣已停用
+QolCoinDropOn	丟金幣已啟用
+QolColourBlue	藍色
+QolColourCyan	青色
+QolColourDefault	預設
+QolColourGreen	綠色
+QolColourGrey	灰色
+QolColourOrange	橙色
+QolColourPurple	紫色
+QolColourRed	紅色
+QolColourWhite	白色
+QolColourYellow	黃色
+QolCorpseMany	%num1% 具可利用的屍體
+QolCorpseOne	%num1% 具可利用的屍體
+QolDistanceHeader	距離
+QolEnemyLevel	等級 %num1%
+QolFps	{} FPS
+QolGoldCarried	攜帶:
+QolGoldStorage	倉庫:
+QolHealthHeader	體力
+QolHideNamesOff	將顯示玩家名稱
+QolHideNamesOn	將隱藏玩家名稱
+QolNotepadClose	關閉
+QolNotepadCloseAsk	確定要關閉此分頁嗎？
+QolNotepadRename	重新命名
+QolNotepadTitle	記事本
+QolObserverExportJson	匯出為 JSON (版本 1.0)
+QolObserverExportMatRound	MAT 輪次
+QolObserverExportMatchDate	比賽日期
+QolObserverExportMatchInfo	比賽資訊
+QolObserverExportMatchType	比賽類型
+QolObserverExportSelect	選擇...
+QolObserverExported	比賽已匯出到
+QolResignWarning	你是唯一尚未投降的玩家。在聊天中輸入 /resign 即可投降。
+QolSalvageCommon	普通材料：
+QolSalvageRare	稀有材料：
+QolTransmoAdded	已新增變形項目 '{}'
+QolTransmoNoTarget	未選擇目標
+QolTransmoNotNpc	目標必須是NPC
+QolTransmoRefused	未知的變身，或 Eden 不支援的變身（縮放、add）。
+ReconnectTimer	%num1%
+RerollCmdNoCharacters	無法取得可用角色
+RerollCmdNoMatch	指令的職業或角色名稱沒有相符
+RerollCmdNoProfession	找不到該職業的可用角色
+RerollCmdSyntax	語法錯誤: /reroll [profession|character_name]
+RerollExplorablePrompt	你目前位於探索區域。確定要更換角色嗎?
+RerollFailMapLocked	地圖尚未解鎖
+RerollFailNoCharacter	無法從角色選擇清單中找到可用角色
+RerollFailNotPlayed	無法選擇要遊玩的角色
+RerollFailTimedOut	更換角色逾時
+RerollHint	點擊角色名稱以切換到該角色。
+RerollNoCharacters	前往角色選擇畫面以記錄可用角色
+RerollTitle	更換角色
+SalvageAllAbout	你即將分解 %num1% 件物品:
+SalvageAllAboutOne	你即將分解 %num1% 件物品:
+SalvageAllBlue	拆解所有藍色及以下物品
+SalvageAllCancel	取消
+SalvageAllGold	拆解所有金色及以下物品
+SalvageAllOk	確定
+SalvageAllPurple	拆解所有紫色及以下物品
+SalvageAllRunning	正在分解物品...
+SalvageAllSelectAll	全選
+SalvageAllSure	確定嗎？
+SalvageAllTitle	全部分解？
+SalvageAllUntick	取消勾選物品以跳過分解
+SalvageAllWiki	Wiki
+SalvageCount	拆解 %num1% 件物品
+SavedFileHeld	無法讀取 {}。Eden 會原樣保留該檔案，不會向其中儲存。
+ShareBuildNamesNote	英雄配置的名稱可能包含你的角色名稱。
+ShareCancel	取消
+ShareClose	關閉
+ShareFileHeroBuilds	英雄配置
+ShareFileHotkeys	快捷鍵
+ShareFileMarkers	地圖標記
+ShareFileTeamBuilds	團隊配置
+ShareImportBadFile	未讀取該檔案: 其中一部分無法依 Eden 自己的設定讀取。
+ShareImportBadValue	未讀取該檔案: 其中有 Eden 不接受的值。
+ShareImportButton	匯入
+ShareImportFilesNote	匯入的檔案（配置、標記、快捷鍵、配置版面、按鍵綁定）將在下次啟動 Eden 時生效。
+ShareImportNewer	未讀取該檔案: 它由較新版本的 Eden 寫入。
+ShareImportNotSettings	未讀取該檔案: 它不是 Eden 的設定檔。
+ShareImportNote	選擇要匯入的內容。按下「匯入」之前不會有任何改變。
+ShareImportRefused	有 %num1% 個項目在此不被允許，已排除。
+ShareImportShownNote	受保護的選項（會傳送、執行動作或隱藏名稱）初始不勾選。請閱讀其餘內容:
+ShareImportTitle	匯入設定
+ShareImportTooLarge	未讀取該檔案: 檔案太大。
+ShareImportTooMuch	未讀取該檔案: 其文字超過此視窗能完整顯示的量（%num1% 行）。
+ShareNote	密碼、金鑰、你的電子郵件、玩家名稱清單和資料夾路徑一律會被排除。
+SharePartBinds	按鍵綁定
+SharePartBuilds	配置
+SharePartLayout	視窗配置
+SharePartLists	清單（別名、過濾、快捷鍵）
+SharePartMarkers	地圖標記
+SharePartOptions	選項
+ShareSave	儲存...
+ShareShownBySize	太長未在此顯示（%num1% 位元組）；將依原樣匯入。
+ShareShownNote	這些包含他人輸入的文字。分享檔案前請先閱讀:
+ShareTitle	匯出設定
+ShareUndoAsk	將設定還原到上次匯入之前？此後的變更將遺失。選項和清單立即還原；配置、標記、快捷鍵、視窗配置和按鍵綁定在下次啟動時還原。
+ShareUndoNone	沒有可復原的匯入。
+ShareUndoYes	復原
+ShareValueOff	關
+ShareValueOn	開
+SkillStatsTitle	隊伍統計
+SkillsExported	技能已匯出到 %str1%
+SkillsExportedIncomplete	技能已匯出到 %str1%（%num2% 個中有 %num1% 個解碼不完整）
+SkillsNoTable	沒有技能表: 找不到 Gw.exe（見記錄）
+SliderResetConfirm	再按一次以確認重設為 %str1%
+SliderResetTip	重設為 %str1%
+SortInventory	整理物品欄
+TargetInfoAgent	單位 %num1%
+TargetInfoAgentId	單位 ID: %num1%
+TargetInfoAllegiance	陣營:
+TargetInfoAlly	盟友
+TargetInfoArmorRatings	防具值:
+TargetInfoEnemy	敵人
+TargetInfoEquipment	裝備
+TargetInfoItemDye	染料:
+TargetInfoItemFile	模型檔案:
+TargetInfoItemFlags	旗標:
+TargetInfoItemLookedUp	查表所得，未傳送
+TargetInfoItemMaterial	材質:
+TargetInfoItemModel	模型:
+TargetInfoItemNoData	未傳送物品資料
+TargetInfoItemNoLine	沒有自己的文字行
+TargetInfoItemNoWords	未傳送屬性
+TargetInfoItemNotSent	未傳送
+TargetInfoItemNumber	物品編號:
+TargetInfoItemTable	PvP 物品表中:
+TargetInfoItemType	類型:
+TargetInfoItemUnnamed	未傳送名稱
+TargetInfoItemValue	價值:
+TargetInfoItemsDropped	掉落的物品:
+TargetInfoLevel	等級: %num1%
+TargetInfoMinion	僕從
+TargetInfoModelId	模型 ID: %num1%
+TargetInfoNeutral	中立
+TargetInfoNone	沒有目標資訊
+TargetInfoNotes	備註:
+TargetInfoNpc	NPC/迷你寵物
+TargetInfoPending	正在取得目標資訊...
+TargetInfoProfession	職業:
+TargetInfoSkillsOffered	可學技能:
+TargetInfoSkillsUsed	使用的技能:
+TargetInfoSpiritPet	靈/寵物
+TargetInfoViewMore	在 Guild Wars wiki 上檢視更多
+TextSize16	16 px
+TextSize18	18 px
+TextSize20	20 px
+TextSize24	24 px
+TextSize40	40 px
+TextSize48	48 px
+TextSizeNotDrawn	不繪製
+TimerDepletion	耗竭：%num1%
+TimerDoaWave	第 %num1% 波: %num2%
+TimerExhaustion	疲憊：%num1%
+TimerFireJet	火焰噴射：%num1%
+TimerFireSpout	火焰噴泉：%num1%
+TimerFireTrap	火焰陷阱：%num1%
+TimerIceJet	冰霜噴射：%num1%
+TimerIceSpout	冰霜噴泉：%num1%
+TimerPoisonJet	毒液噴射：%num1%
+TimerPoisonSpout	毒液噴泉：%num1%
+TimerPoisonTrap	毒液陷阱：%num1%
+TimerPrint	時間：%str1%
+TimerResetting	計時器將在下一個載入畫面時重置。
+TimerScorpion	蠍子：%num1%
+TimerUrgozClosed	關閉 - %num1%
+TimerUrgozOpen	開啟 - %num1%
+ToastAllianceChat	同盟頻道
+ToastEveryoneBody	隊伍全員已準備好出發！
+ToastGuildChat	公會頻道
+ToastInviteBody	你已受邀加入隊伍！
+ToastLastBody	你是隊伍中最後一個尚未準備的玩家
+ToastPartyInvite	隊伍邀請
+ToastPartyReady	隊伍已準備
+ToastResurrected	已復活
+ToastResurrectedBody	你已被復活！
+ToastTeamChat	隊伍頻道
+ToastTestBody	Eden 的通知會這樣顯示。
+ToastTestFailed	通知失敗:
+ToastTestNoBackend	此系統沒有 Eden 可用的桌面通知。
+ToastTestNoNotifySend	沒有通知服務: 未安裝 notify-send。
+ToastTestNoWindow	沒有可傳送通知的遊戲視窗。
+ToastTestSent	已傳送測試通知。
+ToastTestTitle	測試通知
+TomeSecondaryPrompt	更換副職業會改變你的技能與屬性。\n要繼續嗎？
+ToolboxCogTip	開啟 %str1% 設定
+ToolboxShotTip	儲存 '%str1%' 的 PNG 擷取畫面
+TradeAgeDay	%num1%天前
+TradeAgeDays	%num1%天前
+TradeAgeHour	%num1%小時前
+TradeAgeHours	%num1%小時前
+TradeAgeMinute	%num1%分鐘前
+TradeAgeMinutes	%num1%分鐘前
+TradeAgeMonth	%num1%個月前
+TradeAgeMonths	%num1%個月前
+TradeAgeNow	剛剛
+TradeAgeSecond	%num1%秒前
+TradeAgeSeconds	%num1%秒前
+TradeAgeWeek	%num1%週前
+TradeAgeWeeks	%num1%週前
+TradeAgeYear	%num1%年前
+TradeAgeYears	%num1%年前
+TradeFavorHours	%num1%小時%num2%分
+TradeFavorMinutes	%num1%分%num2%秒
+TradeFavorNone	沒有恩典
+TradeFavorTip	美國伺服器的恩典，來自 %str1%
+TradeSeekParty	尋找隊伍
+TradeWindowSearch	搜尋
+TradeWindowTitle	交易
+TransactAskBuy	輸入購買數量:
+TransactAskSell	輸入出售數量:
+TransactBuying	正在購買物品...
+TransactCancel	取消
+TransactComplete	交易完成
+TransactContinue	繼續
+TransactGoldTimeout	等待金幣逾時
+TransactQuoteFailed	無法取得物品報價
+TransactQuoteHelp	需要大量買賣？點擊「要求報價」時按住 Ctrl 即可選擇數量。
+TransactQuoteOther	收到了其他物品的報價
+TransactQuoteTimeout	等待報價逾時
+TransactRejected	商人拒絕了交易
+TransactSelling	正在出售物品...
+TransactTimeout	等待交易逾時
+TransactTitle	交易數量
+TravelCurrentDistrict	目前區域
+TravelNoArgument	[錯誤] 請提供參數
+TravelNoFavourite	[錯誤] 無法辨識我的最愛
+TravelNoOutpost	[錯誤] 無法辨識據點 '{}'
+TravelRefusedHere	[錯誤] 你已經在該據點
+TravelRefusedLocked	[錯誤] 你的角色尚未解鎖 {}
+TravelRefusedLockedMap	[錯誤] 你的角色尚未解鎖該地圖
+TravelRefusedNear	[錯誤] 無法在 {} 附近找到已解鎖的據點
+TravelSearchHint	前往...
+TravelTitle	旅行
+Ts3AuthFailed	無法連線到 Teamspeak 3；驗證失敗或回應為空
+Ts3ConnectFailed	無法連線到 Teamspeak 3；連線失敗——Teamspeak 3 是否正在執行並啟用了 ClientQuery 外掛？
+Ts3Connected	Teamspeak 3 已連線
+Ts3ConnectedButton	已連線
+Ts3Connecting	正在連線
+Ts3Disconnected	已中斷連線
+Ts3InviteFailed	無法取得 Teamspeak 邀請連結（%num1%）
+Ts3NoApiKey	未提供 API 金鑰；可在 Teamspeak > Tools > Options > Addons > ClientQuery > Settings 中找到
+Ts3NoServer	Teamspeak 3 未連線到伺服器
+Ts3NotConnected	Eden 未連線到 Teamspeak 3
+Ts3NotConnectedServer	未連線
+Ts5ConnectFailed	無法連線到 Teamspeak 5 的 WebSocket；請確認 Teamspeak 5 正在執行且已啟用 'Remote Apps' 功能
+Ts5Connected	Teamspeak 5 已連線
+Ts5NoServer	Teamspeak 5 未連線到伺服器
+Ts5NotConnected	Eden 未連線到 Teamspeak 5
+TwitchAuthInvalid	Twitch 驗證回應欄位無效或缺少
+TwitchAuthParse	無法解析 Twitch 驗證回應
+TwitchConnectedTo	已以 %str2% 的身分連線到 %str1%
+TwitchExpired	Twitch 授權已過期。請在設定中取得新的 OAuth 權杖以啟用自動續期。
+TwitchInvalidNick	Twitch 連線失敗——使用者名稱無效
+TwitchJoined	%str1% 加入了頻道。
+TwitchLeft	%str1% 離開了頻道。
+TwitchRefreshFailed	無法更新 Twitch 授權。請重新連線；如果授權已過期或被撤銷，請在設定中取得新的 OAuth 權杖。
+TwitchRenewRejected	Twitch 拒絕了續期的 OAuth 權杖。請在設定中取得新的 OAuth 權杖。
+TwitchSaveFailed	無法將 Twitch 授權儲存到設定。
+TwitchSendFailed	傳送訊息失敗
+TwitchTokenUpdated	Twitch OAuth 權杖已成功更新
+VanquishButtonOff	征服疊加層已隱藏。點擊顯示。
+VanquishButtonOn	征服疊加層已啟用。點擊隱藏。
+VanquishHeader	已征服
+VanquishLabelAlive	%num1%
+VanquishLabelAliveRemaining	%num1% / 剩餘 %num3%
+VanquishLabelRemaining	剩餘 %num3%
+VanquishLabelStale	%num1% (+%num2%?)
+VanquishLabelStaleRemaining	%num1% (+%num2%?) / 剩餘 %num3%
+WeatherEditorActive	正在顯示
+WeatherEditorAddClimate	新增氣候
+WeatherEditorAddCondition	新增天氣條件
+WeatherEditorCentreCamera	以鏡頭為中心
+WeatherEditorCloudBase	雲層底部（你上方）
+WeatherEditorCloudCover	雲量
+WeatherEditorCloudDensity	雲密度（%）
+WeatherEditorCloudRadius	雲半徑
+WeatherEditorCloudSize	雲團大小
+WeatherEditorCloudSpeed	雲飄動速度
+WeatherEditorCloudTint	雲色調
+WeatherEditorCloudTop	雲層頂部（你上方）
+WeatherEditorCondition	天氣條件
+WeatherEditorDecalAuto	自動
+WeatherEditorDecalChance	地面貼花機率（%）
+WeatherEditorDecalNone	無
+WeatherEditorDecalSettle	堆積
+WeatherEditorDecalSplash	濺射
+WeatherEditorDensity	密度（%）
+WeatherEditorDrift	漂移（留空: 自動）
+WeatherEditorDropSize	雨滴大小
+WeatherEditorDuplicate	複製
+WeatherEditorEnabled	已啟用
+WeatherEditorFallSpeed	下落速度
+WeatherEditorFloorDecal	地面貼花
+WeatherEditorForce	強制此氣候
+WeatherEditorHeight	高度
+WeatherEditorName	名稱
+WeatherEditorOvercast	陰天（%）
+WeatherEditorOvercastTint	陰天色調
+WeatherEditorRain	雨
+WeatherEditorRange	範圍
+WeatherEditorRemove	移除天氣條件
+WeatherEditorRemoveClimate	移除氣候
+WeatherEditorRemoveEntry	移除
+WeatherEditorReset	還原預設
+WeatherEditorSnow	雪
+WeatherEditorSound3d	以 3D 播放聲音
+WeatherEditorSoundMax	聲音間隔最大值（秒）
+WeatherEditorSoundMin	聲音間隔最小值（秒）
+WeatherEditorSounds	聲音（十六進位檔案 ID）
+WeatherEditorTint	色調
+WeatherEditorTitle	天氣
+WeatherEditorType	類型
+WeatherEditorWindCamera	風相對於鏡頭
+WeatherEditorWindTilt	風傾角（度）
+WebsiteFooter	由 %str1% 提供
+WorldMapCalculating	正在計算路徑...
+WorldMapEliteCore	核心
+WorldMapEliteFactions	盟與敵
+WorldMapEliteHideCaptured	隱藏已捕捉的菁英技能
+WorldMapEliteNightfall	黑暗逆襲
+WorldMapEliteProphecies	阿斯卡隆戰記
+WorldMapPanel	世界地圖
+WorldMapPanelAllQuests	顯示所有任務的任務標記
+WorldMapPanelCartographer	製圖
+WorldMapPanelHardMode	困難模式
+WorldMapPanelHighlightLocked	醒目顯示鎖定的區域
+WorldMapPanelPlaybooks	顯示 Playbooks
+WorldMapPanelProfColours	依職業為技能圖示著色
+WorldMapPanelQuestColours	疊加任務標記顏色
+WorldMapPanelQuestPath	顯示任務路徑
+WorldMapPanelShowAll	顯示所有區域
+WorldMapPanelToolboxLines	顯示工具箱小地圖線條

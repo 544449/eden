@@ -1,0 +1,52 @@
+# eden-cli is a composition root: it is the one place permitted to install a
+# global tracing subscriber. A per-crate clippy.toml fully overrides the
+# workspace-root one, so this re-states the test allowances it also needs.
+#
+# Do not copy this file into a library crate.
+disallowed-methods = [
+  # Native byte order, as the workspace clippy.toml.
+  { path = "u8::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u8::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u16::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u16::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u32::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u32::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u64::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u64::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u128::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u128::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "usize::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "usize::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i8::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i8::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i16::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i16::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i32::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i32::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i64::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i64::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i128::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i128::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "isize::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "isize::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f32::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f32::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f64::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f64::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+]
+# `error!` belongs here; `#[instrument]` does not, as the workspace clippy.toml.
+disallowed-macros = [
+  { path = "tracing::instrument", reason = "it records every argument; write the span by hand" },
+]
+
+doc-valid-idents = [
+  "..",
+  "ArenaNet", "GuildWars", "GWToolbox", "GWCA", "GWMarket",
+  "Vulkan", "Vulkano", "WebSocket", "DirectX",
+  "AoE", "PvP", "PvM", "EoE", "ToPK",
+]
+
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

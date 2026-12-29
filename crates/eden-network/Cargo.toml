@@ -1,0 +1,25 @@
+[package]
+name = "eden-network"
+description = "The client's network protocols: framing, the file, auth and game links, and HTTP."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-orders = { workspace = true }
+eden-compress = { workspace = true }
+crc32fast = { workspace = true }
+tokio = { workspace = true }
+rustls = { workspace = true, features = ["ring"] }
+rustls-graviola = { workspace = true }
+webpki-roots = { workspace = true }
+graviola = { workspace = true }
+ring = { workspace = true }

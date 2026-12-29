@@ -1,0 +1,13 @@
+[package]
+name = "eden-d3d9"
+description = "The Direct3D 9 shader-op and blend vocabulary shared by assets and renderer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

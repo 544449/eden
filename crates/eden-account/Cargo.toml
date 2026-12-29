@@ -1,0 +1,27 @@
+[package]
+name = "eden-account"
+description = "The account link: its message codec and its key agreement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+eden-core = { workspace = true }
+
+getrandom = { workspace = true }
+
+crypto-bigint = { workspace = true }
+
+[features]
+mock-server = []
+
+[dev-dependencies]
+quickcheck = { workspace = true }
+eden-network = { workspace = true }
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread"] }

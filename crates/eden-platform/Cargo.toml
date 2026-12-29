@@ -1,0 +1,45 @@
+[package]
+name = "eden-platform"
+description = "Window, event loop and input translation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+winit = { workspace = true }
+egui = { workspace = true }
+egui-winit = { workspace = true }
+raw-window-handle = { workspace = true }
+softbuffer = { workspace = true }
+jiff = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101", features = [
+  "Win32_Foundation",
+  "Win32_Security_Credentials",
+  "Win32_UI_Input_XboxController",
+] }
+winsafe = { version = "0.0.29", default-features = false, features = ["shell", "user"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+evdev = { version = "0.13.2", default-features = false }
+smithay-clipboard = { version = "=0.7.2" }
+zbus = { version = "=6.9.0", default-features = false, features = ["default-rt"] }
+secret-service = { version = "=6.0.0", default-features = false, features = ["rt-default", "crypto-rust"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+arboard = { workspace = true }
+rfd = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { workspace = true, features = ["android-native-activity"] }
+jni = "0.22"
+ndk-context = "0.1"

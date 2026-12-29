@@ -1,0 +1,30 @@
+[workspace]
+
+[package]
+name = "eden-exedata-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.eden-exedata]
+path = ".."
+
+[[bin]]
+name = "pe_extract"
+path = "fuzz_targets/pe_extract.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "initializer"
+path = "fuzz_targets/initializer.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,61 @@
+# Magics and version words for the map-chunk payload parsers, as they appear
+# on disk (little-endian). Without these libFuzzer must discover a four-byte
+# magic before a single parser body is reached; `corpus/` is gitignored, so a
+# dictionary is the seeding that survives a clone.
+#
+# Usage: cargo +nightly fuzz run <target> -- -dict=dictionaries/map.dict
+
+# --- magics, little-endian bytes ---
+path_magic="\x4c\x70\xfe\xee"
+terrain_magic="\x34\x11\x82\x87"
+props_magic="\x92\x33\x58\x39"
+env_magic="\x30\x10\x99\x92"
+zones_magic="\x20\x03\x22\x59"
+mission_magic="\x20\x00\x01\x40"
+locations_magic="\xf8\x23\x09\x09"
+map_params_magic="\xef\xee\x43\x59"
+light_magic="LITE"
+sound_magic="dnsm"
+cubemap_magic="CUBE"
+sight_magic="THGS"
+visdata_magic="VISD"
+occluders_magic="BCUF"
+shore_magic="ROHS"
+water_table_a="\x30\x98\x93\x29"
+water_table_b="\x24\x11\x98\x76"
+dds_magic="DDS "
+
+# --- version words that immediately follow a magic ---
+ver_u32_0="\x00\x00\x00\x00"
+ver_u32_1="\x01\x00\x00\x00"
+ver_u32_2="\x02\x00\x00\x00"
+ver_u32_3="\x03\x00\x00\x00"
+ver_u32_10="\x0a\x00\x00\x00"
+ver_u32_12="\x0c\x00\x00\x00"
+ver_u32_17="\x11\x00\x00\x00"
+ver_u16_17="\x11\x00"
+ver_env_low="\x10\x00"
+
+# --- sub-record framing: a tag byte and a zero declared size ---
+size_zero="\x00\x00\x00\x00"
+terminator="\xff"
+tag_0="\x00"
+tag_1="\x01"
+tag_2="\x02"
+tag_3="\x03"
+tag_4="\x04"
+tag_5="\x05"
+tag_6="\x06"
+tag_7="\x07"
+tag_8="\x08"
+tag_9="\x09"
+tag_10="\x0a"
+tag_11="\x0b"
+tag_12="\x0c"
+tag_13="\x0d"
+
+# --- sentinels the parsers treat specially ---
+no_child="\xff\xff\xff\xff"
+empty_cell="\xff\xff\xff\xff"
+fast_save="\xff\xff\xff\xff"
+name_absent="\xff\xff"

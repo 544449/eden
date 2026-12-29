@@ -1,0 +1,14 @@
+[package]
+name = "eden-foliage"
+description = "The client's foliage scatter: the plants a map generates at load."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+eden-compat = { workspace = true }

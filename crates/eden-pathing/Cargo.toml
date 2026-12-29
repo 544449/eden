@@ -1,0 +1,24 @@
+[package]
+name = "eden-pathing"
+description = "Navmesh queries and route planning: point location, path search, map routes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = []
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-assets = { workspace = true }
+eden-math = { workspace = true }
+eden-compat = { workspace = true }
+
+[dev-dependencies]
+eden-container = { workspace = true }

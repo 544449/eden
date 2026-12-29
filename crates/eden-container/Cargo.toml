@@ -1,0 +1,28 @@
+[package]
+name = "eden-container"
+description = "Eden's mutable asset container, and a reader for the legacy archive."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-compress = { workspace = true }
+lz4_flex = { workspace = true }
+xxhash-rust = { workspace = true }
+crc32fast = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"

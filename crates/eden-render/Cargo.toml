@@ -1,0 +1,48 @@
+[package]
+name = "eden-render"
+description = "The Vulkan renderer: the world scene, the UI and their shaders."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[features]
+test-support = []
+tracy = ["dep:tracy-client"]
+
+[dependencies]
+tracy-client = { workspace = true, optional = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-assets = { workspace = true }
+eden-d3d9 = { workspace = true }
+
+eden-math = { workspace = true }
+
+vulkano = { workspace = true }
+ash = { workspace = true }
+
+rspirv = { workspace = true }
+
+raw-window-handle = { workspace = true }
+
+crc32fast = { workspace = true }
+xxhash-rust = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101", features = ["Win32_System_Performance"] }
+
+[dev-dependencies]
+
+eden-container = { workspace = true }
+eden-compress = { workspace = true }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"

@@ -1,0 +1,22 @@
+[package]
+name = "eden-web"
+description = "An async HTTPS client for the approved web services, behind default-off switches."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+eden-network = { workspace = true }
+rustls = { workspace = true }
+webpki-roots = { workspace = true }
+tokio = { workspace = true, features = ["rt", "net", "time", "sync", "macros"] }
+tokio-rustls = { workspace = true }
+
+[features]
+loopback-test = []

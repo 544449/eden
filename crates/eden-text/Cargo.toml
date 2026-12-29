@@ -1,0 +1,18 @@
+[package]
+name = "eden-text"
+description = "Decoding and substitution of the client's encoded strings."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+eden-core = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

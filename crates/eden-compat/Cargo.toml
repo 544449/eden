@@ -1,0 +1,11 @@
+[package]
+name = "eden-compat"
+description = "The original client's numeric and behavioural quirks, reproduced and named."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

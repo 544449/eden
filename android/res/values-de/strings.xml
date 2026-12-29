@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_alerts">Spielbenachrichtigungen</string>
+    <string name="session_text">Eure Spielsitzung wird noch einige Minuten gehalten</string>
+</resources>

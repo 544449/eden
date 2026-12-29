@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_alerts">遊戲通知</string>
+    <string name="session_text">正在為你保持遊戲工作階段幾分鐘</string>
+</resources>

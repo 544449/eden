@@ -1,0 +1,41 @@
+[package]
+name = "eden-maps"
+description = "The compass, the mission map and the world map."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = ["eden-base/test-support", "eden-mapdraw/test-support", "eden-session/test-support", "eden-feeds/test-support", "eden-link/mock-server", "eden-pathing/test-support", "eden-render/test-support", "eden-ui/test-support", "eden-web/loopback-test"]
+
+[dependencies]
+eden-base = { workspace = true }
+eden-mapdraw = { workspace = true }
+eden-session = { workspace = true }
+eden-feeds = { workspace = true }
+eden-client = { workspace = true }
+eden-link = { workspace = true }
+eden-pathing = { workspace = true }
+eden-platform = { workspace = true }
+eden-render = { workspace = true }
+eden-ui = { workspace = true }
+eden-web = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-mapdraw = { workspace = true, features = ["test-support"] }
+eden-session = { workspace = true, features = ["test-support"] }
+eden-feeds = { workspace = true, features = ["test-support"] }
+eden-assets = { workspace = true }
+eden-link = { workspace = true, features = ["mock-server"] }
+eden-network = { workspace = true }
+eden-pathing = { workspace = true, features = ["test-support"] }
+eden-render = { workspace = true, features = ["test-support"] }
+eden-ui = { workspace = true, features = ["test-support"] }
+eden-web = { workspace = true, features = ["loopback-test"] }

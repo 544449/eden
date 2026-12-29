@@ -1,0 +1,33 @@
+#version 450
+
+// OURS: the env probe's fade. The
+// faces render into the capture cube; the consumers sample the shown cube,
+// which this moves toward the capture's level 1 (the mip skip's base) by each
+// layer's weight, `shown = mix(shown, capture, w)` (`env_probe::Fade`). A
+// weight of 0 leaves a layer untouched, 1 copies the capture exactly (an 8-bit
+// texel loaded and stored unchanged). The shown cube's mips are rebuilt by
+// blits after. `eden_render::probe_target`.
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+// The capture's level 1, its six layers.
+layout(set = 0, binding = 0) uniform sampler2DArray capture;
+// The shown cube's level 0, its six layers.
+layout(set = 0, binding = 1, rgba8) uniform image2DArray shown;
+
+// Each layer's weight: a.xyzw layers 0..3, b.xy layers 4 and 5.
+layout(push_constant) uniform Weights {
+    vec4 a;
+    vec4 b;
+} pc;
+
+void main() {
+    ivec3 g = ivec3(gl_GlobalInvocationID);
+    int layer = g.z;
+    float w = layer < 4 ? pc.a[layer] : pc.b[layer - 4];
+    if (w <= 0.0 || any(greaterThanEqual(g.xy, imageSize(shown).xy))) {
+        return;
+    }
+    vec4 next = texelFetch(capture, g, 0);
+    imageStore(shown, g, w >= 1.0 ? next : mix(imageLoad(shown, g), next, w));
+}

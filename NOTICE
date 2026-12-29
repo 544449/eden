@@ -1,0 +1,94 @@
+# NOTICE
+
+Eden is licensed `AGPL-3.0-or-later` (`LICENSE`). It ships none of the game's
+assets; it reads them from the official client files at run time. To read
+those files and render them the same way, Eden reproduces a small amount of
+functional material that matches the client's: constant tables and small
+routines the formats cannot be decoded, or the client's behaviour reproduced,
+without, and one shader, `crates/eden-render/shaders/fxaa.frag`, which follows
+the anti-aliasing program the client runs (NVIDIA FXAA 3.11, row below). Each
+such file says so.
+
+Eden's icon (`crates/eden-cli/assets/`, `android/`) was made for Eden. The
+shape of its arches is traced from the arena model in the game; the picture
+holds no file, texture or logo of the game. Guild Wars and its art belong to
+ArenaNet and NCSoft, who have no part in Eden.
+
+Third-party material included in Eden, with its licence:
+
+| Material | Licence | Copyright | In Eden |
+|---|---|---|---|
+| lz4_flex HC encoder (`richarddd/lz4_flex` @ `e5e10d9`) | MIT | 2020 Pascal Seitz | `crates/eden-container/src/format/lz4hc.rs` |
+| GWToolbox++ and the GWCA it ships | MIT | 2024 Guild Wars Dev Hub | QoL features and ids; each file names it in a `Source:` note; many UI texts in `crates/eden-client/text/` |
+| Kryta (`apoguita/Kryta` @ `41da098`) | AGPL-3.0-or-later (`LICENSE`) | the Kryta authors (it states no copyright line) | `crates/eden-client/src/map_content/files/kryta.tsv` (map id / file id pairs) |
+| Headquarter (`ldufr/Headquarter` @ `223c9ee`) | MIT | 2018-2022 Laurent Dufresne | `crates/eden-compress`, `crates/eden-network/src/game/table.rs`, `crates/eden-account/src/crypto.rs`, test fixtures citing it |
+| ambient-occlusion (`LoganKeenan55/ambient-occlusion`) | MIT | 2026 Logan Keenan | `crates/eden-render/shaders/gtao*.frag`, `crates/eden-render/src/shadow/contact/gtao.rs` |
+| XeGTAO (`GameTechDev/XeGTAO`) | MIT | 2016-2021 Intel Corporation | two terms in the GTAO files above |
+| Hash without Sine (Dave Hoskins, Shadertoy `4djSRW`) | MIT | 2014 David Hoskins | the `hash12` / `hash13` functions in `crates/eden-render/shaders/surface.glsl`, `water.frag`, `air_fog.glsl`, `fog_inject.comp` and `crates/eden-render/src/shadow/surface.rs` |
+| Noise - simplex - 2D (Inigo Quilez, Shadertoy `Msf3WH`) | MIT | 2013 Inigo Quilez | `game_simplex` in `crates/eden-render/shaders/surface.glsl` (its own gradient hash) |
+| wobble-fx (`dxu/wobble-fx` @ `8471774f`) | MIT | 2026 dxu | `crates/eden-render/shaders/water_depth.glsl`, `water_caustics.glsl`, `snow_glint.glsl` |
+| NVIDIA FXAA 3.11 | BSD-3-Clause | 2014-2015 NVIDIA Corporation | `crates/eden-render/shaders/fxaa.frag` |
+| OpenTyria (`ldufr/OpenTyria`) | Unlicense | public domain | table formulas in `eden-compat` and `eden-compress`, `keys.txt` layout in `crates/eden-client/src/servers.rs` |
+| symphonia 0.5.5 (four crates, unmodified, via `rodio`'s `mp3`) | MPL-2.0 | Philip Deljanov and contributors | source: `github.com/pdeljanov/Symphonia`; licence: `mozilla.org/MPL/2.0/` |
+| Source Sans Pro 3.006 (Adobe) | OFL-1.1 | 2010-2019 Adobe Systems Incorporated, Reserved Font Name 'Source' | `crates/eden-ui/fonts/` (own `SourceSansPro-OFL.txt`) |
+| Font Awesome Free 5.15.4 (solid font) | OFL-1.1 | Font Awesome | `crates/eden-ui/fonts/` (own `FontAwesome-OFL.txt`) |
+
+The other crates compiled into the binary are listed in `Cargo.lock`. Their
+licence texts, with the fonts and data inside them, are generated with
+`cargo about generate` (`android/about.toml`, `android/about.hbs`; the
+command is in `android/about.hbs`) as `THIRD-PARTY-NOTICES`.
+`android/build.sh` does this for the APK; `cargo build` does not. Whoever
+hands out another binary generates the file and adds it, with this one and
+`LICENSE`.
+
+## MIT licence (applies to every MIT row above, with that row's copyright)
+
+```
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## BSD-3-Clause (NVIDIA FXAA 3.11)
+
+```
+Copyright (c) 2014-2015, NVIDIA CORPORATION. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+ * Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+ * Neither the name of NVIDIA CORPORATION nor the names of its
+   contributors may be used to endorse or promote products derived
+   from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ``AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```

@@ -1,0 +1,18 @@
+// Generated from `scene::particles::GROUND_TABLE` by `ground_table_glsl`; do not edit.
+const uint GROUND_TABLE[32] = uint[32](
+    0x3f000000u, 0x00000000u,
+    0x3eec8366u, 0xbe43ef28u,
+    0x3eb504e6u, 0xbeb504e6u,
+    0x3e43ef28u, 0xbeec8366u,
+    0x80000000u, 0xbf000000u,
+    0xbe43ef28u, 0xbeec8366u,
+    0xbeb504e6u, 0xbeb504e6u,
+    0xbeec8366u, 0xbe43ef28u,
+    0xbf000000u, 0x00000000u,
+    0xbeec8366u, 0x3e43ef28u,
+    0xbeb504e6u, 0x3eb504e6u,
+    0xbe43ef28u, 0x3eec8366u,
+    0x00000000u, 0x3f000000u,
+    0x3e43ef28u, 0x3eec8366u,
+    0x3eb50508u, 0x3eb504e6u,
+    0x3eec8366u, 0x3e43ef28u);

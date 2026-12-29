@@ -1,0 +1,247 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+// OURS: the
+// froxel volume's inject. One invocation per froxel: its centre in the world
+// (the camera's inverse view-projection through the froxel's column, at its
+// slice's depth along the view axis), the fog's density there (`fog.frag`'s
+// terms: the base extinction, the height falloff, the wind-scrolled billow
+// noise) and the light it scatters (the fog colour under the dimmed key
+// light, with a forward glow toward the sun). Writes (scatter * density,
+// density). `eden_render::fog::volume` carries the numbers; the slice mapping
+// is `fog::volume::slice_depth`'s.
+//
+// The key light's share of that light is multiplied by the sun
+// shadow's visibility at the froxel's centre: one compare tap on the cascade
+// `shadow_sample.glsl` selects there, no PCF, no blend between cascades. So
+// the fog under a trunk's shadow is darker than the fog in the sun (shafts).
+//
+// Shafts: the light is `colour * level * ((1 - share) + share * vis *
+// phase)`. `level` is the analytic pass's (0.7 + 0.3 * its sun share), the
+// volume's own `share` is larger (`eye.w`), and `phase` is a Henyey-Greenstein
+// lobe (`size.w` its g) relative to isotropic, normalised so that its mean
+// over the horizontal view directions is 1 at this sun's height (`fwd.w`,
+// `fog::volume::phase_norm`) and capped (`slices.w`): unshadowed, the fog at
+// eye level keeps the analytic level around the eye, brighter toward the
+// sun's azimuth and dimmer away. The forward glow is that lobe now.
+//
+// The froxel is sampled at `tv.jitter.xyz` from
+// its centre (columns, rows, slices; `fog::volume::jitter`, none on a reset
+// frame) and the shadow taps' grid turns by a further `tv.jitter.w` turns, so
+// over frames the integrate's history (`fog_integrate.comp`) averages the
+// whole froxel instead of its centre.
+//
+// Fires and torches (`point_light.glsl`) light the fog around them, evenly to
+// all sides and through whatever stands between.
+
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(set = 0, binding = 0) uniform Inject {
+    mat4 inv_view_proj; // clip -> camera-relative world (the eye at 0)
+    vec4 eye;           // xyz the eye, world; w the key light's share in the volume
+    vec4 size;          // xyz the grid, w the phase's g (Henyey-Greenstein)
+    vec4 slices;        // x near, y far, z slices, w the phase's cap
+    vec4 fwd;           // xyz the view's forward axis (unit), w the phase's normaliser
+    vec4 air;           // x extinction at the base, y 1/falloff, z base z, w noise amount
+    vec4 colour;        // rgb the fog's colour, w the key light's share
+    vec4 sun_dir;       // xyz toward the sun (unit), w the clock (seconds)
+    vec4 sun;           // rgb the key light's colour, w the share scattered evenly
+    vec4 wind;          // xy the noise's drift velocity, z 1 / the noise's scale, w the stretch along it
+    vec4 drift;         // xy the coarse octave's offset, zw the fine one's (world units)
+    vec4 shafts;        // x, y the view-to-sun cosine band the shafts fade in over, z the shadow's floor, w the taps' spread
+    vec4 tone;          // x how much of the sun's hue the key light takes, y how much of a fire's light the fog scatters (0: no fires)
+    vec4 billow;        // x the warp's morph phase, y the warp (world units), z the contrast - 1, w the rise (world z)
+} fv;
+
+layout(set = 0, binding = 1, rgba16f) uniform writeonly image3D volume;
+
+// `fog::volume::TemporalUniform`; the inject reads only the jitter.
+layout(set = 0, binding = 4) uniform Temporal {
+    mat4 prev_view_proj;
+    vec4 prev_eye;
+    vec4 prev_fwd;
+    vec4 jitter; // xyz the offset in the froxel (columns, rows, slices), w the taps' extra turn
+} tv;
+
+// The sun shadow's receiver block and cascades (`ShadowReceiver`).
+#define GAME_SHADOW_SET 0
+#define GAME_SHADOW_PARAMS_BINDING 2
+#define GAME_SHADOW_MAP_BINDING 3
+#include "shadow_sample.glsl"
+
+// The light of fires. While there are none the block keeps the last ones, so
+// it is read only with `tone.y`.
+#define GAME_POINT_LIGHT_AIR
+#define GAME_POINT_LIGHT_SET 0
+#define GAME_POINT_LIGHT_BINDING 5
+#include "point_light.glsl"
+
+// The fires' light in a piece of air at `world`, `size` deep. A piece larger
+// than a fire's bright middle takes its share of it, or the glow would flicker
+// with where in the piece it was asked for.
+vec3 fire_scatter(vec3 world, float size) {
+    vec3 sum = vec3(0.0);
+    int count = int(game_point_lights.head.x);
+    for (int i = 0; i < count; ++i) {
+        vec4 at = game_point_lights.rows[2 * i];
+        vec3 to_light = at.xyz - world;
+        float ratio = (dot(to_light, to_light) + 0.25 * size * size) / (at.w * at.w);
+        sum += game_point_lights.rows[2 * i + 1].rgb * game_point_falloff(ratio, at.w);
+    }
+    return sum * game_point_lights.head.z;
+}
+
+// The sun's visibility at `world`: 1 lit, 0 shadowed. One compare tap on the
+// selected cascade; lit outside every box and when no map was recorded
+// (`game_csm_select`), fading to lit across the last box's edge band, and
+// scaled by the shadow's strength, as `game_sun_shadow` does with its PCF.
+float sun_visibility(vec3 world) {
+    int c;
+    vec4 p;
+    float w;
+    if (!game_csm_select(world, c, p, w)) {
+        return 1.0;
+    }
+    float tile = game_shadow.fwd.w;
+    vec2 off = game_shadow.split[c].zw;
+    float zr = p.z - game_shadow.origin[c].w;
+    // A half-resolution cascade fills only `scale[c]` of its tile, as the
+    // receivers' tap (`game_csm_tap`) reads it.
+    vec2 at = off + p.xy * game_shadow.scale[c] * tile;
+    float s = texture(game_shadow_map, vec4(game_csm_layer(at, off, tile, c), zr));
+    float coverage = game_csm_last(c) ? clamp(p.w * game_shadow.params2.y, 0.0, 1.0) : 1.0;
+    return clamp(mix(1.0, mix(1.0, s, coverage), game_shadow.params.w), 0.0, 1.0);
+}
+
+float hash13(vec3 p) {
+    p = fract(p * 0.1031);
+    p += dot(p, p.zyx + 31.32);
+    return fract((p.x + p.y) * p.z);
+}
+
+float value3(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    float a = mix(hash13(i), hash13(i + vec3(1, 0, 0)), u.x);
+    float b = mix(hash13(i + vec3(0, 1, 0)), hash13(i + vec3(1, 1, 0)), u.x);
+    float c = mix(hash13(i + vec3(0, 0, 1)), hash13(i + vec3(1, 0, 1)), u.x);
+    float d = mix(hash13(i + vec3(0, 1, 1)), hash13(i + vec3(1, 1, 1)), u.x);
+    return mix(mix(a, b, u.y), mix(c, d, u.y), u.z);
+}
+
+// OURS: the warp field the billows are sampled through, on a lattice WARP_SCALE
+// times as coarse as theirs. Its two noises scroll through the lattice's third
+// axis in opposite senses by the morph phase (`billow.x`, on the wind's
+// travel), so it changes shape rather than moves: the billows stretch, fold and
+// dissolve. `p` is in the air's frame (the coarse drift taken off), so the warp
+// rides with the billows; `billow.y` world units at most either way.
+const float WARP_SCALE = 0.5;
+vec3 warp(vec3 p) {
+    vec3 q = p * fv.wind.z * WARP_SCALE;
+    float t = fv.billow.x;
+    float wx = value3(q + vec3(0.0, 0.0, t)) - 0.5;
+    float wy = value3(q + vec3(17.3, 9.1, -t)) - 0.5;
+    return 2.0 * fv.billow.y * vec3(wx, wy, 0.5 * (wx - wy));
+}
+
+// Wind: the two octaves at their own offsets (the fine one drifts
+// faster), each stretched `wind.w` times along the wind's horizontal heading.
+// Both sampled through the evolving warp (half of it on the
+// fine octave), both risen by `billow.w`, and the sum's contrast raised by
+// `billow.z` about its middle. A block of zeros: the plain billows.
+float billow(vec3 world) {
+    const mat3 turn = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
+    vec2 v = fv.wind.xy;
+    vec3 along = dot(v, v) > 1e-12 ? vec3(normalize(v), 0.0) : vec3(0.0);
+    float squeeze = 1.0 - 1.0 / max(fv.wind.w, 1.0);
+    vec3 rise = vec3(0.0, 0.0, fv.billow.w);
+    vec3 p1 = world - vec3(fv.drift.xy, 0.0) - rise;
+    vec3 p2 = world - vec3(fv.drift.zw, 0.0) - rise;
+    if (fv.billow.y > 0.0) {
+        vec3 w = warp(p1);
+        p1 += w;
+        p2 += 0.5 * w;
+    }
+    p1 -= squeeze * dot(p1, along) * along;
+    p2 -= squeeze * dot(p2, along) * along;
+    float b = 0.65 * value3(p1 * fv.wind.z) + 0.35 * value3(turn * p2 * fv.wind.z * 2.03);
+    return clamp(0.5 + (b - 0.5) * (1.0 + fv.billow.z), 0.0, 1.0);
+}
+
+// The view depth at the centre of slice `k` (fractional), as
+// `fog::volume::slice_depth`: exponential from near to far.
+float slice_depth(float k) {
+    return fv.slices.x * pow(fv.slices.y / fv.slices.x, k / fv.slices.z);
+}
+
+// Against the blockiness:
+// the visibility averaged over four taps spread across froxel `g` (a
+// rotated grid, the rotation hashed per froxel, `shafts.w` of a froxel
+// wide, a quarter-slice deep either way), so a shadow edge falls off across
+// the froxel instead of stepping at its centre, and the neighbours' grids
+// do not line up into blocks. A spread of 0: the centre's one tap, four
+// times. The taps are about `c`, the froxel's jittered sample (grid units).
+float soft_visibility(ivec3 g, vec3 c) {
+    float a = 6.2831853 * (hash13(vec3(g) + 0.5) + tv.jitter.w);
+    mat2 turn = mat2(cos(a), sin(a), -sin(a), cos(a));
+    const vec3 grid[4] = vec3[4](
+        vec3(-0.5, -0.5, -0.25), vec3(0.5, -0.5, 0.25), vec3(-0.5, 0.5, 0.25), vec3(0.5, 0.5, -0.25));
+    float sum = 0.0;
+    for (int i = 0; i < 4; ++i) {
+        vec2 o = turn * grid[i].xy * fv.shafts.w;
+        vec2 ndc = (c.xy + o) / fv.size.xy * 2.0 - 1.0;
+        vec4 far = fv.inv_view_proj * vec4(ndc, 1.0, 1.0);
+        vec3 d = normalize(far.xyz / far.w);
+        float depth = slice_depth(c.z + grid[i].z * fv.shafts.w);
+        sum += sun_visibility(fv.eye.xyz + d * (depth / max(dot(d, fv.fwd.xyz), 1e-3)));
+    }
+    return 0.25 * sum;
+}
+
+void main() {
+    ivec3 g = ivec3(gl_GlobalInvocationID);
+    if (any(greaterThanEqual(g, ivec3(fv.size.xyz)))) {
+        return;
+    }
+    vec3 c = vec3(g) + 0.5 + tv.jitter.xyz;
+    vec2 ndc = c.xy / fv.size.xy * 2.0 - 1.0;
+    vec4 far = fv.inv_view_proj * vec4(ndc, 1.0, 1.0);
+    vec3 dir = normalize(far.xyz / far.w);
+    float depth = slice_depth(c.z);
+    float along = max(dot(dir, fv.fwd.xyz), 1e-3);
+    vec3 world = fv.eye.xyz + dir * (depth / along);
+    // The game's up is -Z: a height above the base is `base - z`.
+    float h = fv.air.z - world.z;
+    float density = fv.air.x * exp(-max(h, 0.0) * fv.air.y);
+    density *= mix(1.0, 0.25 + 1.5 * billow(world), fv.air.w);
+    float vis = soft_visibility(g, c);
+    // Henyey-Greenstein over isotropic: (1 - g^2) / (1 + g^2 - 2 g cos)^1.5,
+    // cos the angle between the view ray and the way to the sun.
+    float hg = fv.size.w;
+    float phase = (1.0 - hg * hg) / pow(max(1.0 + hg * hg - 2.0 * hg * dot(dir, fv.sun_dir.xyz), 1e-4), 1.5);
+    // Part of it evenly (`sun.w`, the many-bounce stand-in), normalised
+    // around the eye (`fog::volume::phase_norm`), capped.
+    phase = min(mix(phase, 1.0, fv.sun.w) * fv.fwd.w, fv.slices.w);
+    // The analytic pass's light (`level`) is the base
+    // everywhere; the shafts are a modulation of it that fades in only as
+    // the view turns toward the sun (`shafts.xy`, the view-to-sun cosine
+    // band), where real shafts show. A shadowed froxel keeps `shafts.z` of
+    // the key light (no murk), and the key light takes the sun's hue at the
+    // same luminance (the warmth the old forward glow carried).
+    float toward = smoothstep(fv.shafts.x, fv.shafts.y, dot(dir, fv.sun_dir.xyz));
+    float share = fv.eye.w * toward;
+    float level = 0.7 + 0.3 * fv.colour.w;
+    float sun_luma = dot(fv.sun.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 hue = sun_luma > 1e-3 ? clamp(fv.sun.rgb / sun_luma, 0.0, 2.0) : vec3(1.0);
+    // Tone (else too yellow): the scattered light keeps
+    // the condition's tint; only `tone.x` of the sun's hue.
+    hue = mix(vec3(1.0), hue, fv.tone.x);
+    float shadowed = mix(fv.shafts.z, 1.0, vis);
+    vec3 lit = fv.colour.rgb * level * ((1.0 - share) + share * shadowed * phase * hue);
+    if (fv.tone.y > 0.0) {
+        float deep = (slice_depth(float(g.z + 1)) - slice_depth(float(g.z))) / along;
+        lit += fv.tone.y * fire_scatter(world, deep);
+    }
+    imageStore(volume, g, vec4(lit * density, density));
+}

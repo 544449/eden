@@ -1,0 +1,176 @@
+//! GWToolbox's lunar / drunk text, Air of Superiority text
+//! and drunk emote suppressions (`PconsWindow.cpp` d67747b9b).
+//!
+//! | Here | GWToolbox |
+//! |---|---|
+//! | [`DRUNK`], [`AIR_OF_SUPERIORITY`] | `drunk_messages` (96-180), `air_of_superiority_messages` (88-94): coded string ids |
+//! | [`hides_bubble`] | `OnUIMessage` `kAgentSpeechBubble` (217-225): the bubble blocked |
+//! | [`DRUNK_EMOTES`], [`drunk_emote`] | `OnGenericValue` (474-497): value id 22 on the observed agent, one of six emotes, set to 0 |
+//!
+//! **OURS**: a bubble matches when its text **starts with** a table entry.
+//! GWToolbox compares the bubble's first four units with each entry whole, so
+//! its two-unit Air of Superiority entries never match; the prefix keeps the
+//! evident intent. `OnAgentState`'s `0x2000` rewrite (500-504) is not ported:
+//! no Eden code reads that status bit.
+//!
+//! Source: transcribed from GWToolbox++ `PconsWindow.cpp`.
+
+/// `drunk_messages`: the drunk and lunar fortune lines.
+pub const DRUNK: [&[u16]; 83] = [
+    &[0x08CA, 0xA4F7, 0xF552, 0x0A32],
+    &[0x08CB, 0xE20B, 0x9835, 0x4C75],
+    &[0x08CC, 0xFA4D, 0xF068, 0x0393],
+    &[0x08CD, 0xF2C2, 0xBBAD, 0x1EAD],
+    &[0x08CE, 0x85E5, 0xF726, 0x68B1],
+    &[0x08CF, 0xEDD3, 0xF2B9, 0x3F34],
+    &[0x08D0, 0xF056, 0xE7AD, 0x7EE6],
+    &[0x8101, 0x6671, 0xCBF8, 0xE717],
+    &[0x8101, 0x6672, 0xB0D6, 0xCE2F],
+    &[0x8101, 0x6673, 0xDAA5, 0xD0A1],
+    &[0x8101, 0x6674, 0x8BF9, 0x8C19],
+    &[0x8101, 0x6675, 0x996D, 0x87BA],
+    &[0x8101, 0x6676, 0xBAFA, 0x8E15],
+    &[0x8101, 0x6677, 0xA186, 0xF84C],
+    &[0x8101, 0x6678, 0xD2ED, 0xE693],
+    &[0x8101, 0x6679, 0xA546, 0xF24A],
+    &[0x8101, 0x667A, 0xB477, 0xA79A],
+    &[0x8101, 0x667B, 0x8FBB, 0xC739],
+    &[0x8101, 0x667C, 0xFE50, 0xC173],
+    &[0x8101, 0x667D, 0xBBC6, 0xAC9E],
+    &[0x8101, 0x667E, 0xCD71, 0xDEE3],
+    &[0x8101, 0x667F, 0xE823, 0x9435],
+    &[0x8101, 0x6680, 0x82FC, 0xDCEC],
+    &[0x8101, 0x6681, 0xC86C, 0xB975],
+    &[0x8101, 0x6682, 0xE586, 0x9311],
+    &[0x8101, 0x6683, 0xA949, 0xE643],
+    &[0x8101, 0x6684, 0xB765, 0x93F1],
+    &[0x8101, 0x6685, 0xEDE0, 0xAF1D],
+    &[0x8101, 0x6686, 0xD356, 0xDC69],
+    &[0x8101, 0x6687, 0xEA3C, 0x96F0],
+    &[0x8101, 0x6688, 0xCBDD, 0xB1CF],
+    &[0x8101, 0x6689, 0xE770, 0xEEA4],
+    &[0x8101, 0x668A, 0x885F, 0xE61D],
+    &[0x8101, 0x668B, 0xCCDD, 0x88AA],
+    &[0x8101, 0x668C, 0x8873, 0x9A16],
+    &[0x8101, 0x668D, 0xAF68, 0xF84A],
+    &[0x8101, 0x668E, 0xFE43, 0x9CB3],
+    &[0x8101, 0x668F, 0xDAFF, 0x903E],
+    &[0x8101, 0x6690, 0xA1F5, 0xD15F],
+    &[0x8101, 0x6691, 0xAE54, 0x8EC6],
+    &[0x8101, 0x6692, 0xDFBB, 0xD674],
+    &[0x8101, 0x6693, 0xAC9F, 0xDCBE],
+    &[0x8101, 0x6694, 0x9ACA, 0xC746],
+    &[0x8101, 0x6695, 0x8ED8, 0xD572],
+    &[0x8101, 0x6696, 0xE883, 0xFED7],
+    &[0x8101, 0x68BA, 0xA875, 0xA785],
+    &[0x8102, 0x4939, 0xD402, 0x99F3],
+    &[0x1FAA, 0xD6B1, 0x8599, 0x7B2D],
+    &[0x1FB2, 0xD54E, 0x9029, 0x151A],
+    &[0x1FAB, 0xFCDD, 0xA466, 0x3243],
+    &[0x1FB3, 0xB822, 0xF276, 0x2B0C],
+    &[0x1FAC, 0xBC27, 0xAC6B, 0x32C2],
+    &[0x1FAD, 0xA6B8, 0xC903, 0x5EAE],
+    &[0x8102, 0x4918, 0xCA53, 0xE82F],
+    &[0x1FB4, 0xFF89, 0xC048, 0x17A6],
+    &[0x1FB5, 0xE225, 0x97D1, 0x122C],
+    &[0x1FAE, 0xD24E, 0x9E99, 0x06D3],
+    &[0x8102, 0x491A, 0x9B62, 0xF12C],
+    &[0x1FAF, 0x8265, 0xD9B0, 0x300D],
+    &[0x1FB6, 0xBD6A, 0x88D1, 0x4F59],
+    &[0x8102, 0x493B, 0x96C7, 0x8B03],
+    &[0x8102, 0x4929, 0xA216, 0xC64B],
+    &[0x8103, 0x0AC8, 0xD5E7, 0x951E],
+    &[0x8103, 0x0A6C, 0xDAFC, 0xDC30],
+    &[0x8102, 0x4916, 0x9FC6, 0x913A],
+    &[0x8102, 0x4930, 0xEB29, 0xA9A1],
+    &[0x8102, 0x4938, 0xC1E8, 0xC1E7],
+    &[0x8102, 0x4932, 0x8516, 0xBF4C],
+    &[0x8102, 0x4936, 0xB245, 0xCA89],
+    &[0x8102, 0x4942, 0xA195, 0xF718],
+    &[0x8102, 0x4927, 0x8AA7, 0xD5AB],
+    &[0x8102, 0x492F, 0xA315, 0x9062],
+    &[0x8103, 0x0A90, 0xD7A3, 0x9B78],
+    &[0x8102, 0x4933, 0x82F9, 0xEE62],
+    &[0x8102, 0x492D, 0xAE7F, 0x9205],
+    &[0x8102, 0x4924, 0x9EED, 0xED02],
+    &[0x8102, 0x4931, 0xEA9D, 0xD3D5],
+    &[0x8102, 0x4921, 0xA36D, 0xCE7A],
+    &[0x8102, 0x4937, 0xACEA, 0x8B90],
+    &[0x8102, 0x4928, 0xC8E9, 0x8953],
+    &[0x8102, 0x4919, 0xBC36, 0xB446],
+    &[0x8102, 0x492B, 0xC39F, 0xD6FA],
+    &[0x8102, 0x4923, 0xAA60, 0x9F98],
+];
+
+/// `air_of_superiority_messages`.
+pub const AIR_OF_SUPERIORITY: [&[u16]; 5] = [
+    &[0x8102, 0x2399],
+    &[0x8102, 0x239A],
+    &[0x8102, 0x239B],
+    &[0x8102, 0x239C],
+    &[0x8102, 0x239D],
+];
+
+/// Whether a speech bubble of coded `text` is hidden: `drunk` hides the
+/// drunk and lunar lines, `air` the Air of Superiority ones.
+#[must_use]
+pub fn hides_bubble(text: &[u16], drunk: bool, air: bool) -> bool {
+    let any = |table: &[&[u16]]| table.iter().any(|e| text.starts_with(e));
+    (drunk && any(&DRUNK)) || (air && any(&AIR_OF_SUPERIORITY))
+}
+
+/// The drunk emotes' model sequence ids: kneel, bored, moan, flex,
+/// fistshake, roar.
+pub const DRUNK_EMOTES: [u32; 6] = [
+    0x33E8_07E5,
+    0x313A_C9D1,
+    0x3033_596A,
+    0x305A_7EF2,
+    0x7499_9B06,
+    0x3044_6E61,
+];
+
+/// A dword notify's value as played: with `on`, a drunk emote
+/// ([`crate::casting::notify::EMOTE`]) on `observed` becomes 0.
+#[must_use]
+pub fn drunk_emote(id: u32, agent: u32, value: u32, observed: Option<u32>, on: bool) -> u32 {
+    let drunk = on
+        && id == crate::casting::notify::EMOTE
+        && Some(agent) == observed
+        && DRUNK_EMOTES.contains(&value);
+    if drunk { 0 } else { value }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{AIR_OF_SUPERIORITY, DRUNK, DRUNK_EMOTES, drunk_emote, hides_bubble};
+    use crate::casting::notify::{EFFECT, EMOTE};
+
+    /// A drunk line (with its arguments after) and an Air of Superiority
+    /// line hide only under their own switch; another line never.
+    /// Fails with whole-text equality: the trailing units keep the bubble.
+    #[test]
+    fn the_suppressed_bubbles_hide_under_their_switch() {
+        let mut drunk = DRUNK[0].to_vec();
+        drunk.extend([0x0001, 0x0102]);
+        let air = AIR_OF_SUPERIORITY[4].to_vec();
+        assert!(hides_bubble(&drunk, true, false));
+        assert!(!hides_bubble(&drunk, false, true));
+        assert!(hides_bubble(&air, false, true));
+        assert!(!hides_bubble(&air, true, false));
+        assert!(!hides_bubble(&[0x8102, 0x2398], true, true));
+    }
+
+    /// A drunk emote on the observed agent plays nothing with the switch;
+    /// another agent's, another emote, another notify, or the switch off
+    /// keep their value. Fails when the agent check is dropped.
+    #[test]
+    fn only_your_drunk_emotes_are_dropped() {
+        let kneel = DRUNK_EMOTES[0];
+        assert_eq!(drunk_emote(EMOTE, 7, kneel, Some(7), true), 0);
+        assert_eq!(drunk_emote(EMOTE, 8, kneel, Some(7), true), kneel);
+        assert_eq!(drunk_emote(EMOTE, 7, kneel, Some(7), false), kneel);
+        assert_eq!(drunk_emote(EFFECT, 7, kneel, Some(7), true), kneel);
+        assert_eq!(drunk_emote(EMOTE, 7, 0x1234, Some(7), true), 0x1234);
+    }
+}

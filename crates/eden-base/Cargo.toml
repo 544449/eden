@@ -1,0 +1,30 @@
+[package]
+name = "eden-base"
+description = "The bottom of the Eden program: the log, the profile and saved files, the game program's tables, small shared data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = []
+
+[dependencies]
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-client = { workspace = true }
+eden-link = { workspace = true }
+eden-ui = { workspace = true }
+eden-render = { workspace = true }
+eden-web = { workspace = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-ui = { workspace = true, features = ["test-support"] }
+eden-web = { workspace = true, features = ["loopback-test"] }
+eden-container = { workspace = true }
+tokio = { workspace = true }

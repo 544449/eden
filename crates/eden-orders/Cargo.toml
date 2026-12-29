@@ -1,0 +1,13 @@
+[package]
+name = "eden-orders"
+description = "The orders the client sends and the trade messages it receives."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

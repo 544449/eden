@@ -1,0 +1,47 @@
+[package]
+name = "eden-client"
+description = "The client's state and logic, from sign-in to the world, with no renderer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+regex = { workspace = true }
+toml_edit = { workspace = true }
+eden-core = { workspace = true }
+crc32fast = { workspace = true }
+rustc-hash = { workspace = true }
+eden-store = { workspace = true }
+eden-assets = { workspace = true }
+eden-text = { workspace = true }
+eden-locale = { workspace = true }
+eden-exedata = { workspace = true }
+eden-portal = { workspace = true }
+eden-orders = { workspace = true }
+eden-account = { workspace = true }
+eden-compat = { workspace = true }
+eden-particles = { workspace = true }
+eden-foliage = { workspace = true }
+eden-math = { workspace = true }
+eden-pathing = { workspace = true }
+
+[dev-dependencies]
+eden-account = { workspace = true, features = ["mock-server"] }
+eden-exedata = { workspace = true, features = ["test-support"] }
+eden-pathing = { workspace = true, features = ["test-support"] }
+eden-container = { workspace = true }
+eden-compress = { workspace = true }
+miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
+eden-compat = { workspace = true }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"

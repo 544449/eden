@@ -1,0 +1,48 @@
+[package]
+name = "eden-world"
+description = "The game world: agents, maps, weather, day and night."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = ["eden-base/test-support", "eden-mapdraw/test-support", "eden-session/test-support", "eden-figures/test-support", "dep:eden-assets", "dep:eden-store", "eden-feeds/test-support", "eden-link/mock-server", "eden-pathing/test-support", "eden-render/test-support", "eden-ui/test-support"]
+
+[dependencies]
+eden-base = { workspace = true }
+eden-mapdraw = { workspace = true }
+eden-session = { workspace = true }
+eden-figures = { workspace = true }
+eden-audio = { workspace = true }
+eden-client = { workspace = true }
+eden-core = { workspace = true }
+eden-feeds = { workspace = true }
+eden-link = { workspace = true }
+eden-math = { workspace = true }
+eden-pathing = { workspace = true }
+eden-render = { workspace = true }
+eden-ui = { workspace = true }
+egui = { workspace = true }
+tracing = { workspace = true }
+eden-assets = { workspace = true, optional = true }
+eden-store = { workspace = true, optional = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-mapdraw = { workspace = true, features = ["test-support"] }
+eden-session = { workspace = true, features = ["test-support"] }
+eden-figures = { workspace = true, features = ["test-support"] }
+eden-assets = { workspace = true }
+eden-container = { workspace = true }
+eden-feeds = { workspace = true, features = ["test-support"] }
+eden-link = { workspace = true, features = ["mock-server"] }
+eden-pathing = { workspace = true, features = ["test-support"] }
+eden-platform = { workspace = true }
+eden-render = { workspace = true, features = ["test-support"] }
+eden-store = { workspace = true }
+eden-ui = { workspace = true, features = ["test-support"] }

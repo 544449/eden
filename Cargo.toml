@@ -1,0 +1,232 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.101"
+license = "AGPL-3.0-or-later"
+
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }   # a group, needs priority
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+must_use_candidate = "allow"      # fires on every public getter; pure noise
+module_name_repetitions = "allow"
+
+unwrap_used = "warn"
+expect_used = "warn"
+undocumented_unsafe_blocks = "deny"
+disallowed_methods = "deny"       # see clippy.toml: subscriber init is composition-root only
+disallowed_macros = "deny"        # see clippy.toml: `error!` is composition-root only
+disallowed_types = "deny"         # see clippy.toml: no egui text-input widget
+ignore_without_reason = "deny"    # a test's `#[ignore]` says why
+
+arithmetic_side_effects = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"
+cast_precision_loss = "warn"
+indexing_slicing = "warn"
+
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+missing_panics_doc = "warn"
+integer_division = "warn"
+
+[workspace.dependencies]
+eden-core = { path = "crates/eden-core" }
+eden-compress = { path = "crates/eden-compress" }
+eden-compat = { path = "crates/eden-compat" }
+eden-foliage = { path = "crates/eden-foliage" }
+eden-particles = { path = "crates/eden-particles" }
+eden-math = { path = "crates/eden-math" }
+eden-exedata = { path = "crates/eden-exedata" }
+eden-container = { path = "crates/eden-container" }
+eden-network = { path = "crates/eden-network" }
+eden-orders = { path = "crates/eden-orders" }
+eden-d3d9 = { path = "crates/eden-d3d9" }
+eden-store = { path = "crates/eden-store" }
+eden-assets = { path = "crates/eden-assets" }
+eden-pathing = { path = "crates/eden-pathing" }
+eden-text = { path = "crates/eden-text" }
+eden-portal = { path = "crates/eden-portal" }
+eden-account = { path = "crates/eden-account" }
+eden-link = { path = "crates/eden-link" }
+eden-web = { path = "crates/eden-web" }
+eden-client = { path = "crates/eden-client" }
+eden-render = { path = "crates/eden-render" }
+eden-platform = { path = "crates/eden-platform" }
+eden-base = { path = "crates/eden-base" }
+eden-mapdraw = { path = "crates/eden-mapdraw" }
+eden-session = { path = "crates/eden-session" }
+eden-figures = { path = "crates/eden-figures" }
+eden-feeds = { path = "crates/eden-feeds" }
+eden-maps = { path = "crates/eden-maps" }
+eden-world = { path = "crates/eden-world" }
+eden-hud = { path = "crates/eden-hud" }
+eden-cli = { path = "crates/eden-cli" }
+eden-ui = { path = "crates/eden-ui" }
+eden-locale = { path = "crates/eden-locale" }
+eden-audio = { path = "crates/eden-audio" }
+
+thiserror = "2"
+tracing = "0.1"
+jiff = "1.1"
+
+regex = "1.13"
+
+zune-jpeg = { version = "0.5.19", default-features = false, features = ["std"] }
+
+mimalloc = { version = "3.7.3", default-features = false }
+
+tracy-client = { version = "0.19.0", default-features = false, features = ["enable", "only-localhost"] }
+
+toml_edit = { version = "0.25.22", default-features = false, features = ["parse", "display"] }
+
+object = { version = "0.41", default-features = false, features = ["read_core", "pe"] }
+
+winit = { version = "0.30", default-features = false, features = [
+    "rwh_06",
+    "x11",
+    "wayland",
+    "wayland-dlopen",
+    "wayland-csd-adwaita",
+] }
+
+egui = { version = "0.38", features = ["default_fonts"] }
+
+egui-winit = { version = "0.38", default-features = false }
+
+arboard = { version = "3", default-features = false }
+
+softbuffer = { version = "0.4", default-features = false, features = [
+    "x11",
+    "x11-dlopen",
+    "wayland",
+    "wayland-dlopen",
+] }
+
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+
+vulkano = { version = "0.35" }
+
+# vulkano's own bindings, for what it does not wrap (the card's memory budget).
+ash = { version = "0.38", default-features = false }
+
+rodio = { version = "0.23", default-features = false, features = ["playback", "mp3", "tracing"] }
+rtrb = "0.4"
+
+rspirv = "0.13"
+
+rustc-hash = "2"
+
+crc32fast = "1.5.2"
+
+# The bug report's archive: deflate through flate2's pure-Rust miniz_oxide backend (already in the
+# tree; zlib-rs would add the Zlib licence), nothing else.
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+
+raw-window-handle = "0.6"
+
+getrandom = { version = "0.4", default-features = false }
+
+tokio = { version = "1", default-features = false, features = [
+    "rt-multi-thread", "net", "time", "sync", "macros",
+] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+lz4_flex = { version = "1", default-features = false, features = ["std"] }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh3"] }
+
+rustls ={ version = "0.23", default-features = false, features = ["std", "tls12"] }
+rustls-graviola = "0.4"
+tokio-rustls = { version = "0.26", default-features = false, features = ["tls12"] }
+graviola = "0.4"
+ring = "0.17"
+webpki-roots = "1"
+
+crypto-bigint = { version = "0.7", default-features = false }
+
+quickcheck = { version = "1", default-features = false }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.android-activity]
+debug-assertions = false
+
+[profile.android]
+inherits = "dev"
+opt-level = 2
+debug = "line-tables-only"
+[profile.android.package.android-activity]
+debug-assertions = false
+
+[profile.dev.package.eden-assets]
+opt-level = 2
+
+[profile.test]
+debug = "line-tables-only"
+
+[profile.release.package.graviola]
+opt-level = "z"
+
+[profile.min-size]
+inherits = "release"
+strip = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+opt-level = "z"
+
+[profile.min-size.package.eden-render]
+opt-level = 3
+[profile.min-size.package.vulkano]
+opt-level = 3
+[profile.min-size.package.ash]
+opt-level = 3
+[profile.min-size.package.eden-client]
+opt-level = 3
+[profile.min-size.package.eden-particles]
+opt-level = 3
+[profile.min-size.package.eden-math]
+opt-level = 3
+[profile.min-size.package.eden-ui]
+opt-level = 3
+[profile.min-size.package.egui]
+opt-level = 3
+[profile.min-size.package.epaint]
+opt-level = 3
+[profile.min-size.package.emath]
+opt-level = 3
+[profile.min-size.package.eden-cli]
+opt-level = 3
+[profile.min-size.package.mimalloc]
+opt-level = 3
+[profile.min-size.package.libmimalloc-sys]
+opt-level = 3
+[profile.min-size.package.eden-audio]
+opt-level = 3
+[profile.min-size.package.symphonia-bundle-mp3]
+opt-level = 3
+
+[patch.crates-io]
+vulkano = { path = "vendor/vulkano-0.35.2" }
+winit = { path = "vendor/winit-0.30.13" }

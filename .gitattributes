@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.tsv text eol=lf
+
+*.png    binary
+*.ico    binary
+*.jpg    binary
+*.gwblob binary
+*.dat    binary
+*.exe    binary
+*.atoc   binary
+*.bin    binary
+*.spv    binary

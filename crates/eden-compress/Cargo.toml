@@ -1,0 +1,17 @@
+[package]
+name = "eden-compress"
+description = "The Huffman-plus-LZ codec shared by the legacy archive and the file service."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }

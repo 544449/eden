@@ -1,0 +1,17 @@
+[package]
+name = "eden-portal"
+description = "Web portal sign-in: the user id and game token the auth server takes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-network = { workspace = true }

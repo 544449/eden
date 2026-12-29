@@ -1,0 +1,21 @@
+[package]
+name = "eden-link"
+description = "The game link driver: owns the socket, pumps the game session and acts on it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-network = { workspace = true }
+eden-account = { workspace = true }
+
+[features]
+mock-server = ["eden-account/mock-server"]

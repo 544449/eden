@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_alerts">게임 알림</string>
+    <string name="session_text">게임 세션을 몇 분 동안 유지합니다</string>
+</resources>

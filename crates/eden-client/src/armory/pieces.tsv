@@ -1,0 +1,2452 @@
+# The Armory's labelled pieces: GWToolbox++ ArmoryWindow_Constants.h (1969f73fb), its per-profession
+# armour tables, costume_heads, costumes and weapons, in file order; the "No*" rows are code
+# (eden_client::armory::EMPTY_SLOT_LABELS). Hand-collected by GWToolbox. A weapon kind ending in "?"
+# is GWToolbox's guess (its "Discovered" rows marked "// guess rig=...": the type guessed from a
+# rig hash several weapon types share), not a known type: 684 rows (81 of them in the rows at the
+# end, GWToolbox++'s, dropped there later, kept by Eden). OURS: the client's own PvP item table
+# (model file, item type, name) outranks GWToolbox's kind. A weapon with a model of that table, or
+# an exact copy of one, has the table's kind and no "?" (51 guesses, 17 of them wrong, and 0xA047,
+# no shield), and the table's name where GWToolbox has only a number; the number follows a name
+# another row has. OURS: the Zodiac Shield's model. GWToolbox's 0x2B1B6 is a texture of the
+# Jellyfish Wand (0x2b1b8). OURS: the rest of the Zodiac set, which GWToolbox does not list. The
+# models share the set's textures; the kinds are read from their icons, the names taken from the
+# set. OURS: the last 46 rows, weapons GWToolbox does not list. 32 come from a scan of the archive
+# (the survey in armory/tests.rs) and are named by kind and number. The kind is the icon's, or the
+# hand point the model file names (a shield's); one ending in "?" is Eden's guess, a staff told from
+# a wand by its length. A row named "PvP ..." has its kind and name from the client's own PvP item
+# table (model file, item type, name): five of the 32 and the six off-hands after them. The last
+# eight are off-hands by rig and icon only. Columns (tab-separated): kind, profession, campaign,
+# material (the material id, GWTB dye_tint), model (composite item id for armour/costumes, model
+# file id for weapons), flags (ItemData.flags, GWTB interaction; GWTB default 0x20000006 written
+# out), label (GWTB's, the /armory name).
+head	warrior	core	3	0x20d	0x20000006	Obsidian Helm
+chest	warrior	core	3	0x20b	0x20000006	Obsidian Cuirass
+gloves	warrior	core	3	0x20c	0x20000006	Obsidian Gauntlets
+legs	warrior	core	3	0x20e	0x20000006	Obsidian Leggings
+boots	warrior	core	3	0x20a	0x20000006	Obsidian Boots
+head	warrior	prophecies	19	0x5d	0x20000006	Ascalon Helm
+chest	warrior	prophecies	19	0x5b	0x20000006	Ascalon Cuirass
+gloves	warrior	prophecies	19	0x5c	0x20000006	Ascalon Gauntlets
+legs	warrior	prophecies	19	0x5e	0x20000006	Ascalon Leggings
+boots	warrior	prophecies	19	0x5a	0x20000006	Ascalon Boots
+head	warrior	prophecies	3	0x28b	0x20000006	Krytan Helm (collector)
+chest	warrior	prophecies	3	0x289	0x20000006	Krytan Cuirass (collector)
+gloves	warrior	prophecies	3	0x28a	0x20000006	Krytan Gauntlets (collector)
+legs	warrior	prophecies	3	0x28c	0x20000006	Krytan Leggings (collector)
+boots	warrior	prophecies	3	0x288	0x20000006	Krytan Boots (collector)
+head	warrior	prophecies	19	0x3a	0x20000006	Tyrian Helm
+chest	warrior	prophecies	19	0x38	0x20000006	Tyrian Cuirass
+gloves	warrior	prophecies	19	0x39	0x20000006	Tyrian Gauntlets
+legs	warrior	prophecies	19	0x3b	0x20000006	Tyrian Leggings
+boots	warrior	prophecies	19	0x37	0x20000006	Tyrian Boots
+head	warrior	prophecies	3	0x35	0x20000006	Charr Hide Helm
+chest	warrior	prophecies	3	0x33	0x20000006	Charr Hide Cuirass
+gloves	warrior	prophecies	3	0x34	0x20000006	Charr Hide Gauntlets
+legs	warrior	prophecies	3	0x36	0x20000006	Charr Hide Leggings
+boots	warrior	prophecies	3	0x32	0x20000006	Charr Hide Boots
+head	warrior	prophecies	3	0x44	0x20000006	Gladiator Helm
+chest	warrior	prophecies	3	0x42	0x20000006	Gladiator Hauberk
+gloves	warrior	prophecies	3	0x43	0x20000006	Gladiator Gauntlets
+legs	warrior	prophecies	3	0x45	0x20000006	Gladiator Leggings
+boots	warrior	prophecies	3	0x41	0x20000006	Gladiator Boots
+head	warrior	prophecies	3	0x3f	0x20000006	Wyvern Helm
+chest	warrior	prophecies	3	0x3d	0x20000006	Wyvern Hauberk
+gloves	warrior	prophecies	3	0x3e	0x20000006	Wyvern Gauntlets
+legs	warrior	prophecies	3	0x40	0x20000006	Wyvern Leggings
+boots	warrior	prophecies	3	0x3c	0x20000006	Wyvern Boots
+head	warrior	prophecies	3	0x53	0x20000006	Platemail Helm
+chest	warrior	prophecies	3	0x51	0x20000006	Platemail Cuirass
+gloves	warrior	prophecies	3	0x52	0x20000006	Platemail Gauntlets
+legs	warrior	prophecies	3	0x54	0x20000006	Platemail Leggings
+boots	warrior	prophecies	3	0x50	0x20000006	Platemail Boots
+head	warrior	prophecies	3	0x49	0x20000006	Templar Helm
+chest	warrior	prophecies	3	0x47	0x20000006	Templar Cuirass
+gloves	warrior	prophecies	3	0x48	0x20000006	Templar Gauntlets
+legs	warrior	prophecies	3	0x4a	0x20000006	Templar Leggings
+boots	warrior	prophecies	3	0x46	0x20000006	Templar Boots
+head	warrior	prophecies	3	0x247	0x20000006	Elite Charr Hide Helm
+chest	warrior	prophecies	3	0x245	0x20000006	Elite Charr Hide Cuirass
+gloves	warrior	prophecies	3	0x246	0x20000006	Elite Charr Hide Gauntlets
+legs	warrior	prophecies	3	0x248	0x20000006	Elite Charr Hide Leggings
+boots	warrior	prophecies	3	0x244	0x20000006	Elite Charr Hide Boots
+head	warrior	prophecies	3	0x2ea	0x20000006	Elite Gladiator Helm
+chest	warrior	prophecies	3	0x2e8	0x20000006	Elite Gladiator Hauberk
+gloves	warrior	prophecies	3	0x2e9	0x20000006	Elite Gladiator Gauntlets
+legs	warrior	prophecies	3	0x2eb	0x20000006	Elite Gladiator Leggings
+boots	warrior	prophecies	3	0x2e7	0x20000006	Elite Gladiator Boots
+head	warrior	prophecies	3	0x2bc	0x20000006	Elite Dragon Helm
+chest	warrior	prophecies	3	0x2ba	0x20000006	Elite Dragon Hauberk
+gloves	warrior	prophecies	3	0x2bb	0x20000006	Elite Dragon Gauntlets
+legs	warrior	prophecies	3	0x2bd	0x20000006	Elite Dragon Leggings
+boots	warrior	prophecies	3	0x2b9	0x20000006	Elite Dragon Boots
+head	warrior	prophecies	3	0x2c5	0x20000006	Elite Platemail Helm
+chest	warrior	prophecies	3	0x2c3	0x20000006	Elite Platemail Cuirass
+gloves	warrior	prophecies	3	0x2c4	0x20000006	Elite Platemail Gauntlets
+legs	warrior	prophecies	3	0x2c6	0x20000006	Elite Platemail Leggings
+boots	warrior	prophecies	3	0x2c2	0x20000006	Elite Platemail Boots
+head	warrior	prophecies	3	0x2ef	0x20000006	Elite Templar Helm
+chest	warrior	prophecies	3	0x2ed	0x20000006	Elite Templar Cuirass
+gloves	warrior	prophecies	3	0x2ee	0x20000006	Elite Templar Gauntlets
+legs	warrior	prophecies	3	0x2f0	0x20000006	Elite Templar Leggings
+boots	warrior	prophecies	3	0x2ec	0x20000006	Elite Templar Boots
+head	warrior	factions	3	0xb4	0x20000006	Shing Jea Helm
+chest	warrior	factions	3	0xb2	0x20000006	Shing Jea Cuirass
+gloves	warrior	factions	3	0xb3	0x20000006	Shing Jea Gauntlets
+legs	warrior	factions	3	0xb5	0x20000006	Shing Jea Leggings
+boots	warrior	factions	3	0xb1	0x20000006	Shing Jea Boots
+head	warrior	factions	3	0xb9	0x20000006	Canthan Helm
+chest	warrior	factions	3	0xb7	0x20000006	Canthan Cuirass
+gloves	warrior	factions	3	0xb8	0x20000006	Canthan Gauntlets
+legs	warrior	factions	3	0xba	0x20000006	Canthan Leggings
+boots	warrior	factions	3	0xb6	0x20000006	Canthan Boots
+head	warrior	factions	3	0x162	0x20000006	Kurzick Helm
+chest	warrior	factions	3	0x113	0x20000006	Kurzick Cuirass
+gloves	warrior	factions	3	0x161	0x20000006	Kurzick Gauntlets
+legs	warrior	factions	3	0x163	0x20000006	Kurzick Leggings
+boots	warrior	factions	3	0x112	0x20000006	Kurzick Boots
+head	warrior	factions	3	0x10b	0x20000006	Luxon Helm
+chest	warrior	factions	3	0x109	0x20000006	Luxon Cuirass
+gloves	warrior	factions	3	0x10a	0x20000006	Luxon Gauntlets
+legs	warrior	factions	3	0x10c	0x20000006	Luxon Leggings
+boots	warrior	factions	3	0x108	0x20000006	Luxon Boots
+head	warrior	factions	3	0xbe	0x20000006	Elite Canthan Helm
+chest	warrior	factions	3	0xbc	0x20000006	Elite Canthan Cuirass
+gloves	warrior	factions	3	0xbd	0x20000006	Elite Canthan Gauntlets
+legs	warrior	factions	3	0xbf	0x20000006	Elite Canthan Leggings
+boots	warrior	factions	3	0xbb	0x20000006	Elite Canthan Boots
+head	warrior	factions	3	0x167	0x20000006	Elite Kurzick Helm
+chest	warrior	factions	3	0x165	0x20000006	Elite Kurzick Cuirass
+gloves	warrior	factions	3	0x166	0x20000006	Elite Kurzick Gauntlets
+legs	warrior	factions	3	0x168	0x20000006	Elite Kurzick Leggings
+boots	warrior	factions	3	0x164	0x20000006	Elite Kurzick Boots
+head	warrior	factions	3	0x110	0x20000006	Elite Luxon Helm
+chest	warrior	factions	3	0x10e	0x20000006	Elite Luxon Cuirass
+gloves	warrior	factions	3	0x10f	0x20000006	Elite Luxon Gauntlets
+legs	warrior	factions	3	0x111	0x20000006	Elite Luxon Leggings
+boots	warrior	factions	3	0x10d	0x20000006	Elite Luxon Boots
+head	warrior	nightfall	19	0x53f	0x20000006	Istani Helm
+chest	warrior	nightfall	19	0x541	0x20000006	Istani Cuirass
+gloves	warrior	nightfall	19	0x542	0x20000006	Istani Gauntlets
+legs	warrior	nightfall	19	0x543	0x20000006	Istani Leggings
+boots	warrior	nightfall	19	0x540	0x20000006	Istani Boots
+head	warrior	nightfall	3	0x544	0x20000006	Sunspear Helm
+chest	warrior	nightfall	3	0x546	0x20000006	Sunspear Cuirass
+gloves	warrior	nightfall	3	0x547	0x20000006	Sunspear Gauntlets
+legs	warrior	nightfall	3	0x548	0x20000006	Sunspear Leggings
+boots	warrior	nightfall	3	0x545	0x20000006	Sunspear Boots
+head	warrior	nightfall	3	0x549	0x20000006	Elite Sunspear Helm
+chest	warrior	nightfall	3	0x54b	0x20000006	Elite Sunspear Cuirass
+gloves	warrior	nightfall	3	0x54c	0x20000006	Elite Sunspear Gauntlets
+legs	warrior	nightfall	3	0x54d	0x20000006	Elite Sunspear Leggings
+boots	warrior	nightfall	3	0x54a	0x20000006	Elite Sunspear Boots
+head	warrior	nightfall	6	0x54e	0x20000006	Vabbian Helm
+chest	warrior	nightfall	6	0x550	0x20000006	Vabbian Cuirass
+gloves	warrior	nightfall	6	0x551	0x20000006	Vabbian Gauntlets
+legs	warrior	nightfall	6	0x552	0x20000006	Vabbian Leggings
+boots	warrior	nightfall	6	0x54f	0x20000006	Vabbian Boots
+head	warrior	nightfall	3	0x553	0x20000006	Ancient Helm
+chest	warrior	nightfall	3	0x555	0x20000006	Ancient Cuirass
+gloves	warrior	nightfall	3	0x556	0x20000006	Ancient Gauntlets
+legs	warrior	nightfall	3	0x557	0x20000006	Ancient Leggings
+boots	warrior	nightfall	3	0x554	0x20000006	Ancient Boots
+head	warrior	nightfall	3	0x558	0x20000006	Primeval Helm
+chest	warrior	nightfall	3	0x55a	0x20000006	Primeval Cuirass
+gloves	warrior	nightfall	3	0x55b	0x20000006	Primeval Gauntlets
+legs	warrior	nightfall	3	0x55c	0x20000006	Primeval Leggings
+boots	warrior	nightfall	3	0x559	0x20000006	Primeval Boots
+head	warrior	eotn	48	0x874	0x20000006	Norn Helm
+chest	warrior	eotn	48	0x8b3	0x20000006	Norn Cuirass
+gloves	warrior	eotn	48	0x8d9	0x20000006	Norn Gauntlets
+legs	warrior	eotn	48	0x8e4	0x20000006	Norn Leggings
+boots	warrior	eotn	48	0x88d	0x20000006	Norn Boots
+head	warrior	eotn	48	0x868	0x20000006	Monument Helm
+chest	warrior	eotn	48	0x86a	0x20000006	Monument Cuirass
+gloves	warrior	eotn	48	0x86b	0x20000006	Monument Gauntlets
+legs	warrior	eotn	48	0x86c	0x20000006	Monument Leggings
+boots	warrior	eotn	48	0x869	0x20000006	Monument Boots
+head	warrior	eotn	48	0x7e1	0x20000006	Asuran Helm
+chest	warrior	eotn	48	0x827	0x20000006	Asuran Cuirass
+gloves	warrior	eotn	48	0x828	0x20000006	Asuran Gauntlets
+legs	warrior	eotn	48	0x829	0x20000006	Asuran Leggings
+boots	warrior	eotn	48	0x826	0x20000006	Asuran Boots
+head	warrior	eotn	48	0x907	0x20000006	Silver Eagle Headpiece
+chest	warrior	eotn	48	0x909	0x20000006	Silver Eagle Vest
+gloves	warrior	eotn	48	0x90a	0x20000006	Silver Eagle Gloves
+legs	warrior	eotn	48	0x90b	0x20000006	Silver Eagle Leggings
+boots	warrior	eotn	48	0x908	0x20000006	Silver Eagle Boots
+chest	warrior	eotn	48	0x871	0x20000006	Heavy Breastplate
+gloves	warrior	eotn	48	0x906	0x20000006	Ironfist Gauntlets
+legs	warrior	eotn	48	0x872	0x20000006	Stalwart Leggings
+boots	warrior	eotn	48	0x873	0x20000006	Sturdy Boots
+gloves	warrior	eotn	38	0x7dd	0x20000006	Chaos Gloves
+gloves	warrior	eotn	6	0x853	0x20000006	Destroyer Gauntlets
+gloves	warrior	eotn	6	0x86d	0x20000006	Dragon Gauntlets
+gloves	warrior	eotn	6	0x85d	0x20000006	Glacial Gauntlets
+gloves	warrior	eotn	6	0x86e	0x20000006	Stone Gauntlets
+head	warrior	eotn	6	0x7e6	0x20000006	Bandana
+head	warrior	eotn	6	0x80d	0x20000006	Blindfold
+head	warrior	eotn	6	0x80e	0x20000006	Crown
+head	warrior	eotn	6	0x82b	0x20000006	Dread Mask
+head	warrior	eotn	6	0x86f	0x20000006	Highlander Woad
+head	warrior	eotn	6	0x7eb	0x20000006	Mask of the Mo Zing
+head	warrior	eotn	6	0x870	0x20000006	Norn Woad
+head	warrior	eotn	6	0x835	0x20000006	Slim Spectacles
+head	warrior	eotn	6	0x836	0x20000006	Spectacles
+head	warrior	eotn	6	0x837	0x20000006	Tinted Spectacles
+chest	ranger	core	7	0x210	0x20000006	Obsidian Vest
+gloves	ranger	core	7	0x211	0x20000006	Obsidian Gloves
+legs	ranger	core	7	0x212	0x20000006	Obsidian Leggings
+boots	ranger	core	7	0x20f	0x20000006	Obsidian Boots
+head	ranger	prophecies	7	0x8f	0x20000006	Simple Mask
+head	ranger	prophecies	7	0x8e	0x20000006	Hunter Mask
+head	ranger	prophecies	7	0x91	0x20000006	Tamer Mask
+head	ranger	prophecies	7	0x90	0x20000006	Traveler Mask
+chest	ranger	prophecies	7	0x95	0x20000006	Ascalon Vest
+gloves	ranger	prophecies	7	0x96	0x20000006	Ascalon Gloves
+legs	ranger	prophecies	7	0x97	0x20000006	Ascalon Leggings
+boots	ranger	prophecies	7	0x94	0x20000006	Ascalon Boots
+head	ranger	prophecies	7	0x92	0x20000006	Krytan Mask
+chest	ranger	prophecies	7	0x28e	0x20000006	Krytan Vest (collector)
+gloves	ranger	prophecies	7	0x28f	0x20000006	Krytan Gloves (collector)
+legs	ranger	prophecies	7	0x290	0x20000006	Krytan Leggings (collector)
+boots	ranger	prophecies	7	0x28d	0x20000006	Krytan Boots (collector)
+chest	ranger	prophecies	7	0xad	0x20000006	Tyrian Vest
+gloves	ranger	prophecies	7	0xae	0x20000006	Tyrian Gloves
+legs	ranger	prophecies	7	0xaf	0x20000006	Tyrian Leggings
+boots	ranger	prophecies	7	0xac	0x20000006	Tyrian Boots
+head	ranger	prophecies	7	0x93	0x20000006	Fur-Lined Mask
+chest	ranger	prophecies	7	0xa1	0x20000006	Fur-Lined Vest
+gloves	ranger	prophecies	7	0xa2	0x20000006	Fur-Lined Gloves
+legs	ranger	prophecies	7	0xa3	0x20000006	Fur-Lined Leggings
+boots	ranger	prophecies	7	0xa0	0x20000006	Fur-Lined Boots
+chest	ranger	prophecies	7	0xa9	0x20000006	Drakescale Vest
+gloves	ranger	prophecies	7	0xaa	0x20000006	Drakescale Gloves
+legs	ranger	prophecies	7	0xab	0x20000006	Drakescale Leggings
+boots	ranger	prophecies	7	0xa8	0x20000006	Drakescale Boots
+chest	ranger	prophecies	7	0x9d	0x20000006	Druid Vest
+gloves	ranger	prophecies	7	0x9e	0x20000006	Druid Gloves
+legs	ranger	prophecies	7	0x9f	0x20000006	Druid Leggings
+boots	ranger	prophecies	7	0x9c	0x20000006	Druid Boots
+chest	ranger	prophecies	7	0xa5	0x20000006	Studded Leather Vest
+gloves	ranger	prophecies	7	0xa6	0x20000006	Studded Leather Gloves
+legs	ranger	prophecies	7	0xa7	0x20000006	Studded Leather Leggings
+boots	ranger	prophecies	7	0xa4	0x20000006	Studded Leather Boots
+chest	ranger	prophecies	7	0x27d	0x20000006	Elite Fur-Lined Vest
+gloves	ranger	prophecies	7	0x27e	0x20000006	Elite Fur-Lined Gloves
+legs	ranger	prophecies	7	0x27f	0x20000006	Elite Fur-Lined Leggings
+boots	ranger	prophecies	7	0x27c	0x20000006	Elite Fur-Lined Boots
+chest	ranger	prophecies	7	0x2c8	0x20000006	Elite Drakescale Vest
+gloves	ranger	prophecies	7	0x2c9	0x20000006	Elite Drakescale Gloves
+legs	ranger	prophecies	7	0x2ca	0x20000006	Elite Drakescale Leggings
+boots	ranger	prophecies	7	0x2c7	0x20000006	Elite Drakescale Boots
+chest	ranger	prophecies	7	0x2f2	0x20000006	Elite Druid Vest
+gloves	ranger	prophecies	7	0x2f3	0x20000006	Elite Druid Gloves
+legs	ranger	prophecies	7	0x2f4	0x20000006	Elite Druid Leggings
+boots	ranger	prophecies	7	0x2f1	0x20000006	Elite Druid Boots
+chest	ranger	prophecies	7	0x270	0x20000006	Elite Studded Leather Vest
+gloves	ranger	prophecies	7	0x271	0x20000006	Elite Studded Leather Gloves
+legs	ranger	prophecies	7	0x272	0x20000006	Elite Studded Leather Leggings
+boots	ranger	prophecies	7	0x26f	0x20000006	Elite Studded Leather Boots
+head	ranger	factions	22	0x458	0x20000006	Shing Jea Mask
+chest	ranger	factions	22	0x170	0x20000006	Shing Jea Vest
+gloves	ranger	factions	22	0x1b6	0x20000006	Shing Jea Gloves
+legs	ranger	factions	22	0x1b7	0x20000006	Shing Jea Leggings
+boots	ranger	factions	22	0x16f	0x20000006	Shing Jea Boots
+head	ranger	factions	22	0x459	0x20000006	Canthan Mask
+chest	ranger	factions	22	0x1b9	0x20000006	Canthan Vest
+gloves	ranger	factions	22	0x1f8	0x20000006	Canthan Gloves
+legs	ranger	factions	22	0x1f9	0x20000006	Canthan Leggings
+boots	ranger	factions	22	0x1b8	0x20000006	Canthan Boots
+head	ranger	factions	22	0x45d	0x20000006	Kurzick Mask
+chest	ranger	factions	22	0x301	0x20000006	Kurzick Vest
+gloves	ranger	factions	22	0x302	0x20000006	Kurzick Gloves
+legs	ranger	factions	22	0x303	0x20000006	Kurzick Leggings
+boots	ranger	factions	22	0x300	0x20000006	Kurzick Boots
+head	ranger	factions	22	0x45b	0x20000006	Luxon Mask
+chest	ranger	factions	22	0x1ff	0x20000006	Luxon Vest
+gloves	ranger	factions	22	0x200	0x20000006	Luxon Gloves
+legs	ranger	factions	22	0x201	0x20000006	Luxon Leggings
+boots	ranger	factions	22	0x1fe	0x20000006	Luxon Boots
+head	ranger	factions	22	0x45a	0x20000006	Elite Canthan Mask
+chest	ranger	factions	22	0x1fb	0x20000006	Elite Canthan Vest
+gloves	ranger	factions	22	0x1fc	0x20000006	Elite Canthan Gloves
+legs	ranger	factions	22	0x1fd	0x20000006	Elite Canthan Leggings
+boots	ranger	factions	22	0x1fa	0x20000006	Elite Canthan Boots
+head	ranger	factions	22	0x45e	0x20000006	Elite Kurzick Mask
+chest	ranger	factions	22	0x305	0x20000006	Elite Kurzick Vest
+gloves	ranger	factions	22	0x306	0x20000006	Elite Kurzick Gloves
+legs	ranger	factions	22	0x307	0x20000006	Elite Kurzick Leggings
+boots	ranger	factions	22	0x304	0x20000006	Elite Kurzick Boots
+head	ranger	factions	22	0x45c	0x20000006	Elite Luxon Mask
+chest	ranger	factions	22	0x203	0x20000006	Elite Luxon Vest
+gloves	ranger	factions	22	0x2fe	0x20000006	Elite Luxon Gloves
+legs	ranger	factions	22	0x2ff	0x20000006	Elite Luxon Leggings
+boots	ranger	factions	22	0x202	0x20000006	Elite Luxon Boots
+head	ranger	nightfall	23	0x570	0x20000006	Istani Mask
+chest	ranger	nightfall	23	0x572	0x20000006	Istani Vest
+gloves	ranger	nightfall	23	0x573	0x20000006	Istani Gloves
+legs	ranger	nightfall	23	0x574	0x20000006	Istani Leggings
+boots	ranger	nightfall	23	0x571	0x20000006	Istani Boots
+head	ranger	nightfall	23	0x575	0x20000006	Sunspear Mask
+chest	ranger	nightfall	23	0x577	0x20000006	Sunspear Vest
+gloves	ranger	nightfall	23	0x578	0x20000006	Sunspear Gloves
+legs	ranger	nightfall	23	0x579	0x20000006	Sunspear Leggings
+boots	ranger	nightfall	23	0x576	0x20000006	Sunspear Boots
+head	ranger	nightfall	23	0x57a	0x20000006	Elite Sunspear Mask
+chest	ranger	nightfall	23	0x57c	0x20000006	Elite Sunspear Vest
+gloves	ranger	nightfall	23	0x57d	0x20000006	Elite Sunspear Gloves
+legs	ranger	nightfall	23	0x57e	0x20000006	Elite Sunspear Leggings
+boots	ranger	nightfall	23	0x57b	0x20000006	Elite Sunspear Boots
+head	ranger	nightfall	23	0x57f	0x20000006	Vabbian Mask
+chest	ranger	nightfall	23	0x581	0x20000006	Vabbian Vest
+gloves	ranger	nightfall	23	0x582	0x20000006	Vabbian Gloves
+legs	ranger	nightfall	23	0x583	0x20000006	Vabbian Leggings
+boots	ranger	nightfall	23	0x580	0x20000006	Vabbian Boots
+head	ranger	nightfall	23	0x584	0x20000006	Ancient Mask
+chest	ranger	nightfall	23	0x586	0x20000006	Ancient Vest
+gloves	ranger	nightfall	23	0x587	0x20000006	Ancient Gloves
+legs	ranger	nightfall	23	0x588	0x20000006	Ancient Leggings
+boots	ranger	nightfall	23	0x585	0x20000006	Ancient Boots
+head	ranger	nightfall	23	0x589	0x20000006	Primeval Mask
+chest	ranger	nightfall	23	0x58b	0x20000006	Primeval Vest
+gloves	ranger	nightfall	23	0x58c	0x20000006	Primeval Gloves
+legs	ranger	nightfall	23	0x58d	0x20000006	Primeval Leggings
+boots	ranger	nightfall	23	0x58a	0x20000006	Primeval Boots
+head	ranger	eotn	41	0x7ca	0x20000006	Norn Mask
+chest	ranger	eotn	41	0x7cc	0x20000006	Norn Vest
+gloves	ranger	eotn	41	0x7cd	0x20000006	Norn Gloves
+legs	ranger	eotn	41	0x7ce	0x20000006	Norn Leggings
+boots	ranger	eotn	41	0x7cb	0x20000006	Norn Boots
+head	ranger	eotn	41	0x875	0x20000006	Asuran Mask
+chest	ranger	eotn	41	0x877	0x20000006	Asuran Vest
+gloves	ranger	eotn	41	0x878	0x20000006	Asuran Gloves
+legs	ranger	eotn	41	0x880	0x20000006	Asuran Leggings
+boots	ranger	eotn	41	0x876	0x20000006	Asuran Boots
+head	ranger	eotn	41	0x881	0x20000006	Monument Mask
+chest	ranger	eotn	41	0x883	0x20000006	Monument Vest
+gloves	ranger	eotn	41	0x88b	0x20000006	Monument Gloves
+legs	ranger	eotn	41	0x88c	0x20000006	Monument Leggings
+boots	ranger	eotn	41	0x882	0x20000006	Monument Boots
+chest	ranger	eotn	41	0x87d	0x20000006	Leather Long Coat
+legs	ranger	eotn	41	0x87e	0x20000006	Sterling Leggings
+boots	ranger	eotn	41	0x87f	0x20000006	Embroidered Boots
+head	ranger	eotn	6	0x7ec	0x20000006	Bandana
+head	ranger	eotn	6	0x80f	0x20000006	Blindfold
+head	ranger	eotn	6	0x810	0x20000006	Crown
+head	ranger	eotn	6	0x82c	0x20000006	Dread Mask
+head	ranger	eotn	6	0x87b	0x20000006	Highlander Woad
+head	ranger	eotn	6	0x7ee	0x20000006	Mask of the Mo Zing
+head	ranger	eotn	6	0x87c	0x20000006	Norn Woad
+head	ranger	eotn	4	0x838	0x20000006	Slim Spectacles
+head	ranger	eotn	6	0x839	0x20000006	Spectacles
+head	ranger	eotn	6	0x83a	0x20000006	Tinted Spectacles
+gloves	ranger	eotn	38	0x7de	0x20000006	Chaos Gloves
+gloves	ranger	eotn	6	0x854	0x20000006	Destroyer Gauntlets
+gloves	ranger	eotn	6	0x879	0x20000006	Dragon Gauntlets
+gloves	ranger	eotn	6	0x85e	0x20000006	Glacial Gauntlets
+gloves	ranger	eotn	6	0x87a	0x20000006	Stone Gauntlets
+chest	monk	core	1	0x214	0x20000006	Obsidian Vestments
+gloves	monk	core	1	0x215	0x20000006	Obsidian Handwraps
+legs	monk	core	1	0x216	0x20000006	Obsidian Pants
+boots	monk	core	1	0x213	0x20000006	Obsidian Sandals
+chest	monk	prophecies	1	0xe7	0x20000006	Ascalon Vestments
+gloves	monk	prophecies	1	0xe8	0x20000006	Ascalon Handwraps
+legs	monk	prophecies	1	0xe9	0x20000006	Ascalon Pants
+boots	monk	prophecies	1	0xe6	0x20000006	Ascalon Sandals
+chest	monk	prophecies	1	0x292	0x20000006	Krytan Vestments
+gloves	monk	prophecies	1	0x293	0x20000006	Krytan Handwraps
+legs	monk	prophecies	1	0x294	0x20000006	Krytan Pants
+boots	monk	prophecies	1	0x291	0x20000006	Krytan Sandals
+chest	monk	prophecies	1	0xf8	0x20000006	Tyrian Vestments
+gloves	monk	prophecies	1	0xf9	0x20000006	Tyrian Handwraps
+legs	monk	prophecies	1	0xfa	0x20000006	Tyrian Pants
+boots	monk	prophecies	15	0xf7	0x20000006	Tyrian Sandals
+chest	monk	prophecies	5	0xfc	0x20000006	Woven Vestments
+gloves	monk	prophecies	5	0xfd	0x20000006	Woven Handwraps
+legs	monk	prophecies	5	0xfe	0x20000006	Woven Pants
+boots	monk	prophecies	5	0xfb	0x20000006	Woven Sandals
+chest	monk	prophecies	1	0x100	0x20000006	Censor Vestments
+gloves	monk	prophecies	1	0x101	0x20000006	Censor Handwraps
+legs	monk	prophecies	1	0x102	0x20000006	Censor Pants
+boots	monk	prophecies	1	0xff	0x20000006	Censor Sandals
+chest	monk	prophecies	1	0xef	0x20000006	Sacred Vestments
+gloves	monk	prophecies	1	0xf0	0x20000006	Sacred Handwraps
+legs	monk	prophecies	1	0xf1	0x20000006	Sacred Pants
+boots	monk	prophecies	1	0xee	0x20000006	Sacred Sandals
+head	monk	prophecies	10	0xf5	0x20000006	Dragon Scalp Design
+chest	monk	prophecies	10	0xf3	0x20000006	Dragon Chest Design
+gloves	monk	prophecies	10	0xf4	0x20000006	Dragon Arm Design
+legs	monk	prophecies	10	0xf6	0x20000006	Dragon Leg Design
+boots	monk	prophecies	10	0xf2	0x20000006	Dragon Foot Design
+head	monk	prophecies	10	0x106	0x20000006	Star Scalp Design
+chest	monk	prophecies	10	0x104	0x20000006	Star Chest Design
+gloves	monk	prophecies	10	0x105	0x20000006	Star Arm Design
+legs	monk	prophecies	10	0x107	0x20000006	Star Leg Design
+boots	monk	prophecies	10	0x103	0x20000006	Star Foot Design
+chest	monk	prophecies	15	0x24c	0x20000006	Elite Woven Vestments
+gloves	monk	prophecies	15	0x24d	0x20000006	Elite Woven Handwraps
+legs	monk	prophecies	15	0x24e	0x20000006	Elite Woven Pants
+boots	monk	prophecies	15	0x24b	0x20000006	Elite Woven Sandals
+chest	monk	prophecies	1	0x250	0x20000006	Elite Judge Vestments
+gloves	monk	prophecies	1	0x251	0x20000006	Elite Judge Handwraps
+legs	monk	prophecies	1	0x252	0x20000006	Elite Judge Pants
+boots	monk	prophecies	1	0x24f	0x20000006	Elite Judge Sandals
+chest	monk	prophecies	1	0x2d8	0x20000006	Elite Saintly Vestments
+gloves	monk	prophecies	1	0x2d9	0x20000006	Elite Saintly Handwraps
+legs	monk	prophecies	1	0x2da	0x20000006	Elite Saintly Pants
+boots	monk	prophecies	1	0x2d7	0x20000006	Elite Saintly Sandals
+head	monk	prophecies	10	0x2ce	0x20000006	Flowing Scalp Design
+chest	monk	prophecies	10	0x2cc	0x20000006	Flowing Chest Design
+gloves	monk	prophecies	10	0x2cd	0x20000006	Flowing Arm Design
+legs	monk	prophecies	10	0x2cf	0x20000006	Flowing Leg Design
+boots	monk	prophecies	10	0x2cb	0x20000006	Flowing Foot Design
+head	monk	prophecies	10	0x2f8	0x20000006	Labyrinthine Scalp Design
+chest	monk	prophecies	10	0x2f6	0x20000006	Labyrinthine Chest Design
+gloves	monk	prophecies	10	0x2f7	0x20000006	Labyrinthine Arm Design
+legs	monk	prophecies	10	0x2f9	0x20000006	Labyrinthine Leg Design
+boots	monk	prophecies	10	0x2f5	0x20000006	Labyrinthine Foot Design
+chest	monk	factions	16	0x30e	0x20000006	Shing Jea Vestments
+gloves	monk	factions	16	0x30f	0x20000006	Shing Jea Handwraps
+legs	monk	factions	16	0x310	0x20000006	Shing Jea Pants
+boots	monk	factions	16	0x30d	0x20000006	Shing Jea Sandals
+chest	monk	factions	16	0x312	0x20000006	Canthan Vestments
+gloves	monk	factions	16	0x313	0x20000006	Canthan Handwraps
+legs	monk	factions	16	0x314	0x20000006	Canthan Pants
+boots	monk	factions	16	0x311	0x20000006	Canthan Sandals
+chest	monk	factions	16	0x322	0x20000006	Kurzick Vestments
+gloves	monk	factions	16	0x323	0x20000006	Kurzick Handwraps
+legs	monk	factions	16	0x324	0x20000006	Kurzick Pants
+boots	monk	factions	16	0x321	0x20000006	Kurzick Sandals
+chest	monk	factions	16	0x31a	0x20000006	Luxon Vestments
+gloves	monk	factions	16	0x31b	0x20000006	Luxon Handwraps
+legs	monk	factions	16	0x31c	0x20000006	Luxon Pants
+boots	monk	factions	16	0x319	0x20000006	Luxon Sandals
+chest	monk	factions	16	0x316	0x20000006	Elite Canthan Vestments
+gloves	monk	factions	16	0x317	0x20000006	Elite Canthan Handwraps
+legs	monk	factions	16	0x318	0x20000006	Elite Canthan Pants
+boots	monk	factions	16	0x315	0x20000006	Elite Canthan Sandals
+chest	monk	factions	16	0x326	0x20000006	Elite Kurzick Vestments
+gloves	monk	factions	16	0x327	0x20000006	Elite Kurzick Handwraps
+legs	monk	factions	16	0x328	0x20000006	Elite Kurzick Pants
+boots	monk	factions	16	0x325	0x20000006	Elite Kurzick Sandals
+chest	monk	factions	16	0x31e	0x20000006	Elite Luxon Vestments
+gloves	monk	factions	16	0x31f	0x20000006	Elite Luxon Handwraps
+legs	monk	factions	16	0x320	0x20000006	Elite Luxon Pants
+boots	monk	factions	16	0x31d	0x20000006	Elite Luxon Sandals
+head	monk	factions	10	0x47b	0x20000006	Shing Jea Scalp
+head	monk	factions	10	0x47c	0x20000006	Canthan Scalp
+head	monk	factions	10	0x480	0x20000006	Kurzick Scalp
+head	monk	factions	10	0x47e	0x20000006	Luxon Scalp
+head	monk	factions	10	0x47d	0x20000006	Elite Canthan Scalp
+head	monk	factions	10	0x481	0x20000006	Elite Kurzick Scalp
+head	monk	factions	10	0x47f	0x20000006	Elite Luxon Scalp
+head	monk	nightfall	10	0x59e	0x20000006	Istani Scalp Design
+chest	monk	nightfall	5	0x5a0	0x20000006	Istani Vestments
+gloves	monk	nightfall	5	0x5a1	0x20000006	Istani Handwraps
+legs	monk	nightfall	5	0x5a2	0x20000006	Istani Pants
+boots	monk	nightfall	5	0x59f	0x20000006	Istani Sandals
+head	monk	nightfall	5	0x5a3	0x20000006	Sunspear Scalp Design
+chest	monk	nightfall	17	0x5a5	0x20000006	Sunspear Vestments
+gloves	monk	nightfall	17	0x5a6	0x20000006	Sunspear Handwraps
+legs	monk	nightfall	17	0x5a7	0x20000006	Sunspear Pants
+boots	monk	nightfall	17	0x5a4	0x20000006	Sunspear Sandals
+head	monk	nightfall	18	0x5a8	0x20000006	Elite Sunspear Scalp Design
+chest	monk	nightfall	18	0x5aa	0x20000006	Elite Sunspear Vestments
+gloves	monk	nightfall	18	0x5ab	0x20000006	Elite Sunspear Handwraps
+legs	monk	nightfall	18	0x5ac	0x20000006	Elite Sunspear Pants
+boots	monk	nightfall	18	0x5a9	0x20000006	Elite Sunspear Sandals
+head	monk	nightfall	12	0x5ad	0x20000006	Vabbian Scalp Design
+chest	monk	nightfall	12	0x5af	0x20000006	Vabbian Vestments
+gloves	monk	nightfall	12	0x5b0	0x20000006	Vabbian Handwraps
+legs	monk	nightfall	12	0x5b1	0x20000006	Vabbian Pants
+boots	monk	nightfall	12	0x5ae	0x20000006	Vabbian Sandals
+head	monk	nightfall	18	0x5b2	0x20000006	Ancient Scalp Design
+chest	monk	nightfall	18	0x5b4	0x20000006	Ancient Vestments
+gloves	monk	nightfall	18	0x5b5	0x20000006	Ancient Handwraps
+legs	monk	nightfall	18	0x5b6	0x20000006	Ancient Pants
+boots	monk	nightfall	18	0x5b3	0x20000006	Ancient Sandals
+head	monk	nightfall	5	0x5b7	0x20000006	Primeval Scalp Design
+chest	monk	nightfall	18	0x5b9	0x20000006	Primeval Vestments
+gloves	monk	nightfall	18	0x5ba	0x20000006	Primeval Handwraps
+legs	monk	nightfall	18	0x5bb	0x20000006	Primeval Pants
+boots	monk	nightfall	18	0x5b8	0x20000006	Primeval Sandals
+head	monk	eotn	10	0x88e	0x20000006	Norn Headpiece
+chest	monk	eotn	42	0x7e8	0x20000006	Norn Vest
+gloves	monk	eotn	42	0x7e9	0x20000006	Norn Gloves
+legs	monk	eotn	42	0x7ea	0x20000006	Norn Leggings
+boots	monk	eotn	42	0x7e7	0x20000006	Norn Boots
+head	monk	eotn	10	0x88f	0x20000006	Asuran Headpiece
+chest	monk	eotn	42	0x89d	0x20000006	Asuran Vest
+gloves	monk	eotn	38	0x89e	0x20000006	Asuran Gloves
+legs	monk	eotn	42	0x89f	0x20000006	Asuran Leggings
+boots	monk	eotn	42	0x89c	0x20000006	Asuran Boots
+head	monk	eotn	10	0x8a0	0x20000006	Monument Headpiece
+chest	monk	eotn	42	0x8a9	0x20000006	Monument Vest
+gloves	monk	eotn	42	0x8aa	0x20000006	Monument Gloves
+legs	monk	eotn	42	0x8ab	0x20000006	Monument Leggings
+boots	monk	eotn	42	0x8a8	0x20000006	Monument Boots
+chest	monk	eotn	42	0x888	0x20000006	Gilded Vestments
+gloves	monk	eotn	42	0x90c	0x20000006	Adorned Handwraps
+legs	monk	eotn	42	0x889	0x20000006	Aureate Pants
+boots	monk	eotn	42	0x88a	0x20000006	Ocher Sandals
+head	monk	eotn	6	0x811	0x20000006	Blindfold
+head	monk	eotn	6	0x812	0x20000006	Crown
+head	monk	eotn	6	0x82d	0x20000006	Dread Mask
+head	monk	eotn	6	0x887	0x20000006	Norn Woad
+head	monk	eotn	6	0x886	0x20000006	Highlander Woad
+head	monk	eotn	6	0x83b	0x20000006	Slim Spectacles
+head	monk	eotn	6	0x83c	0x20000006	Spectacles
+head	monk	eotn	6	0x83d	0x20000006	Tinted Spectacles
+head	monk	eotn	6	0x7ef	0x20000006	Bandana
+head	monk	eotn	6	0x7f0	0x20000006	Mask of the Mo Zing
+gloves	monk	eotn	16	0x7df	0x20000006	Chaos Gloves
+gloves	monk	eotn	6	0x855	0x20000006	Destroyer Gauntlets
+gloves	monk	eotn	6	0x884	0x20000006	Dragon Gauntlets
+gloves	monk	eotn	6	0x85f	0x20000006	Glacial Gauntlets
+gloves	monk	eotn	6	0x885	0x20000006	Stone Gauntlets
+chest	necromancer	core	20	0x223	0x20000006	Obsidian Tunic
+gloves	necromancer	core	20	0x219	0x20000006	Obsidian Gloves
+legs	necromancer	core	20	0x21a	0x20000006	Obsidian Leggings
+boots	necromancer	core	20	0x217	0x20000006	Obsidian Boots
+head	necromancer	prophecies	20	0x158	0x20000006	Ragged Scar Pattern
+chest	necromancer	prophecies	20	0x140	0x20000006	Ascalon Tunic
+gloves	necromancer	prophecies	20	0x141	0x20000006	Ascalon Gloves
+legs	necromancer	prophecies	20	0x142	0x20000006	Ascalon Leggings
+boots	necromancer	prophecies	20	0x13f	0x20000006	Ascalon Boots
+chest	necromancer	prophecies	20	0x296	0x20000006	Krytan Tunic
+gloves	necromancer	prophecies	20	0x297	0x20000006	Krytan Gloves
+legs	necromancer	prophecies	20	0x298	0x20000006	Krytan Leggings
+boots	necromancer	prophecies	20	0x295	0x20000006	Krytan Boots
+chest	necromancer	prophecies	20	0x15a	0x20000006	Tyrian Tunic
+gloves	necromancer	prophecies	20	0x15b	0x20000006	Tyrian Gloves
+legs	necromancer	prophecies	20	0x15c	0x20000006	Tyrian Leggings
+boots	necromancer	prophecies	20	0x159	0x20000006	Tyrian Boots
+chest	necromancer	prophecies	20	0x148	0x20000006	Cabal Tunic
+gloves	necromancer	prophecies	20	0x149	0x20000006	Cabal Gloves
+legs	necromancer	prophecies	20	0x14a	0x20000006	Cabal Leggings
+boots	necromancer	prophecies	20	0x147	0x20000006	Cabal Boots
+chest	necromancer	prophecies	20	0x150	0x20000006	Fanatic Tunic
+gloves	necromancer	prophecies	20	0x151	0x20000006	Fanatic Gloves
+legs	necromancer	prophecies	20	0x152	0x20000006	Fanatic Leggings
+boots	necromancer	prophecies	20	0x14f	0x20000006	Fanatic Boots
+chest	necromancer	prophecies	20	0x144	0x20000006	Necrotic Tunic
+gloves	necromancer	prophecies	20	0x145	0x20000006	Necrotic Gloves
+legs	necromancer	prophecies	20	0x146	0x20000006	Necrotic Leggings
+boots	necromancer	prophecies	20	0x143	0x20000006	Necrotic Boots
+chest	necromancer	prophecies	36	0x154	0x20000006	Chest Scar Pattern
+gloves	necromancer	prophecies	36	0x155	0x20000006	Arm Scar Pattern
+legs	necromancer	prophecies	36	0x156	0x20000006	Leg Scar Pattern
+boots	necromancer	prophecies	36	0x153	0x20000006	Foot Scar Pattern
+chest	necromancer	prophecies	20	0x14c	0x20000006	Profane Tunic
+gloves	necromancer	prophecies	20	0x14d	0x20000006	Profane Gloves
+legs	necromancer	prophecies	20	0x14e	0x20000006	Profane Leggings
+boots	necromancer	prophecies	20	0x14b	0x20000006	Profane Boots
+chest	necromancer	prophecies	20	0x254	0x20000006	Elite Cabal Tunic
+gloves	necromancer	prophecies	20	0x255	0x20000006	Elite Cabal Gloves
+legs	necromancer	prophecies	20	0x256	0x20000006	Elite Cabal Leggings
+boots	necromancer	prophecies	20	0x253	0x20000006	Elite Cabal Boots
+chest	necromancer	prophecies	20	0x2a4	0x20000006	Elite Cultist Tunic
+gloves	necromancer	prophecies	20	0x2a5	0x20000006	Elite Cultist Gloves
+legs	necromancer	prophecies	20	0x2a6	0x20000006	Elite Cultist Leggings
+boots	necromancer	prophecies	20	0x2a3	0x20000006	Elite Cultist Boots
+chest	necromancer	prophecies	20	0x2dc	0x20000006	Elite Necrotic Tunic
+gloves	necromancer	prophecies	20	0x2dd	0x20000006	Elite Necrotic Gloves
+legs	necromancer	prophecies	20	0x2de	0x20000006	Elite Necrotic Leggings
+boots	necromancer	prophecies	20	0x2db	0x20000006	Elite Necrotic Boots
+chest	necromancer	prophecies	20	0x2b2	0x20000006	Chest Elite Scar Pattern
+gloves	necromancer	prophecies	20	0x2b3	0x20000006	Arm Elite Scar Pattern
+legs	necromancer	prophecies	20	0x2b4	0x20000006	Leg Elite Scar Pattern
+boots	necromancer	prophecies	20	0x2b1	0x20000006	Foot Elite Scar Pattern
+chest	necromancer	prophecies	20	0x27	0x20000006	Elite Profane Tunic
+gloves	necromancer	prophecies	20	0x181	0x20000006	Elite Profane Gloves
+legs	necromancer	prophecies	20	0x18c	0x20000006	Elite Profane Leggings
+boots	necromancer	prophecies	20	0xa	0x20000006	Elite Profane Boots
+head	necromancer	factions	20	0x49c	0x20000006	Shing Jea Scar Pattern
+chest	necromancer	factions	20	0x331	0x20000006	Shing Jea Tunic
+gloves	necromancer	factions	20	0x332	0x20000006	Shing Jea Gloves
+legs	necromancer	factions	20	0x333	0x20000006	Shing Jea Leggings
+boots	necromancer	factions	20	0x330	0x20000006	Shing Jea Boots
+head	necromancer	factions	20	0x49d	0x20000006	Canthan Scar Pattern
+chest	necromancer	factions	20	0x335	0x20000006	Canthan Tunic
+gloves	necromancer	factions	20	0x336	0x20000006	Canthan Gloves
+legs	necromancer	factions	20	0x337	0x20000006	Canthan Leggings
+boots	necromancer	factions	20	0x334	0x20000006	Canthan Boots
+head	necromancer	factions	20	0x4a1	0x20000006	Kurzick Scar Pattern
+chest	necromancer	factions	20	0x345	0x20000006	Kurzick Tunic
+gloves	necromancer	factions	20	0x346	0x20000006	Kurzick Gloves
+legs	necromancer	factions	20	0x347	0x20000006	Kurzick Leggings
+boots	necromancer	factions	20	0x344	0x20000006	Kurzick Boots
+head	necromancer	factions	20	0x49f	0x20000006	Luxon Scar Pattern
+chest	necromancer	factions	20	0x33d	0x20000006	Luxon Tunic
+gloves	necromancer	factions	20	0x33e	0x20000006	Luxon Gloves
+legs	necromancer	factions	20	0x33f	0x20000006	Luxon Leggings
+boots	necromancer	factions	20	0x33c	0x20000006	Luxon Boots
+head	necromancer	factions	20	0x49e	0x20000006	Elite Canthan Scar Pattern
+chest	necromancer	factions	20	0x339	0x20000006	Elite Canthan Tunic
+gloves	necromancer	factions	20	0x33a	0x20000006	Elite Canthan Gloves
+legs	necromancer	factions	20	0x33b	0x20000006	Elite Canthan Leggings
+boots	necromancer	factions	20	0x338	0x20000006	Elite Canthan Boots
+head	necromancer	factions	20	0x4a2	0x20000006	Elite Kurzick Scar Pattern
+chest	necromancer	factions	20	0x349	0x20000006	Elite Kurzick Tunic
+gloves	necromancer	factions	20	0x34a	0x20000006	Elite Kurzick Gloves
+legs	necromancer	factions	20	0x34b	0x20000006	Elite Kurzick Leggings
+boots	necromancer	factions	20	0x348	0x20000006	Elite Kurzick Boots
+head	necromancer	factions	20	0x4a0	0x20000006	Elite Luxon Scar Pattern
+chest	necromancer	factions	20	0x341	0x20000006	Elite Luxon Tunic
+gloves	necromancer	factions	20	0x342	0x20000006	Elite Luxon Gloves
+legs	necromancer	factions	20	0x343	0x20000006	Elite Luxon Leggings
+boots	necromancer	factions	20	0x340	0x20000006	Elite Luxon Boots
+head	necromancer	nightfall	6	0x5cd	0x20000006	Istani Scar Pattern
+chest	necromancer	nightfall	6	0x5cf	0x20000006	Istani Tunic
+gloves	necromancer	nightfall	6	0x5d0	0x20000006	Istani Gloves
+legs	necromancer	nightfall	6	0x5d1	0x20000006	Istani Leggings
+boots	necromancer	nightfall	6	0x5ce	0x20000006	Istani Boots
+head	necromancer	nightfall	6	0x5d2	0x20000006	Sunspear Scar Pattern
+chest	necromancer	nightfall	21	0x5d4	0x20000006	Sunspear Tunic
+gloves	necromancer	nightfall	21	0x5d5	0x20000006	Sunspear Gloves
+legs	necromancer	nightfall	21	0x5d6	0x20000006	Sunspear Leggings
+boots	necromancer	nightfall	21	0x5d3	0x20000006	Sunspear Boots
+head	necromancer	nightfall	6	0x5d7	0x20000006	Elite Sunspear Scar Pattern
+chest	necromancer	nightfall	6	0x5d9	0x20000006	Elite Sunspear Tunic
+gloves	necromancer	nightfall	6	0x5da	0x20000006	Elite Sunspear Gloves
+legs	necromancer	nightfall	6	0x5db	0x20000006	Elite Sunspear Leggings
+boots	necromancer	nightfall	6	0x5d8	0x20000006	Elite Sunspear Boots
+head	necromancer	nightfall	6	0x5dc	0x20000006	Vabbian Scar Pattern
+chest	necromancer	nightfall	6	0x5de	0x20000006	Vabbian Tunic
+gloves	necromancer	nightfall	6	0x5df	0x20000006	Vabbian Gloves
+legs	necromancer	nightfall	6	0x5e0	0x20000006	Vabbian Leggings
+boots	necromancer	nightfall	6	0x5dd	0x20000006	Vabbian Boots
+head	necromancer	nightfall	6	0x5e1	0x20000006	Ancient Scar Pattern
+chest	necromancer	nightfall	6	0x5e3	0x20000006	Ancient Tunic
+gloves	necromancer	nightfall	6	0x5e4	0x20000006	Ancient Gloves
+legs	necromancer	nightfall	6	0x5e5	0x20000006	Ancient Leggings
+boots	necromancer	nightfall	6	0x5e2	0x20000006	Ancient Boots
+head	necromancer	nightfall	6	0x5e6	0x20000006	Primeval Scar Pattern
+chest	necromancer	nightfall	21	0x5e8	0x20000006	Primeval Tunic
+gloves	necromancer	nightfall	21	0x5e9	0x20000006	Primeval Gloves
+legs	necromancer	nightfall	21	0x5ea	0x20000006	Primeval Leggings
+boots	necromancer	nightfall	21	0x5e7	0x20000006	Primeval Boots
+head	necromancer	eotn	47	0x7ed	0x20000006	Norn Scar Pattern
+chest	necromancer	eotn	47	0x7d0	0x20000006	Norn Tunic
+gloves	necromancer	eotn	47	0x7d1	0x20000006	Norn Gloves
+legs	necromancer	eotn	47	0x7d2	0x20000006	Norn Leggings
+boots	necromancer	eotn	47	0x7cf	0x20000006	Norn Boots
+head	necromancer	eotn	47	0x8b4	0x20000006	Asuran Scar Pattern
+chest	necromancer	eotn	47	0x8b6	0x20000006	Asuran Tunic
+gloves	necromancer	eotn	47	0x8b7	0x20000006	Asuran Gloves
+legs	necromancer	eotn	47	0x8bf	0x20000006	Asuran Leggings
+boots	necromancer	eotn	47	0x8b5	0x20000006	Asuran Boots
+head	necromancer	eotn	47	0x8c0	0x20000006	Monument Scar Pattern
+chest	necromancer	eotn	47	0x8c2	0x20000006	Monument Tunic
+gloves	necromancer	eotn	47	0x8c3	0x20000006	Monument Gloves
+legs	necromancer	eotn	47	0x8d8	0x20000006	Monument Leggings
+boots	necromancer	eotn	47	0x8c1	0x20000006	Monument Boots
+chest	necromancer	eotn	47	0x894	0x20000006	Gloomcrest Tunic
+gloves	necromancer	eotn	47	0x90e	0x20000006	Grim Gloves
+legs	necromancer	eotn	47	0x895	0x20000006	Deathlace Leggings
+boots	necromancer	eotn	47	0x896	0x20000006	Demonhorn Boots
+gloves	necromancer	eotn	38	0x7e0	0x20000006	Chaos Gloves
+gloves	necromancer	eotn	6	0x856	0x20000006	Destroyer Gauntlets
+gloves	necromancer	eotn	6	0x890	0x20000006	Dragon Gauntlets
+gloves	necromancer	eotn	6	0x860	0x20000006	Glacial Gauntlets
+gloves	necromancer	eotn	6	0x891	0x20000006	Stone Gauntlets
+head	necromancer	eotn	6	0x7f1	0x20000006	Bandana
+head	necromancer	eotn	6	0x813	0x20000006	Blindfold
+head	necromancer	eotn	6	0x814	0x20000006	Crown
+head	necromancer	eotn	6	0x82e	0x20000006	Dread Mask
+head	necromancer	eotn	6	0x892	0x20000006	Highlander Woad
+head	necromancer	eotn	6	0x7f2	0x20000006	Mask of the Mo Zing
+head	necromancer	eotn	6	0x893	0x20000006	Norn Woad
+head	necromancer	eotn	6	0x83e	0x20000006	Slim Spectacles
+head	necromancer	eotn	6	0x83f	0x20000006	Spectacles
+head	necromancer	eotn	6	0x840	0x20000006	Tinted Spectacles
+chest	mesmer	core	33	0x21c	0x20000006	Obsidian Attire
+gloves	mesmer	core	33	0x21d	0x20000006	Obsidian Gloves
+legs	mesmer	core	33	0x21e	0x20000006	Obsidian Hose
+boots	mesmer	core	33	0x21b	0x20000006	Obsidian Footwear
+head	mesmer	prophecies	33	0x195	0x20000006	Costume Mask
+head	mesmer	prophecies	33	0x196	0x20000006	Discreet Mask
+head	mesmer	prophecies	33	0x197	0x20000006	Imposing Mask
+head	mesmer	prophecies	33	0x198	0x20000006	Sleek Mask
+head	mesmer	prophecies	33	0x199	0x20000006	Animal Mask
+chest	mesmer	prophecies	33	0x19b	0x20000006	Ascalon Attire
+gloves	mesmer	prophecies	33	0x19c	0x20000006	Ascalon Gloves
+legs	mesmer	prophecies	33	0x19d	0x20000006	Ascalon Hose
+boots	mesmer	prophecies	33	0x19a	0x20000006	Ascalon Footwear
+chest	mesmer	prophecies	33	0x29a	0x20000006	Krytan Attire
+gloves	mesmer	prophecies	33	0x29b	0x20000006	Krytan Gloves
+legs	mesmer	prophecies	33	0x29c	0x20000006	Krytan Hose
+boots	mesmer	prophecies	33	0x299	0x20000006	Krytan Footwear
+chest	mesmer	prophecies	33	0x1b3	0x20000006	Tyrian Attire
+gloves	mesmer	prophecies	33	0x1b4	0x20000006	Tyrian Gloves
+legs	mesmer	prophecies	33	0x1b5	0x20000006	Tyrian Hose
+boots	mesmer	prophecies	33	0x1b2	0x20000006	Tyrian Footwear
+chest	mesmer	prophecies	33	0x1ab	0x20000006	Rogue Attire
+gloves	mesmer	prophecies	33	0x1ac	0x20000006	Rogue Gloves
+legs	mesmer	prophecies	33	0x1ad	0x20000006	Rogue Hose
+boots	mesmer	prophecies	33	0x1aa	0x20000006	Rogue Footwear
+chest	mesmer	prophecies	34	0x19f	0x20000006	Courtly Attire
+gloves	mesmer	prophecies	34	0x1a0	0x20000006	Courtly Gloves
+legs	mesmer	prophecies	34	0x1a1	0x20000006	Courtly Hose
+boots	mesmer	prophecies	34	0x19e	0x20000006	Courtly Footwear
+chest	mesmer	prophecies	33	0x1a7	0x20000006	Performer Attire
+gloves	mesmer	prophecies	33	0x1a8	0x20000006	Performer Gloves
+legs	mesmer	prophecies	33	0x1a9	0x20000006	Performer Hose
+boots	mesmer	prophecies	33	0x1a6	0x20000006	Performer Footwear
+chest	mesmer	prophecies	33	0x1a3	0x20000006	Enchanter Attire
+gloves	mesmer	prophecies	33	0x1a4	0x20000006	Enchanter Gloves
+legs	mesmer	prophecies	33	0x1a5	0x20000006	Enchanter Hose
+boots	mesmer	prophecies	33	0x1a2	0x20000006	Enchanter Footwear
+chest	mesmer	prophecies	33	0x25e	0x20000006	Elite Rogue Attire
+gloves	mesmer	prophecies	33	0x25f	0x20000006	Elite Rogue Gloves
+legs	mesmer	prophecies	33	0x260	0x20000006	Elite Rogue Hose
+boots	mesmer	prophecies	33	0x25d	0x20000006	Elite Rogue Footwear
+chest	mesmer	prophecies	33	0x281	0x20000006	Elite Noble Attire
+gloves	mesmer	prophecies	33	0x282	0x20000006	Elite Noble Gloves
+legs	mesmer	prophecies	33	0x283	0x20000006	Elite Noble Hose
+boots	mesmer	prophecies	33	0x280	0x20000006	Elite Noble Footwear
+chest	mesmer	prophecies	33	0x25a	0x20000006	Elite Elegant Attire
+gloves	mesmer	prophecies	33	0x25b	0x20000006	Elite Elegant Gloves
+legs	mesmer	prophecies	33	0x25c	0x20000006	Elite Elegant Hose
+boots	mesmer	prophecies	33	0x259	0x20000006	Elite Elegant Footwear
+chest	mesmer	prophecies	33	0x2e0	0x20000006	Elite Enchanter Attire
+gloves	mesmer	prophecies	33	0x2e1	0x20000006	Elite Enchanter Gloves
+legs	mesmer	prophecies	33	0x2e2	0x20000006	Elite Enchanter Hose
+boots	mesmer	prophecies	33	0x2df	0x20000006	Elite Enchanter Footwear
+head	mesmer	factions	32	0x4b8	0x20000006	Shing Jea Mask
+chest	mesmer	factions	32	0x355	0x20000006	Shing Jea Attire
+gloves	mesmer	factions	32	0x356	0x20000006	Shing Jea Gloves
+legs	mesmer	factions	32	0x357	0x20000006	Shing Jea Hose
+boots	mesmer	factions	32	0x354	0x20000006	Shing Jea Footwear
+head	mesmer	factions	32	0x4b9	0x20000006	Canthan Mask
+chest	mesmer	factions	32	0x359	0x20000006	Canthan Attire
+gloves	mesmer	factions	32	0x35a	0x20000006	Canthan Gloves
+legs	mesmer	factions	32	0x35b	0x20000006	Canthan Hose
+boots	mesmer	factions	32	0x358	0x20000006	Canthan Footwear
+head	mesmer	factions	32	0x4bd	0x20000006	Kurzick Mask
+chest	mesmer	factions	32	0x369	0x20000006	Kurzick Attire
+gloves	mesmer	factions	32	0x36a	0x20000006	Kurzick Gloves
+legs	mesmer	factions	32	0x36b	0x20000006	Kurzick Hose
+boots	mesmer	factions	32	0x368	0x20000006	Kurzick Footwear
+head	mesmer	factions	32	0x4bb	0x20000006	Luxon Mask
+chest	mesmer	factions	32	0x361	0x20000006	Luxon Attire
+gloves	mesmer	factions	32	0x362	0x20000006	Luxon Gloves
+legs	mesmer	factions	32	0x363	0x20000006	Luxon Hose
+boots	mesmer	factions	32	0x360	0x20000006	Luxon Footwear
+head	mesmer	factions	32	0x4ba	0x20000006	Elite Canthan Mask
+chest	mesmer	factions	32	0x35d	0x20000006	Elite Canthan Attire
+gloves	mesmer	factions	32	0x35e	0x20000006	Elite Canthan Gloves
+legs	mesmer	factions	32	0x35f	0x20000006	Elite Canthan Hose
+boots	mesmer	factions	32	0x35c	0x20000006	Elite Canthan Footwear
+head	mesmer	factions	32	0x4be	0x20000006	Elite Kurzick Mask
+chest	mesmer	factions	32	0x36d	0x20000006	Elite Kurzick Attire
+gloves	mesmer	factions	32	0x36e	0x20000006	Elite Kurzick Gloves
+legs	mesmer	factions	32	0x36f	0x20000006	Elite Kurzick Hose
+boots	mesmer	factions	32	0x36c	0x20000006	Elite Kurzick Footwear
+head	mesmer	factions	32	0x4bc	0x20000006	Elite Luxon Mask
+chest	mesmer	factions	32	0x365	0x20000006	Elite Luxon Attire
+gloves	mesmer	factions	32	0x366	0x20000006	Elite Luxon Gloves
+legs	mesmer	factions	32	0x367	0x20000006	Elite Luxon Hose
+boots	mesmer	factions	32	0x364	0x20000006	Elite Luxon Footwear
+head	mesmer	nightfall	9	0x6c9	0x20000006	Istani Mask
+chest	mesmer	nightfall	9	0x6cb	0x20000006	Istani Attire
+gloves	mesmer	nightfall	9	0x6cc	0x20000006	Istani Gloves
+legs	mesmer	nightfall	9	0x6cd	0x20000006	Istani Hose
+boots	mesmer	nightfall	9	0x6ca	0x20000006	Istani Footwear
+head	mesmer	nightfall	34	0x6ce	0x20000006	Sunspear Mask
+chest	mesmer	nightfall	34	0x6d0	0x20000006	Sunspear Attire
+gloves	mesmer	nightfall	34	0x6d1	0x20000006	Sunspear Gloves
+legs	mesmer	nightfall	34	0x6d2	0x20000006	Sunspear Hose
+boots	mesmer	nightfall	34	0x6cf	0x20000006	Sunspear Footwear
+head	mesmer	nightfall	34	0x6d3	0x20000006	Elite Sunspear Mask
+chest	mesmer	nightfall	34	0x6d5	0x20000006	Elite Sunspear Attire
+gloves	mesmer	nightfall	34	0x6d6	0x20000006	Elite Sunspear Gloves
+legs	mesmer	nightfall	34	0x6d7	0x20000006	Elite Sunspear Hose
+boots	mesmer	nightfall	34	0x6d4	0x20000006	Elite Sunspear Footwear
+head	mesmer	nightfall	9	0x6d8	0x20000006	Vabbian Mask
+chest	mesmer	nightfall	9	0x6da	0x20000006	Vabbian Attire
+gloves	mesmer	nightfall	9	0x6db	0x20000006	Vabbian Gloves
+legs	mesmer	nightfall	9	0x6dc	0x20000006	Vabbian Hose
+boots	mesmer	nightfall	9	0x6d9	0x20000006	Vabbian Footwear
+head	mesmer	nightfall	9	0x6dd	0x20000006	Ancient Mask
+chest	mesmer	nightfall	9	0x6df	0x20000006	Ancient Attire
+gloves	mesmer	nightfall	9	0x6e0	0x20000006	Ancient Gloves
+legs	mesmer	nightfall	9	0x6e1	0x20000006	Ancient Hose
+boots	mesmer	nightfall	9	0x6de	0x20000006	Ancient Footwear
+head	mesmer	nightfall	9	0x6e2	0x20000006	Primeval Mask
+chest	mesmer	nightfall	9	0x6e4	0x20000006	Primeval Attire
+gloves	mesmer	nightfall	9	0x6e5	0x20000006	Primeval Gloves
+legs	mesmer	nightfall	9	0x6e6	0x20000006	Primeval Hose
+boots	mesmer	nightfall	9	0x6e3	0x20000006	Primeval Footwear
+head	mesmer	eotn	40	0x897	0x20000006	Norn Mask
+chest	mesmer	eotn	40	0x899	0x20000006	Norn Attire
+gloves	mesmer	eotn	40	0x89a	0x20000006	Norn Gloves
+legs	mesmer	eotn	40	0x89b	0x20000006	Norn Hose
+boots	mesmer	eotn	40	0x898	0x20000006	Norn Footwear
+head	mesmer	eotn	40	0x8da	0x20000006	Asuran Mask
+chest	mesmer	eotn	40	0x8dc	0x20000006	Asuran Attire
+gloves	mesmer	eotn	40	0x8dd	0x20000006	Asuran Gloves
+legs	mesmer	eotn	40	0x8de	0x20000006	Asuran Hose
+boots	mesmer	eotn	40	0x8db	0x20000006	Asuran Footwear
+head	mesmer	eotn	40	0x8df	0x20000006	Monument Mask
+chest	mesmer	eotn	40	0x8e1	0x20000006	Monument Attire
+gloves	mesmer	eotn	40	0x8e2	0x20000006	Monument Gloves
+legs	mesmer	eotn	40	0x8e3	0x20000006	Monument Hose
+boots	mesmer	eotn	40	0x8e0	0x20000006	Monument Footwear
+chest	mesmer	eotn	40	0x8a5	0x20000006	Elegant Long Coat
+legs	mesmer	eotn	40	0x8a6	0x20000006	Studded Hose
+boots	mesmer	eotn	40	0x8a7	0x20000006	Silken Footwear
+gloves	mesmer	eotn	38	0x7e2	0x20000006	Chaos Gloves
+gloves	mesmer	eotn	6	0x857	0x20000006	Destroyer Gauntlets
+gloves	mesmer	eotn	6	0x8a1	0x20000006	Dragon Gauntlets
+gloves	mesmer	eotn	6	0x861	0x20000006	Glacial Gauntlets
+gloves	mesmer	eotn	6	0x8a2	0x20000006	Stone Gauntlets
+head	mesmer	eotn	6	0x7f3	0x20000006	Bandana
+head	mesmer	eotn	6	0x815	0x20000006	Blindfold
+head	mesmer	eotn	6	0x816	0x20000006	Crown
+head	mesmer	eotn	6	0x82f	0x20000006	Dread Mask
+head	mesmer	eotn	6	0x8a3	0x20000006	Highlander Woad
+head	mesmer	eotn	6	0x7f4	0x20000006	Mask of the Mo Zing
+head	mesmer	eotn	6	0x8a4	0x20000006	Norn Woad
+head	mesmer	eotn	6	0x841	0x20000006	Slim Spectacles
+head	mesmer	eotn	6	0x842	0x20000006	Spectacles
+head	mesmer	eotn	6	0x843	0x20000006	Tinted Spectacles
+chest	elementalist	core	25	0x220	0x20000006	Obsidian Robes
+gloves	elementalist	core	25	0x221	0x20000006	Obsidian Gloves
+legs	elementalist	core	25	0x222	0x20000006	Obsidian Leggings
+boots	elementalist	core	25	0x21f	0x20000006	Obsidian Shoes
+chest	elementalist	prophecies	8	0x1f1	0x20000006	Ascalon Robes
+gloves	elementalist	prophecies	8	0x1f2	0x20000006	Ascalon Gloves
+legs	elementalist	prophecies	8	0x1f3	0x20000006	Ascalon Leggings
+boots	elementalist	prophecies	8	0x1f0	0x20000006	Ascalon Shoes
+chest	elementalist	prophecies	8	0x1e9	0x20000006	Krytan Robes (collector)
+gloves	elementalist	prophecies	8	0x1ea	0x20000006	Krytan Gloves (collector)
+legs	elementalist	prophecies	8	0x1eb	0x20000006	Krytan Leggings (collector)
+boots	elementalist	prophecies	8	0x1e8	0x20000006	Krytan Shoes (collector)
+chest	elementalist	prophecies	8	0x1ed	0x20000006	Tyrian Robes
+gloves	elementalist	prophecies	8	0x1ee	0x20000006	Tyrian Gloves
+legs	elementalist	prophecies	8	0x1ef	0x20000006	Tyrian Leggings
+boots	elementalist	prophecies	8	0x1ec	0x20000006	Tyrian Shoes
+chest	elementalist	prophecies	8	0x1e5	0x20000006	Flameforged Robes
+gloves	elementalist	prophecies	8	0x1e6	0x20000006	Flameforged Gloves
+legs	elementalist	prophecies	8	0x1e7	0x20000006	Flameforged Leggings
+boots	elementalist	prophecies	8	0x1e4	0x20000006	Flameforged Shoes
+chest	elementalist	prophecies	8	0x1f5	0x20000006	Iceforged Robes
+gloves	elementalist	prophecies	8	0x1f6	0x20000006	Iceforged Gloves
+legs	elementalist	prophecies	8	0x1f7	0x20000006	Iceforged Leggings
+boots	elementalist	prophecies	8	0x1f4	0x20000006	Iceforged Shoes
+chest	elementalist	prophecies	8	0x1e1	0x20000006	Stoneforged Robes
+gloves	elementalist	prophecies	8	0x1e2	0x20000006	Stoneforged Gloves
+legs	elementalist	prophecies	8	0x1e3	0x20000006	Stoneforged Leggings
+boots	elementalist	prophecies	8	0x1e0	0x20000006	Stoneforged Shoes
+chest	elementalist	prophecies	8	0x1dd	0x20000006	Stormforged Robes
+gloves	elementalist	prophecies	8	0x1de	0x20000006	Stormforged Gloves
+legs	elementalist	prophecies	8	0x1df	0x20000006	Stormforged Leggings
+boots	elementalist	prophecies	8	0x1dc	0x20000006	Stormforged Shoes
+chest	elementalist	prophecies	8	0x266	0x20000006	Elite Flameforged Robes
+gloves	elementalist	prophecies	8	0x267	0x20000006	Elite Flameforged Gloves
+legs	elementalist	prophecies	8	0x268	0x20000006	Elite Flameforged Leggings
+boots	elementalist	prophecies	8	0x265	0x20000006	Elite Flameforged Shoes
+chest	elementalist	prophecies	31	0x285	0x20000006	Elite Iceforged Robes
+gloves	elementalist	prophecies	31	0x286	0x20000006	Elite Iceforged Gloves
+legs	elementalist	prophecies	31	0x287	0x20000006	Elite Iceforged Leggings
+boots	elementalist	prophecies	31	0x284	0x20000006	Elite Iceforged Shoes
+chest	elementalist	prophecies	31	0x262	0x20000006	Elite Stoneforged Robes
+gloves	elementalist	prophecies	31	0x263	0x20000006	Elite Stoneforged Gloves
+legs	elementalist	prophecies	31	0x264	0x20000006	Elite Stoneforged Leggings
+boots	elementalist	prophecies	31	0x261	0x20000006	Elite Stoneforged Shoes
+chest	elementalist	prophecies	31	0x2e4	0x20000006	Elite Stormforged Robes
+gloves	elementalist	prophecies	31	0x2e5	0x20000006	Elite Stormforged Gloves
+legs	elementalist	prophecies	31	0x2e6	0x20000006	Elite Stormforged Leggings
+boots	elementalist	prophecies	31	0x2e3	0x20000006	Elite Stormforged Shoes
+head	elementalist	factions	8	0x2adf2	0x20000203	Storm Aura
+head	elementalist	factions	8	0x2adf5	0x20000203	Stone Aura
+head	elementalist	factions	8	0x2adf7	0x20000203	Flame Aura
+head	elementalist	factions	8	0x2adfb	0x20000203	Glacial Aura
+head	elementalist	factions	8	0x2adf6	0x20000203	Everlasting Aura
+head	elementalist	factions	8	0x2adf8	0x20000203	Elementalist's Aura
+chest	elementalist	factions	29	0x378	0x20000006	Shing Jea Robes
+gloves	elementalist	factions	29	0x379	0x20000006	Shing Jea Gloves
+legs	elementalist	factions	29	0x37a	0x20000006	Shing Jea Leggings
+boots	elementalist	factions	29	0x377	0x20000006	Shing Jea Shoes
+chest	elementalist	factions	28	0x37c	0x20000006	Canthan Robes
+gloves	elementalist	factions	28	0x37d	0x20000006	Canthan Gloves
+legs	elementalist	factions	28	0x37e	0x20000006	Canthan Leggings
+boots	elementalist	factions	28	0x37b	0x20000006	Canthan Shoes
+chest	elementalist	factions	28	0x384	0x20000006	Luxon Robes
+gloves	elementalist	factions	28	0x385	0x20000006	Luxon Gloves
+legs	elementalist	factions	28	0x386	0x20000006	Luxon Leggings
+boots	elementalist	factions	28	0x383	0x20000006	Luxon Shoes
+chest	elementalist	factions	29	0x38c	0x20000006	Kurzick Robes
+gloves	elementalist	factions	29	0x38d	0x20000006	Kurzick Gloves
+legs	elementalist	factions	29	0x38e	0x20000006	Kurzick Leggings
+boots	elementalist	factions	29	0x38b	0x20000006	Kurzick Shoes
+chest	elementalist	factions	28	0x380	0x20000006	Canthan Robes
+gloves	elementalist	factions	28	0x381	0x20000006	Canthan Gloves
+legs	elementalist	factions	28	0x382	0x20000006	Canthan Leggings
+boots	elementalist	factions	28	0x37f	0x20000006	Canthan Shoes
+chest	elementalist	factions	30	0x390	0x20000006	Elite Kurzick Robes
+gloves	elementalist	factions	30	0x391	0x20000006	Elite Kurzick Gloves
+legs	elementalist	factions	30	0x392	0x20000006	Elite Kurzick Leggings
+boots	elementalist	factions	30	0x38f	0x20000006	Elite Kurzick Shoes
+chest	elementalist	factions	8	0x388	0x20000006	Elite Luxon Robes
+gloves	elementalist	factions	8	0x389	0x20000006	Elite Luxon Gloves
+legs	elementalist	factions	8	0x38a	0x20000006	Elite Luxon Leggings
+boots	elementalist	factions	8	0x387	0x20000006	Elite Luxon Shoes
+head	elementalist	nightfall	8	0x3e2f1	0x20000603	Vabbian Storm Eye
+head	elementalist	nightfall	8	0x3e2f6	0x20000603	Vabbian Stone Eye
+head	elementalist	nightfall	8	0x3e2fb	0x20000603	Vabbian Everlasting Eye
+head	elementalist	nightfall	8	0x3e2fe	0x20000603	Vabbian Flame Eye
+head	elementalist	nightfall	8	0x3e301	0x20000603	Vabbian Glacial Eye
+chest	elementalist	nightfall	8	0x611	0x20000006	Istani Robes
+gloves	elementalist	nightfall	8	0x612	0x20000006	Istani Gloves
+legs	elementalist	nightfall	8	0x613	0x20000006	Istani Leggings
+boots	elementalist	nightfall	8	0x610	0x20000006	Istani Shoes
+chest	elementalist	nightfall	29	0x615	0x20000006	Sunspear Robes
+gloves	elementalist	nightfall	29	0x616	0x20000006	Sunspear Gloves
+legs	elementalist	nightfall	29	0x617	0x20000006	Sunspear Leggings
+boots	elementalist	nightfall	29	0x614	0x20000006	Sunspear Shoes
+chest	elementalist	nightfall	8	0x619	0x20000006	Elite Sunspear Robes
+gloves	elementalist	nightfall	8	0x61a	0x20000006	Elite Sunspear Gloves
+legs	elementalist	nightfall	8	0x61b	0x20000006	Elite Sunspear Leggings
+boots	elementalist	nightfall	8	0x618	0x20000006	Elite Sunspear Shoes
+chest	elementalist	nightfall	26	0x61d	0x20000006	Vabbian Robes
+gloves	elementalist	nightfall	26	0x61e	0x20000006	Vabbian Gloves
+legs	elementalist	nightfall	26	0x61f	0x20000006	Vabbian Leggings
+boots	elementalist	nightfall	26	0x61c	0x20000006	Vabbian Shoes
+chest	elementalist	nightfall	26	0x621	0x20000006	Ancient Robes
+gloves	elementalist	nightfall	26	0x622	0x20000006	Ancient Gloves
+legs	elementalist	nightfall	26	0x623	0x20000006	Ancient Leggings
+boots	elementalist	nightfall	26	0x620	0x20000006	Ancient Shoes
+chest	elementalist	nightfall	24	0x625	0x20000006	Primeval Robes
+gloves	elementalist	nightfall	24	0x626	0x20000006	Primeval Gloves
+legs	elementalist	nightfall	24	0x627	0x20000006	Primeval Leggings
+boots	elementalist	nightfall	24	0x624	0x20000006	Primeval Shoes
+chest	elementalist	eotn	43	0x8ea	0x20000006	Thaumaturgic Robes
+gloves	elementalist	eotn	43	0x90d	0x20000006	Yeoryios Gloves
+legs	elementalist	eotn	43	0x8eb	0x20000006	Exquisite Leggings
+boots	elementalist	eotn	43	0x8ec	0x20000006	Majestic Shoes
+chest	elementalist	eotn	43	0x8ed	0x20000006	Norn Robes
+gloves	elementalist	eotn	43	0x8f3	0x20000006	Norn Gloves
+legs	elementalist	eotn	43	0x8f9	0x20000006	Norn Leggings
+boots	elementalist	eotn	43	0x8fe	0x20000006	Norn Shoes
+chest	elementalist	eotn	43	0x8e6	0x20000006	Monument Robes
+gloves	elementalist	eotn	43	0x8e7	0x20000006	Monument Gloves
+legs	elementalist	eotn	43	0x8e8	0x20000006	Monument Leggings
+boots	elementalist	eotn	43	0x8e9	0x20000006	Monument Shoes
+chest	elementalist	eotn	43	0x8b0	0x20000006	Asuran Robes
+gloves	elementalist	eotn	43	0x8b1	0x20000006	Asuran Gloves
+legs	elementalist	eotn	43	0x8b2	0x20000006	Asuran Leggings
+boots	elementalist	eotn	43	0x8e5	0x20000006	Asuran Shoes
+gloves	elementalist	eotn	38	0x7e3	0x20000006	Chaos Gloves
+gloves	elementalist	eotn	43	0x858	0x20000006	Destroyer Gauntlets
+gloves	elementalist	eotn	43	0x8ac	0x20000006	Dragon Gauntlets
+gloves	elementalist	eotn	8	0x862	0x20000006	Glacial Gauntlets
+gloves	elementalist	eotn	6	0x8ad	0x20000006	Stone Gauntlets
+head	elementalist	eotn	6	0x7f5	0x20000006	Bandana
+head	elementalist	eotn	6	0x817	0x20000006	Blindfold
+head	elementalist	eotn	6	0x818	0x20000006	Crown
+head	elementalist	eotn	6	0x830	0x20000006	Dread Mask
+head	elementalist	eotn	6	0x8ae	0x20000006	Highlander Woad
+head	elementalist	eotn	6	0x7f6	0x20000006	Mask of the Mo Zing
+head	elementalist	eotn	6	0x8af	0x20000006	Norn Woad
+head	elementalist	eotn	6	0x844	0x20000006	Slim Spectacles
+head	elementalist	eotn	6	0x845	0x20000006	Spectacles
+head	elementalist	eotn	6	0x846	0x20000006	Tinted Spectacles
+head	assassin	core	11	0x3d8	0x20000006	Obsidian Mask
+chest	assassin	core	11	0x3da	0x20000006	Obsidian Guise
+gloves	assassin	core	11	0x3db	0x20000006	Obsidian Gloves
+legs	assassin	core	11	0x3dc	0x20000006	Obsidian Leggings
+boots	assassin	core	11	0x3d9	0x20000006	Obsidian Shoes
+head	assassin	factions	11	0x3b0	0x20000006	Shing Jea Mask
+chest	assassin	factions	11	0x3b2	0x20000006	Shing Jea Guise
+gloves	assassin	factions	11	0x3b3	0x20000006	Shing Jea Gloves
+legs	assassin	factions	11	0x3b4	0x20000006	Shing Jea Leggings
+boots	assassin	factions	11	0x3b1	0x20000006	Shing Jea Shoes
+head	assassin	factions	11	0x3d3	0x20000006	Seitung Mask
+chest	assassin	factions	11	0x3d5	0x20000006	Seitung Guise
+gloves	assassin	factions	11	0x3d6	0x20000006	Seitung Gloves
+legs	assassin	factions	11	0x3d7	0x20000006	Seitung Leggings
+boots	assassin	factions	11	0x3d4	0x20000006	Seitung Shoes
+head	assassin	factions	11	0x3b5	0x20000006	Canthan Mask
+chest	assassin	factions	11	0x3b7	0x20000006	Canthan Guise
+gloves	assassin	factions	11	0x3b8	0x20000006	Canthan Gloves
+legs	assassin	factions	11	0x3b9	0x20000006	Canthan Leggings
+boots	assassin	factions	11	0x3b6	0x20000006	Canthan Shoes
+head	assassin	factions	11	0x4eb	0x20000006	Exotic Mask
+chest	assassin	factions	11	0x4ed	0x20000006	Exotic Guise
+gloves	assassin	factions	11	0x4ee	0x20000006	Exotic Gloves
+legs	assassin	factions	11	0x4ef	0x20000006	Exotic Leggings
+boots	assassin	factions	11	0x4ec	0x20000006	Exotic Shoes
+head	assassin	factions	11	0x4e1	0x20000006	Imperial Mask
+chest	assassin	factions	11	0x4e3	0x20000006	Imperial Guise
+gloves	assassin	factions	11	0x4e4	0x20000006	Imperial Gloves
+legs	assassin	factions	11	0x4e5	0x20000006	Imperial Leggings
+boots	assassin	factions	11	0x4e2	0x20000006	Imperial Shoes
+head	assassin	factions	11	0x3c9	0x20000006	Kurzick Mask
+chest	assassin	factions	11	0x3cb	0x20000006	Kurzick Guise
+gloves	assassin	factions	11	0x3cc	0x20000006	Kurzick Gloves
+legs	assassin	factions	11	0x3cd	0x20000006	Kurzick Leggings
+boots	assassin	factions	11	0x3ca	0x20000006	Kurzick Shoes
+head	assassin	factions	11	0x3bf	0x20000006	Luxon Mask
+chest	assassin	factions	11	0x3c1	0x20000006	Luxon Guise
+gloves	assassin	factions	11	0x3c2	0x20000006	Luxon Gloves
+legs	assassin	factions	11	0x3c3	0x20000006	Luxon Leggings
+boots	assassin	factions	11	0x3c0	0x20000006	Luxon Shoes
+head	assassin	factions	11	0x3ba	0x20000006	Elite Canthan Mask
+chest	assassin	factions	11	0x3bc	0x20000006	Elite Canthan Guise
+gloves	assassin	factions	11	0x3bd	0x20000006	Elite Canthan Gloves
+legs	assassin	factions	11	0x3be	0x20000006	Elite Canthan Leggings
+boots	assassin	factions	11	0x3bb	0x20000006	Elite Canthan Shoes
+head	assassin	factions	11	0x4f0	0x20000006	Elite Exotic Mask
+chest	assassin	factions	11	0x4f2	0x20000006	Elite Exotic Guise
+gloves	assassin	factions	11	0x4f3	0x20000006	Elite Exotic Gloves
+legs	assassin	factions	11	0x4f4	0x20000006	Elite Exotic Leggings
+boots	assassin	factions	11	0x4f1	0x20000006	Elite Exotic Shoes
+head	assassin	factions	11	0x4e6	0x20000006	Elite Imperial Mask
+chest	assassin	factions	11	0x4e8	0x20000006	Elite Imperial Guise
+gloves	assassin	factions	11	0x4e9	0x20000006	Elite Imperial Gloves
+legs	assassin	factions	11	0x4ea	0x20000006	Elite Imperial Leggings
+boots	assassin	factions	11	0x4e7	0x20000006	Elite Imperial Shoes
+head	assassin	factions	11	0x3ce	0x20000006	Elite Kurzick Mask
+chest	assassin	factions	11	0x3d0	0x20000006	Elite Kurzick Guise
+gloves	assassin	factions	11	0x3d1	0x20000006	Elite Kurzick Gloves
+legs	assassin	factions	11	0x3d2	0x20000006	Elite Kurzick Leggings
+boots	assassin	factions	11	0x3cf	0x20000006	Elite Kurzick Shoes
+head	assassin	factions	11	0x3c4	0x20000006	Elite Luxon Mask
+chest	assassin	factions	11	0x3c6	0x20000006	Elite Luxon Guise
+gloves	assassin	factions	11	0x3c7	0x20000006	Elite Luxon Gloves
+legs	assassin	factions	11	0x3c8	0x20000006	Elite Luxon Leggings
+boots	assassin	factions	11	0x3c5	0x20000006	Elite Luxon Shoes
+head	assassin	nightfall	37	0x704	0x20000006	Vabbian Mask
+chest	assassin	nightfall	37	0x706	0x20000006	Vabbian Guise
+gloves	assassin	nightfall	37	0x707	0x20000006	Vabbian Gloves
+legs	assassin	nightfall	37	0x708	0x20000006	Vabbian Leggings
+boots	assassin	nightfall	37	0x705	0x20000006	Vabbian Shoes
+head	assassin	nightfall	11	0x709	0x20000006	Ancient Mask
+chest	assassin	nightfall	11	0x70b	0x20000006	Ancient Guise
+gloves	assassin	nightfall	11	0x70c	0x20000006	Ancient Gloves
+legs	assassin	nightfall	11	0x70d	0x20000006	Ancient Leggings
+boots	assassin	nightfall	11	0x70a	0x20000006	Ancient Shoes
+head	assassin	eotn	49	0x904	0x20000006	Norn Mask
+chest	assassin	eotn	49	0x7c2	0x20000006	Norn Guise
+gloves	assassin	eotn	49	0x7c3	0x20000006	Norn Gloves
+legs	assassin	eotn	49	0x7c4	0x20000006	Norn Leggings
+boots	assassin	eotn	49	0x7c1	0x20000006	Norn Shoes
+head	assassin	eotn	49	0x7f7	0x20000006	Asuran Mask
+chest	assassin	eotn	49	0x7f9	0x20000006	Asuran Guise
+gloves	assassin	eotn	49	0x7fa	0x20000006	Asuran Gloves
+legs	assassin	eotn	49	0x7fb	0x20000006	Asuran Leggings
+boots	assassin	eotn	49	0x7f8	0x20000006	Asuran Shoes
+head	assassin	eotn	49	0x8ee	0x20000006	Monument Mask
+chest	assassin	eotn	49	0x8f0	0x20000006	Monument Guise
+gloves	assassin	eotn	49	0x8f1	0x20000006	Monument Gloves
+legs	assassin	eotn	49	0x8f2	0x20000006	Monument Leggings
+boots	assassin	eotn	49	0x8ef	0x20000006	Monument Shoes
+chest	assassin	eotn	49	0x8bc	0x20000006	Spiked Guise
+gloves	assassin	eotn	49	0x905	0x20000006	Bladed Gloves
+legs	assassin	eotn	49	0x8bd	0x20000006	Oni Leggings  
+boots	assassin	eotn	49	0x8be	0x20000006	Winged Shoes
+gloves	assassin	eotn	38	0x7e4	0x20000006	Chaos Gloves
+gloves	assassin	eotn	43	0x859	0x20000006	Destroyer Gauntlets
+gloves	assassin	eotn	6	0x8b8	0x20000006	Dragon Gauntlets
+gloves	assassin	eotn	8	0x863	0x20000006	Glacial Gauntlets
+gloves	assassin	eotn	6	0x8b9	0x20000006	Stone Gauntlets
+head	assassin	eotn	6	0x7fc	0x20000006	Bandana
+head	assassin	eotn	6	0x819	0x20000006	Blindfold
+head	assassin	eotn	6	0x81a	0x20000006	Crown
+head	assassin	eotn	6	0x831	0x20000006	Dread Mask
+head	assassin	eotn	6	0x8ba	0x20000006	Highlander Woad
+head	assassin	eotn	6	0x7fd	0x20000006	Mask of the Mo Zing
+head	assassin	eotn	6	0x8bb	0x20000006	Norn Woad
+head	assassin	eotn	6	0x847	0x20000006	Slim Spectacles
+head	assassin	eotn	6	0x848	0x20000006	Spectacles
+head	assassin	eotn	6	0x849	0x20000006	Tinted Spectacles
+head	ritualist	core	12	0x42b	0x20000006	Obsidian Headwrap
+chest	ritualist	core	12	0x42d	0x20000006	Obsidian Raiment
+gloves	ritualist	core	12	0x42e	0x20000006	Obsidian Bangles
+legs	ritualist	core	12	0x42f	0x20000006	Obsidian Leggings
+boots	ritualist	core	12	0x42c	0x20000006	Obsidian Shoes
+head	ritualist	factions	12	0x403	0x20000006	Shing Jea Headwrap
+chest	ritualist	factions	12	0x405	0x20000006	Shing Jea Raiment
+gloves	ritualist	factions	12	0x406	0x20000006	Shing Jea Bangles
+legs	ritualist	factions	12	0x407	0x20000006	Shing Jea Leggings
+boots	ritualist	factions	12	0x404	0x20000006	Shing Jea Shoes
+head	ritualist	factions	12	0x408	0x20000006	Canthan Headwrap
+chest	ritualist	factions	12	0x40a	0x20000006	Canthan Raiment
+gloves	ritualist	factions	12	0x40b	0x20000006	Canthan Bangles
+legs	ritualist	factions	12	0x40c	0x20000006	Canthan Leggings
+boots	ritualist	factions	12	0x409	0x20000006	Canthan Shoes
+head	ritualist	factions	12	0x426	0x20000006	Seitung Headwrap
+chest	ritualist	factions	12	0x428	0x20000006	Seitung Raiment
+gloves	ritualist	factions	12	0x429	0x20000006	Seitung Bangles
+legs	ritualist	factions	12	0x42a	0x20000006	Seitung Leggings
+boots	ritualist	factions	12	0x427	0x20000006	Seitung Shoes
+head	ritualist	factions	12	0x508	0x20000006	Exotic Headwrap
+chest	ritualist	factions	12	0x50a	0x20000006	Exotic Raiment
+gloves	ritualist	factions	12	0x50b	0x20000006	Exotic Bangles
+legs	ritualist	factions	12	0x50c	0x20000006	Exotic Leggings
+boots	ritualist	factions	12	0x509	0x20000006	Exotic Shoes
+head	ritualist	factions	12	0x4fe	0x20000006	Imperial Headwrap
+chest	ritualist	factions	12	0x500	0x20000006	Imperial Raiment
+gloves	ritualist	factions	12	0x501	0x20000006	Imperial Bangles
+legs	ritualist	factions	12	0x502	0x20000006	Imperial Leggings
+boots	ritualist	factions	12	0x4ff	0x20000006	Imperial Shoes
+head	ritualist	factions	12	0x41c	0x20000006	Kurzick Headwrap
+chest	ritualist	factions	12	0x41e	0x20000006	Kurzick Raiment
+gloves	ritualist	factions	12	0x41f	0x20000006	Kurzick Bangles
+legs	ritualist	factions	12	0x420	0x20000006	Kurzick Leggings
+boots	ritualist	factions	12	0x41d	0x20000006	Kurzick Shoes
+head	ritualist	factions	12	0x412	0x20000006	Luxon Headwrap
+chest	ritualist	factions	12	0x414	0x20000006	Luxon Raiment
+gloves	ritualist	factions	12	0x415	0x20000006	Luxon Bangles
+legs	ritualist	factions	12	0x416	0x20000006	Luxon Leggings
+boots	ritualist	factions	12	0x413	0x20000006	Luxon Shoes
+head	ritualist	factions	12	0x40d	0x20000006	Elite Canthan Headwrap
+chest	ritualist	factions	12	0x40f	0x20000006	Elite Canthan Raiment
+gloves	ritualist	factions	12	0x410	0x20000006	Elite Canthan Bangles
+legs	ritualist	factions	12	0x411	0x20000006	Elite Canthan Leggings
+boots	ritualist	factions	12	0x40e	0x20000006	Elite Canthan Shoes
+head	ritualist	factions	12	0x50d	0x20000006	Elite Exotic Headwrap
+chest	ritualist	factions	12	0x50f	0x20000006	Elite Exotic Raiment
+gloves	ritualist	factions	12	0x510	0x20000006	Elite Exotic Bangles
+legs	ritualist	factions	12	0x511	0x20000006	Elite Exotic Leggings
+boots	ritualist	factions	12	0x50e	0x20000006	Elite Exotic Shoes
+head	ritualist	factions	12	0x503	0x20000006	Elite Imperial Headwrap
+chest	ritualist	factions	12	0x505	0x20000006	Elite Imperial Raiment
+gloves	ritualist	factions	12	0x506	0x20000006	Elite Imperial Bangles
+legs	ritualist	factions	12	0x507	0x20000006	Elite Imperial Leggings
+boots	ritualist	factions	12	0x504	0x20000006	Elite Imperial Shoes
+head	ritualist	factions	12	0x421	0x20000006	Elite Kurzick Headwrap
+chest	ritualist	factions	12	0x423	0x20000006	Elite Kurzick Raiment
+gloves	ritualist	factions	12	0x424	0x20000006	Elite Kurzick Bangles
+legs	ritualist	factions	12	0x425	0x20000006	Elite Kurzick Leggings
+boots	ritualist	factions	12	0x422	0x20000006	Elite Kurzick Shoes
+head	ritualist	factions	12	0x417	0x20000006	Elite Luxon Headwrap
+chest	ritualist	factions	12	0x419	0x20000006	Elite Luxon Raiment
+gloves	ritualist	factions	12	0x41a	0x20000006	Elite Luxon Bangles
+legs	ritualist	factions	12	0x41b	0x20000006	Elite Luxon Leggings
+boots	ritualist	factions	12	0x418	0x20000006	Elite Luxon Shoes
+head	ritualist	nightfall	12	0x70e	0x20000006	Vabbian Headwrap
+chest	ritualist	nightfall	12	0x710	0x20000006	Vabbian Raiment
+gloves	ritualist	nightfall	12	0x711	0x20000006	Vabbian Bangles
+legs	ritualist	nightfall	12	0x712	0x20000006	Vabbian Leggings
+boots	ritualist	nightfall	12	0x70f	0x20000006	Vabbian Shoes
+head	ritualist	nightfall	12	0x713	0x20000006	Ancient Headwrap
+chest	ritualist	nightfall	12	0x715	0x20000006	Ancient Raiment
+gloves	ritualist	nightfall	12	0x716	0x20000006	Ancient Bangles
+legs	ritualist	nightfall	12	0x717	0x20000006	Ancient Leggings
+boots	ritualist	nightfall	12	0x714	0x20000006	Ancient Shoes
+head	ritualist	eotn	46	0x7d3	0x20000006	Norn Headwrap
+chest	ritualist	eotn	46	0x7d5	0x20000006	Norn Raiment
+gloves	ritualist	eotn	46	0x7d6	0x20000006	Norn Bangles
+legs	ritualist	eotn	46	0x7d7	0x20000006	Norn Leggings
+boots	ritualist	eotn	46	0x7d4	0x20000006	Norn Shoes
+head	ritualist	eotn	46	0x7c5	0x20000006	Asuran Headwrap
+chest	ritualist	eotn	46	0x7c7	0x20000006	Asuran Raiment
+gloves	ritualist	eotn	46	0x7c8	0x20000006	Asuran Bangles
+legs	ritualist	eotn	46	0x7c9	0x20000006	Asuran Leggings
+boots	ritualist	eotn	46	0x7c6	0x20000006	Asuran Shoes
+head	ritualist	eotn	46	0x8f4	0x20000006	Monument Headwrap
+chest	ritualist	eotn	46	0x8f6	0x20000006	Monument Raiment
+gloves	ritualist	eotn	46	0x8f7	0x20000006	Monument Bangles
+legs	ritualist	eotn	46	0x8f8	0x20000006	Monument Leggings
+boots	ritualist	eotn	46	0x8f5	0x20000006	Monument Shoes
+chest	ritualist	eotn	46	0x8c8	0x20000006	Opulent Raiment
+legs	ritualist	eotn	46	0x8c9	0x20000006	Scale Leggings
+boots	ritualist	eotn	46	0x8ca	0x20000006	Beaded Shoes
+gloves	ritualist	eotn	38	0x7e5	0x20000006	Chaos Gloves
+gloves	ritualist	eotn	6	0x85a	0x20000006	Destroyer Gauntlets
+gloves	ritualist	eotn	6	0x8c4	0x20000006	Dragon Gauntlets
+gloves	ritualist	eotn	6	0x864	0x20000006	Glacial Gauntlets
+gloves	ritualist	eotn	6	0x8c5	0x20000006	Stone Gauntlets
+head	ritualist	eotn	6	0x7fe	0x20000006	Bandana
+head	ritualist	eotn	6	0x81b	0x20000006	Blindfold
+head	ritualist	eotn	6	0x81c	0x20000006	Crown
+head	ritualist	eotn	6	0x832	0x20000006	Dread Mask
+head	ritualist	eotn	6	0x8c6	0x20000006	Highlander Woad
+head	ritualist	eotn	6	0x7ff	0x20000006	Mask of the Mo Zing
+head	ritualist	eotn	6	0x8c7	0x20000006	Norn Woad
+head	ritualist	eotn	6	0x84a	0x20000006	Slim Spectacles
+head	ritualist	eotn	6	0x84b	0x20000006	Spectacles
+head	ritualist	eotn	6	0x84c	0x20000006	Tinted Spectacles
+chest	paragon	core	13	0x65c	0x20000006	Obsidian Raiment
+gloves	paragon	core	13	0x65d	0x20000006	Obsidian Armguards
+legs	paragon	core	13	0x65e	0x20000006	Obsidian Leggings
+boots	paragon	core	13	0x65b	0x20000006	Obsidian Sandals
+chest	paragon	nightfall	13	0x640	0x20000006	Istani Raiment
+gloves	paragon	nightfall	13	0x641	0x20000006	Istani Armguards
+legs	paragon	nightfall	13	0x642	0x20000006	Istani Leggings
+boots	paragon	nightfall	13	0x63f	0x20000006	Istani Sandals
+chest	paragon	nightfall	13	0x644	0x20000006	Sunspear Raiment
+gloves	paragon	nightfall	13	0x645	0x20000006	Sunspear Armguards
+legs	paragon	nightfall	13	0x646	0x20000006	Sunspear Leggings
+boots	paragon	nightfall	13	0x643	0x20000006	Sunspear Sandals
+chest	paragon	nightfall	13	0x658	0x20000006	Elonian Raiment
+gloves	paragon	nightfall	13	0x659	0x20000006	Elonian Armguards
+legs	paragon	nightfall	13	0x65a	0x20000006	Elonian Leggings
+boots	paragon	nightfall	13	0x657	0x20000006	Elonian Sandals
+chest	paragon	nightfall	13	0x648	0x20000006	Elite Sunspear Raiment
+gloves	paragon	nightfall	13	0x649	0x20000006	Elite Sunspear Armguards
+legs	paragon	nightfall	13	0x64a	0x20000006	Elite Sunspear Leggings
+boots	paragon	nightfall	13	0x647	0x20000006	Elite Sunspear Sandals
+chest	paragon	nightfall	13	0x64c	0x20000006	Vabbian Raiment
+gloves	paragon	nightfall	13	0x64d	0x20000006	Vabbian Armguards
+legs	paragon	nightfall	13	0x64e	0x20000006	Vabbian Leggings
+boots	paragon	nightfall	13	0x64b	0x20000006	Vabbian Sandals
+chest	paragon	nightfall	13	0x650	0x20000006	Ancient Raiment
+gloves	paragon	nightfall	13	0x651	0x20000006	Ancient Armguards
+legs	paragon	nightfall	13	0x652	0x20000006	Ancient Leggings
+boots	paragon	nightfall	13	0x64f	0x20000006	Ancient Sandals
+chest	paragon	nightfall	13	0x654	0x20000006	Primeval Raiment
+gloves	paragon	nightfall	13	0x655	0x20000006	Primeval Armguards
+legs	paragon	nightfall	13	0x656	0x20000006	Primeval Leggings
+boots	paragon	nightfall	13	0x653	0x20000006	Primeval Sandals
+chest	paragon	eotn	45	0x7d9	0x20000006	Norn Raiment
+gloves	paragon	eotn	45	0x7da	0x20000006	Norn Armguards
+legs	paragon	eotn	45	0x7db	0x20000006	Norn Leggings
+boots	paragon	eotn	45	0x7d8	0x20000006	Norn Sandals
+chest	paragon	eotn	45	0x801	0x20000006	Asuran Raiment
+gloves	paragon	eotn	45	0x802	0x20000006	Asuran Armguards
+legs	paragon	eotn	45	0x803	0x20000006	Asuran Leggings
+boots	paragon	eotn	45	0x800	0x20000006	Asuran Sandals
+chest	paragon	eotn	45	0x8cf	0x20000006	Winged Raiment
+legs	paragon	eotn	45	0x8d0	0x20000006	Sashed Leggings
+boots	paragon	eotn	45	0x8d1	0x20000006	Banded Sandals
+chest	paragon	eotn	45	0x8fb	0x20000006	Monument Raiment
+gloves	paragon	eotn	45	0x8fc	0x20000006	Monument Armguards
+legs	paragon	eotn	45	0x8fd	0x20000006	Monument Leggings
+boots	paragon	eotn	45	0x8fa	0x20000006	Monument Sandals
+gloves	paragon	eotn	38	0x807	0x20000006	Chaos Gloves
+gloves	paragon	eotn	6	0x85b	0x20000006	Destroyer Gauntlets
+gloves	paragon	eotn	43	0x8cb	0x20000006	Dragon Gauntlets
+gloves	paragon	eotn	6	0x865	0x20000006	Glacial Gauntlets
+gloves	paragon	eotn	8	0x8cc	0x20000006	Stone Gauntlets
+head	paragon	eotn	6	0x804	0x20000006	Bandana
+head	paragon	eotn	6	0x81d	0x20000006	Blindfold
+head	paragon	eotn	6	0x81e	0x20000006	Crown
+head	paragon	eotn	6	0x833	0x20000006	Dread Mask
+head	paragon	eotn	6	0x8cd	0x20000006	Highlander Woad
+head	paragon	eotn	6	0x805	0x20000006	Mask of the Mo Zing
+head	paragon	eotn	6	0x8ce	0x20000006	Norn Woad
+head	paragon	eotn	6	0x84d	0x20000006	Slim Spectacles
+head	paragon	eotn	6	0x84e	0x20000006	Spectacles
+head	paragon	eotn	6	0x84f	0x20000006	Tinted Spectacles
+head	dervish	core	14	0x696	0x20000006	Obsidian Hood
+chest	dervish	core	14	0x698	0x20000006	Obsidian Robes
+gloves	dervish	core	14	0x699	0x20000006	Obsidian Vambraces
+legs	dervish	core	14	0x69a	0x20000006	Obsidian Leggings
+boots	dervish	core	14	0x697	0x20000006	Obsidian Shoes
+head	dervish	nightfall	14	0x673	0x20000006	Istani Hood
+chest	dervish	nightfall	14	0x675	0x20000006	Istani Robes
+gloves	dervish	nightfall	14	0x676	0x20000006	Istani Vambraces
+legs	dervish	nightfall	14	0x677	0x20000006	Istani Leggings
+boots	dervish	nightfall	14	0x674	0x20000006	Istani Shoes
+head	dervish	nightfall	14	0x678	0x20000006	Sunspear Hood
+chest	dervish	nightfall	14	0x67a	0x20000006	Sunspear Robes
+gloves	dervish	nightfall	14	0x67b	0x20000006	Sunspear Vambraces
+legs	dervish	nightfall	14	0x67c	0x20000006	Sunspear Leggings
+boots	dervish	nightfall	14	0x679	0x20000006	Sunspear Shoes
+head	dervish	nightfall	14	0x691	0x20000006	Elonian Hood
+chest	dervish	nightfall	14	0x693	0x20000006	Elonian Robes
+gloves	dervish	nightfall	14	0x694	0x20000006	Elonian Vambraces
+legs	dervish	nightfall	14	0x695	0x20000006	Elonian Leggings
+boots	dervish	nightfall	14	0x692	0x20000006	Elonian Shoes
+head	dervish	nightfall	14	0x67d	0x20000006	Elite Sunspear Hood
+chest	dervish	nightfall	14	0x67f	0x20000006	Elite Sunspear Robes
+gloves	dervish	nightfall	14	0x680	0x20000006	Elite Sunspear Vambraces
+legs	dervish	nightfall	14	0x681	0x20000006	Elite Sunspear Leggings
+boots	dervish	nightfall	14	0x67e	0x20000006	Elite Sunspear Shoes
+head	dervish	nightfall	14	0x682	0x20000006	Vabbian Hood
+chest	dervish	nightfall	14	0x684	0x20000006	Vabbian Robes
+gloves	dervish	nightfall	14	0x685	0x20000006	Vabbian Vambraces
+legs	dervish	nightfall	14	0x686	0x20000006	Vabbian Leggings
+boots	dervish	nightfall	14	0x683	0x20000006	Vabbian Shoes
+head	dervish	nightfall	14	0x687	0x20000006	Ancient Hood
+chest	dervish	nightfall	14	0x689	0x20000006	Ancient Robes
+gloves	dervish	nightfall	14	0x68a	0x20000006	Ancient Vambraces
+legs	dervish	nightfall	14	0x68b	0x20000006	Ancient Leggings
+boots	dervish	nightfall	14	0x688	0x20000006	Ancient Shoes
+head	dervish	nightfall	14	0x68c	0x20000006	Primeval Hood
+chest	dervish	nightfall	14	0x68e	0x20000006	Primeval Robes
+gloves	dervish	nightfall	14	0x68f	0x20000006	Primeval Vambraces
+legs	dervish	nightfall	14	0x690	0x20000006	Primeval Leggings
+boots	dervish	nightfall	14	0x68d	0x20000006	Primeval Shoes
+head	dervish	eotn	44	0x7dc	0x20000006	Norn Hood
+chest	dervish	eotn	44	0x809	0x20000006	Norn Robes
+gloves	dervish	eotn	44	0x80a	0x20000006	Norn Vambraces
+legs	dervish	eotn	44	0x821	0x20000006	Norn Leggings
+boots	dervish	eotn	44	0x808	0x20000006	Norn Shoes
+head	dervish	eotn	44	0x806	0x20000006	Asuran Hood
+chest	dervish	eotn	44	0x823	0x20000006	Asuran Robes
+gloves	dervish	eotn	44	0x824	0x20000006	Asuran Vambraces
+legs	dervish	eotn	44	0x825	0x20000006	Asuran Leggings
+boots	dervish	eotn	44	0x822	0x20000006	Asuran Shoes
+head	dervish	eotn	44	0x8ff	0x20000006	Monument Hood
+chest	dervish	eotn	44	0x901	0x20000006	Monument Robes
+gloves	dervish	eotn	44	0x902	0x20000006	Monument Vambraces
+legs	dervish	eotn	44	0x903	0x20000006	Monument Leggings
+boots	dervish	eotn	44	0x900	0x20000006	Monument Shoes
+chest	dervish	eotn	44	0x8d6	0x20000006	Light Breastplate
+legs	dervish	eotn	44	0x8d7	0x20000006	Hooked Leggings
+boots	dervish	eotn	44	0x867	0x20000006	Padded Sandals
+gloves	dervish	eotn	38	0x82a	0x20000006	Chaos Gloves
+gloves	dervish	eotn	6	0x85c	0x20000006	Destroyer Gauntlets
+gloves	dervish	eotn	6	0x8d2	0x20000006	Dragon Gauntlets
+gloves	dervish	eotn	6	0x866	0x20000006	Glacial Gauntlets
+gloves	dervish	eotn	6	0x8d5	0x20000006	Stone Gauntlets
+head	dervish	eotn	6	0x80b	0x20000006	Bandana
+head	dervish	eotn	6	0x81f	0x20000006	Blindfold
+head	dervish	eotn	6	0x820	0x20000006	Crown
+head	dervish	eotn	6	0x834	0x20000006	Dread Mask
+head	dervish	eotn	6	0x80c	0x20000006	Mask of the Mo Zing
+head	dervish	eotn	6	0x8d3	0x20000006	Highlander Woad
+head	dervish	eotn	6	0x8d4	0x20000006	Norn Woad
+head	dervish	eotn	6	0x850	0x20000006	Slim Spectacles
+head	dervish	eotn	6	0x851	0x20000006	Spectacles
+head	dervish	eotn	6	0x852	0x20000006	Tinted Spectacles
+costume_head	none	bonus	0	0x9e3	0x20000006	Grenth's Visage
+costume_head	none	bonus	0	0x9e8	0x20000006	Dwayna's Diadem
+costume_head	none	bonus	35	0xa5e	0x20000006	Shining Blade Cowl
+costume_head	none	bonus	35	0xa59	0x20000006	White Mantle Mitre
+costume_head	none	bonus	0	0xacc	0x20000006	Wedding Headpiece
+costume_head	none	bonus	0	0xad6	0x20000006	Formal Headwear
+costume_head	none	bonus	0	0xadb	0x20000006	Dapper Top Hat
+costume_head	none	bonus	47	0xae0	0x20000006	Cowl of the Lich
+costume_head	none	bonus	47	0xae1	0x20000006	Aspect of the Lich
+costume_head	none	bonus	0	0xaeb	0x20000006	Lunatic Court Helm
+costume_head	none	bonus	0	0xaf4	0x20000006	Horned Helm of Balthazar
+costume_head	none	bonus	0	0xaf9	0x20000006	Menaldru's Helm
+costume_head	none	bonus	46	0xdd7	0x20000006	Ravenheart's Gaze
+costume_head	none	bonus	46	0xddc	0x20000006	Wraith Veil
+costume_head	none	bonus	0	0xe54	0x20000006	Facets of Lyssa
+costume_head	none	bonus	0	0xe4f	0x20000006	True Sight of Kormir
+costume_head	none	bonus	9	0x4	0x20000006	Pumpkin Crown
+costume_head	none	bonus	9	0x26d	0x20000006	Horns of Grenth
+costume_head	none	bonus	9	0x1c9	0x20000006	Yule Cap
+costume_head	none	bonus	9	0x517	0x20000006	Tengu Mask
+costume_head	none	bonus	9	0x51f	0x20000006	Dragon Mask
+costume_head	none	bonus	0	0x75e	0x20000006	Furious Pumpkin Crown (broken effect)
+costume_head	none	bonus	0	0x75f	0x20000006	Wicked Hat
+costume_head	none	bonus	0	0x775	0x20000006	Great Horns of Grenth
+costume_head	none	bonus	9	0x778	0x20000006	Jester's Cap
+costume_head	none	bonus	0	0x776	0x20000006	Stylish Yule Cap
+costume_head	none	bonus	0	0x777	0x20000006	Freezie Crown
+costume_head	none	bonus	3	0x7ad	0x20000006	Lion Mask
+costume_head	none	bonus	6	0x7b7	0x20000006	Demon Mask
+costume_head	none	bonus	6	0x910	0x20000006	Scarecrow Mask
+costume_head	none	bonus	0	0x90f	0x20000006	Mummy Mash
+costume_head	none	bonus	0	0x923	0x20000006	Ice Crown
+costume_head	none	bonus	0	0x924	0x20000006	Wreath Crown
+costume_head	none	bonus	0	0x937	0x20000006	Grasping Mask
+costume_head	none	bonus	0	0x94b	0x20000006	Zombie Face Paint
+costume_head	none	bonus	0	0x94c	0x20000006	Lupine Mask
+costume_head	none	bonus	0	0x95f	0x20000006	Grentch Cap
+costume_head	none	bonus	0	0x960	0x20000006	Rudi Mask
+costume_head	none	bonus	3	0x973	0x20000006	Imperial Dragon Mask
+costume_head	none	bonus	0	0x97d	0x20000006	Skeleton Face Paint
+costume_head	none	bonus	0	0x9af	0x20000006	Charr Hat
+costume_head	none	bonus	0	0x9e1	0x20000006	Ice Shard Crest
+costume_head	none	bonus	0	0x9e2	0x20000006	Snow Crystal Crest
+costume_head	none	bonus	0	0xabd	0x20000006	Sinister Dragon Mask
+costume_head	none	bonus	0	0xd15	0x20000006	Spectercles
+costume_head	none	bonus	0	0xd16	0x20000006	Furrocious Ears
+costume_head	none	bonus	0	0xd17	0x20000006	Demonic Horns
+costume_head	none	bonus	0	0xb01	0x20000006	Divine Halo (broken effect)
+costume_head	none	bonus	0	0xd69	0x20000006	Wisdom of the Dragon
+costume_head	none	bonus	0	0xd6e	0x20000006	Aegis of Unity Headpiece
+costume_head	none	bonus	0	0xd73	0x20000006	Mirthful Dragon Mask
+costume_head	none	bonus	0	0xde1	0x20000006	Reaper's Hood
+costume_head	none	bonus	0	0xde2	0x20000006	Tricorne
+costume_head	none	bonus	0	0xe59	0x20000006	Festive Winter Hood
+costume_head	none	bonus	0	0xe5a	0x20000006	Stylish Red Striped Scarf
+costume_head	none	bonus	0	0xe5b	0x20000006	Stylish White Striped Scarf
+costume_head	none	bonus	0	0xe5c	0x20000006	Stylish Black Scarf
+costume	none	bonus	0	0xadd	0x20000006	Dapper Tuxedo
+costume	none	bonus	47	0xae3	0x20000006	Raiment of the Lich
+costume	none	bonus	46	0xaed	0x20000006	Lunatic Court Finery
+costume	none	bonus	0	0xaf1	0x20000006	Headless Lunatic Court Finery
+costume	none	bonus	46	0xdd9	0x20000006	Ravenheart Witchwear
+costume	none	bonus	0	0xdde	0x20000006	Vale Wraith
+costume	none	bonus	0	0x9e5	0x20000006	Grenth's Regalia
+costume	none	bonus	0	0x9ea	0x20000006	Dwayna's Regalia
+costume	none	bonus	0	0xaf6	0x20000006	Agent of Balthazar
+costume	none	bonus	0	0xafb	0x20000006	Disciple of Melandru
+costume	none	bonus	0	0xe56	0x20000006	Vision of Lyssa
+costume	none	bonus	0	0xe51	0x20000006	Augur of Kormir
+costume	none	bonus	0	0xace	0x20000006	Traditional Wedding Couple Attire
+costume	none	bonus	0	0xd39	0x20000006	Wedding Couple Attire
+costume	none	bonus	0	0xad8	0x20000006	Formal Attire
+costume	none	bonus	35	0xa60	0x20000006	Shining Blade Uniform
+costume	none	bonus	21	0xa5b	0x20000006	White Mantle Robes
+costume	none	bonus	0	0xd6b	0x20000006	Dragonguard
+costume	none	bonus	0	0xd70	0x20000006	Aegis of Unity
+axe	none	bonus	3	0x213b9	0x20000000	Chaos Axe
+axe	none	bonus	3	0x5370c	0x20000000	Eaglecrest Axe
+axe	none	bonus	3	0x5a525	0x20000000	Envoy Axe
+axe	none	bonus	3	0x3850f	0x20000000	Fiery Blade Axe
+axe	none	bonus	3	0x3852d	0x20000000	Icy Blade Axe
+axe	none	bonus	3	0x49a6a	0x2e130441	Pyroclastic Axe
+axe	none	bonus	3	0x43481	0x20000000	Tormented Axe
+axe	none	bonus	3	0x2b0cd	0x20000000	Gothic Dual Axe
+axe	none	bonus	3	0x38528	0x20000000	Mallyx's Reaver
+bow	none	bonus	3	0x26940	0x20000000	Black Hawk's Lust
+bow	none	bonus	3	0x2598a	0x20000000	Drago's Flatbow
+bow	none	bonus	3	0x5370f	0x20000000	Dryad Bow
+bow	none	bonus	3	0x213b0	0x20000000	Eternal Bow
+bow	none	bonus	4	0x24a4	0x22330001	Flatbow
+bow	none	bonus	3	0x2546f	0x20000000	Scorpion Bow
+bow	none	bonus	3	0x2693d	0x20000000	Scorpion's Lust
+bow	none	bonus	3	0x49a90	0x20000000	Silverwing Bow
+bow	none	bonus	3	0x213d5	0x20000000	Storm Bow
+bow	none	bonus	3	0x43496	0x20000000	Tormented Longbow
+bow	none	bonus	3	0x43499	0x20000000	Tormented Shortbow
+bow	none	bonus	3	0x5c93e	0x20000000	Balthazar's Flatbow
+bow	none	bonus	3	0x2b0f1	0x20000000	Bramble Flatbow
+bow	none	bonus	3	0x17c3d	0x20000000	Ivory Bow
+bow	none	bonus	3	0x2b0e2	0x20000000	Keiran's Bow
+bow	none	bonus	3	0x57c20	0x20000000	Oppressor's Recurve Bow
+bow	none	bonus	3	0x49a83	0x20000000	Turtle Shell Longbow
+daggers	none	bonus	3	0x4348a	0x20000000	Tormented Daggers
+daggers	none	bonus	3	0x49a9a	0x20000000	Arrowblade Daggers
+daggers	none	bonus	3	0x28433	0x20000000	Butterfly Knives
+daggers	none	bonus	3	0x2af95	0x20000000	Celestial Daggers
+daggers	none	bonus	3	0x49aa4	0x20000000	Crude Daggers
+daggers	none	bonus	3	0x3848b	0x20000000	Decade Daggers "High Noon"
+daggers	none	bonus	3	0x43b8c	0x20000000	Peppermint Daggers
+daggers	none	bonus	3	0x2af0d	0x20000000	Stilletos
+offhand	none	bonus	3	0x2b136	0x20000000	Bone Idol
+offhand	none	bonus	3	0x5371d	0x20000000	Celestial Compass
+offhand	none	bonus	3	0x235ae	0x20000000	Chimeric Prism
+offhand	none	bonus	3	0x5263b	0x20000000	Deldrimor Focus
+offhand	none	bonus	3	0x2b11f	0x20000000	Forgotten Fan
+offhand	none	bonus	0	0x1553d	0x20000000	Grim Cesta
+offhand	none	bonus	3	0x25487	0x20000000	Heaven's Arch
+offhand	none	bonus	3	0x2b14b	0x20000000	Jug
+offhand	none	bonus	3	0x385cd	0x20000000	Luminescent Lantern
+offhand	none	bonus	3	0x2b125	0x20000000	Paper Fan / The Windcatcher
+offhand	none	bonus	0	0x28408	0x20000000	Plagueborn Focus
+offhand	none	bonus	3	0x49a60	0x20000000	Rose Focus
+offhand	none	bonus	3	0x25484	0x20000000	Storm Ember
+offhand	none	bonus	3	0x26948	0x20000000	Tiger's Pride
+offhand	none	bonus	0	0x4349c	0x28020000	Tormented Focus
+offhand	none	bonus	3	0x2b139	0x20000000	Bleached Skull
+offhand	none	bonus	3	0x385ba	0x20000000	Bogroot Focus
+offhand	none	bonus	3	0x2b146	0x20000000	Channeling Focus
+offhand	none	bonus	3	0x49ce0	0x20000000	Destroyer Focus
+offhand	none	bonus	3	0x26b48	0x20000000	Gingerbread Focus
+offhand	none	bonus	3	0x1b57d	0x20000000	Gwen's Flute
+offhand	none	bonus	3	0x385c0	0x20000000	Majestic Focus
+offhand	none	bonus	3	0x57791	0x20000000	Oppressor's Focus
+offhand	none	bonus	3	0x499fd	0x20000000	The Bison Cup
+offhand	none	bonus	3	0x49a5b	0x20000000	Zehtuka's Horn
+hammer	none	bonus	3	0x2afb1	0x2a221201	Anniversary Hammer "Verdict"
+hammer	none	bonus	0	0x2b16f	0x2231c210	Kanaxai's Mallet
+hammer	none	bonus	0	0x43484	0x20000000	Tormented Maul
+hammer	none	bonus	3	0x385ea	0x20000000	Copper Crusher
+hammer	none	bonus	3	0x49ce3	0x20000000	Destroyer Maul
+hammer	none	bonus	3	0x38603	0x20000000	Ruby Maul
+scythe	none	bonus	3	0x3868d	0x20000000	Banana Scythe
+scythe	none	bonus	2	0x386b0	0x2e330001	Bronze Scythe
+scythe	none	bonus	3	0x38686	0x22330011	Decade Scythe "Funeral Fang"
+scythe	none	bonus	3	0x564f2	0x20000000	Dhuum's Soul Reaper
+scythe	none	bonus	3	0x5a524	0x20000000	Envoy Scythe
+scythe	none	bonus	3	0x3247b	0x20000000	Soulbreaker
+scythe	none	bonus	3	0x4348d	0x20000000	Tormented Scythe
+scythe	none	bonus	0	0x40e5d	0x2a331601	Wintergreen Scythe
+scythe	none	bonus	3	0x43b8e	0x20000000	Peppermint Scythe
+shield	none	bonus	3	0x2afc6	0x20020041	Amber Aegis
+shield	none	bonus	3	0x49b23	0x2c120441	Amethyst Aegis
+shield	none	bonus	3	0x386f2	0x20000000	Aureate Aegis
+shield	none	bonus	3	0x2af29	0x20000000	Bladed Shield
+shield	none	bonus	3	0x24ecd	0x20000000	Canthan Targe
+shield	none	bonus	3	0x2afc9	0x20000000	Celestial Shield
+shield	none	bonus	3	0x3c59	0x20000000	Crude Shield
+shield	none	bonus	3	0x3870b	0x20000000	Darkwing Defender
+shield	none	bonus	3	0x2af2e	0x20000000	Diamond Aegis
+shield	none	bonus	3	0x53742	0x2c120641	Draconic Aegis
+shield	none	bonus	3	0x2b231	0x20000000	Echovald Shield
+shield	none	bonus	3	0x21406	0x20000000	Eternal Shield
+shield	none	bonus	3	0x2b218	0x20000000	Guardian of the Hunt
+shield	none	bonus	3	0x2af33	0x20000000	Iridescent Aegis
+shield	none	bonus	3	0x38729	0x20000000	Istani Shield
+shield	none	bonus	3	0x4402f	0x20000000	Japan 1st Anniversary Shield
+shield	none	bonus	3	0x2afd3	0x20000000	Kappa Shield
+shield	none	bonus	3	0x21412	0x20000000	Magmas Shield
+shield	none	bonus	3	0x5274d	0x20000000	Mursaat Shield
+shield	none	bonus	3	0x2ebde	0x20000000	Ominous Aegis
+shield	none	bonus	3	0x2140b	0x20000000	Shadow Shield
+shield	none	bonus	3	0x26962	0x20000000	Spider's Gluttony
+shield	none	bonus	3	0x43493	0x20000000	Tormented Shield
+shield	none	bonus	3	0x40e60	0x20000000	Wintergreen Shield
+shield	none	bonus	3	0x2b236	0x2c020001	Zodiac Shield
+shield	none	bonus	3	0x47a03	0x20000000	Destroyer Shield
+shield	none	bonus	3	0x49b28	0x20000000	Great Conch
+shield	none	bonus	3	0x57778	0x20000000	Oppressor's Shield
+shield	none	bonus	3	0x9f24	0x20000000	Reefclaw's Refuge
+spear	none	bonus	0	0x38762	0x2210c611	Spirit of the Forgotten
+spear	none	bonus	3	0x32485	0x20000000	Sunspear
+spear	none	bonus	3	0x43490	0x20000000	Tormented Spear
+spear	none	bonus	3	0x49b32	0x2e130441	Voltaic Spear
+spear	none	bonus	3	0x49ced	0x20000000	Destroyer Spear
+spear	none	bonus	3	0x43b8f	0x20000000	Peppermint Spear
+spear	none	bonus	3	0x38753	0x20000000	Tureksin's Spear
+staff	none	bonus	3	0x387b2	0x20000000	Bedlam Staff
+staff	none	bonus	3	0x2ae68	0x20000000	Bo Staff
+staff	none	bonus	3	0x53756	0x20000000	Bone Dragon Staff
+staff	none	bonus	3	0x26968	0x20000000	Dragon's Envy
+staff	none	bonus	3	0x28405	0x20000000	Earthbound Staff/Magmus' Staff
+staff	none	bonus	3	0x5d84	0x20000000	Firebrand
+staff	none	bonus	3	0x1b5d1	0x20000000	Holy Staff
+staff	none	bonus	3	0x49a51	0x20000000	Hourglass Staff
+staff	none	bonus	3	0x9f29	0x20000000	Inscribed Staff
+staff	none	bonus	3	0x28424	0x20000000	Jade Staff
+staff	none	bonus	4	0x49b94	0x2e330441	Onyx Staff
+staff	none	bonus	3	0x2841f	0x2e330441	Plagueborn Staff
+staff	none	bonus	3	0x2b256	0x2e330441	Platinum Staff
+staff	none	bonus	3	0x26965	0x20000000	Snake's Envy
+staff	none	bonus	3	0x2adf1	0x20000000	Spiritbinder
+staff	none	bonus	3	0x434a2	0x20000000	Tormented Staff
+staff	none	bonus	2	0x2ae0c	0x2a200401	Togo's Staff / Channeling Staff
+staff	none	bonus	3	0x49c71	0x20000000	Asuran Staff
+staff	none	bonus	3	0x2b27b	0x20000000	Clairvoyant Staff
+staff	none	bonus	3	0x49b85	0x20000000	Fuchsia Staff
+staff	none	bonus	3	0x2b245	0x20000000	Lotus Staff
+staff	none	bonus	3	0x387a8	0x20000000	Portal Staff
+staff	none	bonus	3	0x21420	0x20000000	Raven Staff
+staff	none	bonus	3	0x21423	0x20000000	Shadow Staff
+staff	none	bonus	3	0x49bc2	0x20000000	Suntouched Staff
+sword	none	bonus	0	0x3843	0x20000000	Butterfly Sword
+sword	none	bonus	3	0x387f8	0x20000000	Colossal Scimitar
+sword	none	bonus	3	0x383e	0x20000000	Crystalline Sword
+sword	none	bonus	3	0x49c17	0x2e134441	Embersteel Blade
+sword	none	bonus	3	0x2142d	0x22030041	Fellblade
+sword	none	bonus	3	0x49a56	0x20000000	Glacial Blade
+sword	none	bonus	3	0x26aba	0x20000000	Icy Dragon Sword
+sword	none	bonus	3	0x2b2a9	0x2e130441	Jade Sword
+sword	none	bonus	3	0x53a92	0x20000000	Obsidian Edge
+sword	none	bonus	3	0x2aff8	0x20000000	Oni Blade
+sword	none	bonus	3	0x2b002	0x20000000	Plagueborn Sword
+sword	none	bonus	3	0x2ae62	0x20000000	Shiro's Sword
+sword	none	bonus	3	0x43487	0x20000000	Tormented Sword
+sword	none	bonus	3	0x5266a	0x20000000	Turai's Sword
+sword	none	bonus	3	0x55777	0x2a024201	Vampiric Dragon Sword
+sword	none	bonus	3	0x2b2a4	0x20000000	Vertebreaker
+sword	none	bonus	0	0x40e63	0x2a021600	Wintergreen Sword
+sword	none	bonus	3	0x38807	0x20000000	Elemental Sword
+sword	none	bonus	3	0x49bce	0x20000000	Etched Sword
+sword	none	bonus	3	0x49c3a	0x20000000	Mammoth Blade
+sword	none	bonus	3	0x57796	0x20000000	Oppressor's Sword
+sword	none	bonus	3	0x49c30	0x20000000	Stoneblade
+wand	none	bonus	2	0x28415	0x22020041	Amber Wand
+wand	none	bonus	2	0x2b208	0x22020041	Channeling Rod
+wand	none	bonus	3	0x53733	0x2e120641	Frog Scepter
+wand	none	bonus	2	0x28412	0x22020041	Jade Wand
+wand	none	bonus	3	0x2b1b8	0x20000000	Jellyfish Wand
+wand	none	bonus	3	0x2b1bd	0x20000000	Koi Scepter
+wand	none	bonus	3	0x2695a	0x20000000	Peacock's Wrath
+wand	none	bonus	2	0x2b19f	0x2e120441	Platinum Wand
+wand	none	bonus	3	0x2840d	0x20000000	Plagueborn Scepter
+wand	none	bonus	0	0x2548a	0x2e020001	Quicksilver
+wand	none	bonus	0	0x4349f	0x2a020001	Tormented Scepter
+wand	none	bonus	3	0x26957	0x20000000	Unicorn's Wrath
+wand	none	bonus	3	0x2b17e	0x20000000	Wayward Wand
+wand	none	bonus	0	0x40e5c	0x2a021600	Wintergreen Wand
+wand	none	bonus	3	0x2841e	0x20000000	Zodiac Scepter
+wand	none	bonus	3	0x49adb	0x20000000	Bogroot Rod
+wand	none	bonus	3	0x2b1e5	0x20000000	Bone Spiral Rod
+wand	none	bonus	3	0x2b1ef	0x20000000	Brightclaw
+wand	none	bonus	3	0x49ce6	0x20000000	Destroyer Scepter
+wand	none	bonus	3	0x50950	0x20000000	Droknar's Scepter
+wand	none	bonus	3	0x2b1b3	0x20000000	Hypnotic Scepter
+wand	none	bonus	3	0x38632	0x20000000	Imposing Scepter
+wand	none	bonus	3	0x57c1d	0x20000000	Oppressor's Scepter
+wand	none	bonus	3	0x38671	0x20000000	Restoration Scepter
+wand	none	bonus	3	0x2b203	0x20000000	Ritualist Cane
+axe?	none	bonus	3	0x2b0aa	0x20000000	0x2B0AA
+axe?	none	bonus	3	0x2b0af	0x20000000	0x2B0AF
+axe?	none	bonus	3	0x2b0b9	0x20000000	0x2B0B9
+axe?	none	bonus	3	0x2b0be	0x20000000	0x2B0BE
+axe?	none	bonus	3	0x2b0c3	0x20000000	0x2B0C3
+axe?	none	bonus	3	0x2b0d2	0x20000000	0x2B0D2
+axe?	none	bonus	3	0x2b0d7	0x20000000	0x2B0D7
+axe?	none	bonus	3	0x32447	0x20000000	0x32447
+scythe	none	bonus	3	0x32480	0x20000000	PvP Scythe
+axe?	none	bonus	3	0x37340	0x20000000	0x37340
+axe?	none	bonus	3	0x3735f	0x20000000	0x3735F
+axe?	none	bonus	3	0x3736e	0x20000000	0x3736E
+axe?	none	bonus	3	0x373a5	0x20000000	0x373A5
+axe?	none	bonus	3	0x373c6	0x20000000	0x373C6
+axe?	none	bonus	3	0x373ed	0x20000000	0x373ED
+axe?	none	bonus	3	0x38453	0x20000000	0x38453
+axe?	none	bonus	3	0x3845c	0x20000000	0x3845C
+axe?	none	bonus	3	0x3847e	0x20000000	0x3847E
+axe?	none	bonus	3	0x384f6	0x20000000	0x384F6
+axe?	none	bonus	3	0x384fb	0x20000000	0x384FB
+axe?	none	bonus	3	0x38500	0x20000000	0x38500
+axe?	none	bonus	3	0x38505	0x20000000	0x38505
+axe?	none	bonus	3	0x3850a	0x20000000	0x3850A
+axe?	none	bonus	3	0x38514	0x20000000	0x38514
+axe?	none	bonus	3	0x38519	0x20000000	0x38519
+axe?	none	bonus	3	0x3851e	0x20000000	0x3851E
+axe?	none	bonus	3	0x38523	0x20000000	0x38523
+axe?	none	bonus	3	0x38532	0x20000000	0x38532
+axe?	none	bonus	3	0x38537	0x20000000	0x38537
+axe?	none	bonus	3	0x38565	0x20000000	0x38565
+axe?	none	bonus	3	0x38566	0x20000000	0x38566
+axe?	none	bonus	3	0x38569	0x20000000	0x38569
+axe?	none	bonus	3	0x38583	0x20000000	0x38583
+axe?	none	bonus	3	0x38586	0x20000000	0x38586
+axe?	none	bonus	3	0x38589	0x20000000	0x38589
+axe?	none	bonus	3	0x43474	0x20000000	0x43474
+axe?	none	bonus	3	0x499f1	0x20000000	0x499F1
+axe?	none	bonus	3	0x49a65	0x20000000	0x49A65
+axe?	none	bonus	3	0x49a6f	0x20000000	0x49A6F
+axe?	none	bonus	3	0x49a74	0x20000000	0x49A74
+axe?	none	bonus	3	0x49a79	0x20000000	0x49A79
+axe?	none	bonus	3	0x5789f	0x20000000	0x5789F
+axe?	none	bonus	3	0x5a523	0x20000000	0x5A523
+axe?	none	bonus	3	0x5a52b	0x20000000	0x5A52B
+bow	none	bonus	3	0x2523	0x20000000	PvP Recurve Bow
+bow	none	bonus	3	0x17c42	0x20000000	PvP Hornbow
+bow?	none	bonus	3	0x283a8	0x20000000	0x283A8
+bow	none	bonus	3	0x283aa	0x20000000	PvP Shortbow
+bow?	none	bonus	3	0x283b4	0x20000000	0x283B4
+bow	none	bonus	3	0x283b5	0x20000000	PvP Flatbow
+bow?	none	bonus	3	0x283b6	0x20000000	0x283B6
+bow?	none	bonus	3	0x283b7	0x20000000	0x283B7
+bow?	none	bonus	3	0x283d5	0x20000000	0x283D5
+bow?	none	bonus	3	0x283d6	0x20000000	0x283D6
+bow?	none	bonus	3	0x28435	0x20000000	0x28435
+bow?	none	bonus	3	0x28441	0x20000000	0x28441
+bow?	none	bonus	3	0x2aea0	0x20000000	0x2AEA0
+bow	none	bonus	3	0x2aef4	0x20000000	0x2AEF4
+bow?	none	bonus	3	0x2af7e	0x20000000	0x2AF7E
+bow	none	bonus	3	0x2af83	0x20000000	0x2AF83
+bow	none	bonus	3	0x2af88	0x20000000	0x2AF88
+bow?	none	bonus	3	0x2af8d	0x20000000	0x2AF8D
+bow?	none	bonus	3	0x2b0d8	0x20000000	0x2B0D8
+bow	none	bonus	3	0x2b0e7	0x20000000	0x2B0E7
+bow	none	bonus	3	0x2b0ec	0x20000000	0x2B0EC
+bow	none	bonus	3	0x2b0f2	0x20000000	0x2B0F2
+bow	none	bonus	3	0x3853c	0x20000000	0x3853C
+bow	none	bonus	3	0x38541	0x20000000	0x38541
+bow	none	bonus	3	0x38544	0x20000000	0x38544
+bow?	none	bonus	3	0x38549	0x20000000	0x38549
+bow?	none	bonus	3	0x3854a	0x20000000	0x3854A
+bow?	none	bonus	3	0x3854f	0x20000000	0x3854F
+bow?	none	bonus	3	0x38554	0x20000000	0x38554
+bow?	none	bonus	3	0x38555	0x20000000	0x38555
+bow?	none	bonus	3	0x3855a	0x20000000	0x3855A
+bow?	none	bonus	3	0x3855b	0x20000000	0x3855B
+bow	none	bonus	3	0x38560	0x20000000	0x38560
+bow	none	bonus	3	0x40e59	0x20000000	0x40E59
+bow	none	bonus	3	0x43b83	0x20000000	0x43B83
+bow	none	bonus	3	0x458e4	0x20000000	PvP Longbow
+bow?	none	bonus	3	0x49a4c	0x20000000	0x49A4C
+bow	none	bonus	3	0x49a7e	0x20000000	0x49A7E
+bow	none	bonus	3	0x49a86	0x20000000	0x49A86
+bow	none	bonus	3	0x49a8b	0x20000000	0x49A8B
+bow?	none	bonus	3	0x49c4a	0x20000000	0x49C4A
+bow	none	bonus	3	0x49c7a	0x20000000	0x49C7A
+bow	none	bonus	3	0x49ca9	0x20000000	0x49CA9
+bow	none	bonus	3	0x49cda	0x20000000	0x49CDA
+bow?	none	bonus	3	0x50948	0x20000000	0x50948
+bow?	none	bonus	3	0x5095d	0x20000000	0x5095D
+bow	none	bonus	3	0x5262c	0x20000000	0x5262C
+bow	none	bonus	3	0x52631	0x20000000	0x52631
+bow	none	bonus	3	0x52674	0x20000000	0x52674
+bow	none	bonus	3	0x52679	0x20000000	0x52679
+bow	none	bonus	3	0x526b0	0x20000000	0x526B0
+bow	none	bonus	3	0x526b5	0x20000000	0x526B5
+bow	none	bonus	3	0x526ec	0x20000000	0x526EC
+bow	none	bonus	3	0x526f3	0x20000000	0x526F3
+bow	none	bonus	3	0x5272a	0x20000000	0x5272A
+bow	none	bonus	3	0x5272f	0x20000000	0x5272F
+bow?	none	bonus	3	0x57782	0x20000000	0x57782
+bow?	none	bonus	3	0x5789e	0x20000000	0x5789E
+bow	none	bonus	3	0x5ab66	0x20000000	0x5AB66
+daggers?	none	bonus	3	0x283ca	0x20000000	0x283CA
+daggers?	none	bonus	3	0x283da	0x20000000	0x283DA
+daggers?	none	bonus	3	0x283fd	0x20000000	0x283FD
+daggers?	none	bonus	3	0x2842e	0x20000000	0x2842E
+daggers?	none	bonus	3	0x2843c	0x20000000	0x2843C
+daggers?	none	bonus	3	0x2843d	0x20000000	0x2843D
+daggers?	none	bonus	3	0x2843e	0x20000000	0x2843E
+daggers?	none	bonus	3	0x28440	0x20000000	0x28440
+daggers?	none	bonus	3	0x2844d	0x20000000	0x2844D
+daggers?	none	bonus	3	0x2ae95	0x20000000	0x2AE95
+daggers?	none	bonus	3	0x2aeb2	0x20000000	0x2AEB2
+daggers?	none	bonus	3	0x2aef9	0x20000000	0x2AEF9
+daggers?	none	bonus	3	0x2af42	0x20000000	0x2AF42
+daggers?	none	bonus	3	0x2af4c	0x20000000	0x2AF4C
+daggers?	none	bonus	3	0x2af56	0x20000000	0x2AF56
+daggers?	none	bonus	3	0x49a95	0x20000000	0x49A95
+daggers?	none	bonus	3	0x49a9f	0x20000000	0x49A9F
+daggers?	none	bonus	3	0x49aa9	0x20000000	0x49AA9
+daggers?	none	bonus	3	0x49aae	0x20000000	0x49AAE
+hammer?	none	bonus	3	0x2b15f	0x20000000	0x2B15F
+hammer?	none	bonus	3	0x2b164	0x20000000	0x2B164
+hammer?	none	bonus	3	0x2b16c	0x20000000	0x2B16C
+hammer?	none	bonus	3	0x2b174	0x20000000	0x2B174
+hammer?	none	bonus	3	0x2b183	0x20000000	0x2B183
+hammer?	none	bonus	3	0x3858e	0x20000000	0x3858E
+hammer?	none	bonus	3	0x385a4	0x20000000	0x385A4
+hammer?	none	bonus	3	0x385ac	0x20000000	0x385AC
+hammer?	none	bonus	3	0x385af	0x20000000	0x385AF
+hammer?	none	bonus	3	0x385b2	0x20000000	0x385B2
+hammer?	none	bonus	3	0x385c5	0x20000000	0x385C5
+hammer?	none	bonus	3	0x385c8	0x20000000	0x385C8
+hammer?	none	bonus	3	0x385d5	0x20000000	0x385D5
+hammer?	none	bonus	3	0x385d8	0x20000000	0x385D8
+hammer?	none	bonus	3	0x385db	0x20000000	0x385DB
+hammer?	none	bonus	3	0x385e5	0x20000000	0x385E5
+hammer?	none	bonus	3	0x385ef	0x20000000	0x385EF
+hammer?	none	bonus	3	0x385f4	0x20000000	0x385F4
+hammer?	none	bonus	3	0x385f9	0x20000000	0x385F9
+hammer?	none	bonus	3	0x385fe	0x20000000	0x385FE
+hammer?	none	bonus	3	0x38608	0x20000000	0x38608
+hammer?	none	bonus	3	0x3860d	0x20000000	0x3860D
+hammer?	none	bonus	3	0x38612	0x20000000	0x38612
+hammer?	none	bonus	3	0x38617	0x20000000	0x38617
+offhand?	none	bonus	3	0x2520	0x20000000	0x2520
+offhand?	none	bonus	3	0x9b49	0x20000000	0x9B49
+offhand?	none	bonus	3	0x9b50	0x20000000	0x9B50
+hammer	none	bonus	3	0x9b55	0x20000000	Devona's Foehammer
+offhand?	none	bonus	3	0x9b5d	0x20000000	0x9B5D
+offhand?	none	bonus	3	0xf7c0	0x20000000	0xF7C0
+offhand	none	bonus	3	0x154ee	0x20000000	PvP Idol
+offhand?	none	bonus	3	0x18228	0x20000000	0x18228
+offhand?	none	bonus	3	0x1b57e	0x20000000	0x1B57E
+offhand?	none	bonus	3	0x1b5a2	0x20000000	0x1B5A2
+offhand?	none	bonus	3	0x1e1ae	0x20000000	0x1E1AE
+offhand?	none	bonus	3	0x1e203	0x20000000	0x1E203
+offhand?	none	bonus	3	0x1e217	0x20000000	0x1E217
+offhand?	none	bonus	3	0x1e21c	0x20000000	0x1E21C
+offhand?	none	bonus	3	0x1e232	0x20000000	0x1E232
+offhand?	none	bonus	3	0x1e254	0x20000000	0x1E254
+offhand?	none	bonus	3	0x1e25e	0x20000000	0x1E25E
+offhand?	none	bonus	3	0x25155	0x20000000	0x25155
+offhand?	none	bonus	3	0x2515c	0x20000000	0x2515C
+offhand?	none	bonus	3	0x2548d	0x20000000	0x2548D
+offhand?	none	bonus	3	0x2595c	0x20000000	0x2595C
+offhand?	none	bonus	3	0x2595f	0x20000000	0x2595F
+offhand?	none	bonus	3	0x2596b	0x20000000	0x2596B
+offhand?	none	bonus	3	0x25978	0x20000000	0x25978
+offhand?	none	bonus	3	0x25980	0x20000000	0x25980
+offhand?	none	bonus	3	0x26945	0x20000000	0x26945
+offhand?	none	bonus	3	0x26aa7	0x20000000	0x26AA7
+offhand?	none	bonus	3	0x26b4a	0x20000000	0x26B4A
+offhand?	none	bonus	3	0x26b4d	0x20000000	0x26B4D
+offhand?	none	bonus	3	0x2ae90	0x20000000	0x2AE90
+offhand?	none	bonus	3	0x2ae9b	0x20000000	0x2AE9B
+offhand?	none	bonus	3	0x2aea5	0x20000000	0x2AEA5
+offhand?	none	bonus	3	0x2aeb7	0x20000000	0x2AEB7
+staff	none	bonus	3	0x2aec4	0x20000000	PvP Air Staff
+staff	none	bonus	3	0x2aec9	0x20000000	PvP Earth Staff
+staff	none	bonus	3	0x2aece	0x20000000	PvP Fire Staff
+staff	none	bonus	3	0x2aed3	0x20000000	PvP Water Staff
+offhand?	none	bonus	3	0x2aed8	0x20000000	0x2AED8
+offhand?	none	bonus	3	0x2aeef	0x20000000	0x2AEEF
+offhand?	none	bonus	3	0x2aefe	0x20000000	0x2AEFE
+offhand?	none	bonus	3	0x2af03	0x20000000	0x2AF03
+offhand?	none	bonus	3	0x2af08	0x20000000	0x2AF08
+offhand?	none	bonus	3	0x2af12	0x20000000	0x2AF12
+offhand?	none	bonus	3	0x2af13	0x20000000	0x2AF13
+offhand?	none	bonus	3	0x2af18	0x20000000	0x2AF18
+offhand?	none	bonus	3	0x2af1f	0x20000000	0x2AF1F
+offhand?	none	bonus	3	0x2af24	0x20000000	0x2AF24
+offhand?	none	bonus	3	0x2b0f7	0x20000000	0x2B0F7
+offhand?	none	bonus	3	0x2b0fc	0x20000000	0x2B0FC
+offhand?	none	bonus	3	0x2b101	0x20000000	0x2B101
+offhand?	none	bonus	3	0x2b106	0x20000000	0x2B106
+offhand?	none	bonus	3	0x2b10b	0x20000000	0x2B10B
+offhand?	none	bonus	3	0x2b110	0x20000000	0x2B110
+offhand?	none	bonus	3	0x2b11a	0x20000000	0x2B11A
+offhand?	none	bonus	3	0x2b122	0x20000000	0x2B122
+offhand	none	bonus	3	0x2b128	0x20000000	PvP Gilded Artifact
+offhand?	none	bonus	3	0x2b12d	0x20000000	0x2B12D
+offhand	none	bonus	3	0x2b130	0x20000000	PvP Hallowed Idol
+offhand	none	bonus	3	0x2b133	0x20000000	PvP Golden Chalice
+offhand	none	bonus	3	0x2b141	0x20000000	PvP Spawning Focus
+offhand?	none	bonus	3	0x2b150	0x20000000	0x2B150
+offhand?	none	bonus	3	0x2b155	0x20000000	0x2B155
+offhand?	none	bonus	3	0x2b15a	0x20000000	0x2B15A
+offhand?	none	bonus	3	0x38491	0x20000000	0x38491
+offhand?	none	bonus	3	0x384ec	0x20000000	0x384EC
+offhand?	none	bonus	3	0x384f1	0x20000000	0x384F1
+offhand?	none	bonus	3	0x3856e	0x20000000	0x3856E
+offhand?	none	bonus	3	0x38571	0x20000000	0x38571
+offhand?	none	bonus	3	0x38574	0x20000000	0x38574
+offhand?	none	bonus	3	0x38579	0x20000000	0x38579
+offhand?	none	bonus	3	0x3857e	0x20000000	0x3857E
+offhand?	none	bonus	3	0x38593	0x20000000	0x38593
+offhand?	none	bonus	3	0x38598	0x20000000	0x38598
+offhand?	none	bonus	3	0x3859d	0x20000000	0x3859D
+offhand?	none	bonus	3	0x385a9	0x20000000	0x385A9
+offhand?	none	bonus	3	0x385b5	0x20000000	0x385B5
+offhand?	none	bonus	3	0x385d2	0x20000000	0x385D2
+offhand?	none	bonus	3	0x47d6c	0x20000000	0x47D6C
+offhand?	none	bonus	3	0x48fd0	0x20000000	0x48FD0
+offhand?	none	bonus	3	0x48fd5	0x20000000	0x48FD5
+offhand?	none	bonus	3	0x499bc	0x20000000	0x499BC
+offhand?	none	bonus	3	0x499bd	0x20000000	0x499BD
+offhand?	none	bonus	3	0x499d1	0x20000000	0x499D1
+offhand?	none	bonus	3	0x499ed	0x20000000	0x499ED
+offhand?	none	bonus	3	0x49cb3	0x20000000	0x49CB3
+offhand?	none	bonus	3	0x49cb8	0x20000000	0x49CB8
+offhand?	none	bonus	3	0x49cbb	0x20000000	0x49CBB
+offhand?	none	bonus	3	0x49cc0	0x20000000	0x49CC0
+offhand?	none	bonus	3	0x49ccf	0x20000000	0x49CCF
+offhand?	none	bonus	3	0x49cd7	0x20000000	0x49CD7
+offhand?	none	bonus	3	0x50367	0x20000000	0x50367
+offhand?	none	bonus	3	0x5036e	0x20000000	0x5036E
+offhand?	none	bonus	3	0x503b6	0x20000000	0x503B6
+offhand?	none	bonus	3	0x5093a	0x20000000	0x5093A
+offhand?	none	bonus	3	0x50943	0x20000000	0x50943
+offhand?	none	bonus	3	0x5094d	0x20000000	0x5094D
+offhand?	none	bonus	3	0x50962	0x20000000	0x50962
+offhand?	none	bonus	3	0x5096f	0x20000000	0x5096F
+offhand?	none	bonus	3	0x52627	0x20000000	0x52627
+offhand?	none	bonus	3	0x52640	0x20000000	0x52640
+offhand?	none	bonus	3	0x52645	0x20000000	0x52645
+offhand?	none	bonus	3	0x5264a	0x20000000	0x5264A
+offhand?	none	bonus	3	0x52659	0x20000000	0x52659
+offhand?	none	bonus	3	0x5266f	0x20000000	0x5266F
+offhand?	none	bonus	3	0x52683	0x20000000	0x52683
+offhand?	none	bonus	3	0x52688	0x20000000	0x52688
+offhand?	none	bonus	3	0x5268d	0x20000000	0x5268D
+offhand?	none	bonus	3	0x52692	0x20000000	0x52692
+offhand?	none	bonus	3	0x526a1	0x20000000	0x526A1
+offhand?	none	bonus	3	0x526ab	0x20000000	0x526AB
+offhand?	none	bonus	3	0x526bf	0x20000000	0x526BF
+offhand?	none	bonus	3	0x526c4	0x20000000	0x526C4
+offhand?	none	bonus	3	0x526c9	0x20000000	0x526C9
+offhand?	none	bonus	3	0x526ce	0x20000000	0x526CE
+offhand?	none	bonus	3	0x526dd	0x20000000	0x526DD
+offhand?	none	bonus	3	0x526e2	0x20000000	0x526E2
+offhand?	none	bonus	3	0x526e7	0x20000000	0x526E7
+offhand?	none	bonus	3	0x526fd	0x20000000	0x526FD
+offhand?	none	bonus	3	0x52702	0x20000000	0x52702
+offhand?	none	bonus	3	0x52707	0x20000000	0x52707
+offhand?	none	bonus	3	0x5270c	0x20000000	0x5270C
+offhand?	none	bonus	3	0x5271b	0x20000000	0x5271B
+offhand?	none	bonus	3	0x52725	0x20000000	0x52725
+offhand?	none	bonus	3	0x52739	0x20000000	0x52739
+offhand?	none	bonus	3	0x5273e	0x20000000	0x5273E
+offhand?	none	bonus	3	0x52743	0x20000000	0x52743
+offhand?	none	bonus	3	0x52748	0x20000000	0x52748
+offhand?	none	bonus	3	0x52757	0x20000000	0x52757
+scythe?	none	bonus	3	0x38647	0x20000000	0x38647
+scythe?	none	bonus	3	0x38692	0x20000000	0x38692
+scythe?	none	bonus	3	0x38697	0x20000000	0x38697
+scythe?	none	bonus	3	0x3869c	0x20000000	0x3869C
+scythe?	none	bonus	3	0x386a1	0x20000000	0x386A1
+scythe?	none	bonus	3	0x386a6	0x20000000	0x386A6
+scythe?	none	bonus	3	0x386ab	0x20000000	0x386AB
+scythe?	none	bonus	3	0x386b5	0x20000000	0x386B5
+scythe?	none	bonus	3	0x386ba	0x20000000	0x386BA
+scythe?	none	bonus	3	0x386c2	0x20000000	0x386C2
+scythe?	none	bonus	3	0x386c7	0x20000000	0x386C7
+scythe?	none	bonus	3	0x386cc	0x20000000	0x386CC
+scythe?	none	bonus	3	0x38789	0x20000000	0x38789
+scythe?	none	bonus	3	0x40e62	0x20000000	0x40E62
+scythe?	none	bonus	3	0x43b71	0x20000000	0x43B71
+scythe?	none	bonus	3	0x43b8d	0x20000000	0x43B8D
+axe	none	bonus	3	0x458e3	0x20000000	PvP Axe
+offhand	none	bonus	3	0x458e9	0x20000000	PvP Earth Scroll
+hammer	none	bonus	3	0x458eb	0x20000000	PvP Hammer
+scythe?	none	bonus	3	0x45902	0x20000000	0x45902
+scythe?	none	bonus	3	0x4590b	0x20000000	0x4590B
+scythe?	none	bonus	3	0x4590c	0x20000000	0x4590C
+scythe?	none	bonus	3	0x4590e	0x20000000	0x4590E
+scythe?	none	bonus	3	0x49ae5	0x20000000	0x49AE5
+scythe?	none	bonus	3	0x49aed	0x20000000	0x49AED
+scythe?	none	bonus	3	0x49af7	0x20000000	0x49AF7
+scythe?	none	bonus	3	0x49aff	0x20000000	0x49AFF
+scythe?	none	bonus	3	0x49c64	0x20000000	0x49C64
+scythe?	none	bonus	3	0x55653	0x20000000	0x55653
+scythe?	none	bonus	3	0x5644b	0x20000000	0x5644B
+scythe?	none	bonus	3	0x5ab63	0x20000000	0x5AB63
+scythe?	none	bonus	3	0x5ab6c	0x20000000	0x5AB6C
+scythe?	none	bonus	3	0x5ab6f	0x20000000	0x5AB6F
+scythe?	none	bonus	3	0x5ab72	0x20000000	0x5AB72
+scythe?	none	bonus	3	0x5ab79	0x20000000	0x5AB79
+scythe?	none	bonus	3	0x5ab7f	0x20000000	0x5AB7F
+scythe?	none	bonus	3	0x5bee1	0x20000000	0x5BEE1
+scythe?	none	bonus	3	0x5bee2	0x20000000	0x5BEE2
+scythe?	none	bonus	3	0x5c93b	0x20000000	0x5C93B
+scythe?	none	bonus	3	0x5c947	0x20000000	0x5C947
+scythe?	none	bonus	3	0x5c94a	0x20000000	0x5C94A
+scythe?	none	bonus	3	0x5c94d	0x20000000	0x5C94D
+scythe?	none	bonus	3	0x5c956	0x20000000	0x5C956
+shield	none	bonus	3	0x24d2	0x20000000	0x24D2
+shield	none	bonus	3	0x381e	0x20000000	0x381E
+shield	none	bonus	3	0x3820	0x20000000	0x3820
+shield	none	bonus	3	0x3824	0x20000000	PvP Tactics Shield
+shield	none	bonus	3	0x3828	0x20000000	0x3828
+shield	none	bonus	3	0x9b6b	0x20000000	0x9B6B
+shield	none	bonus	3	0x9f1a	0x20000000	0x9F1A
+shield	none	bonus	3	0x9f1f	0x20000000	0x9F1F
+offhand	none	bonus	3	0xa047	0x20000000	PvP Accursed Icon
+shield	none	bonus	3	0x22ee2	0x20000000	0x22EE2
+shield	none	bonus	3	0x22ee7	0x20000000	0x22EE7
+shield	none	bonus	3	0x22eec	0x20000000	0x22EEC
+shield	none	bonus	3	0x25490	0x20000000	0x25490
+shield	none	bonus	3	0x25981	0x20000000	0x25981
+shield	none	bonus	3	0x2695d	0x20000000	0x2695D
+shield	none	bonus	3	0x2ae9a	0x20000000	0x2AE9A
+shield	none	bonus	3	0x2afce	0x20000000	0x2AFCE
+shield	none	bonus	3	0x2afd8	0x20000000	0x2AFD8
+shield	none	bonus	3	0x2afdd	0x20000000	0x2AFDD
+shield	none	bonus	3	0x2b21d	0x20000000	0x2B21D
+shield	none	bonus	3	0x2b222	0x20000000	0x2B222
+shield	none	bonus	3	0x2b22c	0x20000000	0x2B22C
+shield	none	bonus	3	0x2fb2f	0x20000000	0x2FB2F
+shield	none	bonus	3	0x3248d	0x20000000	PvP Command Shield
+shield	none	bonus	3	0x32492	0x20000000	PvP Motivation Shield
+shield	none	bonus	3	0x32495	0x20000000	0x32495
+shield	none	bonus	3	0x386cf	0x20000000	0x386CF
+shield	none	bonus	3	0x386d4	0x20000000	0x386D4
+shield	none	bonus	3	0x386d9	0x20000000	0x386D9
+shield	none	bonus	3	0x386de	0x20000000	0x386DE
+shield	none	bonus	3	0x386e3	0x20000000	0x386E3
+shield	none	bonus	3	0x386e8	0x20000000	0x386E8
+shield	none	bonus	3	0x386ed	0x20000000	0x386ED
+shield	none	bonus	3	0x386f7	0x20000000	0x386F7
+shield	none	bonus	3	0x386fc	0x20000000	0x386FC
+shield	none	bonus	3	0x38701	0x20000000	0x38701
+shield	none	bonus	3	0x38706	0x20000000	0x38706
+shield	none	bonus	3	0x38710	0x20000000	0x38710
+shield	none	bonus	3	0x38715	0x20000000	0x38715
+shield	none	bonus	3	0x3871a	0x20000000	0x3871A
+shield	none	bonus	3	0x3871f	0x20000000	0x3871F
+shield	none	bonus	3	0x38724	0x20000000	0x38724
+shield	none	bonus	3	0x3872f	0x20000000	0x3872F
+shield	none	bonus	3	0x38734	0x20000000	0x38734
+shield	none	bonus	3	0x38739	0x20000000	0x38739
+shield	none	bonus	3	0x458f6	0x20000000	PvP Strength Shield
+shield	none	bonus	3	0x45915	0x20000000	0x45915
+shield	none	bonus	3	0x45916	0x20000000	0x45916
+shield	none	bonus	3	0x45950	0x20000000	0x45950
+shield	none	bonus	3	0x459aa	0x20000000	0x459AA
+shield	none	bonus	3	0x49b0d	0x20000000	0x49B0D
+shield	none	bonus	3	0x49b12	0x20000000	0x49B12
+shield	none	bonus	3	0x49b17	0x20000000	0x49B17
+shield	none	bonus	3	0x49b1e	0x20000000	0x49B1E
+shield	none	bonus	3	0x49b2b	0x20000000	0x49B2B
+shield	none	bonus	3	0x49c69	0x20000000	0x49C69
+shield	none	bonus	3	0x49cc5	0x20000000	0x49CC5
+shield	none	bonus	3	0x50955	0x20000000	0x50955
+shield	none	bonus	3	0x5264f	0x20000000	0x5264F
+shield	none	bonus	3	0x52697	0x20000000	0x52697
+shield	none	bonus	3	0x52711	0x20000000	0x52711
+shield	none	bonus	3	0x57ca9	0x20000000	0x57CA9
+shield	none	bonus	3	0x5ae0a	0x20000000	0x5AE0A
+shield	none	bonus	3	0x5c950	0x20000000	0x5C950
+spear?	none	bonus	3	0x32448	0x20000000	0x32448
+spear	none	bonus	3	0x32488	0x20000000	PvP Spear
+spear?	none	bonus	3	0x3873e	0x20000000	0x3873E
+spear?	none	bonus	3	0x38743	0x20000000	0x38743
+spear?	none	bonus	3	0x38748	0x20000000	0x38748
+spear?	none	bonus	3	0x3874d	0x20000000	0x3874D
+spear?	none	bonus	3	0x38752	0x20000000	0x38752
+spear?	none	bonus	3	0x38758	0x20000000	0x38758
+spear?	none	bonus	3	0x3875d	0x20000000	0x3875D
+spear?	none	bonus	3	0x38767	0x20000000	0x38767
+spear?	none	bonus	3	0x3876c	0x20000000	0x3876C
+spear?	none	bonus	3	0x3876f	0x20000000	0x3876F
+spear?	none	bonus	3	0x38774	0x20000000	0x38774
+sword	none	bonus	3	0x458ff	0x20000000	PvP Sword
+spear?	none	bonus	3	0x459b0	0x20000000	0x459B0
+spear?	none	bonus	3	0x49b37	0x20000000	0x49B37
+spear?	none	bonus	3	0x49b3c	0x20000000	0x49B3C
+spear?	none	bonus	3	0x49b41	0x20000000	0x49B41
+spear?	none	bonus	3	0x49b46	0x20000000	0x49B46
+spear?	none	bonus	3	0x49b4b	0x20000000	0x49B4B
+spear?	none	bonus	3	0x49b55	0x20000000	0x49B55
+spear?	none	bonus	3	0x49b5a	0x20000000	0x49B5A
+spear?	none	bonus	3	0x49c99	0x20000000	0x49C99
+spear?	none	bonus	3	0x49c9f	0x20000000	0x49C9F
+spear?	none	bonus	3	0x49cae	0x20000000	0x49CAE
+spear?	none	bonus	3	0x49cd4	0x20000000	0x49CD4
+spear?	none	bonus	3	0x49cdd	0x20000000	0x49CDD
+spear?	none	bonus	3	0x49cf3	0x20000000	0x49CF3
+staff	none	bonus	3	0x1b5ce	0x20000000	PvP Accursed Staff
+staff?	none	bonus	3	0x212ec	0x20000000	0x212EC
+staff?	none	bonus	3	0x213bf	0x20000000	0x213BF
+staff?	none	bonus	3	0x213e4	0x20000000	0x213E4
+staff?	none	bonus	3	0x213f0	0x20000000	0x213F0
+staff?	none	bonus	3	0x213f8	0x20000000	0x213F8
+staff?	none	bonus	3	0x21417	0x20000000	0x21417
+staff?	none	bonus	3	0x2141d	0x20000000	0x2141D
+staff?	none	bonus	3	0x21459	0x20000000	0x21459
+staff?	none	bonus	3	0x21475	0x20000000	0x21475
+staff?	none	bonus	3	0x22eef	0x20000000	0x22EEF
+staff	none	bonus	3	0x22ef2	0x20000000	PvP Holy Staff
+staff?	none	bonus	3	0x2694b	0x20000000	0x2694B
+staff?	none	bonus	3	0x2694e	0x20000000	0x2694E
+staff?	none	bonus	3	0x26954	0x20000000	0x26954
+staff?	none	bonus	3	0x283ad	0x20000000	0x283AD
+staff?	none	bonus	3	0x283ae	0x20000000	0x283AE
+staff?	none	bonus	3	0x283af	0x20000000	0x283AF
+staff?	none	bonus	3	0x283b2	0x20000000	0x283B2
+staff?	none	bonus	3	0x283c1	0x20000000	0x283C1
+staff?	none	bonus	3	0x283c5	0x20000000	0x283C5
+staff?	none	bonus	3	0x283c7	0x20000000	0x283C7
+staff?	none	bonus	3	0x283f8	0x20000000	0x283F8
+staff?	none	bonus	3	0x28427	0x20000000	0x28427
+staff?	none	bonus	3	0x28429	0x20000000	0x28429
+staff?	none	bonus	3	0x2a489	0x20000000	0x2A489
+staff?	none	bonus	3	0x2a490	0x20000000	0x2A490
+staff?	none	bonus	3	0x2a497	0x20000000	0x2A497
+staff?	none	bonus	3	0x2a49e	0x20000000	0x2A49E
+staff?	none	bonus	3	0x2a4a5	0x20000000	0x2A4A5
+staff?	none	bonus	3	0x2a4ac	0x20000000	0x2A4AC
+staff?	none	bonus	3	0x2a4b3	0x20000000	0x2A4B3
+daggers	none	bonus	3	0x2adc0	0x20000000	PvP Daggers
+staff?	none	bonus	3	0x2ade6	0x20000000	0x2ADE6
+staff	none	bonus	3	0x2ae02	0x20000000	PvP Communing Staff
+staff	none	bonus	3	0x2ae07	0x20000000	PvP Spawning Staff
+staff?	none	bonus	3	0x2ae6d	0x20000000	0x2AE6D
+staff?	none	bonus	3	0x2ae72	0x20000000	0x2AE72
+staff?	none	bonus	3	0x2ae77	0x20000000	0x2AE77
+staff?	none	bonus	3	0x2b19a	0x20000000	0x2B19A
+staff?	none	bonus	3	0x2b20d	0x20000000	0x2B20D
+staff	none	bonus	3	0x2b23b	0x20000000	PvP Blood Staff
+staff?	none	bonus	3	0x2b24a	0x20000000	0x2B24A
+staff?	none	bonus	3	0x2b251	0x20000000	0x2B251
+staff?	none	bonus	3	0x2b25b	0x20000000	0x2B25B
+staff?	none	bonus	3	0x2b260	0x20000000	0x2B260
+staff?	none	bonus	3	0x2b265	0x20000000	0x2B265
+staff?	none	bonus	3	0x2b26a	0x20000000	0x2B26A
+staff?	none	bonus	3	0x2b276	0x20000000	0x2B276
+staff?	none	bonus	3	0x2b280	0x20000000	0x2B280
+staff?	none	bonus	3	0x2b285	0x20000000	0x2B285
+staff?	none	bonus	3	0x2b28f	0x20000000	0x2B28F
+staff	none	bonus	3	0x2b294	0x20000000	PvP Holy Staff 0x2B294
+staff?	none	bonus	3	0x2b299	0x20000000	0x2B299
+staff?	none	bonus	3	0x2b29e	0x20000000	0x2B29E
+staff?	none	bonus	3	0x2b2ba	0x20000000	0x2B2BA
+staff?	none	bonus	3	0x2f301	0x20000000	0x2F301
+staff?	none	bonus	3	0x2f30b	0x20000000	0x2F30B
+staff?	none	bonus	3	0x30708	0x20000000	0x30708
+wand	none	bonus	3	0x38411	0x20000000	PvP Cane 0x38411
+staff?	none	bonus	3	0x38779	0x20000000	0x38779
+staff?	none	bonus	3	0x3877e	0x20000000	0x3877E
+staff?	none	bonus	3	0x38783	0x20000000	0x38783
+staff?	none	bonus	3	0x38788	0x20000000	0x38788
+staff?	none	bonus	3	0x3878e	0x20000000	0x3878E
+staff?	none	bonus	3	0x38793	0x20000000	0x38793
+staff?	none	bonus	3	0x38798	0x20000000	0x38798
+staff?	none	bonus	3	0x38799	0x20000000	0x38799
+staff?	none	bonus	3	0x3879e	0x20000000	0x3879E
+staff?	none	bonus	3	0x387a3	0x20000000	0x387A3
+staff?	none	bonus	3	0x387ad	0x20000000	0x387AD
+staff?	none	bonus	3	0x387b7	0x20000000	0x387B7
+staff	none	bonus	3	0x387bc	0x20000000	PvP Scrying Glass Staff
+staff?	none	bonus	3	0x387c1	0x20000000	0x387C1
+staff?	none	bonus	3	0x387c6	0x20000000	0x387C6
+staff?	none	bonus	3	0x387cb	0x20000000	0x387CB
+staff	none	bonus	3	0x387d0	0x20000000	PvP Soul Spire
+staff?	none	bonus	3	0x387d5	0x20000000	0x387D5
+staff?	none	bonus	3	0x49b5f	0x20000000	0x49B5F
+staff?	none	bonus	3	0x49b64	0x20000000	0x49B64
+staff?	none	bonus	3	0x49b69	0x20000000	0x49B69
+staff?	none	bonus	3	0x49b6e	0x20000000	0x49B6E
+staff?	none	bonus	3	0x49b71	0x20000000	0x49B71
+staff?	none	bonus	3	0x49b76	0x20000000	0x49B76
+staff?	none	bonus	3	0x49b7b	0x20000000	0x49B7B
+staff?	none	bonus	3	0x49b80	0x20000000	0x49B80
+staff?	none	bonus	3	0x49b8a	0x20000000	0x49B8A
+staff?	none	bonus	3	0x49b8f	0x20000000	0x49B8F
+staff?	none	bonus	3	0x49b99	0x20000000	0x49B99
+staff?	none	bonus	3	0x49ba0	0x20000000	0x49BA0
+staff?	none	bonus	3	0x49ba7	0x20000000	0x49BA7
+staff?	none	bonus	3	0x49bae	0x20000000	0x49BAE
+staff?	none	bonus	3	0x49bb3	0x20000000	0x49BB3
+staff?	none	bonus	3	0x49bb8	0x20000000	0x49BB8
+staff?	none	bonus	3	0x49bbd	0x20000000	0x49BBD
+staff?	none	bonus	3	0x49bc8	0x20000000	0x49BC8
+staff?	none	bonus	3	0x49c45	0x20000000	0x49C45
+staff?	none	bonus	3	0x49c5a	0x20000000	0x49C5A
+staff?	none	bonus	3	0x49c5f	0x20000000	0x49C5F
+staff?	none	bonus	3	0x49c77	0x20000000	0x49C77
+staff?	none	bonus	3	0x49c89	0x20000000	0x49C89
+staff?	none	bonus	3	0x49c8e	0x20000000	0x49C8E
+staff?	none	bonus	3	0x49c93	0x20000000	0x49C93
+staff?	none	bonus	3	0x49c9e	0x20000000	0x49C9E
+staff?	none	bonus	3	0x49ca4	0x20000000	0x49CA4
+staff?	none	bonus	3	0x53722	0x20000000	0x53722
+staff?	none	bonus	3	0x53738	0x20000000	0x53738
+staff?	none	bonus	3	0x54c78	0x20000000	0x54C78
+staff?	none	bonus	3	0x54c87	0x20000000	0x54C87
+staff?	none	bonus	3	0x54c94	0x20000000	0x54C94
+sword?	none	bonus	3	0x24eb	0x20000000	0x24EB
+sword?	none	bonus	3	0x254d	0x20000000	0x254D
+sword?	none	bonus	3	0x383c	0x20000000	0x383C
+sword?	none	bonus	3	0x3841	0x20000000	0x3841
+sword?	none	bonus	3	0x9b72	0x20000000	0x9B72
+sword?	none	bonus	3	0x9b75	0x20000000	0x9B75
+sword?	none	bonus	3	0x9b7c	0x20000000	0x9B7C
+sword?	none	bonus	3	0x13d19	0x20000000	0x13D19
+sword?	none	bonus	3	0x13d1c	0x20000000	0x13D1C
+sword?	none	bonus	3	0x21438	0x20000000	0x21438
+sword?	none	bonus	3	0x22ef7	0x20000000	0x22EF7
+sword?	none	bonus	3	0x22efc	0x20000000	0x22EFC
+sword?	none	bonus	3	0x22f01	0x20000000	0x22F01
+sword?	none	bonus	3	0x22f04	0x20000000	0x22F04
+sword?	none	bonus	3	0x22f09	0x20000000	0x22F09
+sword?	none	bonus	3	0x22f0e	0x20000000	0x22F0E
+sword?	none	bonus	3	0x2ae40	0x20000000	0x2AE40
+sword?	none	bonus	3	0x2ae52	0x20000000	0x2AE52
+sword?	none	bonus	3	0x2ae8b	0x20000000	0x2AE8B
+sword?	none	bonus	3	0x2af47	0x20000000	0x2AF47
+sword?	none	bonus	3	0x2af51	0x20000000	0x2AF51
+sword?	none	bonus	3	0x2af5b	0x20000000	0x2AF5B
+sword?	none	bonus	3	0x2af6b	0x20000000	0x2AF6B
+sword?	none	bonus	3	0x2af70	0x20000000	0x2AF70
+sword?	none	bonus	3	0x2af73	0x20000000	0x2AF73
+sword?	none	bonus	3	0x2af78	0x20000000	0x2AF78
+sword?	none	bonus	3	0x2af92	0x20000000	0x2AF92
+sword?	none	bonus	3	0x2af9a	0x20000000	0x2AF9A
+sword?	none	bonus	3	0x2af9f	0x20000000	0x2AF9F
+sword?	none	bonus	3	0x2afa4	0x20000000	0x2AFA4
+sword?	none	bonus	3	0x2afa9	0x20000000	0x2AFA9
+sword?	none	bonus	3	0x2afbb	0x20000000	0x2AFBB
+sword?	none	bonus	3	0x2afc1	0x20000000	0x2AFC1
+sword?	none	bonus	3	0x2afe6	0x20000000	0x2AFE6
+sword?	none	bonus	3	0x2afeb	0x20000000	0x2AFEB
+sword?	none	bonus	3	0x2aff3	0x20000000	0x2AFF3
+sword?	none	bonus	3	0x2affd	0x20000000	0x2AFFD
+sword?	none	bonus	3	0x2b007	0x20000000	0x2B007
+sword?	none	bonus	3	0x2b2ae	0x20000000	0x2B2AE
+sword?	none	bonus	3	0x387da	0x20000000	0x387DA
+sword?	none	bonus	3	0x387db	0x20000000	0x387DB
+sword?	none	bonus	3	0x387dc	0x20000000	0x387DC
+staff	none	bonus	3	0x387e1	0x20000000	PvP Arcane Staff
+sword?	none	bonus	3	0x387e6	0x20000000	0x387E6
+sword?	none	bonus	3	0x387e7	0x20000000	0x387E7
+sword?	none	bonus	3	0x387e8	0x20000000	0x387E8
+sword?	none	bonus	3	0x387eb	0x20000000	0x387EB
+sword?	none	bonus	3	0x387f0	0x20000000	0x387F0
+sword?	none	bonus	3	0x387f5	0x20000000	0x387F5
+sword?	none	bonus	3	0x387fd	0x20000000	0x387FD
+sword?	none	bonus	3	0x38802	0x20000000	0x38802
+sword?	none	bonus	3	0x3880c	0x20000000	0x3880C
+sword?	none	bonus	3	0x3880f	0x20000000	0x3880F
+sword?	none	bonus	3	0x38814	0x20000000	0x38814
+sword?	none	bonus	3	0x38817	0x20000000	0x38817
+sword?	none	bonus	3	0x3881a	0x20000000	0x3881A
+sword?	none	bonus	3	0x3881f	0x20000000	0x3881F
+sword?	none	bonus	3	0x38824	0x20000000	0x38824
+sword?	none	bonus	3	0x38827	0x20000000	0x38827
+sword?	none	bonus	3	0x3882c	0x20000000	0x3882C
+sword?	none	bonus	3	0x3882f	0x20000000	0x3882F
+sword?	none	bonus	3	0x38834	0x20000000	0x38834
+sword?	none	bonus	3	0x38839	0x20000000	0x38839
+sword?	none	bonus	3	0x3883e	0x20000000	0x3883E
+sword?	none	bonus	3	0x38843	0x20000000	0x38843
+sword?	none	bonus	3	0x38848	0x20000000	0x38848
+sword?	none	bonus	3	0x3884d	0x20000000	0x3884D
+sword?	none	bonus	3	0x40e5a	0x20000000	0x40E5A
+sword?	none	bonus	3	0x40e61	0x20000000	0x40E61
+sword?	none	bonus	3	0x4347c	0x20000000	0x4347C
+sword?	none	bonus	3	0x43b90	0x20000000	0x43B90
+sword?	none	bonus	3	0x45912	0x20000000	0x45912
+sword?	none	bonus	3	0x499f8	0x20000000	0x499F8
+sword?	none	bonus	3	0x49bcb	0x20000000	0x49BCB
+sword?	none	bonus	3	0x49bcf	0x20000000	0x49BCF
+sword?	none	bonus	3	0x49bd4	0x20000000	0x49BD4
+sword?	none	bonus	3	0x49bd9	0x20000000	0x49BD9
+sword?	none	bonus	3	0x49bde	0x20000000	0x49BDE
+sword?	none	bonus	3	0x49be1	0x20000000	0x49BE1
+sword?	none	bonus	3	0x49be4	0x20000000	0x49BE4
+sword?	none	bonus	3	0x49be9	0x20000000	0x49BE9
+sword?	none	bonus	3	0x49bec	0x20000000	0x49BEC
+sword?	none	bonus	3	0x49bef	0x20000000	0x49BEF
+sword?	none	bonus	3	0x49bf4	0x20000000	0x49BF4
+sword?	none	bonus	3	0x49bf7	0x20000000	0x49BF7
+sword?	none	bonus	3	0x49bfa	0x20000000	0x49BFA
+sword?	none	bonus	3	0x49bff	0x20000000	0x49BFF
+sword?	none	bonus	3	0x49c04	0x20000000	0x49C04
+sword?	none	bonus	3	0x49c09	0x20000000	0x49C09
+sword?	none	bonus	3	0x49c0e	0x20000000	0x49C0E
+sword?	none	bonus	3	0x49c11	0x20000000	0x49C11
+sword?	none	bonus	3	0x49c14	0x20000000	0x49C14
+sword?	none	bonus	3	0x49c1c	0x20000000	0x49C1C
+sword?	none	bonus	3	0x49c21	0x20000000	0x49C21
+sword?	none	bonus	3	0x49c26	0x20000000	0x49C26
+sword?	none	bonus	3	0x49c2b	0x20000000	0x49C2B
+sword?	none	bonus	3	0x49c35	0x20000000	0x49C35
+sword?	none	bonus	3	0x49c3f	0x20000000	0x49C3F
+sword?	none	bonus	3	0x49c40	0x20000000	0x49C40
+sword?	none	bonus	3	0x49c4f	0x20000000	0x49C4F
+sword?	none	bonus	3	0x49c55	0x20000000	0x49C55
+sword?	none	bonus	3	0x49c76	0x20000000	0x49C76
+sword?	none	bonus	3	0x49c7f	0x20000000	0x49C7F
+sword?	none	bonus	3	0x49c84	0x20000000	0x49C84
+sword?	none	bonus	3	0x49cca	0x20000000	0x49CCA
+sword?	none	bonus	3	0x50974	0x20000000	0x50974
+sword?	none	bonus	3	0x5097e	0x20000000	0x5097E
+sword?	none	bonus	3	0x50981	0x20000000	0x50981
+sword?	none	bonus	3	0x52636	0x20000000	0x52636
+sword?	none	bonus	3	0x5265e	0x20000000	0x5265E
+sword?	none	bonus	3	0x5267e	0x20000000	0x5267E
+sword?	none	bonus	3	0x5269c	0x20000000	0x5269C
+sword?	none	bonus	3	0x526a6	0x20000000	0x526A6
+sword?	none	bonus	3	0x526ba	0x20000000	0x526BA
+sword?	none	bonus	3	0x526d8	0x20000000	0x526D8
+sword?	none	bonus	3	0x526f8	0x20000000	0x526F8
+sword?	none	bonus	3	0x52716	0x20000000	0x52716
+sword?	none	bonus	3	0x52720	0x20000000	0x52720
+sword?	none	bonus	3	0x52734	0x20000000	0x52734
+sword?	none	bonus	3	0x52752	0x20000000	0x52752
+sword?	none	bonus	3	0x5275c	0x20000000	0x5275C
+sword?	none	bonus	3	0x53714	0x20000000	0x53714
+sword?	none	bonus	3	0x53749	0x20000000	0x53749
+sword?	none	bonus	3	0x57787	0x20000000	0x57787
+sword?	none	bonus	3	0x57799	0x20000000	0x57799
+sword?	none	bonus	3	0x57cab	0x20000000	0x57CAB
+sword?	none	bonus	3	0x57cac	0x20000000	0x57CAC
+sword?	none	bonus	3	0x57cad	0x20000000	0x57CAD
+sword?	none	bonus	3	0x58607	0x20000000	0x58607
+sword?	none	bonus	3	0x59ef1	0x20000000	0x59EF1
+sword?	none	bonus	3	0x59ef2	0x20000000	0x59EF2
+sword?	none	bonus	3	0x59ef3	0x20000000	0x59EF3
+sword?	none	bonus	3	0x5a522	0x20000000	0x5A522
+sword?	none	bonus	3	0x5ab69	0x20000000	0x5AB69
+sword?	none	bonus	3	0x5ab78	0x20000000	0x5AB78
+sword?	none	bonus	3	0x5ab7c	0x20000000	0x5AB7C
+sword?	none	bonus	3	0x5c941	0x20000000	0x5C941
+sword?	none	bonus	3	0x5c944	0x20000000	0x5C944
+sword?	none	bonus	3	0x5c953	0x20000000	0x5C953
+sword?	none	bonus	3	0x5c959	0x20000000	0x5C959
+offhand	none	bonus	3	0x154f1	0x20000000	PvP Healing Ankh
+offhand	none	bonus	3	0x15dbb	0x20000000	PvP Flame Artifact
+wand?	none	bonus	3	0x16ffc	0x20000000	0x16FFC
+wand	none	bonus	3	0x172dc	0x20000000	PvP Air Wand
+wand?	none	bonus	3	0x1e1ff	0x20000000	0x1E1FF
+wand?	none	bonus	3	0x213e9	0x20000000	0x213E9
+wand?	none	bonus	3	0x22ed8	0x20000000	0x22ED8
+wand?	none	bonus	3	0x22edd	0x20000000	0x22EDD
+wand?	none	bonus	3	0x25495	0x20000000	0x25495
+wand?	none	bonus	3	0x2597b	0x20000000	0x2597B
+wand?	none	bonus	3	0x26951	0x20000000	0x26951
+wand?	none	bonus	3	0x28439	0x20000000	0x28439
+wand?	none	bonus	3	0x2af65	0x20000000	0x2AF65
+wand?	none	bonus	3	0x2afb6	0x20000000	0x2AFB6
+wand?	none	bonus	3	0x2b0a0	0x20000000	0x2B0A0
+wand?	none	bonus	3	0x2b0a5	0x20000000	0x2B0A5
+wand?	none	bonus	3	0x2b188	0x20000000	0x2B188
+wand?	none	bonus	3	0x2b18d	0x20000000	0x2B18D
+wand	none	bonus	3	0x2b195	0x20000000	PvP Voltaic Wand
+wand?	none	bonus	3	0x2b1a4	0x20000000	0x2B1A4
+wand?	none	bonus	3	0x2b1a9	0x20000000	0x2B1A9
+wand?	none	bonus	3	0x2b1ae	0x20000000	0x2B1AE
+wand?	none	bonus	3	0x2b1c2	0x20000000	0x2B1C2
+wand	none	bonus	3	0x2b1c7	0x20000000	PvP Holy Rod 0x2B1C7
+wand?	none	bonus	3	0x2b1cc	0x20000000	0x2B1CC
+wand?	none	bonus	3	0x2b1d1	0x20000000	0x2B1D1
+wand?	none	bonus	3	0x2b1d6	0x20000000	0x2B1D6
+wand?	none	bonus	3	0x2b1db	0x20000000	0x2B1DB
+wand	none	bonus	3	0x2b1e0	0x20000000	PvP Accursed Rod
+wand?	none	bonus	3	0x2b1ea	0x20000000	0x2B1EA
+wand?	none	bonus	3	0x2b1f4	0x20000000	0x2B1F4
+wand	none	bonus	3	0x2b1f9	0x20000000	PvP Communing Scepter
+wand	none	bonus	3	0x2b1fe	0x20000000	PvP Spawning Scepter
+wand?	none	bonus	3	0x2b212	0x20000000	0x2B212
+wand?	none	bonus	3	0x3861c	0x20000000	0x3861C
+wand?	none	bonus	3	0x38621	0x20000000	0x38621
+wand?	none	bonus	3	0x38626	0x20000000	0x38626
+wand?	none	bonus	3	0x3862b	0x20000000	0x3862B
+wand?	none	bonus	3	0x3862c	0x20000000	0x3862C
+wand?	none	bonus	3	0x3862d	0x20000000	0x3862D
+wand?	none	bonus	3	0x38637	0x20000000	0x38637
+wand?	none	bonus	3	0x3863c	0x20000000	0x3863C
+wand	none	bonus	3	0x38641	0x20000000	PvP Crimson Claw Scepter
+wand?	none	bonus	3	0x38646	0x20000000	0x38646
+wand	none	bonus	3	0x3864d	0x20000000	PvP Arcane Scepter
+wand?	none	bonus	3	0x38652	0x20000000	0x38652
+wand?	none	bonus	3	0x38657	0x20000000	0x38657
+wand	none	bonus	3	0x3865c	0x20000000	PvP Crystal Wand
+wand?	none	bonus	3	0x38661	0x20000000	0x38661
+wand?	none	bonus	3	0x38666	0x20000000	0x38666
+wand?	none	bonus	3	0x3866b	0x20000000	0x3866B
+wand	none	bonus	3	0x3866c	0x20000000	PvP Holy Rod 0x3866C
+wand?	none	bonus	3	0x38676	0x20000000	0x38676
+wand?	none	bonus	3	0x3867b	0x20000000	0x3867B
+wand?	none	bonus	3	0x38680	0x20000000	0x38680
+wand?	none	bonus	3	0x38681	0x20000000	0x38681
+wand?	none	bonus	3	0x38687	0x20000000	0x38687
+wand?	none	bonus	3	0x38688	0x20000000	0x38688
+wand?	none	bonus	3	0x40e58	0x20000000	0x40E58
+wand?	none	bonus	3	0x40e5b	0x20000000	0x40E5B
+wand?	none	bonus	3	0x40ea3	0x20000000	0x40EA3
+offhand	none	bonus	3	0x458e6	0x20000000	PvP Jeweled Chalice
+wand	none	bonus	3	0x458ee	0x20000000	PvP Truncheon
+wand	none	bonus	3	0x458f2	0x20000000	PvP Earth Wand
+wand	none	bonus	3	0x458f3	0x20000000	PvP Fire Wand
+wand	none	bonus	3	0x458f4	0x20000000	PvP Water Wand
+wand?	none	bonus	3	0x49ab3	0x20000000	0x49AB3
+wand?	none	bonus	3	0x49ab8	0x20000000	0x49AB8
+wand?	none	bonus	3	0x49abd	0x20000000	0x49ABD
+wand?	none	bonus	3	0x49ac2	0x20000000	0x49AC2
+wand?	none	bonus	3	0x49ac7	0x20000000	0x49AC7
+wand?	none	bonus	3	0x49acc	0x20000000	0x49ACC
+wand?	none	bonus	3	0x49ad1	0x20000000	0x49AD1
+wand?	none	bonus	3	0x49ad6	0x20000000	0x49AD6
+wand?	none	bonus	3	0x49ae0	0x20000000	0x49AE0
+wand?	none	bonus	3	0x49af2	0x20000000	0x49AF2
+wand?	none	bonus	3	0x49afa	0x20000000	0x49AFA
+wand?	none	bonus	3	0x49ce9	0x20000000	0x49CE9
+wand?	none	bonus	3	0x49cf0	0x20000000	0x49CF0
+wand?	none	bonus	3	0x49ead	0x20000000	0x49EAD
+wand?	none	bonus	3	0x50979	0x20000000	0x50979
+wand?	none	bonus	3	0x50992	0x20000000	0x50992
+wand?	none	bonus	3	0x57773	0x20000000	0x57773
+wand?	none	bonus	3	0x5777d	0x20000000	0x5777D
+wand?	none	bonus	3	0x57ca5	0x20000000	0x57CA5
+wand?	none	bonus	3	0x57ca6	0x20000000	0x57CA6
+# GWToolbox++'s, dropped there later, kept by Eden: the 85 "Discovered" weapons GWToolbox++ listed
+# (e54e277d5) and later dropped for having no item icon (02c01a0b3); same columns, in that list's
+# order. Their tiles show the empty slot (no icon); the labels view shows the hex name.
+axe?	none	bonus	3	0x38444	0x20000000	0x38444
+axe?	none	bonus	3	0x38449	0x20000000	0x38449
+axe?	none	bonus	3	0x3844c	0x20000000	0x3844C
+axe?	none	bonus	3	0x38454	0x20000000	0x38454
+axe?	none	bonus	3	0x499d4	0x20000000	0x499D4
+axe?	none	bonus	3	0x499f0	0x20000000	0x499F0
+axe?	none	bonus	3	0x49eb2	0x20000000	0x49EB2
+axe?	none	bonus	3	0x5063e	0x20000000	0x5063E
+bow	none	bonus	3	0x25818	0x20000000	0x25818
+bow?	none	bonus	3	0x2aead	0x20000000	0x2AEAD
+daggers?	none	bonus	3	0x282b1	0x20000000	0x282B1
+hammer?	none	bonus	3	0x2b167	0x20000000	0x2B167
+offhand?	none	bonus	3	0x159d9	0x20000000	0x159D9
+offhand?	none	bonus	3	0x16fe3	0x20000000	0x16FE3
+offhand?	none	bonus	3	0x16fe6	0x20000000	0x16FE6
+offhand?	none	bonus	3	0x16feb	0x20000000	0x16FEB
+offhand?	none	bonus	3	0x16fff	0x20000000	0x16FFF
+offhand?	none	bonus	3	0x17c3c	0x20000000	0x17C3C
+offhand?	none	bonus	3	0x1a1bb	0x20000000	0x1A1BB
+offhand?	none	bonus	3	0x1a6a9	0x20000000	0x1A6A9
+offhand?	none	bonus	3	0x1b540	0x20000000	0x1B540
+offhand?	none	bonus	3	0x1b544	0x20000000	0x1B544
+offhand?	none	bonus	3	0x235aa	0x20000000	0x235AA
+offhand?	none	bonus	3	0x2581b	0x20000000	0x2581B
+offhand?	none	bonus	3	0x2581e	0x20000000	0x2581E
+offhand?	none	bonus	3	0x2592a	0x20000000	0x2592A
+offhand?	none	bonus	3	0x25932	0x20000000	0x25932
+offhand?	none	bonus	3	0x2aebf	0x20000000	0x2AEBF
+offhand?	none	bonus	3	0x499c3	0x20000000	0x499C3
+offhand?	none	bonus	3	0x499c7	0x20000000	0x499C7
+offhand?	none	bonus	3	0x499ce	0x20000000	0x499CE
+offhand?	none	bonus	3	0x499d9	0x20000000	0x499D9
+offhand?	none	bonus	3	0x499dc	0x20000000	0x499DC
+offhand?	none	bonus	3	0x499de	0x20000000	0x499DE
+offhand?	none	bonus	3	0x499df	0x20000000	0x499DF
+offhand?	none	bonus	3	0x499ff	0x20000000	0x499FF
+offhand?	none	bonus	3	0x5092f	0x20000000	0x5092F
+offhand?	none	bonus	3	0x50958	0x20000000	0x50958
+offhand?	none	bonus	3	0x5096a	0x20000000	0x5096A
+offhand?	none	bonus	3	0x50994	0x20000000	0x50994
+offhand?	none	bonus	3	0x52664	0x20000000	0x52664
+offhand?	none	bonus	3	0x52665	0x20000000	0x52665
+scythe?	none	bonus	3	0x38457	0x20000000	0x38457
+scythe?	none	bonus	3	0x386bf	0x20000000	0x386BF
+scythe?	none	bonus	3	0x40e6c	0x20000000	0x40E6C
+scythe?	none	bonus	3	0x40e6e	0x20000000	0x40E6E
+scythe?	none	bonus	3	0x44ca8	0x20000000	0x44CA8
+scythe?	none	bonus	3	0x45911	0x20000000	0x45911
+scythe?	none	bonus	3	0x45982	0x20000000	0x45982
+scythe?	none	bonus	3	0x4598b	0x20000000	0x4598B
+scythe?	none	bonus	3	0x45998	0x20000000	0x45998
+scythe?	none	bonus	3	0x45999	0x20000000	0x45999
+scythe?	none	bonus	3	0x564f3	0x20000000	0x564F3
+scythe?	none	bonus	3	0x564f4	0x20000000	0x564F4
+shield	none	bonus	3	0x5a2cc	0x20000000	0x5A2CC
+staff	none	bonus	3	0x1e236	0x20000000	PvP Smiting Staff
+staff?	none	bonus	3	0x212e8	0x20000000	0x212E8
+staff?	none	bonus	3	0x21368	0x20000000	0x21368
+staff?	none	bonus	3	0x213ad	0x20000000	0x213AD
+staff?	none	bonus	3	0x262e6	0x20000000	0x262E6
+staff?	none	bonus	3	0x262e9	0x20000000	0x262E9
+staff?	none	bonus	3	0x2adaf	0x20000000	0x2ADAF
+staff?	none	bonus	3	0x2adb4	0x20000000	0x2ADB4
+staff?	none	bonus	3	0x2ae34	0x20000000	0x2AE34
+staff?	none	bonus	3	0x2ae35	0x20000000	0x2AE35
+staff?	none	bonus	3	0x2b240	0x20000000	0x2B240
+staff?	none	bonus	3	0x2b29f	0x20000000	0x2B29F
+staff?	none	bonus	3	0x2ebd6	0x20000000	0x2EBD6
+staff?	none	bonus	3	0x2f30f	0x20000000	0x2F30F
+sword?	none	bonus	3	0x4215	0x20000000	0x4215
+sword?	none	bonus	3	0x2ae5d	0x20000000	0x2AE5D
+sword?	none	bonus	3	0x2ae63	0x20000000	0x2AE63
+sword?	none	bonus	3	0x52654	0x20000000	0x52654
+sword?	none	bonus	3	0x5a2cf	0x20000000	0x5A2CF
+sword?	none	bonus	3	0x5a2d0	0x20000000	0x5A2D0
+staff	none	bonus	3	0x15504	0x20000000	PvP Jeweled Staff
+wand?	none	bonus	3	0x1a6af	0x20000000	0x1A6AF
+wand?	none	bonus	3	0x25821	0x20000000	0x25821
+wand?	none	bonus	3	0x2ae7d	0x20000000	0x2AE7D
+wand?	none	bonus	3	0x2b270	0x20000000	0x2B270
+wand?	none	bonus	3	0x40d87	0x20000000	0x40D87
+wand?	none	bonus	3	0x40d88	0x20000000	0x40D88
+wand?	none	bonus	3	0x45906	0x20000000	0x45906
+wand?	none	bonus	3	0x45907	0x20000000	0x45907
+wand?	none	bonus	3	0x49eb5	0x20000000	0x49EB5
+# Eden's own: the Zodiac set's other weapons.
+axe	none	bonus	3	0x2b0b4	0x20000000	Zodiac Axe
+bow	none	bonus	3	0x2b0dd	0x20000000	Zodiac Bow
+daggers	none	bonus	3	0x2b115	0x20000000	Zodiac Daggers
+hammer	none	bonus	3	0x2b179	0x20000000	Zodiac Hammer
+staff	none	bonus	3	0x28428	0x20000000	Zodiac Staff
+sword	none	bonus	3	0x2b2b3	0x20000000	Zodiac Sword
+# Eden's own: the models of the archive scan and of the client's PvP item table.
+axe	none	bonus	3	0x2af60	0x20000000	Axe 0x2AF60
+bow	none	bonus	3	0x2af7b	0x20000000	Bow 0x2AF7B
+hammer?	none	bonus	3	0x2afac	0x20000000	Hammer 0x2AFAC
+offhand	none	bonus	3	0x2aeaa	0x20000000	PvP Restoration Focus
+offhand?	none	bonus	3	0x2b13c	0x20000000	Off-hand 0x2B13C
+scythe?	none	bonus	3	0x49ae8	0x20000000	Scythe 0x49AE8
+scythe?	none	bonus	3	0x49b06	0x20000000	Scythe 0x49B06
+shield	none	bonus	3	0x2aebc	0x20000000	Shield 0x2AEBC
+shield	none	bonus	3	0x2b215	0x20000000	Shield 0x2B215
+shield	none	bonus	3	0x5ab75	0x20000000	Shield 0x5AB75
+shield?	none	bonus	3	0x26aae	0x20000000	Shield 0x26AAE
+shield?	none	bonus	3	0x26ab3	0x20000000	Shield 0x26AB3
+staff	none	bonus	3	0x17955	0x20000000	PvP Dead Staff
+staff?	none	bonus	3	0x2141a	0x20000000	Staff 0x2141A
+staff?	none	bonus	3	0x2afe1	0x20000000	Staff 0x2AFE1
+staff?	none	bonus	3	0x2b28a	0x20000000	Staff 0x2B28A
+staff?	none	bonus	3	0x49b50	0x20000000	Staff 0x49B50
+staff?	none	bonus	3	0x49c6e	0x20000000	Staff 0x49C6E
+sword	none	bonus	3	0x17b20	0x20000000	Sword 0x17B20
+sword	none	bonus	3	0x2aff0	0x20000000	Sword 0x2AFF0
+sword	none	bonus	3	0x53759	0x20000000	Sword 0x53759
+wand	none	bonus	3	0x16d68	0x20000000	PvP Cane
+wand	none	bonus	3	0x172b8	0x20000000	PvP Holy Rod
+wand?	none	bonus	3	0x172d9	0x20000000	Wand 0x172D9
+wand?	none	bonus	3	0x18223	0x20000000	Wand 0x18223
+wand	none	bonus	3	0x19664	0x20000000	PvP Smiting Rod
+wand?	none	bonus	3	0x213e1	0x20000000	Wand 0x213E1
+wand?	none	bonus	3	0x2ae29	0x20000000	Wand 0x2AE29
+wand?	none	bonus	3	0x2ae2c	0x20000000	Wand 0x2AE2C
+wand?	none	bonus	3	0x2ae2f	0x20000000	Wand 0x2AE2F
+wand?	none	bonus	3	0x2ae36	0x20000000	Wand 0x2AE36
+wand?	none	bonus	3	0x2b190	0x20000000	Wand 0x2B190
+offhand	none	bonus	3	0x15db2	0x20000000	PvP Inscribed Chakram
+offhand	none	bonus	3	0x15db5	0x20000000	PvP Jeweled Chakram
+offhand	none	bonus	3	0x15eab	0x20000000	PvP Storm Artifact
+offhand	none	bonus	3	0x172b2	0x20000000	PvP Frost Artifact
+offhand	none	bonus	3	0x1695d	0x20000000	PvP Divine Symbol
+offhand	none	bonus	3	0x16bd4	0x20000000	PvP Protective Icon
+offhand?	none	bonus	3	0x1821d	0x20000000	Off-hand 0x1821D
+offhand?	none	bonus	3	0x18220	0x20000000	Off-hand 0x18220
+offhand?	none	bonus	3	0x21333	0x20000000	Off-hand 0x21333
+offhand?	none	bonus	3	0x21336	0x20000000	Off-hand 0x21336
+offhand?	none	bonus	3	0x3840e	0x20000000	Off-hand 0x3840E
+offhand?	none	bonus	3	0x3840f	0x20000000	Off-hand 0x3840F
+offhand?	none	bonus	3	0x38410	0x20000000	Off-hand 0x38410
+offhand?	none	bonus	3	0x50967	0x20000000	Off-hand 0x50967

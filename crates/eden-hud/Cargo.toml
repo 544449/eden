@@ -1,0 +1,53 @@
+[package]
+name = "eden-hud"
+description = "The game windows."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = ["eden-base/test-support", "eden-mapdraw/test-support", "eden-session/test-support", "eden-figures/test-support", "eden-feeds/test-support", "eden-maps/test-support", "eden-link/mock-server", "eden-pathing/test-support", "eden-render/test-support", "eden-ui/test-support", "eden-web/loopback-test", "eden-world/test-support"]
+
+[dependencies]
+eden-base = { workspace = true }
+eden-mapdraw = { workspace = true }
+eden-session = { workspace = true }
+eden-figures = { workspace = true }
+eden-feeds = { workspace = true }
+eden-maps = { workspace = true }
+eden-audio = { workspace = true }
+eden-client = { workspace = true }
+eden-core = { workspace = true }
+eden-link = { workspace = true }
+eden-pathing = { workspace = true }
+eden-platform = { workspace = true }
+eden-render = { workspace = true }
+eden-ui = { workspace = true }
+eden-web = { workspace = true }
+eden-world = { workspace = true }
+egui = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-mapdraw = { workspace = true, features = ["test-support"] }
+eden-session = { workspace = true, features = ["test-support"] }
+eden-figures = { workspace = true, features = ["test-support"] }
+eden-feeds = { workspace = true, features = ["test-support"] }
+eden-maps = { workspace = true, features = ["test-support"] }
+eden-link = { workspace = true, features = ["mock-server"] }
+eden-network = { workspace = true }
+eden-pathing = { workspace = true, features = ["test-support"] }
+eden-render = { workspace = true, features = ["test-support"] }
+eden-ui = { workspace = true, features = ["test-support"] }
+eden-web = { workspace = true, features = ["loopback-test"] }
+eden-world = { workspace = true, features = ["test-support"] }
+ring = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+winsafe = { version = "0.0.29", default-features = false, features = ["advapi"] }

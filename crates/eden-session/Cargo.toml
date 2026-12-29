@@ -1,0 +1,31 @@
+[package]
+name = "eden-session"
+description = "The state of a running game session, and the web services beside it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = ["eden-base/test-support", "eden-link/mock-server", "eden-pathing/test-support", "eden-web/loopback-test"]
+
+[dependencies]
+eden-base = { workspace = true }
+eden-client = { workspace = true }
+eden-link = { workspace = true }
+eden-pathing = { workspace = true }
+eden-web = { workspace = true }
+tokio = { version = "1", default-features = false, features = [
+    "rt", "rt-multi-thread", "signal",
+] }
+tracing = { workspace = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-link = { workspace = true, features = ["mock-server"] }
+eden-pathing = { workspace = true, features = ["test-support"] }
+eden-web = { workspace = true, features = ["loopback-test"] }

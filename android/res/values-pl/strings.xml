@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_alerts">Powiadomienia gry</string>
+    <string name="session_text">Twoja sesja gry będzie utrzymywana przez kilka minut</string>
+</resources>

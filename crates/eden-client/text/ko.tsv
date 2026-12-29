@@ -1,0 +1,3720 @@
+AccountInvBagBackpack	배낭
+AccountInvBagBag1	가방 1
+AccountInvBagBag2	가방 2
+AccountInvBagBeltPouch	허리 주머니
+AccountInvBagEquipmentPack	장비 가방
+AccountInvBagEquipped	장착한 아이템
+AccountInvBagMaterialStorage	재료 보관함
+AccountInvBagPlayer	(플레이어)
+AccountInvBagStorage	보관함 %num1%
+AccountInvBagUnclaimed	미수령 아이템
+AccountInvCharacter	캐릭터
+AccountInvChest	(보관함)
+AccountInvFilterCount	필터   %num1%/%num2% 아이템
+AccountInvGather	인벤토리 수집
+AccountInvGatherBusy	계정 인벤토리를 불러오는 중입니다. 불러오기를 중단하지 마십시오.
+AccountInvGatherDone	인벤토리 검색 완료
+AccountInvGatherPrompt	모든 아이템을 불러오기 위해 모든 캐릭터를 차례로 플레이합니다. 캐릭터가 많으면 몇 분 걸립니다. 계속하시겠습니까?
+AccountInvGatherTimeout	인벤토리 검색 시간 초과
+AccountInvItem	아이템
+AccountInvLocation	위치 / 영웅
+AccountInvModelId	모델 ID
+AccountInvTitle	계정 인벤토리
+AccountQuantity	계정 수량: %num1%
+AccountQuantityStorage	계정 수량: %num1% (보관함: %num2%)
+AlcoholTitle	알코올
+AppearanceActive	활성
+AppearanceAdd	추가
+AppearanceAgentBorder	에이전트 테두리 두께
+AppearanceAgentModifier	에이전트 수정치
+AppearanceAllegiance	소속
+AppearanceAny	모두
+AppearanceBorderColour	테두리 색
+AppearanceBorderThickness	테두리 두께
+AppearanceBoss	보스 상태
+AppearanceBossNo	보스 아님
+AppearanceBossYes	보스
+AppearanceBrightness	밝기
+AppearanceBulk	일괄 작업
+AppearanceBulkCopy	이 규칙의 모양을 표시된 규칙에 복사
+AppearanceBulkDisable	표시된 규칙 끄기
+AppearanceBulkEnable	표시된 규칙 켜기
+AppearanceBulkExport	표시된 규칙 내보내기...
+AppearanceBulkPick	작업 선택
+AppearanceCircleFilled	기본 원 채우기
+AppearanceCircleLine	기본 원 선 두께
+AppearanceClone	복제
+AppearanceColour	색
+AppearanceCombat	전투
+AppearanceDamagedModifier	부상한 에이전트 수정치
+AppearanceDead	사망 상태
+AppearanceDeadNo	생존
+AppearanceDeadYes	사망
+AppearanceDefaultColour	기본 색
+AppearanceDefaultShape	기본 모양
+AppearanceDefaultSize	기본 크기
+AppearanceDelete	삭제
+AppearanceEncNamePrompt	예: 0x815 0xAE2
+AppearanceEncodedName	인코딩된 이름
+AppearanceExport	규칙 내보내기...
+AppearanceFilled	채움
+AppearanceFilterHint	라벨이나 그룹으로 거르기...
+AppearanceGroup	그룹
+AppearanceHasWeapon	무기 있음
+AppearanceHexNonePrompt	0xAARRGGBB (비우면 없음)
+AppearanceHexPrompt	0xAARRGGBB
+AppearanceIdentifier	식별자
+AppearanceImport	규칙 가져오기...
+AppearanceInCombat	전투 중
+AppearanceLabel	라벨
+AppearanceLanguage	언어
+AppearanceLanguageCurrent	현재 언어
+AppearanceLayer	레이어
+AppearanceLayerBack	5 (뒤쪽)
+AppearanceLayerPrimary	1 (주 레이어)
+AppearanceLineThickness	선 두께
+AppearanceMaps	지도
+AppearanceMapsPrompt	쉼표로 구분
+AppearanceMarked	표시됨 (/marktarget)
+AppearanceMarkedShort	표시됨
+AppearanceMatchName	이름 일치
+AppearanceMoveDown	아래로
+AppearanceMoveUp	위로
+AppearanceNameTag	이름표
+AppearanceNoWeapon	무기 없음
+AppearanceNotInCombat	전투 중 아님
+AppearanceNotTargeted	대상 아님
+AppearanceOutpostOnly	전진기지만
+AppearancePreviewAlpha	%str1% (알파 %num1%%)
+AppearancePreviewBorder	테두리: %str1%    두께: %str2%
+AppearancePreviewLayer	레이어 미리 보기
+AppearancePreviewMarker	표식: %str1%
+AppearancePreviewNameTag	이름표: %str1%
+AppearancePreviewNameTagGame	이름표: 게임 색
+AppearancePreviewNoBorder	테두리: 없음 (투명한 표식)
+AppearancePreviewNoMarker	이 레이어에는 표식이 없습니다.
+AppearancePreviewSize	크기: %str1%    모양: %str2%
+AppearancePreviewTarget	대상 #%num1% (일치 규칙: %num2%, 적용: %num3%)
+AppearanceProfession	직업
+AppearanceQuest	퀘스트 상태
+AppearanceQuestNo	퀘스트 제공자 아님
+AppearanceQuestYes	퀘스트 제공자
+AppearanceRelation	플레이어와의 관계
+AppearanceRelationFriend	친구
+AppearanceRelationGuild	길드원
+AppearanceRelationInParty	파티에 속함
+AppearanceRelationMyParty	내 파티
+AppearanceRelationOther	다른 플레이어
+AppearanceRelationSelf	자신
+AppearanceRestore	기본값 복원
+AppearanceRestoreConfirm	모든 외형 규칙을 기본값으로 바꿀까요? 색, 크기, 테두리 두께도 초기화됩니다. 되돌릴 수 없습니다.
+AppearanceRule	규칙
+AppearanceScale	배율
+AppearanceSelectable	선택 가능
+AppearanceShape	모양
+AppearanceShapeCircle	원
+AppearanceShapeInherit	상속
+AppearanceShapeSquare	사각형
+AppearanceShapeStar	별
+AppearanceShapeTear	물방울
+AppearanceStop	이 레이어 처리 중단
+AppearanceTarget	대상 상태
+AppearanceTargetBorder	대상 테두리 두께
+AppearanceTargeted	대상으로 지정됨
+AppearanceTargettable	대상 지정 가능
+AppearanceTargettableNo	대상 지정 불가
+AppearanceTargettableYes	대상 지정 가능
+AppearanceTextColour	글자 색
+AppearanceThicknessNonePrompt	0-100 (비우면 없음)
+AppearanceTitle	에이전트 외형
+AppearanceType	에이전트 종류
+AppearanceTypeGadget	장치
+AppearanceTypeItem	아이템
+AppearanceTypeNpc	NPC
+AppearanceTypeOther	기타
+AppearanceTypePlayer	플레이어
+AppearanceWeapon	무기
+ArmoryAxes	도끼
+ArmoryAxesCount	도끼 (%num1%)
+ArmoryBows	활
+ArmoryBowsCount	활 (%num1%)
+ArmoryCampaignAll	전체
+ArmoryColours	색상
+ArmoryCopyCommand	채팅 명령어 복사
+ArmoryCostume	코스튬
+ArmoryCostumeCount	코스튬 (%num1%)
+ArmoryCostumeHead	코스튬 머리장식
+ArmoryCostumeHeadCount	코스튬 머리장식 (%num1%)
+ArmoryDyeSlotTip	염료 슬롯 %num1%
+ArmoryEmptySlotTip	빈 슬롯
+ArmoryGuessed	확인되지 않은 종류 (%num1%)
+ArmoryGuessedHint	GWToolbox가 여러 무기 종류가 공유하는 리그로 이 종류들을 추측했습니다.
+ArmoryHammers	해머
+ArmoryHammersCount	해머 (%num1%)
+ArmoryNoSubject	조종 중인 캐릭터가 없습니다: 무기고는 세션의 플레이어로 미리 봅니다.
+ArmoryNone	없음
+ArmoryReset	초기화
+ArmoryResetTip	실제 장비로 돌아가기
+ArmoryResultTip	결과
+ArmorySameColour	모든 부위에 같은 색 사용
+ArmorySameColourTip1	이 항목을 선택하면 모든 방어구가
+ArmorySameColourTip2	이렇게 염색됩니다.
+ArmoryScythes	사이드
+ArmoryScythesCount	사이드 (%num1%)
+ArmorySearchHint	방어구와 무기 검색...
+ArmoryShields	방패
+ArmoryShieldsCount	방패 (%num1%)
+ArmoryShowLabels	이름 표시
+ArmorySpears	창
+ArmorySpearsCount	창 (%num1%)
+ArmoryStaves	스태프
+ArmoryStavesCount	스태프 (%num1%)
+ArmorySwords	칼
+ArmorySwordsCount	칼 (%num1%)
+ArmoryTableError	무기고의 장비 목록을 불러오지 못했습니다.
+ArmoryTitle	무기고
+ArmoryUnnamed	이름 없음 (%num1%)
+ArmoryWands	지팡이
+ArmoryWandsCount	지팡이 (%num1%)
+AudioBlock	차단
+AudioBlocked	차단한 게임 소리
+AudioClear	기록 지우기
+AudioLog	게임 소리 기록
+AudioPlay	재생
+AudioStop	정지
+AudioTitle	오디오 설정
+BackupCreated	백업을 만들었습니다:
+BackupFailed	백업을 만들지 못했습니다.
+BackupNotZip	선택한 파일은 올바른 ZIP 압축 파일이 아닙니다.
+BackupPreRestoreFailed	복원 전 백업에 실패했습니다. 그대로 복원을 진행합니다.
+BackupRestoreFailed	백업에서 설정을 복원하지 못했습니다.
+BackupRestored	설정 복원 위치:
+BackupRestoredRestart	옵션과 목록은 지금 적용됩니다. 다른 파일은 Eden을 다시 시작하면 적용됩니다.
+BreakoutObserverExport	관전 내보내기: 분리 버튼 표시
+BreakoutObserverParties	관전 파티: 분리 버튼 표시
+BreakoutObserverPlayer	관전 플레이어: 분리 버튼 표시
+BreakoutObserverTarget	관전 대상: 분리 버튼 표시
+BugReportCancel	취소
+BugReportClose	닫기
+BugReportCopyPath	경로 복사
+BugReportFailed	저장 안 됨:
+BugReportIncluded	보고서 내용: 메모, 인터페이스가 있는 게임 창 스크린샷과 3D 화면만 찍은 스크린샷, 표시한 곳(표시가 없으면 화면 중앙, Ctrl+Shift+F9이면 포인터 위치)에 있는 소품·캐릭터·효과, 지도, 카메라, 창 크기, 렌더링 설정과 프레임 시간, Eden 버전, 그래픽 카드·프로세서·메모리, 그리고 장면을 다시 렌더링하는 명령줄(홈 폴더는 가려짐). 저장하면 captures 폴더에 .zip 파일 하나를 씁니다. 아무것도 전송되지 않습니다.
+BugReportIncludedLogin	보고서 내용: 메모, 계정과 비밀번호 칸을 검게 가린 로그인 화면 스크린샷, Eden 버전, 게임 빌드, 그래픽 카드·프로세서·메모리, 창 크기, 렌더링 설정(홈 폴더는 가려짐). 저장하면 captures 폴더에 .zip 파일 하나를 씁니다. 아무것도 전송되지 않습니다.
+BugReportMark	위치 표시
+BugReportNote	무엇이 문제인가요?
+BugReportOpenFolder	폴더 열기
+BugReportOptLog	이번 실행 로그 추가(마지막 2000줄): 채팅, 캐릭터 이름, 서버 주소가 들어 있을 수 있습니다
+BugReportOptSettings	Eden 설정 파일 추가(키, 토큰, 이름 제외. 계정, 비밀번호, 로그인 정보 없음)
+BugReportSave	보고서 저장
+BugReportSaved	저장 위치:
+BugReportTitle	버그 보고
+BugReportWarning	스크린샷에는 이름과 채팅을 포함해 화면에 보이는 모든 것이 찍힙니다.
+BuildsLoad	불러오기
+BuildsSend	보내기
+BuildsTitle	빌드
+CardMemoryShort	경고: 다른 프로그램이 그래픽 카드 메모리의 대부분을 사용하고 있습니다. Eden이 메시지 없이 종료될 수 있습니다. 다른 게임과 프로그램을 종료하십시오.
+CartoDirE	동
+CartoDirN	북
+CartoDirNe	북동
+CartoDirNw	북서
+CartoDirS	남
+CartoDirSe	남동
+CartoDirSw	남서
+CartoDirW	서
+CartoStatusAnotherMap	 (다른 지도)
+CartoStatusArrived	올바른 칸에 서 있습니다 - 기록되지 않으면 한 걸음 움직이거나 클릭해 이동하세요
+CartoStatusArrivedPoint	안개 지점의 칸에 서 있습니다 - 기록되지 않으면 한 걸음 움직이거나 클릭해 이동하세요
+CartoStatusBlocked	 (여기의 안개 지점은 도달 가능한 곳에서 기록되지 않습니다)
+CartoStatusHeading	안개 지점으로 이동 중, %str1%쪽 %num1%.%num2%k%str2%
+CartoStatusNoGoal	안개 지점을 기록할 수 있는 도달 가능한 칸이 없습니다 - 지도에서 오른쪽 클릭으로 제거하세요
+CartoStatusNothingLeft	이 지도에는 밝힐 곳이 남아 있지 않습니다
+CartoStatusNothingReachable	여기에는 도달 가능한 곳이 없습니다 - 이동하거나 안개 지점을 추가하세요
+CartoStatusScanning	이 지도의 안개를 살피는 중...
+CartoStatusStandMany	%str1%쪽 %num1%.%num2%k 거리의 칸에 서면 %num3%칸을 밝힙니다%str2%
+CartoStatusStandOne	%str1%쪽 %num1%.%num2%k 거리의 칸에 서면 %num3%칸을 밝힙니다%str2%
+CartoStatusStandPoint	%str1%쪽 %num1%.%num2%k 거리의 칸에 서면 안개 지점을 밝힙니다
+ChatFontDefault	기본
+ChatFontLarge	크게
+ChatFontLarger	더 크게
+ChatFontLargest	가장 크게
+ChatFriendEntered	%str1% (%str2%) 님이 전진기지에 들어왔습니다.
+ChatFriendLeft	%str1% (%str2%) 님이 전진기지를 떠났습니다.
+ChatFriendLoggedIn	%str1% (%str2%) 님이 방금 로그인했습니다.
+ChatFriendLoggedOut	%str1% (%str2%) 님이 방금 로그아웃했습니다.
+ChatJoinedParty	%str1% 님이 파티에 참가했습니다.
+ChatLeftParty	%str1% 님이 파티를 떠났습니다.
+ChatPlayerEntered	%str1% 님이 전진기지에 들어왔습니다.
+ChatPlayerLeft	%str1% 님이 전진기지를 떠났습니다.
+CmdCamDistance	카메라 거리: %num1%
+CmdCamSpeed	카메라 속도: %num1%
+CmdCamSyntaxDistance	'/camera distance [number|default]' 카메라 최대 거리를 gwinches 단위로 설정합니다.
+CmdCamSyntaxFog	'/camera fog (on|off)' 게임 안개 효과를 켜거나 끕니다.
+CmdCamSyntaxLock	'/camera (lock|unlock)' 카메라를 잠그거나 잠금 해제합니다.
+CmdCamSyntaxSpeed	'/camera speed [number|default]' 잠금 해제된 카메라의 속도를 설정합니다.
+CmdCamUnlocked	이동 키, Space, Ctrl로 카메라를 움직입니다
+CmdDepositSyntax	잘못된 구문: '/deposit [수량 (1-65535)] [model_id1 model_id2 ...]'는 model_id로 지정한 아이템 [수량]개를 인벤토리에서 보관함으로 옮깁니다. model_id가 없으면 인벤토리의 [수량][k] 골드를 맡깁니다. 수량이 'all'이고 model_id가 없으면 인벤토리의 골드를 모두 맡깁니다.
+CmdDisableHeroSkillSyntax	'/disableheroskill <hero_index (1-7)> <slot (1-8)> [1|0]' 영웅의 스킬 칸을 끄거나 켜거나 전환합니다.\n마지막 인수를 생략하면 현재 상태를 전환합니다.
+CmdDropBuffSyntax	'/dropbuff [skill_id]' 유지 중인 스킬/효과를 처음 하나 해제
+CmdDropItemExplorable	아이템은 탐험 지역에서만 떨어뜨릴 수 있습니다
+CmdDropItemNone	인벤토리에 모델 ID %1인 떨어뜨릴 수 있는 아이템이 없습니다
+CmdDropItemSyntax	'/dropitem <model_id> [quantity]' 인벤토리에서 그 모델 ID의 아이템을 떨어뜨립니다.\n수량이 없으면 일치하는 모든 묶음을 떨어뜨립니다.
+CmdFpsNotSet	프레임 상한이 설정되지 않았습니다
+CmdFpsSet	프레임 상한: %num1%fps
+CmdFpsSyntax	'/fps [상한 (15-400)]'로 게임의 프레임 상한을 설정합니다. '0'이면 해제합니다. '/fps'는 현재 상한을 표시합니다.
+CmdHeroSyntax	'/hero [avoid|guard|attack|target] [hero_index] [silent]' 탐험 지역에서 영웅의 행동이나 대상을 설정합니다.\nhero_index를 주지 않으면 모든 영웅의 행동을 바꿉니다.\n'silent'를 붙이면 영웅의 채팅 메시지를 숨깁니다.
+CmdHomBadName	명예의 전당 명령에 쓸 수 없는 플레이어 이름입니다
+CmdPcNoResults	거래 결과가 없습니다:
+CmdPcSyntax	'/pc [아이템]'을 입력해 보세요
+CmdPingItemMissing	/pingitem 인수가 없습니다
+CmdPingItemUnknown	/pingitem %1을(를) 알 수 없습니다
+CmdResizeSyntax	형식: /resize 너비 높이
+CmdTargetModelId	대상 모델 ID (PlayerNumber): %1
+CmdTargetNone	선택된 대상이 없습니다!
+CmdTargetPos	대상 좌표: (%1, %2)
+CmdTargetPriorityInvalid	잘못된 인수 '%1'입니다. 1부터 %2까지의 정수를 사용하세요
+CmdTargetSyntax	'/target closest' 가장 가까운 대상을 지정합니다.\n'/target ee' 에본 탈출에 가장 알맞은 대상을 지정합니다.\n'/target hos' 독사/그림자의 심장에 가장 알맞은 대상을 지정합니다.\n'/target [name|model_id] [index]' 이름이나 model_id로 가장 가까운 NPC를 지정합니다.\n   index를 주면 ID 순서로 index번째를 지정합니다.\n'/target player [name|player_number]' 이름이나 플레이어 번호로 가장 가까운 플레이어를 지정합니다.\n'/target gadget [name|gadget_id]' 이름이나 gadget_id로 가장 가까운 상호작용 물체를 지정합니다.\n'/target priority [partymember]' 파티원의 우선 대상을 지정합니다.
+CmdTbBadName	프로필 파일에 쓸 수 없는 이름입니다.
+CmdTbDataLeftOut	프로필의 빌드와 지도 표식은 제외했습니다: 설정이 아니라 사용자 데이터입니다.
+CmdTbLoadedFiles	옵션과 목록은 지금 적용됩니다. 프로필의 다른 파일(%num1%)은 다음에 Eden을 시작할 때 적용됩니다.
+CmdTbLoadedNow	프로필을 불러왔습니다: 지금 적용됩니다.
+CmdTbNoProfile	그 이름의 프로필이 없습니다.
+CmdTbNotApplied	프로필을 불러오지 않았습니다: Eden이 설정을 백업하거나 파일을 유지할 수 없었습니다.
+CmdTbNotPorted	Eden에는 이 /tb 명령어가 없습니다.
+CmdTbNotSaved	프로필을 저장하지 않았습니다: Eden이 파일을 쓸 수 없었습니다.
+CmdTbOverwriteAsk	이 이름의 프로필이 있습니다. 바꿀까요?
+CmdTbReplace	바꾸기
+CmdTbResetAllConfirm	모든 창을 기본 위치로 되돌릴까요?
+CmdTbResetAllDone	모든 창이 기본 위치로 돌아갔습니다.
+CmdTbSaved	프로필을 저장했습니다.
+CmdTbSavesItself	Eden은 설정을 알아서 저장합니다. 프로필로 저장하려면 이름을 지정하세요: /tb save <name>
+CmdTitleInvalid	잘못된 타이틀_id: %num1%
+CmdTitleSyntax	구문: /title [타이틀_id]
+CmdUseSkillSyntax	'/useskill [슬롯]'은 재사용 대기가 끝날 때마다 스킬을 사용합니다. [슬롯] 대신 스킬 번호를 입력하세요 (예: '/useskill 5'). '/useskill [stop|off|슬롯|0]'으로 중지합니다.
+CmdVolumeSyntax	구문: '/volume [master|music|background|effects|dialog|ui] [값 (0-100)]'
+CmdWithdrawSyntax	잘못된 구문: '/withdraw [수량 (1-65535)] [model_id1 model_id2 ...]'는 model_id로 지정한 아이템을 최소 수량까지 인벤토리에 채웁니다. model_id가 없으면 보관함에서 [수량][k] 골드를 꺼냅니다. 수량이 'all'이고 model_id가 없으면 가질 수 있는 골드를 모두 꺼냅니다.
+CommandAboutA	동맹 채팅에 씁니다
+CommandAboutAddHenchman	파티에 용병을 추가합니다
+CommandAboutAddHero	파티에 영웅을 추가합니다
+CommandAboutAfk	상태를 자리 비움으로 설정합니다
+CommandAboutAge	캐릭터의 플레이 시간을 보여 줍니다
+CommandAboutAge2	이 지역에 있었던 시간을 보여 줍니다
+CommandAboutAlly	동맹 채팅에 씁니다
+CommandAboutArmory	방어구를 입어 봅니다(이 PC에서만)
+CommandAboutBonus	서버에 보너스 아이템을 요청합니다
+CommandAboutBonusItems	서버에 예약 구매 아이템을 요청합니다
+CommandAboutBug	다음에 클릭한 곳을 버그 보고용으로 기록합니다
+CommandAboutButton	화면의 버튼을 라벨로 누릅니다
+CommandAboutCall	대상을 파티에 알립니다
+CommandAboutCam	카메라를 풀고 속도, 거리, 안개를 설정합니다
+CommandAboutChat	채팅 채널을 엽니다
+CommandAboutChest	보관함 창을 열거나 닫습니다
+CommandAboutClearMarkTarget	에이전트 외형 표시를 모두 해제합니다
+CommandAboutClimate	날씨 효과의 기후를 고정합니다
+CommandAboutConfig	Eden 설정을 읽거나 바꿉니다
+CommandAboutCustomMarker	세계 지도에 표식을 놓거나 지웁니다
+CommandAboutDeaths	캐릭터의 사망 횟수를 보여 줍니다
+CommandAboutDeposit	골드나 아이템을 보관함으로 옮깁니다
+CommandAboutDialog	마지막 NPC에게 대화 답변을 보냅니다
+CommandAboutDisableHeroSkill	영웅의 스킬 슬롯을 끄거나 켭니다
+CommandAboutDropBuff	유지 중인 스킬을 해제합니다
+CommandAboutDropItem	가방에서 아이템을 버립니다
+CommandAboutDuncan	던컨까지의 진행 상황을 파티에 알립니다
+CommandAboutEmote	감정 표현
+CommandAboutEnter	미션을 시작하거나 엘리트 지역에 들어갑니다
+CommandAboutExplore	지도의 탐험 보기를 전환합니다
+CommandAboutExportSkills	모든 스킬의 텍스트를 파일로 씁니다
+CommandAboutFame	감정 표현: 명성 등급을 보여 줍니다
+CommandAboutFavor	신의 호의가 얼마나 남았는지 보여 줍니다
+CommandAboutFps	프레임 제한을 보여 주거나 설정합니다
+CommandAboutG	길드 채팅에 씁니다
+CommandAboutGuild	감정 표현: 길드 순위를 보여 줍니다
+CommandAboutHealth	체력을 보여 줍니다
+CommandAboutHelp	도움말 창을 엽니다
+CommandAboutHero	영웅의 전투 방식이나 대상을 설정합니다
+CommandAboutHide	창을 숨깁니다
+CommandAboutHm	고급 난이도로 전환합니다
+CommandAboutHom	캐릭터의 기념의 전당 페이지를 엽니다
+CommandAboutInvite	플레이어를 파티에 초대합니다
+CommandAboutIp	서버 주소를 보여 줍니다
+CommandAboutKick	플레이어를 파티에서 내보냅니다
+CommandAboutLeave	파티에서 나갑니다
+CommandAboutLiteCensus	지도 파일의 조명을 나열합니다
+CommandAboutLoad	스킬 템플릿을 불러옵니다
+CommandAboutMarkTarget	에이전트 외형 규칙용으로 대상을 표시합니다 (clear: 표시 해제, clearall: 모두 해제)
+CommandAboutMorale	사기를 파티에 알립니다
+CommandAboutNamePet	동물 동료에게 이름을 지어 줍니다
+CommandAboutNicholas	니콜라스의 위치를 보여 줍니다
+CommandAboutNm	일반 난이도로 전환합니다
+CommandAboutObfuscate	화면의 캐릭터 이름을 숨기거나 보여 줍니다
+CommandAboutP	파티 채팅에 씁니다
+CommandAboutPc	거래 채팅에서 가격을 찾아봅니다
+CommandAboutPingBuild	저장한 빌드를 파티에 알립니다
+CommandAboutPingItem	착용한 장비를 파티에 알립니다
+CommandAboutPref	게임 옵션 하나를 보여 주거나 설정합니다
+CommandAboutQuest	진행 중인 퀘스트를 파티에 알립니다
+CommandAboutReport	선택한 플레이어를 신고합니다
+CommandAboutReroll	내 다른 캐릭터로 바꿉니다
+CommandAboutResetTimer	지역 타이머를 다시 시작합니다
+CommandAboutResign	전투에서 항복합니다
+CommandAboutResize	게임 창 크기를 설정합니다
+CommandAboutRoll	모두가 볼 수 있게 주사위를 굴립니다
+CommandAboutScWiki	스피드 클리어 위키를 검색합니다
+CommandAboutShow	창을 보여 줍니다
+CommandAboutSpecial	특별판 효과를 보여 줍니다
+CommandAboutStuck	움직이지 못하는 캐릭터를 빼냅니다
+CommandAboutTarget	근처의 누군가나 무언가를 대상으로 지정합니다
+CommandAboutTb	Eden 메인 창이나 다른 창을 보이거나 숨기거나 제자리로 돌립니다
+CommandAboutTbSetting	Eden 설정 하나를 바꿉니다
+CommandAboutTick	파티에서 준비 표시를 전환합니다
+CommandAboutTitle	타이틀을 다시 보여 줍니다
+CommandAboutToday	오늘의 퀘스트를 보여 줍니다
+CommandAboutToggle	창을 보이거나 숨깁니다
+CommandAboutTomorrow	내일의 퀘스트를 보여 줍니다
+CommandAboutTp	전진기지로 이동합니다
+CommandAboutTrade	거래 채팅에 씁니다
+CommandAboutTransmo	내 모습을 바꿉니다(이 PC에서만)
+CommandAboutTransmoAgent	다른 누군가의 모습을 바꿉니다(이 PC에서만)
+CommandAboutTransmoParty	파티의 모습을 바꿉니다(이 PC에서만)
+CommandAboutTransmoTarget	대상의 모습을 바꿉니다(이 PC에서만)
+CommandAboutTs	TeamSpeak 서버를 파티에 알립니다
+CommandAboutTs3	TeamSpeak 3 서버를 파티에 알립니다
+CommandAboutTs5	TeamSpeak 5 서버를 파티에 알립니다
+CommandAboutUseSkill	준비될 때마다 스킬을 사용합니다
+CommandAboutVanguard	오늘의 선봉대 퀘스트를 보여 줍니다
+CommandAboutVersion	Eden 버전을 보여 줍니다
+CommandAboutVolume	음량을 설정합니다
+CommandAboutWanted	오늘의 빛나는 칼날 현상수배를 보여 줍니다
+CommandAboutWeather	날씨 효과를 전환합니다
+CommandAboutWeekly	주간 보너스를 보여 줍니다
+CommandAboutWhisper	캐릭터에게 귓속말합니다
+CommandAboutWiki	Guild Wars 위키를 검색합니다
+CommandAboutWithdraw	보관함에서 골드나 아이템을 꺼냅니다
+CommandAboutZaishen	감정 표현: 자이센 등급을 보여 줍니다
+CommandAboutZb	오늘의 자이센 현상금을 보여 줍니다
+CommandAboutZc	오늘의 자이센 전투 퀘스트를 보여 줍니다
+CommandAboutZm	오늘의 자이센 미션을 보여 줍니다
+CommandAboutZv	오늘의 자이센 정복을 보여 줍니다
+CommandArgAction	동작
+CommandArgAgent	에이전트 ID
+CommandArgAmount	양
+CommandArgArea	지역
+CommandArgBuild	빌드
+CommandArgChannel	채널
+CommandArgCharacter	캐릭터
+CommandArgCharacterMessage	캐릭터, 메시지
+CommandArgClimate	기후
+CommandArgCondition	조건
+CommandArgDialog	대화 ID
+CommandArgDistrict	구역
+CommandArgDye	염료
+CommandArgFile	파일
+CommandArgFileId	파일 ID
+CommandArgFlags	플래그
+CommandArgHeight	높이
+CommandArgHenchman	용병
+CommandArgHero	영웅
+CommandArgInStep	단계 안
+CommandArgItem	아이템
+CommandArgLabel	라벨
+CommandArgLook	모습
+CommandArgMap	지도 ID
+CommandArgMember	파티원
+CommandArgMessage	메시지
+CommandArgModel	모델 ID
+CommandArgModels	모델 ID
+CommandArgName	이름
+CommandArgNameOrId	이름 또는 모델 ID
+CommandArgNpc	NPC ID
+CommandArgNumber	번호
+CommandArgOrder	순서
+CommandArgOutpost	전진기지
+CommandArgPercent	퍼센트
+CommandArgPiece	부위
+CommandArgPlace	장소
+CommandArgPreference	옵션
+CommandArgProfile	프로필
+CommandArgSection	섹션
+CommandArgSetting	설정
+CommandArgSides	면 수
+CommandArgSilent	silent
+CommandArgSize	크기
+CommandArgSkill	스킬 ID
+CommandArgSlot	슬롯
+CommandArgSound	소리
+CommandArgState	상태
+CommandArgTarget	대상
+CommandArgTitle	타이틀 ID
+CommandArgValue	값
+CommandArgWhen	시점
+CommandArgWidth	너비
+CommandArgWindow	창
+CommandArgWindows	창
+CommandArgWords	단어
+CommandArgX	x
+CommandArgY	y
+CompletionBonus	보너스
+CompletionCampaign	%str1% (%num2%개 중 %num1%개 완료) - %num3%%
+CompletionCampaignUnlocked	%str1% (%num2%개 중 %num1%개 봉인 해제) - %num3%%
+CompletionCharacter	캐릭터
+CompletionCount	%num1%
+CompletionDone	완료
+CompletionEliteSkills	엘리트 스킬
+CompletionHard	고급 난이도
+CompletionHardBonus	고급 난이도 보너스
+CompletionHats	모자: %str1% (%num2%개 중 %num1%개 수집) - %num3%%
+CompletionHeroes	영웅
+CompletionMissions	미션
+CompletionMonument	%str1% (%num2%점 중 %num1%점 획득, %num4%개 중 %num3%개 봉헌) - %num5%%
+CompletionNext	다음 캐릭터
+CompletionNormal	일반 난이도
+CompletionOutposts	전진기지
+CompletionPveSkills	PvE 스킬
+CompletionTitle	달성
+CompletionVanquishes	정복
+DailyCmdLine	%str1%: %str2%
+DailyCmdLineFrom	%str1%, %1 @ %2: %str2%
+DailyDate	날짜
+DailyInDay	%num1%일 후
+DailyInDays	%num1%일 후
+DailyInHour	%num1%시간 후
+DailyInHours	%num1%시간 후
+DailyInMinute	%num1%분 후
+DailyInMinutes	%num1%분 후
+DailyInMonth	%num1%개월 후
+DailyInMonths	%num1%개월 후
+DailyInSecond	%num1%초 후
+DailyInSeconds	%num1%초 후
+DailyInWeek	%num1%주 후
+DailyInWeeks	%num1%주 후
+DailyInYear	%num1%년 후
+DailyInYears	%num1%년 후
+DailyNicholas	여행자 니콜라스
+DailyNicholasWithdraw	GOTT %num1%개 분량 꺼내기(아이템 %num2%개)
+DailySandford	니콜라스 샌드포드
+DailyTitle	일일 퀘스트
+DailyToday	오늘
+DailyTomorrow	내일
+DailyTravelTake	이동해서 퀘스트 받기
+DailyVanguard	선봉대 퀘스트
+DailyWanted	현상수배
+DailyWeeklyPve	주간 보너스 PvE
+DailyWeeklyPvp	주간 보너스 PvP
+DailyZaishenBounty	자이센 현상금
+DailyZaishenCombat	자이센 전투
+DailyZaishenMission	자이센 미션
+DailyZaishenVanquish	자이센 정복
+DailyZmAlertLine	오늘의 자이센 미션: %str1%
+DamageTitle	피해
+DayNightAdvanced	고급
+DayNightAmbience	지역 분위기
+DayNightAurora	북극광
+DayNightAuroraAlways	매일 밤
+DayNightAuroraAutomatic	먼 북쪽에서만
+DayNightAuroraNever	안 함
+DayNightAuroraStrength	북극광 밝기
+DayNightAutomatic	자동
+DayNightChangeTime	시간대 바꾸기
+DayNightCharacterShadowDistance	캐릭터 그림자 거리
+DayNightCharacterShadows	세밀한 캐릭터 그림자
+DayNightClock	시계
+DayNightClockCycle	빠른 주기
+DayNightClockFixed	고정 시각
+DayNightClockMap	맵 고유의 시각
+DayNightClockSystem	시스템 시각
+DayNightCloudAltocumulus	고적운
+DayNightCloudAltostratus	고층운
+DayNightCloudCirrus	권운
+DayNightCloudCumulonimbus	적란운
+DayNightCloudCumulus	적운
+DayNightCloudKind	구름 종류
+DayNightCloudLenticular	렌즈구름
+DayNightCloudSpeed	구름 속도
+DayNightCloudStratus	층운
+DayNightClouds	사용자 구름
+DayNightContrast	대비
+DayNightCycleMinutes	하루의 길이
+DayNightEffects	모드 효과
+DayNightExposure	노출
+DayNightFireCount	동시 광원 수
+DayNightFireFlicker	불빛 깜박임
+DayNightFireLights	불과 빛나는 것의 빛
+DayNightFireRadius	빛의 범위
+DayNightFireShadows	빛이 그림자를 드리움
+DayNightFireStrength	밝기
+DayNightFixedHour	시각
+DayNightGalaxyAngle	은하수 각도
+DayNightGalaxyStrength	은하수 밝기
+DayNightGlowLights	빛나는 장비와 물체의 빛
+DayNightGrade	색 보정
+DayNightHaze	먼 곳의 연무
+DayNightHighResShadows	고해상도 그림자
+DayNightHighlights	반짝이는 장비의 하이라이트
+DayNightHintChangeTime	게임의 시간을 낮과 밤의 주기로 바꾸고, 게임의 하늘은 시각에 따라 물듭니다. 끄면 맵의 해가 나타내는 고유의 시각이 유지됩니다.
+DayNightHintClock	시각을 정하는 기준: 컴퓨터의 시계, 모든 플레이어에게 같은 짧은 하루, 변하지 않는 한 시각, 또는 맵의 해가 나타내는 시각.
+DayNightHintCycle	빠른 주기의 낮과 밤 한 번이 실제로 몇 분 걸리는지 정합니다.
+DayNightHintFixedHour	시각을 맞춥니다. 고정 시각은 그대로 멈춰 있고, 빠른 주기는 그 시각부터 계속 흐릅니다.
+DayNightHintPlaceSun	시각을 따르지 않고 해(밤에는 달)를 원하는 방향과 높이에 고정합니다.
+DayNightHintSunAzimuth	해를 직접 놓을 때의 방향입니다.
+DayNightHintSunElevation	해를 직접 놓을 때 지평선 위의 높이입니다.
+DayNightHours	%num1%시
+DayNightLightGlow	불꽃과 주문 주위의 빛무리
+DayNightMapCanopy	맵의 나뭇가지 덮개
+DayNightMapClouds	맵의 구름
+DayNightMilkyWay	은하수
+DayNightMoonRays	달빛 줄기
+DayNightMoonStrength	달의 세기
+DayNightMoonlight	달빛
+DayNightNightLight	밤의 밝기
+DayNightPlaceSun	해를 직접 놓기
+DayNightRegion	기후
+DayNightRegionAscalon	아스칼론 (불길의 전쟁 이전)
+DayNightRegionCantha	칸타
+DayNightRegionCrystalDesert	크리스탈 사막
+DayNightRegionElona	엘로나
+DayNightRegionKryta	크리타
+DayNightRegionMaguuma	마그마
+DayNightRegionRingOfFire	화염의 환상 열도
+DayNightRegionRuinedAscalon	아스칼론 (불길의 전쟁 이후)
+DayNightRegionShiverpeaks	쉬버산
+DayNightReplaceShadows	게임 자체 그림자 대체
+DayNightReplaceSky	하늘 대체
+DayNightShadowDistance	거리
+DayNightShadowHardening	높을수록 부드럽게
+DayNightShadowStrength	어두움
+DayNightShadowTint	그늘에 비치는 하늘색
+DayNightShadows	해와 달의 그림자
+DayNightSharpen	선명하게
+DayNightSharpenStrength	선명도 세기
+DayNightSkyStyle	지역별 하늘 색
+DayNightSpellLights	빛나는 효과의 빛
+DayNightStars	별
+DayNightStyleStrength	그림 같은 빛
+DayNightSunAndMoon	해와 달
+DayNightSunAzimuth	방향
+DayNightSunElevation	높이
+DayNightSunGlow	해의 빛무리
+DayNightSunRays	햇살
+DayNightTip	하늘을 시각에 따라 물들이고 낮과 밤의 주기, 해와 불의 그림자, 지역별 색으로 세계를 새로 비춥니다.
+DayNightTitle	낮과 밤
+DayNightVibrance	생동감
+DayNightWarmth	따뜻함
+DayNightWater	개선된 강과 호수
+DayNightWaterRipples	잔물결
+DayNightWaterSparkle	해와 달의 반짝임
+DayNightWaterSpeed	흐름 속도
+DayNightWaterStrength	세기
+DayNightWaterTint	색
+DayNightWindowCloudsInPlace	사용자 구름이 맵의 구름을 대신합니다.
+DayNightWindowCustom	사용자 지정
+DayNightWindowDawn	새벽
+DayNightWindowDay	낮
+DayNightWindowDusk	황혼
+DayNightWindowGameSky	맵이 고유의 시간을 유지합니다. 낮과 밤의 주기를 쓰려면 "시간대 바꾸기"를 켜세요(고급, 시간).
+DayNightWindowHeadAtmosphere	대기
+DayNightWindowHeadClouds	구름
+DayNightWindowHeadColour	색
+DayNightWindowHeadImage	화질
+DayNightWindowHeadMoon	달과 밤
+DayNightWindowHeadNightSky	밤하늘
+DayNightWindowHeadSky	하늘
+DayNightWindowHeadSun	해
+DayNightWindowHelpCharacterDistance	카메라에서 얼마나 떨어진 캐릭터까지 세밀한 그림자를 받는지 정합니다. 멀수록 더 많은 캐릭터에 닿지만, 그림자가 부드러워지고 그리는 데 조금 더 듭니다.
+DayNightWindowHelpClimate	자동은 맵을 따르며, 특별한 하늘이 있는 맵은 고유의 하늘과 시간을 유지합니다. 여기서 지역을 고르면 그런 맵에도 낮과 밤이 생깁니다. 실내 맵은 항상 고유의 하늘과 시간을 유지하지만, 빛과 그림자는 그곳에서도 적용됩니다.
+DayNightWindowHelpClouds	맵의 구름 대신 시각에 따라 빛을 받는 흐르는 구름을 그립니다. 끄면 맵의 구름이 돌아옵니다.
+DayNightWindowHelpFireShadows	화면에 보이는 것이 불과 빛나는 것의 빛에 그림자를 드리웁니다. 동적 그림자나 앰비언트 오클루전이 필요합니다. "게임 자체 그림자 대체"를 켜거나 그래픽 옵션에서 "앰비언트 오클루전"을 켜세요.
+DayNightWindowHelpGlow	불, 횃불, 빛나는 주문 효과가 주변으로 부드럽게 번집니다.
+DayNightWindowHelpHardening	그림자는 물체가 땅에 닿는 곳에서 또렷하고, 그림자를 드리우는 부분이 높을수록 부드러워집니다. 나무 꼭대기의 그림자는 울타리 기둥의 그림자보다 부드럽습니다.
+DayNightWindowHelpHighlights	윤이 나는 무기와 갑옷처럼 게임이 반사되는 것으로 그리는 부분에 불, 빛나는 것, 해와 달의 또렷한 하이라이트가 생깁니다.
+DayNightWindowHelpMapCanopy	일부 맵은 하늘을 덮는 나뭇가지를 그립니다. 끄면 열린 하늘이 보입니다.
+DayNightWindowHelpMapClouds	이 맵에서 게임이 그리는 구름을 보여 줍니다. 끄면 맑은 하늘이 됩니다.
+DayNightWindowHelpPerformance	그림자의 해상도와 거리, 주변을 비추는 빛의 수를 정합니다. 고급 페이지에서 이 가운데 하나를 바꾸면 사용자 지정으로 표시됩니다.
+DayNightWindowHelpReplaceSky	구름과 나뭇가지 덮개를 포함한 맵의 하늘 대신 지역의 색으로 하늘을 그립니다. 끄면 시각에 따라 물드는 맵의 하늘이 유지됩니다.
+DayNightWindowHelpShadeTint	그늘은 해가 아니라 푸른 하늘이 비추므로 차가운 색을 띠며, 해가 낮을수록 더 푸릅니다.
+DayNightWindowHelpSunAndMoon	게임이 하늘에 그린 해 대신, 시각에 맞는 자리에 해를, 밤에는 달을 그립니다.
+DayNightWindowHint	낮과 밤의 설정입니다. 시계, 해, 그 밖에 바뀌는 모든 것을 정합니다.
+DayNightWindowNight	밤
+DayNightWindowNoCanopy	이 맵의 하늘에는 나뭇가지 덮개가 없습니다.
+DayNightWindowOff	효과가 꺼져 있습니다.
+DayNightWindowOwnSky	이 맵은 고유의 하늘과 시간을 유지합니다(실내 또는 특별한 하늘). 빛과 그림자는 게임의 해를 따릅니다.
+DayNightWindowPerformance	성능
+DayNightWindowProfileBalanced	균형
+DayNightWindowProfileQuality	품질
+DayNightWindowProfileSmooth	부드러움
+DayNightWindowProfileSpeed	속도
+DayNightWindowReset	초기화
+DayNightWindowResetAsk	낮과 밤의 모든 설정을 기본값으로 되돌릴까요?
+DayNightWindowResetTip	낮과 밤의 모든 설정을 기본값으로 되돌립니다. 모드 효과와 고급은 그대로 둡니다.
+DayNightWindowShow	낮과 밤 창 표시
+DayNightWindowSkyReplaced	그려진 하늘이 맵의 하늘을 대신합니다.
+DayNightWindowSunLine	해의 방향 %str1%도, 높이 %str2%도
+DayNightWindowTabAtmosphere	대기
+DayNightWindowTabImage	화면
+DayNightWindowTabLights	빛
+DayNightWindowTabShadows	그림자
+DayNightWindowTabSky	하늘
+DayNightWindowTabTime	시간
+DayNightWindowTabWater	물
+DayNightWindowThreeHours	3시간 주기
+DayNightWindowTipBalanced	그림자 2048, 그림자 거리 2400, 빛 12개.
+DayNightWindowTipQuality	그림자 4096, 그림자 거리 2400, 빛 16개.
+DayNightWindowTipSmooth	그림자 2048, 그림자 거리 1800, 빛 8개.
+DayNightWindowTipSpeed	그림자 2048, 그림자 거리 1400, 게임의 캐릭터 그림자, 빛 4개.
+DayNightWindowWaiting	맵을 불러오기를 기다리는 중입니다.
+DialogSyntax	'/dialog [대화ID]'(예: '/dialog 0x184')는 대화 중인 NPC에게 대화 ID를 보냅니다.
+DialogSyntaxTake	'/dialog take'는 대화 중인 NPC의 첫 번째 퀘스트나 보상을 자동으로 받습니다.
+DropClear	지우기
+DropColAvgValue	평균 가치
+DropColCount	개수
+DropColDamage	피해 범위
+DropColIcon	아이콘
+DropColItem	아이템
+DropColQty	수량
+DropColRequirement	요구 조건
+DropColTime	시각
+DropColTotalQty	총 수량
+DropColValue	가치(골드)
+DropColWeaponType	무기 종류
+DropDamageBlunt	둔기
+DropDamageChaos	혼돈
+DropDamageCold	냉기
+DropDamageDark	암흑
+DropDamageEarth	대지
+DropDamageFire	화염
+DropDamageGeneric	일반
+DropDamageHoly	신성
+DropDamageLightning	번개
+DropDamageNature	자연
+DropDamagePiercing	관통
+DropDamageSacrifice	희생
+DropDamageSlashing	베기
+DropDisabled	드롭 기록이 꺼져 있습니다. 사용하려면 옵션에서 켜십시오.
+DropGoldTotal	총 골드 가치: %num1%
+DropGroupBy	그룹:
+DropGroupItemName	아이템 이름
+DropGroupMap	지도
+DropGroupNone	없음
+DropGroupRarity	희귀도
+DropGroupType	종류
+DropGroupWeapon	무기
+DropNonWeapon	무기 아님
+DropRarityBlue	파란색
+DropRarityGold	금색
+DropRarityGreen	초록색
+DropRarityPurple	보라색
+DropRarityWhite	흰색
+DropTotal	드롭 수: %num1%
+DropTypeAxe	도끼
+DropTypeBag	가방
+DropTypeBoots	장화
+DropTypeBow	활
+DropTypeBundle	짐
+DropTypeCcShards	사탕 지팡이 조각
+DropTypeChestpiece	상의
+DropTypeCostume	의상
+DropTypeCostumeHeadpiece	의상 머리 장식
+DropTypeDaggers	단검
+DropTypeDye	염료
+DropTypeGloves	장갑
+DropTypeGold	골드
+DropTypeHammer	해머
+DropTypeHeadpiece	투구
+DropTypeKey	열쇠
+DropTypeKit	키트
+DropTypeLeggings	하의
+DropTypeMaterials	재료
+DropTypeMinipet	미니어처
+DropTypeOffhand	보조 장비
+DropTypePresent	선물
+DropTypeQuestItem	퀘스트 아이템
+DropTypeRune	룬/강화
+DropTypeSalvage	분해 아이템
+DropTypeScroll	두루마리
+DropTypeScythe	낫
+DropTypeShield	방패
+DropTypeSpear	창
+DropTypeStaff	지팡이
+DropTypeStorybook	이야기책
+DropTypeSword	검
+DropTypeTrophy	전리품
+DropTypeUnknown	알 수 없음
+DropTypeUsable	사용 아이템
+DropTypeWand	완드
+DropUnknownKey	(알 수 없음)
+DupingCounter	%str1%: %num1%
+DupingMinds	정신
+DupingSouls	영혼
+DupingWaters	물
+EditKeyNotSent	액세스 키를 보내지 않았습니다.
+EditKeyUnknown	액세스 키를 추가하는 동안 연결이 끊겼습니다. 추가되었는지 알 수 없습니다. 계정 콘텐츠를 확인하세요.
+EnterPromptToHard	일반 난이도에서 이미 완료했습니다. 고급 난이도로 바꿀까요?
+EnterPromptToNormal	고급 난이도에서 이미 완료했습니다. 일반 난이도로 바꿀까요?
+ExploreConfirm	둘러보는 동안 캐릭터는 이 지역에 남아 공격받을 수 있습니다. 탐색 보기를 여시겠습니까?
+ExploreOff	탐색 보기를 껐습니다.
+ExploreOn	탐색 보기를 켰습니다. 캐릭터는 그 자리에 남습니다. 돌아오려면 /explore 를 입력하세요.
+ExplorePulledBack	탐색 보기가 끝났습니다: 캐릭터를 조작해야 합니다.
+ExploreRefused	로딩 중, 관전 중, 사망 중, 컷신 중에는 탐색 보기를 사용할 수 없습니다.
+FactionAllegiance	충성
+FactionEmpty	데이터를 보려면 칸타 전진기지에 들어가세요
+FactionFaction	세력
+FactionGuild	길드
+FactionOutpost	전진기지
+FactionRank	순위
+FactionTitle	세력 순위표
+FactionWarnKurzickEarned	얻은 커지크 진영 점수: %num1% / %num2%
+FactionWarnKurzickGreater	얻은 커지크 진영 점수가 룩손보다 많습니다
+FactionWarnLuxonEarned	얻은 룩손 진영 점수: %num1% / %num2%
+FactionWarnLuxonGreater	얻은 룩손 진영 점수가 커지크보다 많습니다
+FactionWiki	위키
+FriendAliasAppend	덧붙이기
+FriendAliasNone	없음
+FriendAliasReplace	바꾸기
+GuildWarsWiki	Guild Wars 위키
+HairTransformNotSent	외모 변경이 적용되지 않았습니다: 모습 변경이 꺼져 있습니다.
+HeroBuildsAddTeam	팀 빌드 추가
+HeroBuildsDate	%num2%년 %str1% %num1%일 %str2%
+HeroBuildsTeamName	%str1%의 팀 빌드, %str2%
+HeroBuildsTitle	영웅 빌드
+HeroEditAddHero	영웅 칸 추가
+HeroEditAddPlayer	플레이어 칸 추가
+HeroEditChooseHero	영웅 선택
+HeroEditClose	닫기
+HeroEditConfirmDelete	팀 빌드를 삭제할까요? 되돌릴 수 없습니다.
+HeroEditConfirmReroll	정말인가요?
+HeroEditConfirmSendAll	빌드마다 따로 메시지 보내기
+HeroEditCopy	빌드 코드 복사
+HeroEditCopyCode	팀 빌드 코드 복사
+HeroEditDelete	빌드 삭제
+HeroEditDeleteTeam	삭제
+HeroEditDown	아래로
+HeroEditDuplicate	복제
+HeroEditEdit	편집
+HeroEditGroup	그룹
+HeroEditGuard	방어
+HeroEditMode	모드
+HeroEditModeHard	고급 난이도
+HeroEditModeKeep	바꾸지 않음
+HeroEditModeNormal	일반 난이도
+HeroEditMoveDown	아래로 이동
+HeroEditMoveUp	위로 이동
+HeroEditPanelHide	패널: 숨기기
+HeroEditPanelShow	패널: 보이기
+HeroEditPcons	소모품:
+HeroEditSendAll	모든 빌드를 채팅에 보내기
+HeroEditSendCode	팀 빌드 코드를 채팅에 보내기
+HeroEditTeamName	영웅 빌드 이름
+HeroEditTipEdit	빌드 편집
+HeroEditTipLoad	빌드 불러오기
+HeroEditTipMenu	더 많은 옵션
+HeroEditTipReroll	%str1%(으)로 바꾸고 빌드 불러오기
+HeroEditTipSend	팀 채팅에 보내기
+HeroEditTipStop	편집 끝내기
+HeroEditUp	위로
+HeroEditView	빌드 보기
+HintAccountInvDetailedView	자세한 목록과 아이콘 격자 보기를 전환합니다.
+HintAccountInvGather	'인벤토리 모으기' 버튼을 표시합니다. 각 캐릭터로 한 번씩 플레이해 아이템을 읽습니다.
+HintAccountInvHideEquipment	착용 중인 아이템을 숨깁니다.
+HintAccountInvHideEquipmentPack	장비 가방의 내용을 숨깁니다.
+HintAccountInvHideHeroArmor	영웅이 입은 방어구를 숨깁니다.
+HintAccountInvHideOtherAccounts	현재 활성 계정의 것이 아닌 아이템을 숨깁니다.
+HintAccountInvHideUnclaimed	미수령 아이템 창의 아이템을 숨깁니다.
+HintAccountInvMergeStacks	겹칠 수 없는 아이템을 포함해 같은 아이템을 합칩니다.
+HintAccountInvWindow	이 컴퓨터에 보관된 데이터로 모든 캐릭터의 아이템을 한 창에 보여 줍니다.
+HintActiveQuestWidget	진행 중인 퀘스트의 이름과 목표, 또는 미션의 목표를 보여 줍니다
+HintAgentAppearanceWindow	에이전트 외형 창을 엽니다: 나침반의 에이전트 점을 색칠하는 규칙입니다("에이전트 외형 규칙으로 나침반 에이전트 색칠"이 켜져 있을 때). 편집은 바로 저장됩니다.
+HintAgentShadowCut	Eden 고유 설정: 카메라에서 2500보다 먼 캐릭터는 햇빛 그림자를 드리우지 않습니다. 붐비는 마을에서 시간을 아낍니다. 먼 그림자는 화면에서 작습니다. 기본값은 켜짐입니다.
+HintAlcoholOnlyDrunk	술 효과가 없을 때 위젯을 숨깁니다.
+HintAlcoholWidget	캐릭터의 취기를 막대로 보여 줍니다(탐험 지역만).
+HintAmbientOcclusion	주름진 곳과 표면이 맞닿는 곳을 어둡게 합니다.
+HintAoHalf	Eden 자체 기능: 앰비언트 오클루전을 절반 해상도(픽셀 수는 4분의 1)로 계산합니다. 약한 그래픽 카드에서 빨라지고 음영은 조금 거칠어집니다. 기본값은 켬. 바로 적용됩니다.
+HintAoeColour	알파 0은 그쪽을 숨깁니다. 미션 지도와 나침반의 범위 효과 원에 쓰입니다.
+HintArmoryWindow	무기고 표시: 캐릭터에 방어구와 무기를 미리 봅니다.
+HintAudioWindow	오디오 설정 창을 표시합니다: 게임 소리와 음악 차단.
+HintAutoAcceptFrom	체크 여부와 관계없이 그들의 파티 초대를 바로 수락합니다.
+HintAutoAcceptInvites	다른 사람의 파티에 초대받았을 때.
+HintAutoAcceptJoin	플레이어가 내 파티에 참가하려고 할 때.
+HintAutoAge2	채팅에 /age가 표시된 후 Eden이 /age2 시간을 보여 줍니다.
+HintAutoAgeVanquish	정복이 완료되는 즉시 게임 서버에 /age를 보내 서버 측 완료 시간을 받습니다.
+HintAutoChestKey	잠긴 상자를 열 때 맞는 열쇠를 스스로 사용합니다.
+HintAutoChestLockpick	잠긴 상자를 열 때 자물쇠 따개를 스스로 사용합니다.
+HintAutoReturnOnDefeat	파티를 이끄는 중이면 전멸 시 파티를 자동으로 전진기지로 돌려보냅니다.
+HintAutoSetAway	'온라인'이었을 때만.
+HintAutoSetAwayDelay	상태가 '자리 비움'이 되기까지 입력이 없는 분.
+HintAutoSetOnline	'자리 비움'이었을 때만.
+HintAutoShot	이것이 완료되면 스스로 스크린샷을 찍습니다.
+HintAutoSkipCinematic	컷신을 스스로 건너뜁니다.
+HintBackupAudioFiles	백업에 설정 폴더의 소리도 포함합니다.
+HintBackupBrowse	여기서 만든 ZIP 압축 파일을 골라 그 파일들을 설정 폴더에 다시 씁니다.
+HintBackupCreate	설정 폴더의 선택한 파일을 원하는 위치에 ZIP 압축 파일 하나로 저장합니다. 키와 토큰(Twitch, TeamSpeak, 음성)은 들어가지 않고, 저장된 채팅은 들어갑니다. 플레이어와 캐릭터 이름(목록, 계정 인벤토리, 별칭, 채팅)도 들어갑니다.
+HintBackupImageFiles	백업에 설정 폴더의 이미지도 포함합니다.
+HintBackupTextFiles	백업에 설정 폴더의 텍스트 파일(설정, 목록, 로그)을 포함합니다.
+HintBindSearchKey	다음에 누르는 키가 설정 검색을 엽니다.
+HintBlockAvatarForm	더비시 아바타 정예 스킬을 써도 캐릭터 외형을 유지합니다.
+HintBlockDropSparkle	이 설정을 바꾼 뒤 나타나는 드롭에 적용됩니다.
+HintBlockEnterArea	지도를 불러올 때 화면에 나타나는 지역 이름과 종류를 숨깁니다.
+HintBlockFloat	캐릭터 위에 뜨는 이 종류의 숫자를 숨깁니다.
+HintBlockFx	이 애니메이션과 소리를 막습니다.
+HintBlockOthersFx	다른 플레이어에게만 적용됩니다.
+HintBlockVanquishPopup	정복을 완료하면 화면에 나타나는 보상 화면을 숨깁니다. 채팅 줄은 그대로 표시됩니다.
+HintBlockWeaponSkin	플레이어 무기의 무기 주문 외형을 숨깁니다.
+HintBondRefrain	나와 내 영웅에게만 보입니다. 다른 플레이어의 후렴은 클라이언트에 알려지지 않으므로, 그들에게 유지하는 후렴은 표시할 수 없습니다.
+HintBonds	각 파티원에게 유지 중인 마법부여를 보여 줍니다.
+HintBondsAllies	'아군'은 소환석처럼 파티 창에 나타나는 이들을 말합니다.
+HintBondsClickCast	탐험 지역에서 빈 결속 칸을 클릭하면, 스킬이 재충전되었을 때 그 파티원에게 그 결속을 시전합니다.
+HintBondsClickDrop	결속을 클릭했을 때의 동작: 마법부여 해제 또는 아무것도 안 함.
+HintBondsEnabled	이 결속이 스킬 바에 있으면 결속 위젯에 열이 생깁니다.
+HintBondsLowAttributeOverlay	현재 특성 수준보다 낮게 시전된 효과를 덮습니다. 자신과 영웅에게만 적용되며 결속은 포함하지 않습니다.
+HintBondsOffset	파티 창과의 거리
+HintBondsOverlayParty	체크를 해제하면 이 위젯을 파티 창의 왼쪽(또는 오른쪽)에 보여 줍니다. 체크하면 파티 창 안의 체력 바 위에 겹쳐 보여 줍니다.
+HintBondsWeaponSpells	드워프 수호자의 무기나 파열의 무기 같은 스킬 바의 무기 주문을 보여 줍니다. 나와 내 영웅에게만 보입니다: 다른 플레이어의 무기 주문은 클라이언트에 알려지지 않으므로 그 칸은 비어 있습니다.
+HintBountyKillTextSize	카운터의 글자 크기 (px, 16~48).
+HintBountyKillTracker	활성 현상금 효과 아이콘에 처치 수를 겹쳐 표시합니다 (고급 난이도 아이콘의 정복 카운터와 같음).
+HintBreakoutButton	이 창을 표시하거나 숨기는 작은 버튼을 화면에 둡니다. 메인 창으로 다시 끌어다 놓으면 제거됩니다.
+HintBreakoutLock	이 분리 버튼은 끌 수 없습니다. 클릭하면 여전히 창을 열고 닫습니다.
+HintBreakoutPos	이 설정을 쓰려면 분리 버튼을 보여야 합니다
+HintBreakoutSnap	끌고 있는 분리 버튼이 이 크기 비율 안에서 화면 가장자리와 다른 버튼에 맞춰집니다. Shift를 누르면 같은 간격의 격자에 맞춰집니다.
+HintBuildsAutoLoadPcons	캐릭터에 빌드를 불러올 때 그 빌드의 소모품도 자동으로 불러옵니다.
+HintBuildsHideExplorable	탐험 지역에 들어가면 빌드 창과 열린 팀 빌드를 닫습니다.
+HintBuildsOneTeam	새 팀 빌드를 열면 다른 팀 빌드를 닫습니다.
+HintBuildsOrderByName	팀 빌드를 이름순으로 나열합니다. 끄면 빌드 파일의 순서입니다.
+HintBuildsSendPcons	팀 채팅에서 빌드 템플릿 다음에 빌드가 쓰는 소모품을 보여 주는 두 번째 메시지를 자동으로 보냅니다. 보내기는 빌드 자체를 보냅니다.
+HintBuildsWindow	빌드 창을 표시합니다: 캐릭터에 불러오거나 채팅으로 보내는 팀 빌드.
+HintCameraMaxDistance	카메라를 얼마나 멀리 뺄 수 있는지(게임 단위). 900이 게임 자체의 한계입니다.
+HintCameraNoSmoothingPad	카메라 움직임은 기본적으로 즉시가 아니라 부드럽게 처리됩니다. 체크하면 컨트롤러 커서 모드 중에는 부드럽게 하기를 끕니다.
+HintCameraRotationMultiplier	오른쪽 버튼으로 끌 때 카메라가 도는 속도의 배율입니다. 게임의 카메라 회전 속도 설정에 곱해집니다.
+HintCameraSmoothing	마우스로 카메라를 움직일 때 즉시 움직이지 않고 부드럽게 움직입니다.
+HintCartoBirdsEye	버드 아이 나침반은 기록되는 범위를 각 방향 1칸에서 3칸으로 넓힙니다.
+HintCartoEnabled	아직 탐험할 가치가 있는 세계 지도 칸을 세계 지도와 미션 지도에 표시합니다. 다음 지도 로드 때 적용됩니다.
+HintCartoGateGlitch	이동 포털 너머의 지면을 도달 가능으로 셉니다(그림자 걸음으로 관문을 지나는 플레이어용).
+HintCartoGrid	칸 경계를 그립니다. 탐험은 한 칸 단위로 기록됩니다. 너무 축소하면 숨겨집니다.
+HintCartoQuestMarker	안개 지점은 서야 할 칸에 사용자 퀘스트 표식을 놓습니다. 그 지점에 도달하거나 지점이 지워지면 스스로 사라지고, 손으로 지우면 지워진 채로 남습니다. 추천 칸에는 영향을 주지 않습니다.
+HintCartoShowFog	이 지도의 어느 칸에서든 기록할 수 있는 미탐험 지역을 그립니다.
+HintCartoStandCells	들어갈 가치가 있는 칸을 모두 그리고, 그곳에 서면 기록될 안개 칸 수에 따라 음영을 넣습니다.
+HintCartoUncoverable	어떤 지면으로도 기록할 수 없는 안개 칸을 표시합니다. 회색은 도달 불가, 노란색은 관문 글리치로만 도달 가능.
+HintCartoUnexpected	범위 안에 설 수 있는 지면이 없는데 밝혀진 칸을 표시합니다.
+HintCartoWholeContinent	세계 지도를 열면 이 지도뿐 아니라 대륙 전체에서 아직 밝힐 가치가 있는 칸을 그립니다.
+HintChangeSecondaryForTome	갖고 있지 않은 직업의 고서를 사용하면 먼저 그 직업을 보조 직업으로 바꿀지 묻고, 그다음 고서를 사용합니다.
+HintChatAutoUrl	'http://' 또는 'https://'로 시작하는 메시지를 쓰면 템플릿 형식으로 바뀝니다
+HintChatBlockInactiveChannels	게임의 채팅 기록은 무제한이 아닙니다.\n\n이 옵션을 켜면 끈 채널의 메시지를 게임이 기록하지 않습니다.
+HintChatByAuthor	숨길 플레이어의 모든 메시지를 숨깁니다 (한 줄에 한 명, 대소문자 구분 없음).
+HintChatByContent	체크한 채널에서 숨길 단어가 들어간 메시지를 숨깁니다 (한 줄에 하나, 대소문자 구분 없음).
+HintChatContentChannel	숨길 단어를 이 채널에 적용합니다.
+HintChatFilter	이 메시지들을 채팅에서 숨깁니다.
+HintChatFilterAway	...상태가 자리 비움으로 설정되어 있기 때문입니다'
+HintChatFilterChallenge	예: '버티기 보너스: +2점'
+HintChatFilterInvalidTarget	'잘못된 주문/공격 대상입니다.'\n'주문 실패. 영혼은 이 주문의 영향을 받지 않습니다.'\n'대상이 시야에서 가려졌습니다.'\n'이 스킬은 다른 무기 종류가 필요합니다.'\n'대상이 범위 밖에 있습니다.'\n'대상은 출혈/질병/독에 면역입니다(육체 없음).'
+HintChatFilterItemCannotBeUsed	'이 아이템은 마을이나 전진기지에서만 사용할 수 있습니다/사용할 수 없습니다.'\n'이 아이템은 여기서 사용할 수 없습니다.'\n'죽은 파티원이 없으면 사용할 수 없습니다.'\n'이 인스턴스에는 이미 소환석의 아군이 있습니다.'\n'최근 10분 안에 이미 소환석을 사용했습니다.'\n'이 아이템은 남은 사용 횟수가 없습니다.'\n'다른 토닉을 사용하려면 기다려야 합니다.'\n'이 아이템은 길드 홀에서만 사용할 수 있습니다.'
+HintChatFilterOpeningChests	'상자를 사용 중입니다'\n'상자가 잠겨 있습니다. 열려면 자물쇠 따개를 사용해야 합니다.'\n'상자가 잠겨 있습니다. 맞는 열쇠나 자물쇠 따개가 필요합니다.'\n'상자가 비어 있습니다.'
+HintChatFilterPvp	예: 'PvP용 스킬이 업데이트되었습니다!'
+HintChatFilterTargeting	'<대상>을(를) 따라갑니다.'\n'<대상>을(를) 공격합니다.'\n'<대상>을(를) 노립니다.'\n'<대상>에게 <스킬>을(를) 사용합니다'
+HintChatFontSize	채팅 창의 글자 크기입니다.
+HintChatHideFriendlyBubbles	게임 안의 말풍선을 전혀 보여 주지 않습니다
+HintChatHidePlayerBubbles	채팅에 메시지를 보낸 플레이어 캐릭터 위에 말풍선을 보여 주지 않습니다
+HintChatNotice	이 일이 생기면 채팅에 한 줄을 씁니다.
+HintChatOpenLinks	이름이 URL인 템플릿을 클릭하면 그 URL을 브라우저에서 엽니다
+HintChatTimestamp24h	채팅 시간 표시를 24시간 형식으로 합니다(게임의 시간 표시가 켜져 있을 때).
+HintChatTimestampSeconds	채팅 시간 표시에 초도 보여 줍니다(게임의 시간 표시가 켜져 있을 때).
+HintClearChatOnHide	채팅 창이 숨겨지면 입력 중이던 메시지를 지웁니다.
+HintClock24h	오전/오후 대신 24시간 형식을 사용합니다.
+HintClockSeconds	초도 보여 줍니다.
+HintClockTextSize	글자 크기 (px)
+HintClockWidget	컴퓨터의 현재 시각을 보여 줍니다.
+HintCloudSheet	하늘에 움직이는 구름층을 그립니다.
+HintCollectorsEdition	내 캐릭터에만 적용됩니다.
+HintColour	견본을 클릭해 색을 고르세요: 사각형에서 채도와 밝기, 막대에서 색조와 불투명도를 고르거나 #RRGGBBAA를 입력하고 Enter를 누르세요.
+HintCombineFloaters	캐릭터 위에 쌓이는 피해/치유 숫자를 하나로 합쳐 화면을 덜 어지럽게 합니다.
+HintCommandSuggest	"/"로 시작하는 줄을 입력하는 동안 일치하는 명령어와 이어질 수 있는 내용을 보여 줍니다. Enter를 누르기 전에는 아무것도 보내지 않습니다.
+HintCompassAoe	근처 범위 효과(함정, 대소용돌이, 유성 폭풍 등)의 원을 나침반에 그립니다.
+HintCompassFlagLayout	클라이언트 버튼: 나침반에 있는 클라이언트 자체 버튼 (파티, 영웅 1~3, 취소). Eden 줄: 나침반 아래 한 줄에 모두 깃발, 영웅마다 버튼, 해제. Eden 호: 같은 버튼을 나침반 아래쪽 테두리를 따라 배치. 숨김: 나침반에 깃발 버튼을 표시하지 않습니다 (GWToolbox의 "Hide GW compass flagging controls"). 미션 맵의 버튼은 그대로 있습니다.
+HintCompassRanges	미니맵의 범위 원(나, 유령의 본질, 어그로, 순간 이동)을 나침반에 그립니다.
+HintCompletionHeroPortraits	완료 창에 각 영웅의 초상화를 표시합니다. github.com의 GWToolbox 저장소에서 한 번 내려받아 Eden 데이터 폴더에 보관합니다.
+HintCompletionHideAchievements	이미 기념의 전당에 봉헌한 항목을 달성 창에서 뺍니다.
+HintCompletionHideDone	이미 완료한 항목을 숨깁니다.
+HintCompletionHideHats	이 캐릭터가 모은 축제 모자를 달성 창에서 뺍니다. 목록을 갱신하려면 축제 모자 상인에게 말을 걸어 새 모자를 요청하세요.
+HintCompletionHideMissions	완료한 전진기지와 미션을 진행 창에서 뺍니다.
+HintCompletionHideSkills	이 캐릭터가 배운 스킬을 진행 창에서 뺍니다.
+HintCompletionHideUnlocked	계정에서 잠금 해제한 스킬을 달성 창에서 뺍니다.
+HintCompletionHideVanquishes	완료한 정복을 진행 창에서 뺍니다.
+HintCompletionHomFetch	표시된 캐릭터의 기념의 전당을 hom.guildwars2.com에서 (세션당 한 번) 읽어 달성 창에 씁니다.
+HintCompletionShowAsList	각 항목을 이름이 있는 행으로 보여 줍니다. 끄면 아이콘 격자로 보여 줍니다.
+HintCompletionThisAccount	이 계정의 캐릭터만 나열합니다. 끄면 Eden이 본 다른 계정의 캐릭터도 이어서 나열합니다.
+HintCompletionWindow	캐릭터별로 완료한 미션, 정복, 스킬, 영웅을 보여 줍니다.
+HintContactShadows	Eden 자체 기능: 물체가 땅과 닿는 곳에 짧은 그림자를 동적 태양 그림자에 더합니다. 게임에는 없으므로 기본값은 끔입니다. 바로 적용됩니다.
+HintCorpseOnlyWithSkill	그런 스킬이 바에 있을 때만 위젯을 보여 줍니다.
+HintCorpseRange	시체를 세는 거리 (게임 단위).
+HintCorpseWidget	시체를 이용하는 스킬이 쓸 수 있는 주변 시체 수를 셉니다.
+HintCursorSize	마우스 커서 크기(픽셀). 게임 자체는 32입니다. 바꾸면 바로 보입니다.
+HintDailyColumn	일일 퀘스트 창에 이 열을 표시합니다.
+HintDailyDays	창이 며칠 앞까지 나열할지.
+HintDailyNicholasGotts	여행자 니콜라스 메뉴의 꺼내기가 몇 개 분량의 선물을 위해 보관함에서 아이템을 꺼낼지입니다.
+HintDailyOtherSearing	불길의 전쟁 반대편 일일 퀘스트도 보여 줍니다.
+HintDailyQuestsWindow	일일 퀘스트 창을 표시합니다: 자이센 퀘스트, 니콜라스, 현상수배, 주간 보너스.
+HintDailyZmAlert	오늘의 자이센 미션 전진기지에 들어가면 미션 이름과 코인 보상을 채팅에 알립니다.
+HintDamageBarsLeft	해제하면 오른쪽으로 늘어납니다
+HintDamageClickPrint	파티원 행을 Ctrl+클릭하면 순위, 직업, 이름, 피해 비율을 팀 채팅에 보냅니다.
+HintDamageOffset	파티 창과의 거리
+HintDamageOverlayParty	체크를 해제하면 이 위젯을 파티 창의 왼쪽(또는 오른쪽)에 보여 줍니다. 체크하면 파티 창 안의 체력 바 위에 겹쳐 보여 줍니다
+HintDamageShowConditionDps	피해 열 위에, 파티가 전투한 시간 동안 적에게 준 출혈, 화상, 중독, 질병의 초당 피해를 보여 줍니다.
+HintDamageShowDamage	각 구성원의 피해, 파티 전체에서의 비율, 최근 피해 띠를 표시합니다.
+HintDamageShowDps	파티의 전투 시간 동안 각 구성원의 초당 피해를 표시합니다.
+HintDamageShowHealing	각 구성원의 치유량과 막대 위쪽에 최근 치유 띠를 표시합니다.
+HintDamageTimeout	이 시간이 지나면 각 플레이어의 최근 피해/치유 막대가 초기화됩니다
+HintDamageWidth	각 플레이어의 피해 막대 너비 (픽셀).
+HintDamageWindow	각 파티원이 입힌 피해를 보여 줍니다.
+HintDangerRingsDistance	카메라 초점에서 이보다 먼 고리는 그리지 않으며, 거기로 갈수록 흐려집니다.
+HintDangerRingsEnabled	적의 범위 효과(유성 폭풍, 함정 등)를 게임 세계의 땅에 위험 고리로 그립니다. 색은 지도 항목의 범위 효과 색이며, 알파 0은 그쪽을 숨깁니다. 퀘스트 선의 가림 설정에 따라 지형 뒤에서 숨겨집니다.
+HintDangerRingsFillOpacity	고리 안쪽의 불투명도입니다.
+HintDangerRingsLift	고리를 덮은 표면보다 조금 올려, 지형과 깜빡이지 않고 위에 그려지게 합니다.
+HintDangerRingsPulse	0 = 맥동 없음.
+HintDangerRingsRimOpacity	고리 바깥 테두리의 불투명도입니다.
+HintDangerRingsThickness	땅 위 각 고리 바깥 테두리의 너비(게임 단위).
+HintDecimals	소수점이 표시되기 시작하는 시점(밀리초).
+HintDefaultChoice	기본값:\s
+HintDefaultColour	기본값: GWToolbox의 색 (이름표는 클라이언트의 색).
+HintDefaultOff	기본값: 꺼짐.
+HintDefaultOn	기본값: 켜짐.
+HintDefaultValue	기본값: %num1%.
+HintDistanceWidget	대상까지의 거리를 나침반 범위의 백분율과 게임 단위로 보여 줍니다.
+HintDoorMonitorWindow	탐험 지역에서 서버가 열고 닫는 모든 문을 표시합니다: 처음 받은 시각, 처음과 마지막으로 열고 닫은 시각, 현재 상태. 문의 버튼은 다음 애니메이션을 로컬에서만 재생합니다 (아무것도 전송되지 않음).
+HintDownloadSpeed	파일 다운로드에서 작은 청크로 낮추는 대신 지원되는 최대 32 KiB 수신 청크를 씁니다. 기존 연결은 그대로이고 새 연결은 최대 크기로 시작합니다.
+HintDropTrackerIconSize	드롭 기록 표에서 각 드롭의 아이템 아이콘 크기. 0이면 보이지 않습니다.
+HintDropTrackerWindow	기록된 드롭이 있는 드롭 추적기 창을 표시합니다.
+HintDropTracking	플레이하는 동안 떨어지는 아이템을 기록합니다(드롭 추적기의 기록).
+HintDropUaOnCast	불굴의 오라를 다시 시전하면 해제합니다.
+HintDupingCounters	범위 안에 있는 이 고문자들의 수를 Duping 창 위쪽에 보여 줍니다.
+HintDupingHideEmpty	Domain of Anguish 밖이거나 세거나 나열한 고문자가 없으면 Duping 창을 숨깁니다.
+HintDupingRange	고문자를 세고 나열할 나와의 거리(게임 단위).
+HintDupingThreshold	적의 Duping 정보를 보여 줄 체력 임계값
+HintDupingWindow	Domain of Anguish에서 근처의 영혼, 물, 정신 고문자와 각각이 고통의 왕국 소환을 몇 번, 얼마나 전에 시전했는지 나열합니다.
+HintDurationPaint	긴/중간/짧은 지속 시간 색에 따라 스킬 색을 바꿉니다.
+HintEffectDurations	효과 모니터에서 효과의 남은 시간을 보여 줍니다.
+HintEffectMaxSeconds	이 초보다 오래 지속되는 효과는 카운트다운을 표시하지 않습니다.
+HintEffectTrackSpirits	소환한 영혼(피의 찬가 영혼, 흡혈의 영혼 등)의 남은 시간을 영혼이 죽을 때까지 효과 모니터에 보여 줍니다.
+HintEffectVanquishCounter	섬멸 중에 처치한 적 수와 전체 수를 효과 모니터의 고급 난이도 아이콘에 보여 줍니다.
+HintEffectsColourBackground	효과 모니터의 남은 시간 뒤 상자. 완전히 투명하면 그리지 않습니다.
+HintEffectsColourShadow	효과 모니터의 남은 시간 뒤 그림자(1픽셀 오른쪽 아래). 완전히 투명하면 그리지 않습니다.
+HintEffectsColourText	효과 모니터 아이콘에 그리는 남은 시간의 색입니다.
+HintEnemyHpPercent	적 정보를 표시하는 체력 기준
+HintEnemyLastSkill	각 적이 마지막으로 사용한 스킬을 보여 줍니다.
+HintEnemyLastSkillMs	적의 마지막 스킬이 이름 옆에 남아 있는 시간 (밀리초).
+HintEnemyLevel	각 적의 레벨을 보여 줍니다.
+HintEnemyRange	적을 목록에 표시하는 거리 (게임 단위).
+HintEnemyWindow	주변 적의 체력, 레벨, 마지막 스킬을 목록으로 보여 줍니다.
+HintEnterPrompt	미션을 시작할 때 고급 난이도/일반 난이도 설정을 잊는 경우가 있습니다.\nEden은 이를 감지해 현재 캐릭터의 업적을 확인하고,\n선택한 모드로 이미 완료한 미션을 하려 하면\n'정말 하시겠습니까?'라고 물을 수 있습니다.
+HintFactionLeaderboardWindow	지금 있는 전진기지에서 칸타 전진기지를 차지한 길드와 그 세력을 보여 줍니다.
+HintFactionWarn	챌린지 미션이나 정예 미션 전진기지에서 표시됩니다.
+HintFactionWarnPercent	경고가 표시되는 진영 한도의 비율(퍼센트).
+HintFavorAutoCheck	신의 호의를 확인하려고 30초마다 /favor를 보냅니다. 그 답은 채팅에서 숨겨집니다.
+HintFavorCheckNow	지금 /favor를 보냅니다. 답은 채팅에서 숨겨집니다.
+HintFavorHideNone	내 세계에 호의가 없는 동안 오버레이를 숨깁니다.
+HintFavorSound	내 세계에서 신의 호의가 시작되면 소리를 재생합니다.
+HintFavorSoundFile	호의가 시작될 때 재생할 소리(게임 데이터의 파일 번호).
+HintFavorSoundPlay	호의 소리를 지금 재생합니다.
+HintFavorSoundReset	호의 소리를 기본값으로 되돌립니다.
+HintFavorTextColour	호의 오버레이 글자 색입니다.
+HintFavorTextSize	호의 위젯의 남은 시간 크기. 라벨은 이 크기의 절반보다 조금 크게 그려집니다.
+HintFavorWidget	/favor의 응답에서 읽은 세계별 신의 호의를 보여 줍니다.
+HintFlashEvent	이 일이 생기면 아래에서 허용한 경우 작업 표시줄 아이콘을 깜박입니다.
+HintFlashGroup	게임이 활성 창이 아닐 때만 작동합니다.
+HintFocusGroup	켜면 Eden이 인스턴스 입장 같은 중요한 일이\n일어날 때 최소화된 창을\n자동으로 복원할 수 있습니다.
+HintFpsTextColour	FPS 위젯 글자 색입니다.
+HintFpsWidget	클라이언트의 현재 프레임 속도를 보여 줍니다
+HintFrameCap	GWToolbox의 '/fps': 초당 15~400프레임의 고정 상한이며, 설정되어 있는 동안 프레임 제한기를 대신합니다. 0이면 해제합니다.
+HintFreeCamKeepHeight	자유 카메라에서 앞으로 이동할 때 기울기를 따르지 않고 높이를 유지합니다.
+HintFreeCamSmoothing	자유 카메라의 가속과 감속을 부드럽게 합니다.
+HintFreeCamSpeed	자유 카메라(Ctrl+Shift+F)가 나는 속도의 배율. 1000이 원래 속도입니다.
+HintFriendAliasWhisper	친구의 별칭이 캐릭터 이름과 다를 때만.
+HintFriendsAddOfflineWhispered	오프라인인 사람에게 귓속말하면, Eden이 그 사람을 친구 목록에 추가해 다른 캐릭터로 접속 중인지 확인합니다. 접속 중이면 귓속말은 그 캐릭터로 갑니다. 그 뒤 친구 목록에서 지웁니다.
+HintFriendsExplorableShowAs	탐험 지역에서 친구 창을 보여 주는 방식: 창, 위젯(제목 표시줄과 배경 없음) 또는 숨김.
+HintFriendsHoverColour	포인터 아래 친구 위젯 행입니다.
+HintFriendsLockMove	위젯으로 보일 때는 친구 창을 옮길 수 없습니다.
+HintFriendsLockSize	위젯으로 보일 때는 친구 창 크기를 바꿀 수 없습니다.
+HintFriendsOutpostShowAs	전진기지에서 친구 창을 보여 주는 방식: 창, 위젯(제목 표시줄과 배경 없음) 또는 숨김.
+HintFriendsShowMyStatus	예: '나: 온라인'
+HintGamePreferencesWindow	저장된 게임 창 위치를 표시합니다: 각 인터페이스 창의 이름, 표시 여부, 위치와 크기.
+HintGoldTextColour	골드 위젯 글자 색입니다.
+HintGoldWidget	캐릭터가 가진 플래티넘과 골드, 보관함의 것을 보여 줍니다
+HintHealthBarHeight	캐릭터 위에 있는 체력 바의 높이. 100%가 게임 본래의 크기입니다. 바는 위로 커지고 대상의 화살표도 함께 올라갑니다.
+HintHealthBarWidth	캐릭터 위에 있는 체력 바의 너비. 100%가 게임 본래의 크기입니다. 대상의 바도 같은 비율로 커집니다.
+HintHealthClickPrint	위젯을 Ctrl+클릭하면 대상의 체력을 팀 채팅에 보냅니다: "<name>의 체력은 <hp>/<max>(<percent>%)입니다."
+HintHealthWidget	대상의 체력을 백분율과 수치로 보여 줍니다.
+HintHeatHaze	용암이나 불 같은 열원 위의 공기를 일렁이게 합니다.
+HintHeroBuildsFilterProfession	첫 번째 빌드가 당신의 주 직업인 영웅 팀 빌드만 나열합니다.
+HintHeroBuildsHideExplorable	탐험 지역에 들어가면 영웅 빌드 창과 열린 팀 빌드를 닫습니다.
+HintHeroBuildsSortProfession	팀 편집기의 영웅 목록을 직업순, 다음으로 이름순으로 정렬합니다.
+HintHeroBuildsWindow	영웅 빌드 창을 표시합니다: 영웅들의 빌드.
+HintHeroFlagNumbers	나침반, 미션 지도, 깃발 커서에서 영웅 4~7의 깃발에 각자의 번호를 붙입니다. 끄면 클라이언트와 같은 모습: 나침반과 커서에는 영웅 1의 깃발, 미션 지도에는 없음.
+HintHeroPanelByHero	각 영웅이 패널 위치를 유지하므로, 파티 슬롯과 캐릭터가 바뀌어도 위치가 영웅을 따라갑니다.
+HintHeroPanelSnap	영웅 명령 패널을 다른 패널의 위나 아래 가장자리 근처로 끌면 바로 아래나 위에 딱 붙습니다. 딱 붙여 쌓은 패널은 하나의 틀이 되어, 맨 위 패널을 끌면 전체가 움직이고 아래 패널을 끌면 떼어집니다.
+HintHideCompassPings	다른 플레이어가 만든 핑이 나침반에 표시되지 않습니다.
+HintHideDrop	땅에 떨어져 있는 이 아이템들을 숨깁니다.
+HintHideDungeonChestPopup	던전 상자를 열면 화면에 나타나는 보상 화면을 숨깁니다. 채팅 줄은 그대로 표시됩니다.
+HintHideInExplorable	탐험 지역에 들어가면 이 창을 닫습니다.
+HintHideItemDesc	인벤토리나 무기 세트의 아이템 위에 마우스를 올렸을 때\n툴팁에 아이템 이름만 표시합니다.
+HintHideKnownSkills	고서를 두 번 클릭하면 스킬 창에 해당 직업의 모든 스킬이 표시됩니다.\n현재 캐릭터가 이미 가진 스킬을 숨기려면 체크하세요.
+HintHideNames	캐릭터 선택과 게임에서 플레이어 이름을 숨기고 바꿉니다.\n이 변경은 다음 지도 변경 때 적용됩니다.
+HintHideNamesFriends	캐릭터 이름을 무작위로 바꾸는 동안, 친구의 캐릭터는 무작위 이름 대신 친구 목록의 이름(별칭)으로 표시됩니다.
+HintHideNamesOthers	다른 플레이어에게도 지어낸 이름을 붙입니다.
+HintHideNamesSelf	게임과 캐릭터 선택에서 내 이름을 바꿉니다.
+HintHideNonElitesOnCapture	포획의 인장 창에는 범위 안 보스의 엘리트 스킬만 표시됩니다.
+HintHideOutpost	전진기지에서는 숨깁니다.
+HintHideSkillDesc	게임에서 스킬 위에 마우스를 올렸을 때\n툴팁에 스킬 이름과 재사용 대기시간 등만 표시합니다.
+HintHideStorePromo	캐릭터 선택 화면에서 게임 내 상점 메시지를 숨깁니다.
+HintHighPriceThreshold	이 가격(골드)을 넘는 재료 가치는 강조 표시됩니다.
+HintHotkeyAutoTriggers	지도 변경이나 창 포커스 변경 때 실행되도록 설정된 단축키가 키 입력 없이 실행되게 합니다.
+HintHotkeyClicker	켜져 있는 동안 클리커 단축키가 왼쪽 버튼을 반복해서 클릭하게 합니다. 기본값은 꺼짐.
+HintHotkeyClickerDelay	클리커 단축키의 클릭 사이 시간.
+HintHotkeyCoinDrop	켜져 있는 동안 탐험 지역에서 0.5초마다 1골드를 버리게 합니다. 기본값은 꺼짐.
+HintHotkeysActiveInHeader	각 단축키의 활성 체크를 편집기 대신 단축키 창 목록의 행에 둡니다.
+HintHotkeysRunInHeader	실행 버튼을 편집기 대신 단축키 창 목록의 각 행에 둡니다.
+HintHotkeysWindow	단축키 창을 표시합니다: 채팅 보내기, 아이템 사용, 대화 선택, 준비 체크 전환을 하는 키.
+HintIdentifyAllCtrlClick	감정 키트를 Ctrl+클릭하면 그 키트로 모든 아이템을 감정합니다.
+HintIdentifyAllMenu	감정 키트 메뉴에 '모두 감정'을 추가합니다.
+HintIdentifyGreens	체크를 해제하면 모두 감정할 때 녹색 아이템을 건너뜁니다
+HintInfoSection	정보 창에 이 항목을 표시합니다
+HintInfoWindow	카메라, 플레이어, 대상, 지도, 대화 값을 복사할 수 있는 칸으로 표시합니다
+HintInventoryMarketSearch	거래 가능한 아이템 메뉴에 'GWMarket에서 검색' 행이 생깁니다. 아이템의 영어 이름으로 GWMarket 창이 열립니다.
+HintInventoryMenuIn	아이템을 우클릭해 메뉴를 열 수 있는 곳(키트의 모두 감정과 모두 분해, 인벤토리 정렬, 상인 항목).
+HintInventoryWholeStacks	Shift를 누르고 끌면 수량을 묻고, Shift 없이 끌면 수량을 묻지 않고 묶음 전체를 옮깁니다.
+HintInventoryWikiLink	아이템 메뉴에 'Guild Wars 위키' 행이 생깁니다. 아이템의 영어 이름으로 위키를 브라우저에서 검색합니다.
+HintItemHighlight	인벤토리에서 사용할 수 있는 아이템에 윤곽선을 그립니다.
+HintItemOverlayWhere	가방 안 사용 가능한 아이템의 윤곽선을 전진기지 또는 탐험 지역에서 보여 줍니다.
+HintKeepChat	캐릭터를 바꿀 때 채팅 기록과 보낸 메시지를 유지합니다.
+HintLastToResign	파티의 다른 모든 사람이 항복하면 채팅에 한 줄을 씁니다.
+HintLatencyAverage	최근 10회 핑의 평균도 보여 줍니다.
+HintLatencyRed	이 밀리초를 넘는 핑은 빨간색으로 표시됩니다.
+HintLatencyWidget	게임 서버까지의 핑을 보여 줍니다.
+HintLazyChestLooting	상자 옆에서 물건을 줍기 위해 '가장 가까운 아이템 선택' 키를\n사용하면 Eden이 주변의 예약된 아이템을\n선택하려고 시도합니다.
+HintLimitSignetsOfCapture	캐릭터가 포획의 인장을 10개보다 많이 구입했으면 스킬 창에는 10개만 표시합니다.
+HintListChatAuthors	한 줄에 플레이어 이름 하나. 대소문자 구분 없음. 숨길 플레이어 스위치가 켜져 있을 때 적용됩니다.
+HintListChatPatterns	한 줄에 하나. ^...$는 메시지 전체, /패턴/i는 대소문자를 구분하지 않습니다. 역참조와 전후방 탐색은 쓸 수 없으며 basic, extended, awk, grep 구문은 지원하지 않습니다.
+HintListChatWords	한 줄에 하나. 대소문자 구분 없음. 숨길 단어 스위치가 켜져 있을 때 적용됩니다.
+HintListCommandAliases	처음 일치하는 별칭이 실행됩니다: /별칭을 입력하면 그 줄들을 한 줄씩 보냅니다 (각 줄은 채널 기호 / # ! @ $ %로 시작).
+HintListDropsHideParty	파티원에게 예약되었을 때 희귀도 설정과 관계없이 항상 막을 아이템(모델 ID).
+HintListDropsHideYours	희귀도 설정과 관계없이 나에게 항상 막을 아이템(모델 ID).
+HintListDropsKeepParty	파티원에게 예약되어도 절대 막지 않을 아이템(모델 ID). 항상 숨기기 목록이 우선합니다.
+HintListDropsKeepYours	나에게 절대 막지 않을 아이템(모델 ID). 항상 숨기기 목록이 우선합니다.
+HintListHealth	처음 일치하는 기준값이 쓰입니다: 그 퍼센트 아래면 대상 체력 글자가 그 색이 됩니다. 모델 ID, 스킬 ID(내 바에 있는), 지도 ID는 선택 사항입니다 (0 = 전체).
+HintListHideNamesOwn	'내 이름 바꾸기'가 켜져 있을 때 나와 내 캐릭터에 보일 이름. 비우면 무작위 이름을 고릅니다.
+HintListLootBeacons	이름에 이 글자가 들어 있는 드롭은 가치와 관계없이 기본적으로 희귀도 색의 신호등이 붙습니다. 대소문자를 무시하고 게임에 보이는 아이템 이름으로 비교합니다(예: "scroll", "glob of ectoplasm"). 슬래시로 감싼 글자는 정규식이 됩니다(예: /^Superb Charr Carving$/). 닫는 슬래시 뒤에 채팅 필터와 같은 플래그를 붙일 수 있습니다(I는 대소문자 구분을 다시 켭니다). 비교할 희귀도에 체크하세요(없으면 규칙이 꺼집니다). 색을 고르면 기본 색을 덮어쓰고, 투명하면 기본값을 씁니다. 이름 규칙을 먼저 확인하며, 이 목록에서 처음 일치한 규칙이 우선합니다.
+HintListMinimapLines	그 지도의 나침반(과 미션 지도)에 그리는 선. 지도 0은 모든 지도에 그립니다. GWToolbox의 파일 Markers.json에 저장됩니다.
+HintListMinimapMarkers	그 지도의 한 지점에 나침반에 그리는 원. 지도 0은 모든 지도에 그립니다. GWToolbox의 파일 Markers.json에 저장됩니다.
+HintListMinimapPolygons	그 지도에서 점들을 지나 나침반에 그리는 도형. 지도 0은 모든 지도에 그립니다. 점은 세미콜론으로 나눈 x,y 쌍입니다. GWToolbox의 파일 Markers.json에 저장됩니다.
+HintListMods	게임 텍스처를 바꾸는 gMod / TexMod 팩(.tpf, .zip, .dds)입니다. 두 팩이 같은 텍스처를 바꾸면 목록에서 위에 있는 팩이 쓰입니다. 팩 파일을 창에 끌어다 놓으면 설치됩니다.
+HintListPartySort	지도(0 = 전체)와 파티 인원(0 = 전체)마다 직업을 주/보조 쌍으로 순서대로: W R Mo N Me E A Rt P D 또는 Any (예: Mo/Any E/Any).
+HintListPcons	기준값보다 적으면 pcon 숫자가 노란색이 됩니다. 순서는 Pcons 창의 순서입니다. 표시가 꺼진 pcon은 Pcons 창에 나오지 않고 보관함에서 채워지지도 않습니다. 끝에 있는 채우기 전용 아이템은 처음에는 숨겨져 있습니다. 선택하면 전초기지에서 표시되고, 거기서 켜면 보관함에서 채워집니다.
+HintListPreferredSkillOrders	한 행에 빌드 코드 하나: 같은 스킬 8개의 템플릿을 (나나 영웅에게) 불러오면 스킬이 이 행의 순서가 됩니다.
+HintListRangeCircles	미니맵에 그리는 원: 각각 플레이어나 현재 대상을 중심으로 반지름(게임 단위), 선 너비, 색을 정합니다.
+HintListRerollExcluded	/reroll이 절대 고르지 않는 캐릭터(이름. 대소문자와 구두점은 무시). 캐릭터 변경 창의 버튼으로는 여전히 플레이할 수 있습니다.
+HintListRerollPreferred	직업마다 바꿀 캐릭터를 고릅니다. 직업을 비워 두면 처음 사용 가능한 캐릭터를 씁니다.
+HintListSpecialNpcs	탐험 지역에서만, NPC에만 적용됩니다 (적, 하수인, 영혼 제외). 지도 ID 0 = 모든 지도.
+HintListTeamspeak3ApiKey	Teamspeak > Tools > Options > Addons > ClientQuery > Settings에 있습니다
+HintListTradeAlerts	한 줄에 하나: 단어는 대소문자 구분 없이 어디서든 일치하고, /패턴/은 정규식입니다.
+HintListTransmo	/transmo [이름], /transmotarget [이름], /transmoparty [이름]에 쓰는 이름 붙은 NPC 모델. 크기와 플래그는 저장하지만 Eden은 그리지 않습니다.
+HintListTravelAliases	/tp 명령에 쓰는 사용자 약칭입니다. 구역은 선택 사항입니다.
+HintListTravelDestinations	이동 창에 절반 너비 버튼으로 보이는 목적지 (/tp fav1, fav2…도 됨). 현재가 아닌 구역은 창의 구역을 대신합니다.
+HintListTtsKey	제공자가 준 키. 각 줄과 함께 그 제공자에게 보내집니다.
+HintListTtsNpcVoices	이 목소리로 말하는 NPC(NPC ID). 다른 목소리 설정은 지역과 성별에서 정해집니다.
+HintListTwitchChannel	연결할 채널 주인의 Twitch 사용자 이름. 방송 중 내 채널의 메시지를 받으려면 내 Twitch 사용자 이름을 넣으세요.
+HintListTwitchToken	Twitch 연결에 씁니다. 예: oauth:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+HintLiveSplit	이 컴퓨터의 프로그램(LiveSplit One, LiveSplit Server 구성 요소)이 목표 타이머의 리셋, 시작, 스플릿을 받습니다.
+HintLiveSplitFormat	LiveSplit One은 JSON 명령을, LiveSplit Server 구성 요소는 일반 명령을 읽습니다.
+HintLiveSplitPort	LiveSplit 서버가 수신하는 로컬 포트입니다 (기본값 9001).
+HintLockAlliesOnCall	대상을 호출하면 영웅이 그 대상에 고정되고 펫은 전투로 설정됩니다. Eden이 그 명령을 대신 보냅니다.
+HintLockpickLine	잠긴 상자 이름 아래에 가진 자물쇠 따개 수를 보여 줍니다.
+HintLoginLogo	로그인 화면의 로고를 클릭하면 다음 로고가 표시되며, 표시된 로고가 저장됩니다.
+HintLootBeaconsBeamHeight	드롭 위에 서는 빛기둥의 높이(게임 단위).
+HintLootBeaconsBlue	신호등 색은 항상 아이템 이름표와 같으므로 여기서 바꿀 수 없습니다.
+HintLootBeaconsEnabled	희귀도, 상인 가격, 사용자 아이템 규칙으로 고른 드롭에 게임 세계에서 빛기둥을 그립니다. 퀘스트 선의 가림 설정에 따라 지형 뒤에서 숨겨집니다.
+HintLootBeaconsGold	신호등 색은 항상 아이템 이름표와 같으므로 여기서 바꿀 수 없습니다.
+HintLootBeaconsGreen	신호등 색은 항상 아이템 이름표와 같으므로 여기서 바꿀 수 없습니다.
+HintLootBeaconsPurple	신호등 색은 항상 아이템 이름표와 같으므로 여기서 바꿀 수 없습니다.
+HintLootBeaconsReserved	흐리게 그려집니다. 끄면: 예약되지 않은 드롭과 나에게 배정된 드롭만.
+HintLootBeaconsValueHigh	상인 가격(카마단)이 임계값에 닿은 드롭은 희귀도와 관계없이 신호등이 붙습니다. 심령의 구슬, 보석, 염료 같은 흰색 희귀도 귀중품도 잡아냅니다. 두 임계값을 모두 넘은 아이템은 높은 단계의 색을 씁니다.
+HintLootBeaconsValueHighColour	이 단계 드롭의 신호등 색. 알파가 고리의 불투명도입니다.
+HintLootBeaconsValueHighThreshold	이 단계가 되려면 드롭이 닿아야 할 상인 가격(골드). 0이면 이 단계를 끕니다.
+HintLootBeaconsValueLow	상인 가격(카마단)이 임계값에 닿은 드롭은 희귀도와 관계없이 신호등이 붙습니다. 심령의 구슬, 보석, 염료 같은 흰색 희귀도 귀중품도 잡아냅니다. 두 임계값을 모두 넘은 아이템은 높은 단계의 색을 씁니다.
+HintLootBeaconsValueLowColour	이 단계 드롭의 신호등 색. 알파가 고리의 불투명도입니다.
+HintLootBeaconsValueLowThreshold	이 단계가 되려면 드롭이 닿아야 할 상인 가격(골드). 0이면 이 단계를 끕니다.
+HintLootBeaconsWhite	신호등 색은 항상 아이템 이름표와 같으므로 여기서 바꿀 수 없습니다.
+HintLunarsDelay	행운의 쪽지를 사용한 뒤 다음 것을 쓰기 전까지 이만큼(밀리초) 기다립니다.
+HintMainWindowCentre	각 버튼의 텍스트를 가운데로 정렬합니다.
+HintMainWindowIcons	각 줄은 이름 앞에 창 아이콘을 표시합니다.
+HintMainWindowOnePanel	창(제목 표시줄 있음)에만 적용되며 위젯에는 적용되지 않습니다
+HintMainWindowShown	"메인 창에 표시"에서 선택한 창을 열고 닫는 버튼 창입니다.
+HintMarketAutoRefresh	창이 열려 있는 동안 마켓 목록을 자동으로 새로 고칩니다.
+HintMarketPurchaseReport	마켓 주문에서 귓속말을 누르고 1분 안에 그 플레이어에게 귓속말을 보내면 아이템, 주문 종류, 가격을 gwmarket.net으로 보냅니다.
+HintMarketRefreshInterval	두 번의 자동 새로 고침 사이의 초.
+HintMarketWindow	GWToolbox의 GWMarket 브라우저. 창이 열려 있는 동안 목록과 주문을 위해 gwmarket.net에 연결합니다.
+HintMaterialPricesWindow	kamadan.gwtoolbox.com의 상인 매입·판매 가격을 탭별로, 각 아이템의 가격 기록과 함께 보여 줍니다. 창이 열려 있을 때만 가져옵니다.
+HintMaterialsManageGold	재료를 사는 동안 골드를 자동으로 꺼내고 맡깁니다
+HintMaterialsUseStock	재료를 살 때 인벤토리와 보관함의 재료를 고려합니다
+HintMaterialsWindow	열린 재료 상인에게서 재료 가격 확인, 구매, 판매를 한 번에 한 거래씩 합니다.
+HintMediumThreshold	중간 색을 사용하기 시작하는 효과 남은 시간(밀리초).
+HintMerchantHideGolds	금색 아이템을 판매 목록에서 숨깁니다.
+HintMerchantHideUnsellable	상인이 사지 않는 아이템을 판매 목록에서 숨깁니다.
+HintMerchantHideWeaponSets	무기 세트의 아이템과 맞춤 아이템을 판매 목록에서 숨깁니다.
+HintMerchantPriceInAccord	멜란드루의 협약에서는 현재 상인 시세 대신 재료의 고정 상인 가격을 보여 줍니다.
+HintMinimapAgentAppearance	나침반 점의 색을 게임 대신 GWToolbox 에이전트 외형 기본 규칙(적 빨강, 아군 초록, 나 주황 등)에서 가져옵니다.
+HintMinimapAllQuests	진행 중인 퀘스트만이 아니라 퀘스트 기록의 모든 퀘스트 표식을 그립니다
+HintMinimapBackgroundColour	경로 지도가 지형을 대신할 때 경로 지도 뒤에 보이는 나침반 원판의 색입니다.
+HintMinimapChainAggroColour	적 대상 주위에 연쇄 어그로 범위로 그리는 원. 완전히 투명하면 숨겨집니다.
+HintMinimapCompassSymbols	미니맵의 퀘스트 표식, 가장자리 화살표, 북쪽 화살표를 나침반에 그립니다.
+HintMinimapDrawKey	나침반에 신호를 보내고 그립니다.
+HintMinimapDrawingsColour	미션 지도의 미니맵 층에 그려지는 다른 플레이어 그림의 색입니다.
+HintMinimapHeroControlsBackground	나침반 아래 영웅 깃발 버튼 뒤의 색입니다.
+HintMinimapHeroFlagColour	나침반에서 각 영웅 깃발 주위와, 더 크게 파티 깃발 주위에 그리는 원입니다.
+HintMinimapHeroFlagThickness	선 굵기(픽셀)
+HintMinimapHideCompassAgents	게임 자체 나침반의 에이전트 점을 숨깁니다.
+HintMinimapHideCompassDrawings	다른 플레이어가 그린 그림이 나침반에 보이지 않습니다
+HintMinimapHideQuestMarker	게임 자체 나침반의 퀘스트 표식을 숨깁니다.
+HintMinimapHosColour	유령의 본질 원과 선. 유령의 본질이나 독사의 방어가 스킬 바에 있을 때 그려집니다.
+HintMinimapMarkerColour	자체 색이 투명한 사용자 표식의 나침반과 땅 위 색입니다.
+HintMinimapMaxRangeBegin	리콜 선이 최대 거리 색으로 바뀌기 시작하는 곳(나침반 범위의 천분율).
+HintMinimapMaxRangeEnd	리콜 선이 완전히 최대 거리 색이 되는 곳(나침반 범위의 천분율).
+HintMinimapMoveToKey	캐릭터를 선택한 위치로 걷게 합니다.
+HintMinimapNorthColour	미니맵 기호가 그리는 북쪽 화살표의 색입니다.
+HintMinimapPingsColour	알파 값은 게임의 신호에도 쓰입니다
+HintMinimapReducePingSpam	같은 에이전트에 대한 추가 신호는 새 신호를 만들지 않고 기존 신호의 지속 시간을 늘립니다.
+HintMinimapResAggroColour	탐험 지역에서 대상으로 지정한 죽은 아군 주위에 그리는 어그로 원입니다.
+HintMinimapShadowStepColour	순간 이동해 떠난 지점(유령의 재빠름, 그림자 걷기) 주위에 효과가 지속되는 동안 그리는 어그로 원입니다.
+HintMinimapShadowStepLineColour	나침반에서 그 지점에서 나까지의 선과, 나에서 리콜 대상까지의 선입니다.
+HintMinimapShadowStepLineMaxColour	대상이 나침반 범위에 가까워질 때 리콜 선의 색입니다.
+HintMinimapShadowStepMarkColour	순간 이동해 떠난 지점(유령의 재빠름, 그림자 걷기)에 효과가 지속되는 동안 나침반에 그리는 점입니다.
+HintMinimapShowHiddenNpcs	미니맵에 보통 보이지 않는 NPC(미니펫, 보이지 않는 NPC 등)를 보여 줍니다
+HintMinimapSymbolModifier	북쪽 화살표 가운데에 더하는 음영. 0이면 단색, 값이 클수록 음영이 짙어집니다.
+HintMinimapTargetGadgets	미니맵을 클릭해 살아 있는 에이전트뿐 아니라 장치(상자, 표지판 등)도 대상으로 지정할 수 있게 합니다.
+HintMinimapTargetKey	클릭해 에이전트를 대상으로 지정합니다.
+HintMissionMapAgents	미션 지도에 모든 에이전트를 점으로 그립니다.
+HintMissionMapClickTarget	미션 지도를 (끌지 않고) 왼쪽 클릭하면 가장 가까운 에이전트를 대상으로 지정합니다
+HintMissionMapEffects	근처 범위 효과(함정, 대소용돌이, 유성 폭풍 등)의 원을 미션 지도에 그립니다.
+HintMissionMapMinimap	미니맵의 층을 미션 지도에 그립니다.
+HintMissionMapPings	나침반의 신호와 그림을 미션 지도에 그립니다.
+HintMissionMapRanges	미션 지도에서 내 주위에 미니맵의 범위 원을 그립니다: 어그로, 시전, 영혼, 확장 영혼, 나침반 범위.
+HintMissionMapSymbols	미니맵의 퀘스트 표식, 가장자리 화살표, 북쪽 화살표를 미션 지도에 그립니다.
+HintMissionMapWalkBorder	미션 지도에서 걸을 수 있는 지형의 윤곽선입니다.
+HintMissionMapWalkShade	미션 지도에서 걸을 수 없는 지형의 음영입니다.
+HintMissionMapWalkable	지도에서 걸을 수 없는 부분을 회색으로 칠하고 걸을 수 있는 지형의 윤곽을 그립니다.\n섬멸 오버레이와는 별개이며, 적 추적, 안개, 길 안내는 없습니다.
+HintNavmeshConnectionColour	내비메시 오버레이 연결의 색: 다음 걸을 수 있는 영역과 공유하는 가장자리입니다.
+HintNavmeshOverlay	근처 땅에 올바른 지형 높이(다리 포함)로 내비메시 다각형의 가장자리를 그립니다.
+HintNavmeshSampleSpacing	가장자리를 땅에 맞출 때 오버레이가 지형 높이를 재는 간격(게임 단위). 낮을수록 선이 바닥과 계단에 더 정확히 붙지만, 만들고 그릴 꼭짓점이 늘어납니다.
+HintNavmeshWallColour	내비메시 오버레이 벽의 색: 걸을 수 있는 곳이 하나도 닿지 않는 가장자리입니다.
+HintNavmeshWorldWidth	세계 지도에 그리는 내비메시 오버레이 선의 굵기: gwinch는 지도 확대/축소에 따라 바뀌고, 픽셀은 고정됩니다.
+HintNotImplemented	아직 구현되지 않았습니다.
+HintNotepad	메모장 창을 표시합니다. 내용은 세션 사이에 유지됩니다.
+HintNpcBubblesAsChat	NPC와 영웅의 말풍선이 채팅에 감정 표현 메시지로 표시됩니다
+HintNpcDialogToEmote	보통 화면과 팀 채팅에 표시되는 NPC 메시지를 대신 감정 표현 채널로 보냅니다
+HintObjectiveAutoAge	최종 목표가 완료되는 즉시 게임 서버에 /age를 보내 서버 측 완료 시간을 받습니다.
+HintObjectiveColumn	목표 타이머에 이 열을 표시합니다.
+HintObjectiveCurrentRunWindow	현재 런을 별도 위젯에도 보여 줍니다.
+HintObjectiveDebugEvents	목표 타이머에 쓰이는 이벤트를 채팅에 잔뜩 출력합니다. 디버깅이나 항목 추가를 요청할 때 쓰세요.
+HintObjectiveDecimal	시간에 10분의 1초를 표시합니다.
+HintObjectiveDetailed	현재는 고통의 영역 목표에만 적용됩니다.
+HintObjectivePastRuns	목표 타이머 창에 이전 날의 런을 보여 줍니다.
+HintObjectiveSaveRuns	런 기록을 디스크에 저장하고, Eden을 시작할 때 지난 런을 불러옵니다.
+HintObjectiveStartDate	시간 앞에 런 시작 시각(다른 날이면 날짜도)을 보여 줍니다.
+HintObjectiveTimer	목표 타이머를 표시합니다: 미션과 던전의 구간 시간.
+HintObsPartyAttacksDealt	각 행이 다른 파티에 한 공격을 추가합니다.
+HintObsPartyAttacksReceived	각 행이 다른 파티에서 받은 공격을 추가합니다.
+HintObsPartyCancels	각 행의 취소한 스킬을 추가합니다.
+HintObsPartyCritsDealt	각 행이 다른 파티에 준 치명타를 추가합니다.
+HintObsPartyCritsReceived	각 행이 다른 파티에서 받은 치명타를 추가합니다.
+HintObsPartyDamageDealt	각 행이 준 피해를 보여 줍니다.
+HintObsPartyDamageReceived	각 행이 받은 피해를 보여 줍니다.
+HintObsPartyDeaths	각 행의 사망 수를 추가합니다.
+HintObsPartyGuildRank	각 파티원 길드의 래더 순위를 추가합니다.
+HintObsPartyGuildRating	각 파티원 길드의 레이팅을 추가합니다.
+HintObsPartyGuildTag	각 파티원의 길드 태그([TAG])를 추가합니다.
+HintObsPartyHealingDealt	각 행이 준 치유량을 추가합니다.
+HintObsPartyHealingReceived	각 행이 받은 치유량을 추가합니다.
+HintObsPartyInterrupts	각 행의 방해 횟수를 추가합니다.
+HintObsPartyKdr	각 행의 사망당 처치 수를 추가합니다.
+HintObsPartyKills	각 행의 처치 수를 추가합니다.
+HintObsPartyKnockdowns	각 행의 넘어뜨리기 횟수를 추가합니다.
+HintObsPartyMaxHp	각 파티원의 최대 체력(마지막으로 본 값)을 추가합니다.
+HintObsPartyPlayerNumber	각 파티원 행에 번호를 붙입니다(# 1., # 2., ...).
+HintObsPartyProfession	각 파티원의 직업(W/Mo)을 추가합니다.
+HintObsPartySkillsDealt	각 행이 다른 파티에 쓴 스킬을 추가합니다.
+HintObsPartySkillsReceived	다른 파티가 각 행에 쓴 스킬을 추가합니다.
+HintObsPartySkillsUsed	각 행이 쓴 스킬을 추가합니다.
+HintObsPlayerAttempts	각 스킬을 시작한 횟수를 더합니다.
+HintObsPlayerCancels	각 스킬을 취소한 횟수를 더합니다.
+HintObsPlayerComparison	관전 중인 플레이어가 비교 대상에게 사용한 스킬과 둘 사이의 통계를 보여 줍니다.
+HintObsPlayerDamage	각 스킬의 피해를 더합니다.
+HintObsPlayerDamageDetails	피해와 치유 요약, 아군과 적의 표, 비교 대상과의 통계를 보여 줍니다.
+HintObsPlayerFinishes	각 스킬을 완료한 횟수를 더합니다.
+HintObsPlayerIntegrity	아직 끝나지 않은 시작 수를 더합니다(디버그용).
+HintObsPlayerInterrupts	각 스킬이 방해받은 횟수를 더합니다.
+HintObsPlayerOnSelf	비교 대상이 관전 중인 플레이어 자신이어도 비교합니다.
+HintObsPlayerTracking	관전 중인 플레이어가 사용한 스킬을 보여 줍니다.
+HintObserverExplorable	탐험 지역에서도 관전 데이터를 수집합니다(실험적).
+HintObserverExport	관전한 경기의 통계를 JSON 파일로 씁니다.
+HintObserverModule	관전 모드에서 데이터 수집을 켭니다.\n이 기능을 쓰지 않으면 관전 모드에서 CPU와 메모리를 더 쓰지 않도록 끄세요.
+HintObserverTrimHench	관전 창과 관전 내보내기에서 용병 이름의 괄호 부분("[Henchman]")을 잘라냅니다.
+HintObserverWindow	관전 모듈이 켜져 있는지 확인하세요.
+HintOit	나뭇잎, 물, 효과처럼 겹치는 투명한 표면을 올바른 순서로 그립니다.
+HintOnlyShowHintsOnce	게임의 힌트(예: '캐릭터에게 반복해서 공격 명령하기')를 두 번 이상 표시하지 않습니다.
+HintPacketLoggerTimestamp	기록된 각 줄의 앞부분: 시간 없음, 현지 시각, 또는 인스턴스 시작 후 경과 시간.
+HintPacketLoggerTimestampPart	기록된 각 줄의 타임스탬프에 이 부분을 포함합니다.
+HintPacketLoggerWindow	패킷 로거를 표시합니다: 게임 서버와 주고받는 메시지를 한 줄씩 창에만 표시합니다 (파일에는 기록하지 않음).
+HintParticles	주문, 연기, 불꽃 같은 파티클 효과를 그립니다.
+HintPartyBroadcast	전진기지에서 구역의 파티 찾기 목록을 리더 이름과 함께 party.gwtoolbox.com으로 자동 전송합니다.
+HintPartyEliteSummons	텐구나 황실 경비대 소환의 파티 바에 엘리트 스킬 이름을 보여 줍니다.
+HintPartyPlayerNumbers	탐험 지역(PvP 제외)에서 각 플레이어의 파티 바 이름 뒤에 플레이어 번호를 보여 줍니다.
+HintPartyRemoveDeadImperials	죽은 황실 경비대 소환의 파티 바는 시체가 사라지면 없어집니다.
+HintPartySearchWindow	파티 검색 창을 표시합니다: 이곳에서 구성원을 찾는 파티.
+HintPartySort	직업 및/또는 지도에 따라 파티 창의 플레이어를 자동으로 정렬합니다.
+HintPartySpecialNpcs	나침반 범위 안의 특수 NPC를 파티 창의 아군 항목에 추가합니다.
+HintPathingMapCompass	나침반 위의 GWToolbox 경로 지도(걸을 수 있는 사다리꼴). 그림자가 있는 회색이며, 다리 같은 높은 면은 윤곽이 그려집니다. '지형 위에'는 나침반 지형 이미지 위에, '지형 대신'은 검은 원판 위에 그립니다.
+HintPathingMapContourStep	경로 지도의 두 등고선 사이 높이(게임 단위).
+HintPathingMapContours	경로 지도의 땅에 등고선을 그리고, 높이 200단위마다 더 진한 선을 그립니다.
+HintPathingMapDimBlocked	게임이 닫은 면(닫힌 문, 올린 다리)을 경로 지도에 흐리게 그립니다. 끄면 열린 면처럼 보입니다.
+HintPathingMapFillColour	나침반, 미션 지도, 세계 지도에서 경로 지도의 채우기. 높이 그라데이션에서도 알파는 적용됩니다.
+HintPathingMapGradient	나침반, 미션 지도, 세계 지도에서 경로 지도를 높이로 음영 처리합니다: 낮은 곳은 짙은 회색, 높은 곳은 옅은 회색. 다리 같은 높은 면은 자기 높이의 회색이 됩니다.
+HintPathingMapMissionMap	미션 지도 위의 GWToolbox 경로 지도(걸을 수 있는 사다리꼴). 그림자가 있는 회색이며, 다리 같은 높은 면은 윤곽이 그려집니다.
+HintPathingMapOutlineColour	경로 지도에서 다리 같은 높은 면 주위에 그리는 테두리입니다.
+HintPathingMapShadowColour	경로 지도의 그림자입니다.
+HintPathingMapWorldMap	지금 있는 지도의 경로 지도(걸을 수 있는 사다리꼴)를 세계 지도의 내 구역 위에만 그립니다. 그림자가 있는 회색이며, 다리 같은 높은 면은 윤곽이 그려집니다.
+HintPconsByCharacter	체크하면 소모품 켜기/끄기를 캐릭터별로 기억합니다. 해제하면 현재 캐릭터와 관계없이 켜고 끕니다.
+HintPconsDelay	pcon을 사용한 뒤 Eden은 이 시간 동안 다시 사용하지 않습니다.\n효과가 발동하기 전에 Eden이 pcon을 두 번 사용하는 것을 막기 위해 필요합니다.\n핑이 좋고 자주 죽는다면 값을 줄이세요.
+HintPconsDisableNotFound	인벤토리에서 찾을 수 없는 pcon은 Eden이 비활성화합니다.
+HintPconsHideAirText	캐릭터 위에 뜨는 우월의 오라 말풍선을 숨깁니다.
+HintPconsHideCity	탐험 지역에 있는 동안 Pcons 창의 도시 이동 속도 증가를 숨깁니다.
+HintPconsHideDrunkEffect	캐릭터가 취했거나 설날 운세를 받는 동안 화면에 흐림, 색조, 흔들림이 없습니다.
+HintPconsHideDrunkEmotes	취한 동안 캐릭터가 무릎 꿇기, 지루해하기, 신음, 근육 자랑, 주먹 흔들기, 포효를 하지 않습니다. 취한 감정 표현을 막으려면 이 대신 1단계 술을 쓰는 것을 권합니다.
+HintPconsHideDrunkText	나와 다른 캐릭터 위에 뜨는 취함과 설날 메시지를 숨깁니다
+HintPconsHideLunarSkills	효과 모니터에서 그 스킬을 숨깁니다
+HintPconsOffCinematic	시네마틱이 시작되면 소모품 창의 주 스위치를 끕니다.
+HintPconsOffDungeon	던전을 완료하면 pcons를 끕니다.
+HintPconsOffFinalRoom	우르고즈 서식처와 악령의 은신처에서 마지막 방에 도착하면 소모품을 끕니다
+HintPconsOffMapChange	탐험 지역을 떠나면 Eden이 pcons를 끕니다
+HintPconsOffMission	최종 목표를 완료하면 소모품을 끕니다.
+HintPconsOffObjectives	최종 목표를 완료하면 소모품을 끕니다
+HintPconsOffVanquish	정복을 완료하면 소모품을 끕니다.
+HintPconsPerRow	Pcons 창의 각 줄에 들어가는 pcon 수.
+HintPconsRefill	임계값 아래로 내려가면 Eden이 보관함에서 소모품을 채웁니다
+HintPconsShiftCategory	체크하면 Shift를 누른 채 소모품을 클릭할 때 같은 분류를 모두 켜거나 끕니다\n분류: Conset, 얼음 사탕, 케밥+수프+샐러드
+HintPconsShowAutoOff	엘리트 지역에 있을 때 소모품 창에 체크 상자를 보여 줍니다
+HintPconsShowEnableButton	Pcons 창 위쪽에 pcons를 켜거나 끄는 버튼을 표시합니다.
+HintPconsShowStorage	각 소모품 아이콘 아래에 보관함의 총 수량을 보여 줍니다.\n전진기지에 있을 때만 보입니다.
+HintPconsSize	인터페이스의 각 Pcon 아이콘 크기
+HintPconsTickWithPcons	소모품을 켜거나 끄면 파티 목록의 준비 표시도 켜고 끕니다
+HintPconsTitleStatus	창을 접었을 때 제목 표시줄에 초록 체크나 빨간 X 아이콘을 겹쳐 그립니다
+HintPconsWindow	Pcons 창을 표시합니다. 탐험 지역에서는 창에서 켠 소모품을 스스로 사용합니다.
+HintPerformanceSlowThreshold	평균 업데이트와 그리기 시간의 합이 이 마이크로초에 이르는 단계는 이름이 빨간색으로 표시됩니다.
+HintPerformanceStreamCsv	성능 창이 열려 있는 동안 매초의 타이밍을 Eden 설정 폴더의 performance_log_<build>.csv에 추가합니다. 비교 탭에서 두 파일을 불러와 빌드를 비교하세요.
+HintPerformanceWindow	성능 창을 표시합니다: 지난 5초 동안 Eden의 각 프레임 단계와 렌더 패스에 걸린 시간 (마이크로초).
+HintPlaybookDraw	이 지도의 켜진 Playbooks(선, 원, 다각형)를 여기서 켠 각 면에 그립니다.
+HintPlaybookShowButton	위젯 오른쪽 위의 Playbooks 버튼이 Playbooks 창을 엽니다.
+HintPlaybookShowDistance	지시 지점에서 얼마나 떨어져 있는지 보여 줍니다.
+HintPlaybookShowEmpty	적용되는 Playbook이 없을 때 "이 지도나 빌드의 Playbook이 없습니다"를 보여 주며 위젯을 화면에 남깁니다.
+HintPlaybookTextColour	위젯 글자 색입니다. 배경은 투명합니다.
+HintPlaybookTextSize	위젯 글자 크기(픽셀).
+HintPlaybookWidget	여기 적용되는 Playbook에서 서 있는 곳의 지시를 보여 줍니다: Playbook 폴더의 지도별 가이드(GWToolbox의 파일).
+HintPlaybooksWindow	Playbooks 창을 보여 줍니다: 모든 Playbook의 지도, 팀 인원, 직업, 스킬. 켜기, 순서 바꾸기, 추가, 삭제를 할 수 있습니다.
+HintPlaystyleEnforce	끄면 프로필은 두고 아무것도 막지 않습니다
+HintPlaystyleWindow	플레이 스타일 제한 창을 보여 줍니다: 챌린지 런의 규칙이며 Eden 자체 파일에 저장됩니다.
+HintQuestDoubleClickTravel	퀘스트 기록에서 퀘스트를 두 번 클릭하면 표시에 가장 가까운 전진기지로 이동합니다.
+HintQuestFetchMissing	지도를 불러올 때마다 퀘스트 기록에서 세부 정보가 빠진 퀘스트를 요청합니다.
+HintQuestKeepCurrent	기본적으로 게임은 선택한 퀘스트를 NPC에게서 방금 받은 퀘스트로 바꿉니다.\n퀘스트 표시가 이제 다른 곳으로 안내한다는 걸 모르면 성가실 수 있습니다!\n새 퀘스트가 기록에 추가되어도 현재 퀘스트가 바뀌지 않게 하려면 체크하세요.
+HintQuestLineColour	지면에 그려지는 퀘스트 경로의 색상입니다.
+HintQuestLineDistance	지형 위에 퀘스트 경로를 그리는 최대 거리입니다.
+HintQuestLineFog	그 거리 중 경로가 흐려지는 비율: 0(끔)부터 100까지.
+HintQuestLineLerp	보간할 점의 수입니다. 그리기의 매끄러움에 영향을 줍니다.
+HintQuestLineLift	퀘스트 경로를 놓인 표면 위로 올려 지형과 깜박이지 않고 지형 위에 그려지게 합니다.
+HintQuestLineOcclude	게임의 깊이 버퍼를 사용해 벽, 건물, 지형 뒤의 퀘스트 경로를 숨깁니다.
+HintQuestPath	아래에서 선택한 지도에 나에서 활성 퀘스트 표시까지의 경로를 그립니다.
+HintQuestPathAllQuests	진행 중인 퀘스트만이 아니라 퀘스트 기록의 모든 퀘스트까지 경로를 계획합니다.
+HintQuestPathDotted	지면의 퀘스트 경로를 점선으로 그립니다.
+HintQuestPathRecalc	그려진 퀘스트 경로를 다시 계산하기 전에 이동해야 하는 거리(게임 단위). 낮을수록 반응이 빠르지만 부담이 큽니다. 재계산은 초당 약 30회로 제한됩니다.
+HintQuestPathThickness	지도와 지면에 그리는 퀘스트 경로의 굵기: gwinch는 지도 확대/축소에 따라 바뀌고, 픽셀은 고정됩니다.
+HintQuestPathWhere	퀘스트 경로를 여기에도 그립니다.
+HintReflectionProbe	Eden 고유 설정: 주변 세계를 반사로 담아 반짝이거나 젖은 표면에 비춥니다. 이동하는 동안 매 프레임 약간의 부하가 있습니다. 기본값은 꺼짐입니다.
+HintRememberOnlineStatus	게임은 캐릭터 선택 화면으로 돌아갈 때 친구 목록 상태를 기억하지 않고,\n플레이할 캐릭터를 고르면 '온라인'으로 설정합니다.\n캐릭터를 바꿀 때마다 바꾸지 않으려면 체크하세요.
+HintRemoveMinSkillWarmup	스킬을 시전할 때 게임의 시전 바는 시전 시간이 1.5초를 넘을 때만 나타납니다.\n체크하면 시전 시간과 관계없이 시전 바를 표시합니다.
+HintRenderScale	Eden 전용: 월드를 더 높은 해상도로 그린 뒤 창 크기로 줄여 모든 가장자리를 부드럽게 합니다(슈퍼샘플링). GPU 시간이 듭니다: 200%는 4배의 픽셀을 그립니다. 인터페이스는 창 크기 그대로입니다.
+HintRerollWindow	리롤 창을 표시합니다: 다른 캐릭터로 플레이한 뒤 돌아옵니다.
+HintRetryMapTravel	다시 시도를 멈추려면 /tp stop을 사용하세요.
+HintReuseIdKit	감정 키트를 우클릭하지 않고 쓰면,\n아이템을 감정할 때마다 키트가 바로 '재사용' 준비 상태가 됩니다.
+HintReuseSalvageKit	분해 키트를 우클릭하지 않고 쓰면,\n아이템을 분해할 때마다 키트가 바로 '재사용' 준비 상태가 됩니다.
+HintRoundUp	카운트다운을 정수 초 단위로 올림합니다.
+HintSalvageAllCtrlClick	분해 키트를 Ctrl+클릭하면 '모두 분해' 창이 열립니다.
+HintSalvageAllMenu	분해 키트 메뉴에 '모두 분해'를 추가합니다.
+HintSalvageFromBag	모두 분해가 아이템을 가져올 가방입니다.
+HintSalvageNicholasItems	체크를 해제하면 분해할 아이템을 찾을 때 여행자 니콜라스가 모으는 아이템을 건너뜁니다
+HintSalvageRareMats	체크를 해제하면 분해할 아이템을 찾을 때 분해할 수 있는 희귀 재료를 건너뜁니다
+HintSaveChat	계정별로 채팅 기록을 디스크에 저장하고 다음 실행 때 다시 불러옵니다.
+HintSaveLocationData	Toolbox가 매초 위치를 설정 폴더의 파일에 저장합니다.
+HintScreenLight	불꽃과 주문 등 화면에 보이는 빛나는 것이 주변의 표면을 비춥니다.
+HintServerInfoWidget	게임 서버 주소와 현재 구역을 보여 줍니다.
+HintServerLocation	게임 서버 주소를 api.ipgeolocation.io로 보내 서버 정보 줄에 도시와 국가를 표시합니다.
+HintShadowFarHalf	Eden 고유 설정: 가장 가까운 단계를 제외한 모든 태양 그림자 캐스케이드를 절반 해상도로 그립니다. 큰 화면에서 약 1~2ms 빨라지고, 중간 거리의 그림자 가장자리가 조금 거칠어지며, 가장 가까운 그림자는 그대로입니다. 기본값은 꺼짐입니다. 즉시 적용됩니다.
+HintShadowSize	Eden 전용: 동적 태양 그림자 캐스케이드마다의 해상도입니다. 2048: 약 1~2ms 빨라지고 얇은 물체의 그림자 가장자리가 조금 부드러워집니다. 3072: 그 중간입니다. 바로 적용됩니다.
+HintShadowTransmit	Eden 자체 기능: 유리, 잎 같은 투명한 물체가 색이 있는 동적 태양 그림자를 드리웁니다. 끄면 평범한 어두운 그림자를 드리웁니다. 게임에는 없습니다. 전용 그래픽 카드에서는 기본값 켬, 내장 그래픽이나 휴대폰에서는 끔. 바로 적용됩니다.
+HintShadows	동적: Eden 자체의 그림자 맵. 사전 계산: 클라이언트에 구워진 그림자. 끄기: 그림자 없음.
+HintShareExport	고른 설정을 다른 사람에게 줄 수 있는 파일 하나로 씁니다. 아무것도 보내지 않습니다.
+HintShareImport	설정 파일을 읽습니다. 모든 변경을 먼저 보여 주며, 가져오기를 누르기 전에는 아무것도 바뀌지 않습니다.
+HintShareUndo	마지막 가져오기 전의 설정으로 되돌립니다.
+HintShoreFoam	물과 해안이 만나는 곳에 거품을 그립니다.
+HintShortThreshold	짧은 색을 사용하기 시작하는 효과 남은 시간(밀리초).
+HintShorthandItemPing	무기 세트를 Ctrl+클릭할 때 장착한 무기의 간단한 설명을 포함합니다
+HintShowAccountInventory	계정 수량, 창고 수량, 이 아이템을 가진 캐릭터를 표시합니다
+HintShowInMainWindow	이 창의 버튼을 메인 창에 둡니다.
+HintShowNicholasInfo	니콜라스가 모으는 아이템에 마우스를 올리면 언제 몇 개를 원하는지 보여 줍니다.
+HintShowSalvageInfo	분해할 수 있는 아이템 위에 마우스를 올리면 얻을 수 있는 일반 및 희귀 재료를 보여 줍니다.
+HintSkillEffectBarColour	진행 바의 색을 긴/중간/짧은 지속 시간 색으로 바꿉니다.
+HintSkillEffectFlipOrder	최신 효과를 처음 대신 마지막에 보여 줍니다.
+HintSkillEffectMonitor	스킬 바 옆 상자에 각 스킬 효과의 남은 시간을 보여 줍니다.
+HintSkillEffectMultiple	시전한 마법부여의 중첩 효과를 보여 줍니다(예: 고통의 보호막과 그림자 형체).
+HintSkillEffectOffset	효과를 스킬 위아래(세로 바에서는 좌우)로 얼마나 떨어뜨릴지. 200 미만은 음수: 위쪽입니다.
+HintSkillEffectSize	효과 모니터에서 효과 하나의 높이(세로 바에서는 너비)(픽셀).
+HintSkillEffectSymmetric	두 행이나 두 열의 바에서 앞쪽 절반은 효과를 반대쪽에 보여 줍니다.
+HintSkillEffectTextColour	글자 색을 긴/중간/짧은 지속 시간 색으로 바꿉니다.
+HintSkillEffectTextSize	효과의 남은 시간 글자 크기(픽셀).
+HintSkillListWindow	게임 스킬 표의 모든 스킬을 표시합니다: ID, 아이콘, 이름, 특성, 직업, 유형과 검색, 스킬별 위키 링크.
+HintSkillMonitorAllies	파티 밖의 아군도 보여 줍니다.
+HintSkillMonitorBorder	각 스킬 결과 색 테두리의 너비. 0이면 끕니다.
+HintSkillMonitorFlip	최신 스킬을 오른쪽 끝 대신 왼쪽 끝에 둡니다.
+HintSkillMonitorHideOutpost	전진기지에서는 스킬 모니터를 숨깁니다.
+HintSkillMonitorIndicatorHeight	체력 바 아래쪽을 따라 있는 시전 표시기의 높이(픽셀).
+HintSkillMonitorLength	각 파티원이 보여 줄 스킬 수.
+HintSkillMonitorOffset	파티 창과의 거리. 500 미만은 음수 오프셋: 반대쪽입니다.
+HintSkillMonitorOverlay	체크를 해제하면 이 위젯을 파티 창의 왼쪽(또는 오른쪽)에 보여 줍니다. 체크하면 파티 체력 바 위에 겹쳐 보여 줍니다.
+HintSkillMonitorThreshold	표시기를 보여 주려면 스킬에 필요한 최소 시전 시간. 즉시 스킬은 보이지 않습니다.
+HintSkillMonitorTimeout	스킬이 스킬 기록에서 지워지기까지의 시간. 0이면 끕니다.
+HintSkillMonitorWidget	파티 창 옆에 각 파티원의 최근 스킬을 결과 색 테두리와 함께 보여 줍니다.
+HintSkillRecharge	스킬 바에서 재사용 대기 중인 스킬의 남은 초를 보여 줍니다.
+HintSkillRingsAoeColour	스킬 범위 효과 고리의 색입니다.
+HintSkillRingsAtTarget	범위 효과가 있는 대상 지정 스킬용. 끄면: 항상 내 주위.
+HintSkillRingsDistance	카메라 초점에서 이보다 먼 고리는 그리지 않으며, 그 앞에서 흐려집니다.
+HintSkillRingsEarshotColour	외침, 성가, 메아리의 소리 범위 고리 색입니다.
+HintSkillRingsEffectColour	영혼의 범위처럼 스킬의 지속 효과 고리 색입니다.
+HintSkillRingsEnabled	마우스를 올린 스킬의 효과 범위(범위 효과 반경, 소리 범위, 영혼 범위)를 게임 세계의 땅에 고리로 보여 줍니다.
+HintSkillRingsLift	고리를 덮은 표면보다 조금 올려, 지형과 깜빡이지 않고 위에 그려지게 합니다.
+HintSkillRingsOpacity	고리의 불투명도입니다.
+HintSkillRingsThickness	땅 위 각 고리의 너비(게임 단위).
+HintSkillStatsAbsValues	각 스킬을 몇 번 사용했는지 보여 줍니다.
+HintSkillStatsClickPrint	파티원 줄을 Ctrl+클릭하면 사용한 각 스킬과 횟수를 한 줄씩 팀 채팅에 보냅니다.
+HintSkillStatsPercValues	구성원의 스킬 사용 중 각 스킬의 비율을 보여 줍니다.
+HintSkillStatsWindow	각 파티원이 각 스킬을 몇 번 사용했는지 보여 줍니다.
+HintSkillTextSize	스킬 바의 카운트다운 글자 크기(픽셀).
+HintSkipFactionDonateName	진영 기부 편지에 이름이 자동으로 서명됩니다. 진영 포인트가 충분하면 바로 서명할 수 있습니다.
+HintSkipGoldSellConfirm	2019년 2월 5일 업데이트에서 도입된\n금색 및 녹색 아이템 판매 시의\n확인 요청을 끕니다.
+HintSnowGlint	Eden 고유 설정이며 게임에는 없습니다: 날씨로 땅에 쌓인 눈 위에서 얼음 결정이 햇빛을 받아 하나씩 반짝이고, 카메라가 움직이면 바뀝니다. 날씨의 눈에만 작동하며, 맵에 원래 있는 눈에는 작동하지 않습니다. 기본값은 꺼짐입니다. 바로 적용됩니다.
+HintSortEquipmentPack	인벤토리 정렬이 장비 가방도 정렬합니다(끄면: 배낭부터 가방 2까지만).
+HintSortInventoryMenu	아이템 메뉴에 '인벤토리 정렬'을 추가합니다.
+HintSpawnBlockedDrops	필터가 숨긴 드롭을 보여 줍니다. 숫자는 그 개수입니다.
+HintStageClamp	Direct3D 9처럼 텍스처 혼합 단계를 제한해 장면이 클라이언트만큼 밝게 보이게 합니다.
+HintStopScreenShake	예: 여진, 대지 흔들기, 눈사태.
+HintStorageCtrlClick	아이템을 Ctrl+클릭하면 인벤토리와 열린 보관함 사이로 옮깁니다.
+HintStorageMaterials	재료를 재료 보관함 대신 열려 있는 보관함 탭으로 옮깁니다.
+HintStorageToCurrentPane	아이템을 공간이 있는 첫 탭 대신 열려 있는 보관함 탭으로 옮깁니다.
+HintStringDecoderWindow	문자열 디코더를 표시합니다: 문자열 ID, 코드 단위 또는 지도 ID를 입력하면 해독된 텍스트가 채팅에 표시됩니다 (아무것도 전송되지 않음).
+HintTargetInfoAutoHide	살아 있는 캐릭터를 대상으로 지정하지 않으면 대상 정보를 숨깁니다
+HintTargetInfoWindow	현재 대상의 정보를 GWW 메모와 함께 표시합니다
+HintTbAutoSize	창이 내용에 맞는 크기를 유지하며 크기를 바꿀 수 없습니다.
+HintTbCollapseResize	이 창을 접거나 펼 때 자동으로 크기를 바꿉니다
+HintTbCollapsedSize	제목 표시줄을 접었을 때의 너비와 높이. 0 = 현재 유지
+HintTbExpandedSize	창을 펼쳤을 때의 너비와 높이. 0 = 현재 유지
+HintTbGeometry	이 설정을 쓰려면 창을 보여야 합니다
+HintTbLockPosition	창을 끌 수 없으며 위치가 회색으로 표시됩니다.
+HintTbLockSize	창 크기를 바꿀 수 없으며 크기가 회색으로 표시됩니다.
+HintTbSettingHelp	이 명령어로 플레이 중에 Toolbox 안의 값을 바로 전환하거나 바꿀 수 있습니다.
+HintTbShowClose	창 제목 표시줄의 닫기 버튼입니다.
+HintTbShowTitlebar	창의 제목 표시줄. 없으면 창에 닫기 버튼이 없고 접히지 않습니다. 배경을 끌어 옮기세요.
+HintTbSnapOffset	붙은 게임 프레임의 왼쪽 위 모서리에서의 픽셀 오프셋
+HintTbSnapToFrame	이 창이 따라가는 클라이언트 프레임: 프레임의 왼쪽 위에 붙기 오프셋을 더한 곳에 머뭅니다. 프레임을 골라도 지금 자리에 그대로 있습니다. 위치 고정이 켜져 있는 동안(위젯은 위젯이 고정된 동안) 회색으로 표시됩니다.
+HintTbWidgetGeometry	이 설정을 쓰려면 위젯을 보여야 합니다
+HintTbWidgetLockPosition	위젯을 끌 수 없으며 위치와 프레임에 붙기가 회색으로 표시됩니다. 모두 이동 잠금 해제로는 여전히 풀 수 있습니다.
+HintTbWidgetLockSize	위젯 크기를 바꿀 수 없으며 크기가 회색으로 표시됩니다. 모두 이동 잠금 해제로는 여전히 풀 수 있습니다.
+HintTeamspeak3Enabled	Eden이 Teamspeak 3에서 정보를 가져오게 합니다
+HintTeamspeak3Status	클릭하면 연결하고, 다시 클릭하면 연결을 끊습니다
+HintTeamspeak5Enabled	Eden이 Teamspeak 5에서 정보를 가져오게 합니다
+HintTerrainGloss	젖거나 반들거리는 지면에 광택을 줍니다.
+HintTextSize	글자 크기(픽셀)입니다.
+HintTextSizeNotDrawn	글자 크기(픽셀)입니다. "그리지 않음"은 줄을 숨깁니다.
+HintTickIsToggle	파티 창에서 체크하면 메뉴를 여는 대신 토글됩니다.
+HintTimerAlsoInstance	실제 시간 타이머 아래에 인스턴스 시간을 표시합니다.
+HintTimerClickPrint	타이머를 Ctrl+클릭하면 시간을 채팅에 출력하고(/age가 이미 하지 않는 경우) /age를 보냅니다.
+HintTimerDecimals	타이머에 표시하는 소수 자릿수.
+HintTimerExtra	위젯에 이 추가 타이머를 표시합니다.
+HintTimerInstance	체크: 인스턴스 자체 시간. 체크 해제: 실제 시간이며 탐험 지역 사이를 이동해도 초기화되지 않습니다.
+HintTimerNeverReset	전진기지, (전진기지에서) 탐험 지역, 던전에 들어갈 때 초기화하지 않습니다.\n긴 진행을 잴 때 유용합니다.\n위의 '인스턴스 타이머'가 체크되어 있지 않아야 합니다.
+HintTimerPrintObjective	최종 목표를 완료하면 채팅에 시간을 씁니다.
+HintTimerPrintZoning	탐험 지역을 떠날 때 채팅에 시간을 씁니다.
+HintTimerSpirit	영혼 타이머 표시가 켜져 있는 동안 타이머 위젯에 이 영혼이 나에게 주는 효과의 남은 초를 보여 줍니다.
+HintTimerSpirits	영혼이 죽을 때까지의 시간(초).
+HintTimerStopObjective	최종 목표를 완료하면 타이머를 멈춥니다.
+HintTimerWidget	진행 타이머를 표시합니다.
+HintTitleAutoMap	예: 아수라 지역에서는 아수라 타이틀 진행을 표시합니다.
+HintTitleBarHeight	각 타이틀 막대의 높이(픽셀).
+HintTitleHeroSort	영웅 창의 타이틀을 진행도순으로 정렬합니다.
+HintTitleHideCompleted	최고 단계에 이른 타이틀을 숨깁니다.
+HintTitleShow	추적기가 보여 줄 타이틀을 고르세요.
+HintTitleTierProgress	막대가 최대치 대신 현재 단계 안의 진행을 보여 줍니다.
+HintTitleTracker	타이틀의 진행 막대를 보여 줍니다.
+HintToastChangeTitle	포커스가 없을 때 창 제목에 "(PM) Eden" 같은 짧은 표시가 붙습니다.\n창에 포커스를 주면 원래 제목으로 돌아갑니다.
+HintToastEvent	이 일이 생기면 아래에서 허용한 경우 데스크톱 알림을 보냅니다.
+HintToastTest	위 설정과 관계없이 지금 알림 하나를 보내, 이 시스템이 알림을 보여 주는지 확인합니다. 보내지 못하면 아래 줄에 표시됩니다. Eden 자체 기능이며 GWToolbox에는 이 버튼이 없습니다.
+HintToastWhen	게임이 이 상태일 때 알림을 허용합니다.
+HintToastWhere	이 종류의 지역에서 알림을 허용합니다.
+HintToolboxAlpha	Toolbox 창의 불투명도. 20%부터 완전 불투명까지.
+HintToolboxClampWindows	각 Toolbox 창은 남은 공간보다 클 때 화면 안에 머물고, 다시 들어맞으면 원래 자리로 돌아갑니다.
+HintToolboxCloseExplorable	탐험 지역에서 Toolbox 창의 닫기 버튼입니다.
+HintToolboxCloseOutpost	전진기지에서 Toolbox 창의 닫기 버튼입니다.
+HintToolboxCogExplorable	각 창의 제목 표시줄에 톱니바퀴 버튼을 보여 줍니다.\n클릭하면 그 창의 설정을 바로 엽니다.
+HintToolboxCogOutpost	각 창의 제목 표시줄에 톱니바퀴 버튼을 보여 줍니다.\n클릭하면 그 창의 설정을 바로 엽니다.
+HintToolboxHideOnLoading	켬: 로딩 화면이 Toolbox 창을 덮습니다. 끔: 그 위에 계속 그려집니다.
+HintToolboxShotExplorable	각 창의 제목 표시줄에 카메라 버튼을 보여 줍니다.\n클릭하면 그 창만 PNG로 Captures 폴더에 저장합니다.\n문서나 버그 보고용 스크린샷을 위한 기능입니다.
+HintToolboxShotOutpost	각 창의 제목 표시줄에 카메라 버튼을 보여 줍니다.\n클릭하면 그 창만 PNG로 Captures 폴더에 저장합니다.\n문서나 버그 보고용 스크린샷을 위한 기능입니다.
+HintTradeClick	다른 플레이어와 거래할 때는 보통 인벤토리에서 거래 창으로 아이템을 끌어야 합니다. 아래 옵션을 켜면 더 쉬워집니다.
+HintTradeFeedAscalon	거래 채널이 표시될 때만; 게임이 이미 보여 주는 불길의 전쟁 이전 아스칼론 미국 1구역에서는 제외.
+HintTradeFeedKamadan	거래 채널이 표시될 때만; 게임이 이미 보여 주는 카마단 미국 1구역에서는 제외.
+HintTradeFilterAlerts	거래 채팅으로 보내지는 카마단 / 아스칼론 거래 메시지는 거래 알림의 한 줄과 일치해야 합니다.
+HintTradeFilterLocal	켜면 알림과 일치하는 거래 메시지만 채팅에 표시됩니다.
+HintTradeWindow	거래 피드를 보여 주고 검색합니다. 열려 있는 동안 GWToolbox 거래 피드에 연결됩니다.
+HintTraderPrices	GWToolbox 시세 서비스의 룬, 휘장, 개조 부품 현재 가격을 아이템 툴팁에 표시합니다.
+HintTraderValueForMats	GWToolbox 가격 서비스에서 가져온 분해 재료의 상인 시세를 보여 줍니다.
+HintTravelCloseOnTravel	이동 목적지를 클릭하면 이동 창을 닫습니다.
+HintTravelCollapseOnTravel	이동할 곳을 클릭하면 이동 창을 접습니다
+HintTravelSearchEnglish	선택 해제하면 /tp 명령이 현재 언어의 지도 이름을 사용합니다.
+HintTravelWindow	여행 창을 표시합니다: 클릭 한 번으로 전진기지로 이동.
+HintTravelZaishenButtons	이동 창에 자이센 현상금, 미션, 정복, 전투 이동 버튼을 표시합니다.
+HintTtsBubbleRange	NPC 말풍선을 처리할 범위. 0이면 끕니다.
+HintTtsBubblesParty	켜면 말풍선 범위 안의 파티원 스킬 말풍선과 대사도 처리합니다.
+HintTtsDialogs	NPC 대화를 TTS 제공자의 목소리로 읽어 줍니다. 각 줄은 TTS 서비스에서 고른 제공자에게 보내집니다.
+HintTtsExplorable	켜면 말풍선 범위 안의 스킬 말풍선과 적과 아군의 대사를 처리합니다.
+HintTtsFirstDialog	켜면 NPC와의 대화 중 첫 대화만 처리합니다.
+HintTtsFirstSentence	켜면 NPC 대화의 첫 문장만 처리합니다.
+HintTtsGoodbyes	켜면 대화를 닫을 때 NPC가 무작위 작별 인사를 합니다. 영어만 지원합니다.
+HintTtsInExplorable	탐험 지역에서 NPC 대사를 읽어 줍니다.
+HintTtsInOutposts	전진기지에서 NPC 대사를 읽어 줍니다.
+HintTtsNonFriendly	적 NPC의 대사도 읽어 줍니다.
+HintTtsOutposts	켜면 전진기지에서 NPC 위의 말풍선을 처리합니다.
+HintTtsProvider	NPC 대사를 읽기 위해 보낼 곳. GWDevHub TTS는 무료이고, 나머지는 자신의 키가 필요합니다.
+HintTtsRace	이 종족 NPC의 대사를 읽어 줍니다.
+HintTtsSignup	고른 제공자의 페이지를 브라우저에서 엽니다. 거기서 API 키를 받습니다.
+HintTtsStopOnClose	대화를 닫으면 읽기를 멈춥니다.
+HintTtsVendors	참고: 일부 상인 종류는 현재 영어만 지원합니다.
+HintTwitchColour	채팅 창에서 Twitch 보낸 사람 이름의 색입니다.
+HintTwitchEnabled	Eden이 게임 채팅 창으로 Twitch 메시지를 보내고 받게 합니다.
+HintTwitchGetToken	Twitch 로그인 페이지를 브라우저에서 엽니다. 승인하면 토큰이 채워집니다.
+HintTwitchNotifyJoin	시청자가 Twitch 채널에 들어오면 채팅 창에 메시지를 받습니다
+HintTwitchNotifyLeave	시청자가 Twitch 채널에서 나가면 채팅 창에 메시지를 받습니다
+HintTwitchShowMessages	Twitch 채널의 메시지를 채팅 창에 보여 줍니다.
+HintVanquishColourAlive	보이는 적, 또는 그 뒤로 가지 않은 곳에 남은 적의 표식입니다.
+HintVanquishColourBorder	섬멸 오버레이에서 걸을 수 있는 영역의 윤곽선입니다.
+HintVanquishColourCompass	나침반 범위(5000)로 내 주위에 그리는 원입니다.
+HintVanquishColourFog	이 인스턴스에서 가까이 가지 않은 지도 부분을 덮는 안개입니다.
+HintVanquishColourFrontier	탐험한 영역과 탐험하지 않은 영역이 만나는 선입니다.
+HintVanquishColourInaccessible	섬멸 오버레이에서 갈 수 없는 지도 부분의 음영입니다.
+HintVanquishColourOutline	모든 적 표식 아래에 그리는 윤곽선입니다.
+HintVanquishColourStale	마지막으로 본 곳에서 사라진 적의 표식입니다.
+HintVanquishCompass	섬멸 오버레이를 나침반에도 그립니다: 원판 안의 안개, 경계, 적 표식.
+HintVanquishMarkerSize	지도 위 각 적 표식의 반지름(픽셀).
+HintVanquishMissionMap	섬멸 오버레이를 미션 지도에 그립니다(GWToolbox에서는 여기만).
+HintVanquishOverlay	섬멸할 적이 어디 있는지 보여 줍니다: 본 적은 파랑, 마지막으로 알려진 곳에서 사라진 적은 주황. 이 인스턴스에서 가까이 가지 않은 지도 부분은 안개로 덮고 밝은 경계선을 그립니다. 탐험 지역만. 미션 지도의 해골 버튼으로도 전환합니다.
+HintVanquishWidget	고급 난이도 탐험 지역에서 처치한 적과 남은 적을 보여 줍니다.
+HintVanquishWorldMap	섬멸 오버레이를 세계 지도의 지금 있는 구역 위에 그립니다.
+HintWaterDepth	Eden 고유 설정이며 게임에는 없습니다: 물이 깊을수록 어두워지고, 물가에서 부드럽게 시작하며, 바닥에 움직이는 빛 무늬를 비춥니다. 이를 지원하는 그래픽 카드가 필요하며, 지원하지 않으면 게임의 물이 유지됩니다. 기본값은 켜짐이며, 휴대폰에서는 꺼짐입니다. 바로 적용됩니다.
+HintWaterReflections	물에 장면을 반사합니다.
+HintWeather	Eden 고유의 날씨 (게임에는 날씨가 없습니다): 비, 눈, 안개, 먼지. 그친 뒤에도 한동안 땅이 젖거나 눈이나 먼지가 남습니다. 기본값은 꺼짐입니다.
+HintWeatherAuto	지도의 기후에 따라 날씨를 고르고 몇 분마다 다시 고릅니다. 켜져 있는 동안에는 기후가 표시할 날씨를 정합니다.
+HintWeatherChance	이 기후의 자동 날씨 추첨마다 이 날씨가 뽑힐 확률. 나머지는 맑은 날씨입니다.
+HintWeatherChangeMax	자동 날씨가 다시 고르기 전까지의 가장 긴 대기 시간 (분).
+HintWeatherChangeMin	자동 날씨가 다시 고르기 전까지의 가장 짧은 대기 시간 (분).
+HintWeatherClimate	자동 날씨를 지도의 기후 대신, 어디에 있든 이 기후에서 추첨합니다. GWToolbox의 /climate <name>과 같습니다.
+HintWeatherCondition	자동 날씨와 /weather가 이 날씨를 쓰게 합니다.
+HintWeatherFog	안개는 주변을 가리므로 기본값은 꺼짐입니다.
+HintWeatherHideMapOwn	날씨가 표시되는 동안 겨울 축제 기간의 마을처럼 원래 비나 눈이 내리는 지도의 비와 눈을 멈추고 이 날씨만 내리게 합니다. 기본값은 켜짐입니다.
+HintWeatherSandstorm	모래폭풍은 주변을 가리므로 기본값은 꺼짐입니다.
+HintWeatherVolumetric	Eden 고유 설정: 공기 중의 안개, 먼지, 눈을 빛이 통과하는 3D 볼륨으로 표현합니다. 이를 지원하는 그래픽 카드가 필요하며, 지원하지 않으면 단순한 안개가 유지됩니다. 기본값은 꺼짐입니다.
+HintWeatherWindow	GWToolbox의 날씨 설정과 같은, 모든 날씨의 설정과 각 기후의 확률입니다.
+HintWhisperEchoToWhisper	보낸 귓속말은 보통 전체 채널 색(초록)으로 표시됩니다.\n이 설정은 받은 메시지처럼 파란색으로, 이름 앞에 ->를 붙여 표시합니다.
+HintWidgetsUnlocked	모든 위젯과 창의 이동과 크기 조절을 허용합니다
+HintWindowTitle	게임 창 제목에 플레이 중인 캐릭터 이름이 표시됩니다.
+HintWorldMapEliteLocations	각 엘리트 스킬의 보스가 있는 곳을 월드 맵에 표시합니다. 표식에 커서를 올리면 보스, 스킬, 지역이 표시됩니다.
+HintWorldMapLockedColour	이 캐릭터로 열리지 않은 지역에 덮는 색입니다.
+HintWorldMapQuestActiveColour	진행 중인 퀘스트에 덮는 색입니다.
+HintWorldMapQuestMenu	세계 지도에서 퀘스트 목적지를 오른쪽 클릭하면 메뉴가 열립니다.
+HintWorldMapQuestOtherColour	진행 중이 아닌 퀘스트에 덮는 색입니다.
+HintWorldMapWheelZoom	켜기: 전체 보기에서 휠을 위로 굴리면 커서 위치로 확대, 확대된 상태에서 아래로 굴리면 축소. 끄기: 게임처럼 휠이 확대된 지도를 이동합니다.
+HintXpProgress	20레벨 이후 경험치 바가 레벨 대신 다음 스킬 포인트까지의 경험치를 보여 줍니다.
+HotkeysActionChest	준라이 보관함 열기
+HotkeysActionDropGold	금화 하나 버리기
+HotkeysActionEnter	도전 입장
+HotkeysActionPrompt	동작
+HotkeysActionTitle	알맞은 타이틀 다시 적용
+HotkeysActive	활성
+HotkeysActiveGroupTip	Shift+클릭으로 이 그룹의 모든 단축키를 켜거나 끕니다
+HotkeysActiveTip	선택되어 있을 때만 단축키가 작동합니다
+HotkeysAddAction	실행...
+HotkeysAddChat	채팅 보내기
+HotkeysAddClicker	클리커 전환
+HotkeysAddCoinDrop	동전 버리기 전환
+HotkeysAddCommandPet	펫 명령
+HotkeysAddDialog	대화
+HotkeysAddDropUseBuff	효과 해제 또는 사용
+HotkeysAddEquipItem	아이템 장착
+HotkeysAddFlagHero	영웅 깃발
+HotkeysAddGameKey	길드워 키
+HotkeysAddItem	아이템 사용
+HotkeysAddMove	이동
+HotkeysAddTarget	대상
+HotkeysAddTick	준비 전환
+HotkeysAnyInstance	모든 지역
+HotkeysBagPrompt	가방 (1-5)
+HotkeysBlockKey	게임에서 키 차단
+HotkeysBlockOthers	다른 단축키 차단
+HotkeysBuffHolyVeil	신성의 오라
+HotkeysBuffOther	기타
+HotkeysBuffRecall	리콜
+HotkeysBuffUnyieldingAura	불복의 오라
+HotkeysClearKeys	키 지우기
+HotkeysControllerMode	게임패드 사용 시 단축키 작동
+HotkeysCreate	단축키 만들기...
+HotkeysCreateGroup	단축키 그룹
+HotkeysCreateToggle	전환...
+HotkeysDegreePrompt	각도
+HotkeysDelete	삭제
+HotkeysDesktopMode	키보드/마우스 사용 시 단축키 작동
+HotkeysDialogNamePrompt	대화 이름
+HotkeysDialogPrompt	대화 ID
+HotkeysDistancePrompt	거리
+HotkeysDuplicate	복제
+HotkeysEquipCancel	취소
+HotkeysEquipEdit	편집
+HotkeysEquipNone	선택한 아이템 없음
+HotkeysExcludeMaps	지도 제외
+HotkeysExcludeMapsCaption	선택한 지도에서는 작동하지 않음:
+HotkeysExplorable	탐험 지역
+HotkeysFromPrompt	위치로부터의 거리
+HotkeysGroupDesc	그룹:
+HotkeysGroupUnnamed	(이름 없음)
+HotkeysHeroPrompt	영웅
+HotkeysIncludeMaps	지도 포함
+HotkeysIncludeMapsCaption	선택한 지도에서만 작동:
+HotkeysIncludeMapsHelp	여러 지도를 고를 수 있습니다. 아무것도 고르지 않으면 모든 지도에서 됩니다.
+HotkeysItemNamePrompt	아이템 이름
+HotkeysKeyUp	키를 놓을 때 발동
+HotkeysLabelPrompt	설명을 라벨로 사용
+HotkeysMessagePrompt	메시지
+HotkeysModelPrompt	아이템 모델 ID
+HotkeysMoveDown	아래로
+HotkeysMoveLocation	위치
+HotkeysMoveNamePrompt	이름
+HotkeysMoveUp	위로
+HotkeysMsgEquipFailed	아이템을 장착하지 못했습니다
+HotkeysMsgEquipSlotFailed	가방 칸의 아이템을 장착하지 못했습니다
+HotkeysMsgInvalidSlot	잘못된 가방 칸 %1/%2!
+HotkeysMsgItemNotFound	아이템 #%1을(를) 찾을 수 없습니다!
+HotkeysMsgMovingTo	%1(으)로 이동 중
+HotkeysMsgNamedNotFound	%1을(를) 찾을 수 없습니다!
+HotkeysMsgNoEquippable	단축키와 일치하는 장착 가능한 아이템이 없습니다
+HotkeysMsgNoEquippableInSlot	가방 %1 칸 %2에 장착 가능한 아이템이 없습니다
+HotkeysMsgNoItemInSlot	가방 %1 칸 %2에 아이템이 없습니다!
+HotkeysMsgSentDialog	대화 %1(%2)을(를) 보냈습니다
+HotkeysMsgTriggeredTarget	대상 %1 작동
+HotkeysNewGroup	새 그룹
+HotkeysNoGroup	(그룹 없음)
+HotkeysNoKeys	(키 없음)
+HotkeysNpcRangePrompt	범위 안(단위)
+HotkeysOnExplorable	탐험 지역에 들어갈 때 발동
+HotkeysOnGainFocus	창이 포커스를 얻을 때 발동
+HotkeysOnLoseFocus	창이 포커스를 잃을 때 발동
+HotkeysOnOutpost	전진기지에 들어갈 때 발동
+HotkeysOnPvp	PvP 캐릭터에서도 허용
+HotkeysOutpost	전진기지
+HotkeysPetAvoid	전투 회피
+HotkeysPetFight	전투
+HotkeysPetGuard	방어
+HotkeysPlayerNamesPrompt	캐릭터 이름, 쉼표로 구분(비우면: 모두)
+HotkeysRangeNpcPrompt	NPC ID 기준
+HotkeysRangePrompt	범위 안에서만 실행
+HotkeysRun	실행
+HotkeysSaveKeys	키 저장
+HotkeysSetKeys	키 지정
+HotkeysShowError	실패하면 오류 메시지 표시
+HotkeysShowMessage	작동하면 메시지 표시
+HotkeysSkillPrompt	스킬 ID
+HotkeysSlotPrompt	칸 (1-25)
+HotkeysStop	정지
+HotkeysStrict	이 키들만 누른 상태
+HotkeysTargetItem	아이템
+HotkeysTargetItemPrompt	아이템 모델 ID 또는 이름
+HotkeysTargetLabelPrompt	단축키 라벨(선택)
+HotkeysTargetNpc	NPC
+HotkeysTargetNpcPrompt	모델 ID 또는 이름
+HotkeysTargetSignpost	표지판
+HotkeysTargetSignpostPrompt	장치 ID 또는 이름
+HotkeysTitle	단축키
+HotkeysUseByItem	아이템
+HotkeysUseBySlot	칸
+HotkeysXPrompt	x
+HotkeysYPrompt	y
+IdentifyAll	모든 아이템 감정
+IdentifyAllGold	모든 금색 아이템 감정
+IdentifyAllPurple	모든 보라색 아이템 감정
+ItemMenuSearchOnMarket	GWMarket에서 검색
+ItemMenuSellOnMarket	GWMarket에서 아이템 판매
+ItemMenuWiki	Guild Wars 위키
+LineWidthGwinches	gwinch
+LineWidthPixels	픽셀
+ListAdd	추가
+ListAddTarget	현재 대상 추가
+ListColActive	켬
+ListColAlias	별칭
+ListColApiKey	API 키
+ListColBlue	파랑
+ListColBuildCode	빌드 코드
+ListColColour	색
+ListColCommand	명령
+ListColDistrict	구역
+ListColDistrictNumber	지구 번호
+ListColFilled	채움
+ListColFlags	플래그
+ListColGold	금색
+ListColGreen	초록
+ListColItemName	아이템 이름
+ListColMap	지도 ID
+ListColModel	모델 ID
+ListColModelFile	모델 파일
+ListColModelFileId	모델 파일 ID
+ListColName	이름
+ListColNpcId	NPC ID
+ListColOrder	정렬 순서
+ListColOrigin	기준
+ListColPack	팩
+ListColPartySize	파티 인원
+ListColPattern	패턴
+ListColPcon	Pcon
+ListColPercent	퍼센트
+ListColPlayer	플레이어 이름
+ListColPoints	점
+ListColProfession	직업
+ListColPurple	보라
+ListColRadius	반지름
+ListColRarities	희귀도
+ListColScale	크기
+ListColShape	모양
+ListColSize	크기
+ListColSkill	스킬 ID
+ListColTerrain	지형
+ListColTextures	텍스처
+ListColThreshold	기준값
+ListColTwitchChannel	채널
+ListColTwitchToken	토큰
+ListColUnit	단위
+ListColUserId	사용자 ID
+ListColVisible	표시
+ListColVoiceId	음성 ID
+ListColWhite	흰색
+ListColWidth	너비
+ListColWord	단어
+ListColX	X
+ListColX1	X1
+ListColX2	X2
+ListColY	Y
+ListColY1	Y1
+ListColY2	Y2
+ListDelete	삭제
+ListDown	아래로
+ListFlagsNone	없음
+ListHideSecret	숨기기
+ListMapAny	모든 지도
+ListOriginPlayer	플레이어
+ListOriginTarget	대상
+ListPatternInvalid	올바르지 않은 패턴: 건너뜀
+ListPatternSyntax	지원하지 않는 구문 플래그: 건너뜀
+ListReset	기본값으로
+ListResetConfirm	다시 누르면 초기화
+ListShapeFullCircle	채운 원
+ListShapeLineCircle	선 원
+ListShowSecret	보이기
+ListSort	정렬
+ListUp	위로
+LoginFailedEden	로그인에 실패했습니다. (EDEN-%num1%)
+MainBoxObserverExport	관전 내보내기: 메인 창에 표시
+MainBoxObserverParties	관전 파티: 메인 창에 표시
+MainBoxObserverPlayer	관전 플레이어: 메인 창에 표시
+MainBoxObserverTarget	관전 대상: 메인 창에 표시
+MainObjectives	목표
+MainSettings	설정
+MainWindowTitle	툴박스
+MapCartoAdd	여기에 안개 지점 추가
+MapCartoClear	안개 지점 %num1%개 모두 지우기
+MapCartoLeft	이 지도에서 밝힐 칸 %num1%개 남음
+MapCartoNever	이 위치를 다시 제안하지 않기
+MapCartoRemove	안개 지점 제거
+MapCartoRemoveThis	이 안개 지점 제거
+MapCartoSkip	이 제안 건너뛰기
+MapPickerAnyMap	모든 지도
+MapPickerClear	선택 해제
+MapPickerCount	지도 %num1%개 선택됨
+MapPickerMap	지도 %num1%
+MapPickerNoMatch	일치하는 지도 없음
+MapPickerNone	없음
+MapPickerSearch	이름이나 ID로 검색
+MapPickerSelect	지도 선택...
+MapPickerUnavailable	(사용 불가)
+MapPlaceMarker	표시 놓기
+MapQuestWiki	Guild Wars 위키
+MapRemoveMarker	표시 제거
+MapSetActiveQuest	활성 퀘스트로 설정
+MapTravelNearest	가장 가까운 전진기지로 이동
+MapVanquishNavigate	가장 가까운 적으로 안내
+MapVanquishStop	안내 중지
+MarketAll	전체
+MarketBuyOrders	구매 주문:
+MarketBuyers	구매자 %num1%명
+MarketConnected	연결됨
+MarketConnecting	연결 중...
+MarketDisconnected	연결 끊김
+MarketItem	아이템: %str1%
+MarketMostRecent	최신
+MarketMyShop	내 상점
+MarketRefresh	새로 고침
+MarketSelectItem	아이템 선택
+MarketSellOrders	판매 주문:
+MarketSellers	판매자 %num1%명
+MarketSellersBuyers	판매자 %num1%명, 구매자 %num2%명
+MarketShopAddItem	아이템 추가
+MarketShopAddTitle	상점 아이템 추가
+MarketShopArms	Arms
+MarketShopCancel	취소
+MarketShopClose	닫기
+MarketShopCurrency	통화
+MarketShopDescription	설명
+MarketShopEcto	Ecto
+MarketShopEdit	편집
+MarketShopEditTitle	상점 아이템 편집
+MarketShopEmpty	상점에 아이템이 없습니다
+MarketShopEnterName	아이템 이름을 넣으면 시세를 볼 수 있습니다
+MarketShopInscribable	새김 가능
+MarketShopItemName	아이템 이름
+MarketShopLoading	불러오는 중...
+MarketShopNoOrders	활성 주문이 없습니다
+MarketShopNotVerified	상점 상태: 미확인
+MarketShopPlatinum	플래티넘
+MarketShopPrice	가격
+MarketShopPricePer	단가
+MarketShopPricesFor	시세:
+MarketShopQuantity	수량
+MarketShopQuantityCell	x%num1%
+MarketShopRemove	아이템 삭제
+MarketShopRequirement	요구 %num1% %str1%
+MarketShopSave	저장
+MarketShopVerified	상점 상태: 확인됨
+MarketShopZkeys	Zkeys
+MarketShow	보기:
+MarketSortCurrency	통화
+MarketVerifyShop	상점 확인
+MarketWantsToBuy	%num1%개를 %str1%에 구매 희망 (개당 %str2%)
+MarketWantsToSell	%num1%개를 %str1%에 판매 희망 (개당 %str2%)
+MarketWhisper	귓속말
+MarketWindowTitle	GWMarket
+MarketWtb	WTB
+MarketWts	WTS
+MatPricesBack	뒤로
+MatPricesBuy	매입
+MatPricesCommon	일반 재료
+MatPricesDyes	염료
+MatPricesEarlier	이전
+MatPricesHistory	가격 기록
+MatPricesItem	아이템
+MatPricesLater	다음
+MatPricesPer100k	(100k = %num1%)
+MatPricesRare	희귀 재료
+MatPricesRunes	룬
+MatPricesSell	판매
+MatPricesTitle	재료 가격
+MatPricesUpdated	갱신
+MatPricesWaiting	가격을 기다리는 중...
+MaterialsBuy	구매
+MaterialsCancel	취소
+MaterialsCancelTip	현재 작업 대기열을 취소합니다
+MaterialsConsetPrice	콘셋 전체 가격: %str1%
+MaterialsNotAvailable	(재료를 구할 수 없음)
+MaterialsPrice	가격: %str1%
+MaterialsPriceCheck	가격 확인
+MaterialsPriceQueued	계산 중 (대기 중)
+MaterialsPriceSent	계산 중 (요청 보냄)
+MaterialsReady	준비됨 [%num1% / %num2%]
+MaterialsSell	판매
+MaterialsWorking	작업 중 [%num1% / %num2%]
+MercenaryNotSent	아무것도 보내지 않았습니다: 용병 등록과 제거가 꺼져 있습니다.
+MerchantHideWhenSelling	판매 시 숨기기
+MerchantShowWhenSelling	판매 시 표시
+ModsAdd	추가...
+ModsApplyNote	변경 사항은 인터페이스 그림에는 바로, 불러온 맵의 지형, 사물, 식물, 생물에는 몇 초 안에 적용됩니다. 하늘과 물은 다음 맵을 불러올 때 바뀝니다.
+ModsInstalled	텍스처 팩 설치됨: {} (사용)
+ModsListHeld	{} 추가 안 됨: mods.txt를 읽을 수 없음
+ModsNotCopied	{} 추가 안 됨: 파일을 복사할 수 없습니다
+ModsRefused	텍스처 팩이 아님: {}
+ModsTitle	텍스처 팩 (위쪽 우선)
+ModuleBackup	백업
+ModuleCameraUnlock	카메라 해제
+ModuleCartographer	지도 제작
+ModuleChatFilter	채팅 필터
+ModuleDangerRings	위험 고리
+ModuleDiscord	Discord
+ModuleDownloadSpeed	다운로드 속도
+ModuleGamepad	게임패드
+ModuleHints	힌트
+ModuleInGameRendering	게임 내 렌더링
+ModuleItemFilter	아이템 필터
+ModuleItemTooltip	아이템 툴팁
+ModuleLogin	로그인
+ModuleLootBeacons	전리품 신호등
+ModuleMouseSettings	마우스 설정
+ModuleNotifications	알림
+ModuleObfuscator	이름 숨기기
+ModuleObserver	관전
+ModulePartyBroadcast	파티 방송
+ModulePartyWindow	파티 창
+ModulePathfinding	길 찾기
+ModulePriceChecker	가격 확인
+ModuleQuest	퀘스트
+ModuleResignLog	항복 기록
+ModuleSkillRangeRings	스킬 범위 고리
+ModuleTeamspeak3	Teamspeak 3
+ModuleTeamspeak5	Teamspeak 5
+ModuleTipBackup	GWToolbox 설정 파일의 ZIP 압축 파일을 만들고 복원합니다
+ModuleTipCameraUnlock	/cam unlock으로 자유 이동 카메라 등 카메라 관련 기능을 쓸 수 있게 합니다
+ModuleTipCartographer	주변 안개를 걷으려면 서야 할 32x32 세계 지도 칸을 계산해 세계 지도와 미션 지도에 그립니다.
+ModuleTipDangerRings	적의 범위 효과(유성 폭풍, 함정 등)를 게임 세계의 땅에 위험 고리로 그립니다.
+ModuleTipDownloadSpeed	Gw.dat 다운로드가 작은 청크로 낮추는 대신 지원되는 최대 32 KiB 청크 크기를 쓰게 합니다.
+ModuleTipGamepad	게임패드로 Toolbox를 조작할 수 있게 합니다
+ModuleTipInGameRendering	사용자 표식, 선, 다각형을 3D 게임 세계에 그립니다. 지형에 가려지고 게임 UI 아래에 그려집니다.
+ModuleTipLogin	캐릭터 이름 인수로 GW를 시작할 때 다시 연결할 수 있도록 고칩니다.
+ModuleTipLootBeacons	희귀도, 상인 가격, 사용자 아이템 규칙으로 고른 드롭에 게임 세계에서 빛기둥을 그립니다.
+ModuleTipMouseSettings	 - 게임에서 둘러볼 때 가끔 생기는 카메라 오류를 고칩니다\n - 커서 크기 배율 옵션을 추가합니다
+ModuleTipNotifications	게임 이벤트가 일어나면 데스크톱 알림을 띄웁니다.
+ModuleTipPartyBroadcast	파티 찾기를 https://party.gwtoolbox.com에 방송합니다
+ModuleTipPartyWindow	다음 기능을 포함합니다:\n탐험 지역에서 파티 창에 플레이어 번호 추가\n다른 NPC를 파티 창에 추가
+ModuleTipQuest	퀘스트 기록과 관련 동작의 편의 기능 모음
+ModuleTipResignLog	탐험 지역에서 플레이어의 항복 상태를 추적하고 /resignlog 명령어를 추가합니다
+ModuleTipSkillRangeRings	마우스를 올린 스킬의 효과 범위(범위 효과 반경, 소리 범위, 영혼 범위)를 게임 세계의 땅에 고리로 보여 줍니다.
+ModuleTipTeamspeak3	/teamspeak 명령어로 현재 Teamspeak 3 서버 정보를 채팅에 보낼 수 있게 합니다
+ModuleTipTeamspeak5	/teamspeak 명령어로 현재 Teamspeak 5 서버 정보를 채팅에 보낼 수 있게 합니다
+ModuleTipTts	ElevenLabs나 OpenAI TTS를 쓰는 NPC용 AI 음성(비용 최적화)
+ModuleTipTwitch	 - 진행 중인 Twitch 방송의 실시간 채팅을 채팅에 바로 보여 줍니다.\n - 'Twitch'에게 귓속말하면 게임에서 Twitch로 메시지를 보냅니다
+ModuleTipWeather	카메라에 고정된 비를 3D 게임 세계에 그립니다. 게임 UI 아래에 합성되고 지형에 가려집니다.
+ModuleTts	음성 읽기
+ModuleTwitch	Twitch
+ModuleVanquishOverlay	섬멸 오버레이
+ModuleWeather	날씨
+NestActiveQuest	진행 중인 퀘스트
+NestAudio	오디오
+NestAutoActions	자동 동작
+NestBackup	백업
+NestBountyKills	현상금 처치 카운터
+NestClock	시계
+NestCommands	명령어와 별칭
+NestDialogs	대화와 NPC
+NestDiscord	Discord
+NestDownloadSpeed	다운로드 속도
+NestDrops	드롭
+NestEffects	효과
+NestFavor	신의 호의
+NestFilter	필터
+NestFloaters	떠오르는 숫자
+NestFps	FPS
+NestFpsWidget	FPS 위젯
+NestFriendList	친구 목록
+NestGameEffects	게임 효과
+NestGameplay	게임플레이
+NestGeneral	일반
+NestGold	골드
+NestHeroPanels	영웅 패널
+NestHideNames	이름 숨기기
+NestHints	힌트
+NestLatency	지연 시간
+NestMinimap	미니맵
+NestMods	모드
+NestNameTags	이름표
+NestNotifications	알림
+NestObserver	관전
+NestParty	파티 및 빌드
+NestPartyBroadcast	파티 방송
+NestPartyWindow	파티 창
+NestPathfinding	길찾기
+NestPriceChecker	가격 확인
+NestRenderer	렌더러
+NestServerInfo	서버 정보
+NestSkillMonitor	스킬 모니터
+NestSkillbar	스킬 바
+NestSpeech	음성 합성
+NestTeamspeak	Teamspeak
+NestTeamspeak3	Teamspeak 3
+NestTeamspeak5	Teamspeak 5
+NestTimer	타이머
+NestTitleTracker	타이틀 추적기
+NestToolboxWindows	Toolbox 창
+NestTooltip	툴팁
+NestTrackers	추적기
+NestTransmo	변신
+NestTwitch	Twitch
+NestWeather	날씨
+NestWidgets	위젯
+NestWindowFocus	창과 포커스
+NestWindows	창
+NestWorldMap	세계 지도
+NestWorldRender	게임 내 표시
+NicholasCollects	%str2% %str1%가 이것을 %num1%개 모읍니다!
+NicholasCraft	이것을 %num1%개 모아 여행자 니콜라스에게 줄 아이템 %num2%개를 만드세요 (%str1%)!
+NicholasNow	지금
+ObjectiveFailed	 [실패]
+ObjectiveLevel	레벨 %num1%
+ObjectiveStartDay	%str1% %num1%일 %str2%
+ObsAgent	에이전트 %num1%
+ObsHeadAttacksDealt	A+
+ObsHeadAttacksReceived	A-
+ObsHeadAttempts	Atm
+ObsHeadCancels	C
+ObsHeadCritsDealt	Cr+
+ObsHeadCritsReceived	Cr-
+ObsHeadDamage	피해
+ObsHeadDamageDealt	Dmg+
+ObsHeadDamageReceived	Dmg-
+ObsHeadDeaths	D
+ObsHeadFinishes	F
+ObsHeadGuildRank	Rnk
+ObsHeadGuildRating	Rtg
+ObsHeadGuildTag	Tag
+ObsHeadHealingDealt	Heal+
+ObsHeadHealingReceived	Heal-
+ObsHeadIntegrity	Dbg
+ObsHeadInterrupts	I
+ObsHeadKdr	KDR
+ObsHeadKills	K
+ObsHeadKnockdowns	Kd
+ObsHeadMaxHp	MaxHP
+ObsHeadName	이름
+ObsHeadNumber	#
+ObsHeadPlayer	플레이어
+ObsHeadProfession	Prf
+ObsHeadSkillsDealt	Sk+
+ObsHeadSkillsReceived	Sk-
+ObsHeadSkillsUsed	Sk
+ObsKdr	%num1%.%num2%%num3%
+ObsNumber	%num1%
+ObsPlayerAllies	아군:
+ObsPlayerDamageDealt	준 피해: %num1%
+ObsPlayerDamageReceived	받은 피해: %num1%
+ObsPlayerHealingDealt	준 치유: %num1%
+ObsPlayerHealingReceived	받은 치유: %num1%
+ObsPlayerHp	체력: %num1% / %num2%
+ObsPlayerNumber	# %num1%.
+ObsPlayerOpponents	상대:
+ObsPlayerSkills	스킬:
+ObsPlayerSkillsUsedOn	사용 대상:
+ObsPlayerStatsWith	대상별 통계
+ObsPlayerSummary	피해와 치유 요약:
+ObsPlayerTotalDamageDealt	준 피해 합계: %num1%
+ObsPlayerTotalDamageReceived	받은 피해 합계: %num1%
+ObsPlayerTotalHealingDealt	준 치유 합계: %num1%
+ObsPlayerTotalHealingReceived	받은 치유 합계: %num1%
+ObsSkill	스킬 %num1%
+OptionsAccountInvDetailedView	자세히 보기
+OptionsAccountInvGather	인벤토리 수집 버튼 표시 (모든 캐릭터를 한 번씩 플레이)
+OptionsAccountInvHideEquipment	장비 숨기기
+OptionsAccountInvHideEquipmentPack	장비 가방 숨기기
+OptionsAccountInvHideHeroArmor	영웅 방어구 숨기기
+OptionsAccountInvHideOtherAccounts	다른 계정 숨기기
+OptionsAccountInvHideUnclaimed	미수령 아이템 숨기기
+OptionsAccountInvMergeStacks	묶음 합치기
+OptionsAccountInvWindow	계정 인벤토리 표시 (모든 캐릭터의 아이템, 이 컴퓨터에 저장)
+OptionsActiveQuestWidget	진행 중인 퀘스트 정보
+OptionsAgentAppearanceWindow	에이전트 외형
+OptionsAgentShadowCut	먼 캐릭터의 그림자 생략
+OptionsAlcoholOnlyDrunk	취했을 때만 표시
+OptionsAlcoholWidget	알코올 위젯 표시 (탐험 지역에서만)
+OptionsAmbientOcclusion	앰비언트 오클루전
+OptionsAoHalf	앰비언트 오클루전: 절반 해상도
+OptionsAoeAllyColour	아군 범위 효과
+OptionsAoeEnemyColour	적 범위 효과
+OptionsAudioWindow	오디오 설정 창 표시 (게임 소리 차단)
+OptionsAutoAcceptAlliance	동맹원의 파티 초대는 항상 수락
+OptionsAutoAcceptFriends	친구의 파티 초대는 항상 수락
+OptionsAutoAcceptGuild	길드원의 파티 초대는 항상 수락
+OptionsAutoAcceptInvites	준비 상태일 때 파티 초대 자동 수락
+OptionsAutoAcceptJoinRequests	준비 상태일 때 파티 참가 요청 자동 수락
+OptionsAutoAge2OnAge	/age 후 자동 /age2
+OptionsAutoAgeOnVanquish	정복 완료 시 자동 /age
+OptionsAutoChestKey	잠긴 상자에 가진 열쇠를 자동으로 사용
+OptionsAutoChestLockpick	잠긴 상자에 자물쇠 따개를 자동으로 사용
+OptionsAutoReturnOnDefeat	패배하면 자동으로 전진기지로 귀환 (파티장일 때)
+OptionsAutoSetAway	입력이 없으면 자동으로 '자리 비움' 설정
+OptionsAutoSetAwayDelay	'자리 비움'까지의 무입력 시간(분)
+OptionsAutoSetOnline	입력이 있으면 자동으로 '온라인' 설정
+OptionsAutoSkipCinematic	영상 자동 건너뛰기
+OptionsBackupAndRestore	백업 및 복원
+OptionsBackupAskFirst	먼저 현재 설정의 백업을 만들까요?
+OptionsBackupAudioFiles	오디오 파일(.mp3, .wav, .ogg)
+OptionsBackupAuto	먼저 백업하기로 고른 복원 전에 텍스트 파일 백업이 자동으로 만들어집니다.
+OptionsBackupBrowse	백업 찾아보기...
+OptionsBackupCancel	취소
+OptionsBackupCreate	지금 백업 만들기...
+OptionsBackupFolder	자동 백업 폴더:
+OptionsBackupImageFiles	이미지 파일(.png, .jpg, .bmp, .dds)
+OptionsBackupKinds	백업에 포함할 파일 종류:
+OptionsBackupOverwrite	기존 Eden 설정을 덮어씁니다.
+OptionsBackupRestoreFrom	복원 위치:
+OptionsBackupRestoreHeading	이전에 만든 백업 압축 파일에서 복원:
+OptionsBackupRestoreNow	지금 복원
+OptionsBackupTextFiles	텍스트 파일(.ini, .json, .txt, .csv, .tsv, .xml, .toml)
+OptionsBlockAvatarForm	더비시 아바타 엘리트가 캐릭터의 외형을 바꾸지 못하게 하기
+OptionsBlockBottleRocketFx	다른 플레이어의 병 로켓 애니메이션과 소리 차단
+OptionsBlockDamageDealtFloat	떠오르는 준 피해 숨기기
+OptionsBlockDamageReceivedFloat	떠오르는 받은 피해 숨기기
+OptionsBlockDropSparkle	떨어진 아이템의 반짝임 효과 막기
+OptionsBlockEnterArea	새 지역에 들어갈 때 전체 화면 메시지 숨기기
+OptionsBlockFactionFloat	떠오르는 진영 점수 획득 숨기기
+OptionsBlockFireworkFx	불꽃놀이 애니메이션과 소리 차단
+OptionsBlockHealGivenFloat	떠오르는 준 치유 숨기기
+OptionsBlockHealReceivedFloat	떠오르는 받은 치유 숨기기
+OptionsBlockPartyPopperFx	파티 폭죽 애니메이션과 소리 차단
+OptionsBlockSnowmanFx	다른 플레이어의 눈사람 소환기 애니메이션과 소리 차단
+OptionsBlockSweetFx	다른 플레이어의 사탕류 애니메이션과 소리 차단
+OptionsBlockTonicFx	다른 플레이어의 토닉 애니메이션과 소리 차단
+OptionsBlockVanquishPopup	정복 완료 시 전체 화면 팝업 숨기기
+OptionsBlockWeaponSkin	플레이어 무기에 무기 주문 외형을 표시하지 않기
+OptionsBlockXpFloat	떠오르는 경험치 획득 숨기기
+OptionsBlockZeroFloat	떠오르는 0의 피해, 치유, 기력 숨기기
+OptionsBlockZeroXpFloat	떠오르는 경험치 0 획득 숨기기
+OptionsBonds	결속
+OptionsBondsAllies	아군의 결속 표시
+OptionsBondsBackground	결속 위젯: 배경색
+OptionsBondsClickCast	클릭해 결속 시전
+OptionsBondsClickDrop	클릭하여 결속 해제
+OptionsBondsEnabled	결속 모니터에서 켠 스킬:
+OptionsBondsLowAttributeOverlay	결속: 낮은 특성 오버레이
+OptionsBondsOffset	결속 위젯: 파티 창과의 간격
+OptionsBondsOverlayParty	체력 바 위에 표시
+OptionsBondsWeaponSpells	무기 주문 표시
+OptionsBountyKillColourBackground	배경
+OptionsBountyKillColourShadow	글자 그림자
+OptionsBountyKillColourText	글자 색
+OptionsBountyKillTracker	현상금 처치 카운터 표시
+OptionsBreakoutButton	분리 버튼 표시
+OptionsBreakoutLock	분리 버튼 위치 고정
+OptionsBreakoutSnap	분리 버튼 맞춤 거리와 격자
+OptionsBreakoutSnapHalf	버튼의 1/2
+OptionsBreakoutSnapQuarter	버튼의 1/4
+OptionsBreakoutSnapThird	버튼의 1/3
+OptionsBreakoutX	분리 버튼 위치 X
+OptionsBreakoutY	분리 버튼 위치 Y
+OptionsBuildsAutoLoadPcons	소모품 자동 불러오기
+OptionsBuildsHideExplorable	탐험 지역에 들어가면 빌드 창 숨기기
+OptionsBuildsOneTeam	팀 빌드를 한 번에 하나만 표시
+OptionsBuildsOrderByName	팀 빌드를 이름순으로 정렬
+OptionsBuildsSendPcons	빌드를 알릴 때 소모품도 보내기
+OptionsBuildsWindow	빌드 창
+OptionsCameraHeader	카메라
+OptionsCameraMaxDistance	카메라 최대 거리
+OptionsCameraNoSmoothingPad	컨트롤러 사용 시 카메라 부드럽게 하기 끄기
+OptionsCameraRotationMultiplier	카메라 속도 배율(%)
+OptionsCameraSmoothing	카메라 부드럽게
+OptionsCartoBirdsEye	버드 아이 나침반 사용 중
+OptionsCartoEnabled	사용
+OptionsCartoGateGlitch	관문 글리치 포함
+OptionsCartoGrid	지도 제작 격자 표시
+OptionsCartoHeader	지도 제작자
+OptionsCartoQuestMarker	안개 지점에 퀘스트 표식 놓기
+OptionsCartoShowFog	남은 안개 표시
+OptionsCartoStandCells	서야 할 칸 표시
+OptionsCartoUncoverable	밝힐 수 없는 칸 표시
+OptionsCartoUnexpected	예상치 못한 탐험 칸 표시
+OptionsCartoWholeContinent	대륙 전체 표시
+OptionsCategoryMaps	지도
+OptionsCategorySystem	시스템
+OptionsChangeSecondaryForTome	고서 사용 시 보조 직업 변경 묻기
+OptionsChatAutoUrl	URL을 자동으로 빌드 템플릿으로 바꿉니다.
+OptionsChatBlockInactiveChannels	꺼진 채팅 채널의 메시지 차단
+OptionsChatByAuthor	필터: 숨길 플레이어의 메시지 숨기기
+OptionsChatByContent	필터: 숨길 단어가 있는 메시지 숨기기
+OptionsChatColoursHeader	채팅 색상
+OptionsChatContentAlliance	숨길 단어: 동맹
+OptionsChatContentEmotes	숨길 단어: 감정 표현
+OptionsChatContentGuild	숨길 단어: 길드
+OptionsChatContentLocal	숨길 단어: 지역
+OptionsChatContentTeam	숨길 단어: 팀
+OptionsChatContentTrade	숨길 단어: 거래
+OptionsChatFontSize	채팅 창 글꼴 크기
+OptionsChatHideAllyDropCommon	채팅 숨기기: 아군에게 일반 아이템 드롭
+OptionsChatHideAllyDropRare	채팅 숨기기: 아군에게 희귀 아이템 드롭
+OptionsChatHideAllyPickupCommon	채팅 숨기기: 아군이 일반 아이템 획득
+OptionsChatHideAllyPickupRare	채팅 숨기기: 아군이 희귀 아이템 획득
+OptionsChatHideAlreadyIdentified	채팅 숨기기: 이미 감정된 아이템
+OptionsChatHideAshes	채팅 숨기기: 유골 드롭 메시지
+OptionsChatHideAway	채팅 숨기기: '플레이어 x가 응답하지 않을 수 있습니다...'
+OptionsChatHideChallenge	채팅 숨기기: 챌린지 미션 메시지
+OptionsChatHideFaction	채팅 숨기기: '진영 점수 x 획득'
+OptionsChatHideFavor	채팅 숨기기: 신의 호의 공지
+OptionsChatHideFriendlyBubbles	아군 말풍선 모두 숨기기
+OptionsChatHideGuildAnnouncement	채팅 숨기기: 길드 공지
+OptionsChatHideHoh	채팅 숨기기: 영웅의 전당 우승자
+OptionsChatHideInvalidTarget	채팅 숨기기: 잘못된 대상
+OptionsChatHideInventoryFull	채팅 숨기기: '인벤토리가 가득 찼습니다'
+OptionsChatHideItemCannotBeUsed	채팅 숨기기: 아이템 사용 불가
+OptionsChatHideLunars	채팅 숨기기: 설날 운세 메시지
+OptionsChatHideNineRings	채팅 숨기기: 9개의 고리 메시지
+OptionsChatHideNoOneHears	채팅 숨기기: '아무도 듣지 못합니다...'
+OptionsChatHideNotEnoughEnergy	채팅 숨기기: 아드레날린/에너지 부족
+OptionsChatHideOpeningChests	채팅 숨기기: 상자 열기
+OptionsChatHidePlayerBubbles	플레이어 채팅 말풍선 숨기기
+OptionsChatHidePlayerPickupCommon	채팅 숨기기: 내가 일반 아이템 획득
+OptionsChatHidePlayerPickupRare	채팅 숨기기: 내가 희귀 아이템 획득
+OptionsChatHidePlayingFor	채팅 숨기기: '플레이한 지 ...'
+OptionsChatHidePvp	채팅 숨기기: PvP 메시지
+OptionsChatHideSalvage	채팅 숨기기: 분해 메시지
+OptionsChatHideSelfDropCommon	채팅 숨기기: 내게 일반 아이템 드롭
+OptionsChatHideSelfDropRare	채팅 숨기기: 내게 희귀 아이템 드롭
+OptionsChatHideSkillPoints	채팅 숨기기: 스킬 포인트 획득
+OptionsChatHideTargetingMine	채팅 숨기기: 나의 대상 지정 메시지
+OptionsChatHideTargetingOthers	채팅 숨기기: 다른 사람의 대상 지정 메시지
+OptionsChatHideTitle	채팅 숨기기: '플레이어 x가 타이틀을 획득...'
+OptionsChatLogHeader	채팅 기록
+OptionsChatMessageAlliance	동맹: 메시지 색상
+OptionsChatMessageEmotes	감정 표현: 메시지 색상
+OptionsChatMessageGuild	길드: 메시지 색상
+OptionsChatMessageLocal	지역: 메시지 색상
+OptionsChatMessageOther	기타: 메시지 색상
+OptionsChatMessageTeam	팀: 메시지 색상
+OptionsChatMessageTrade	거래: 메시지 색상
+OptionsChatMessageWhispers	귓속말: 메시지 색상
+OptionsChatOpenLinks	템플릿의 웹 링크 열기
+OptionsChatSenderAlliance	동맹: 보낸 사람 색상
+OptionsChatSenderEmotes	감정 표현: 보낸 사람 색상
+OptionsChatSenderGuild	길드: 보낸 사람 색상
+OptionsChatSenderLocal	지역: 보낸 사람 색상
+OptionsChatSenderOther	기타: 보낸 사람 색상
+OptionsChatSenderTeam	팀: 보낸 사람 색상
+OptionsChatSenderTrade	거래: 보낸 사람 색상
+OptionsChatSenderWhispers	귓속말: 보낸 사람 색상
+OptionsChatTimestamp24h	채팅 시각: 24시간 형식
+OptionsChatTimestampColour	타임스탬프 색상
+OptionsChatTimestampSeconds	채팅 시각: 초 표시
+OptionsChatTokenCinName	CinName
+OptionsChatTokenColoursHeader	채팅 토큰 색상
+OptionsChatTokenItemAssign	ItemAssign
+OptionsChatTokenItemBasic	ItemBasic
+OptionsChatTokenItemBonus	ItemBonus
+OptionsChatTokenItemCommon	ItemCommon
+OptionsChatTokenItemCustom	ItemCustom
+OptionsChatTokenItemDull	ItemDull
+OptionsChatTokenItemEnhance	ItemEnhance
+OptionsChatTokenItemRare	ItemRare
+OptionsChatTokenItemRestrict	ItemRestrict
+OptionsChatTokenItemSell	ItemSell
+OptionsChatTokenItemUncommon	ItemUncommon
+OptionsChatTokenItemUnique	ItemUnique
+OptionsChatTokenItemUniquePvp	ItemUniquePvp
+OptionsChatTokenLabel	Label
+OptionsChatTokenQuest	Quest
+OptionsChatTokenSkillDull	SkillDull
+OptionsChatTokenWarning	Warning
+OptionsClearChatOnHide	채팅 창을 숨길 때 채팅 메시지 지우기
+OptionsClickKeyAlt	Alt
+OptionsClickKeyCtrl	Ctrl
+OptionsClickKeyDisabled	사용 안 함
+OptionsClickKeyNone	없음
+OptionsClickKeyShift	Shift
+OptionsClock24h	24시간 시계 사용
+OptionsClockSeconds	초 표시
+OptionsClockTextSize	시계 글자 크기 (px):
+OptionsClockWidget	시계 표시 (시계 위젯)
+OptionsCloudSheet	구름층
+OptionsCollectorsEditionEmotes	플레이어 춤에 컬렉터즈 에디션 애니메이션 적용
+OptionsCombineFloaters	캐릭터 위의 떠오르는 숫자 합치기
+OptionsCommandSuggest	입력 중 채팅 명령어 제안
+OptionsCompassAoe	나침반에 범위 효과
+OptionsCompassFlagArc	Eden 호
+OptionsCompassFlagClient	클라이언트 버튼
+OptionsCompassFlagHidden	숨김
+OptionsCompassFlagLayout	나침반 깃발 버튼
+OptionsCompassFlagRow	Eden 줄
+OptionsCompassRanges	나침반에 범위 원
+OptionsCompletionHeroPortraits	완료 창: 영웅 초상화 (github.com에서 다운로드)
+OptionsCompletionHideAchievements	달성한 업적 숨기기
+OptionsCompletionHideDone	달성 창에서 완료한 항목 숨기기
+OptionsCompletionHideHats	모은 모자 숨기기
+OptionsCompletionHideMissions	완료한 미션 숨기기
+OptionsCompletionHideSkills	배운 스킬 숨기기
+OptionsCompletionHideUnlocked	잠금 해제한 스킬 숨기기
+OptionsCompletionHideVanquishes	완료한 정복 숨기기
+OptionsCompletionHomFetch	hom.guildwars2.com에서 기념의 전당 읽기
+OptionsCompletionShowAsList	목록으로 보기
+OptionsCompletionThisAccount	이 계정
+OptionsCompletionWindow	달성 창 표시 (캐릭터별 미션, 정복, 스킬, 영웅)
+OptionsContactShadows	접촉 그림자
+OptionsCorpseOnlyWithSkill	시체를 이용하는 스킬이 있을 때만 표시
+OptionsCorpseRange	활용 가능한 시체: 범위
+OptionsCorpseWidget	이용 가능한 시체
+OptionsCorpsesTextSize	활용 가능한 시체: 글자 크기
+OptionsCursorSize	게임 커서 크기
+OptionsDailyDays	앞으로 N일의 일일 퀘스트 표시:
+OptionsDailyNicholasGotts	아이템을 꺼낼 GOTT 개수(니콜라스)
+OptionsDailyOther	불길의 전쟁 이전/이후의 일일 퀘스트도 표시
+OptionsDailyQuests	일일 퀘스트 창 표시 (자이센, 니콜라스, 현상수배, 주간 보너스)
+OptionsDailyZmAlert	오늘의 자이센 미션 전진기지에 들어가면 알림
+OptionsDamageBarsLeft	피해 측정기: 막대를 왼쪽으로
+OptionsDamageClickPrint	Ctrl+클릭으로 플레이어 피해 출력
+OptionsDamageColourBackground	피해 측정기: 배경
+OptionsDamageColourDamage	피해 측정기: 피해
+OptionsDamageColourHealing	피해 측정기: 치유
+OptionsDamageColourRecent	피해 측정기: 최근 피해
+OptionsDamageHideOutpost	전진기지에서 피해 측정기 숨기기
+OptionsDamageOffset	파티 창 간격
+OptionsDamageOverlayParty	체력 바 위에 표시
+OptionsDamageShowConditionDps	상태 이상 DPS 표시
+OptionsDamageShowDamage	피해 측정기: 피해 표시
+OptionsDamageShowDps	피해 측정기: DPS 표시
+OptionsDamageShowHealing	피해 측정기: 치유 표시
+OptionsDamageTimeout	피해 측정기: 시간 제한 (밀리초)
+OptionsDamageWidth	피해 측정기: 막대 너비
+OptionsDamageWindow	파티 피해 측정기 표시
+OptionsDangerRingsDistance	그리기 거리
+OptionsDangerRingsEnabled	적 범위 효과를 위험 고리로 표시
+OptionsDangerRingsFillOpacity	채우기 불투명도(%)
+OptionsDangerRingsHeader	위험 고리
+OptionsDangerRingsLift	높이 올림
+OptionsDangerRingsPulse	맥동 속도
+OptionsDangerRingsRimOpacity	테두리 불투명도(%)
+OptionsDangerRingsThickness	고리 굵기
+OptionsDecimalThreshold	소수점 표시 기준 (0~10초):
+OptionsDiscordEnabled	Discord 연동 켜기
+OptionsDiscordHideOffline	오프라인으로 보일 때 게임 정보 숨기기
+OptionsDiscordShowCharacter	캐릭터 정보 표시
+OptionsDiscordShowLocation	게임 내 위치 정보 표시
+OptionsDiscordShowParty	파티 정보 표시
+OptionsDistanceColourAdjacent	거리 위젯: 인접 범위 색
+OptionsDistanceColourArea	거리 위젯: 지역 범위 색
+OptionsDistanceColourCast	거리 위젯: 시전 범위 색
+OptionsDistanceColourCompass	거리 위젯: 나침반 범위 색
+OptionsDistanceColourEarshot	거리 위젯: 청각 범위 색
+OptionsDistanceColourNearby	거리 위젯: 근접 범위 색
+OptionsDistanceColourSpirit	거리 위젯: 영혼 범위 색
+OptionsDistanceTextAbsolute	거리 위젯: 절대값 글자 크기
+OptionsDistanceTextHeader	거리 위젯: 머리글 글자 크기
+OptionsDistanceTextPercent	거리 위젯: 백분율 글자 크기
+OptionsDistanceWidget	대상까지의 거리 표시 (거리 위젯)
+OptionsDoorMonitorWindow	문 모니터
+OptionsDownloadSpeed	다운로드 속도: 최대 다운로드 청크 크기(32 KiB)
+OptionsDropTrackerIconSize	아이템 아이콘 크기
+OptionsDropTrackerWindow	드롭 기록
+OptionsDropTracking	드롭 기록 사용
+OptionsDropUaOnCast	불굴의 오라를 다시 시전할 때 자동으로 취소
+OptionsDupingHideEmpty	Duping: 보여 줄 것이 없으면 숨기기
+OptionsDupingMindsPercent	Duping 임계값: 정신
+OptionsDupingRange	Duping 창 범위
+OptionsDupingShowMinds	Duping: 정신 표시
+OptionsDupingShowSouls	Duping: 영혼 표시
+OptionsDupingShowWaters	Duping: 물 표시
+OptionsDupingSoulsPercent	Duping 임계값: 영혼
+OptionsDupingWatersPercent	Duping 임계값: 물
+OptionsDupingWindow	Duping
+OptionsDurationPaint	효과 지속 시간에 따라 스킬 색칠
+OptionsEffectDurations	효과에 지속 시간 카운트다운 표시
+OptionsEffectMaxSeconds	다음보다 긴 효과 지속 시간은 표시 안 함 (최대 3600초):
+OptionsEffectTrackSpirits	근처 영혼 타이머 추적(피의 찬가 영혼, 흡혈의 영혼 등)
+OptionsEffectVanquishCounter	고급 난이도 효과 아이콘에 섬멸 카운터 표시
+OptionsEffectsColourBackground	효과 시간 배경
+OptionsEffectsColourShadow	효과 시간 글자 그림자
+OptionsEffectsColourText	효과 시간 글자 색
+OptionsEffectsHeader	GWToolbox 효과 지속 시간
+OptionsEffectsTextSize	효과 모니터: 글자 크기
+OptionsEnemyHpPercent	적 창: 체력 기준 (%)
+OptionsEnemyLastSkill	적의 마지막 스킬 표시
+OptionsEnemyLastSkillMs	적 창: 마지막 스킬 표시 시간 (ms)
+OptionsEnemyLevel	레벨 표시
+OptionsEnemyRange	적 창: 범위
+OptionsEnemyWindow	적 창
+OptionsEnterPrompt	이미 완료한 미션에 들어갈 때 확인
+OptionsEnvNote	환경 변수로 고정된 설정은 회색으로 표시됩니다.
+OptionsExperienceHeader	경험치
+OptionsFactionLeaderboardWindow	세력 순위표 창
+OptionsFactionWarn	얻은 룩손 또는 커지크 진영 점수가 아래 비율에 이르면 경고 (각 정예·도전 전진기지에서)
+OptionsFactionWarnPercent	진영 경고 비율 (퍼센트):
+OptionsFavorAutoCheck	호의 추적 켜기
+OptionsFavorCheckNow	지금 확인
+OptionsFavorHideNone	세계에 호의가 없으면 호의 표시 숨기기
+OptionsFavorMessage	호의 메시지
+OptionsFavorSound	호의가 시작되면 소리 재생
+OptionsFavorSoundFile	소리 파일 ID
+OptionsFavorSoundFileCheck	호의 소리 파일 확인
+OptionsFavorSoundFileInvalid	파일 ID %num1%은(는) 올바른 소리 파일이 아닙니다
+OptionsFavorSoundFileValid	파일 ID %num1%은(는) 올바른 소리 파일입니다
+OptionsFavorSoundPlay	재생
+OptionsFavorSoundReset	초기화
+OptionsFavorSoundResetConfirm	계속할까요?
+OptionsFavorTextColour	호의 위젯: 글자 색
+OptionsFavorTextSize	호의 위젯: 글자 크기
+OptionsFavorWidget	신의 호의 표시 보이기
+OptionsFlashCinematic	동영상이 시작되거나 끝날 때 작업 표시줄 깜박이기
+OptionsFlashNamePing	파티원이 내 이름을 알리면 작업 표시줄 깜박이기
+OptionsFlashTrade	플레이어가 거래를 시작하면 작업 표시줄 깜박이기
+OptionsFlashZoning	새 지도에 들어갈 때 작업 표시줄 깜박이기
+OptionsFocusLaunch	Eden 시작 시 창을 앞으로 가져오기
+OptionsFocusTrade	플레이어가 거래를 시작하면 창을 앞으로 가져오기
+OptionsFocusZoning	탐험 지역에 들어갈 때 창을 앞으로 가져오기
+OptionsFpsTextColour	FPS 위젯: 글자 색
+OptionsFpsTextSize	FPS 위젯: 글자 크기
+OptionsFpsWidget	FPS
+OptionsFrameCap	프레임 상한 ('/fps'):
+OptionsFreeCamKeepHeight	자유 카메라: 앞으로 이동할 때 높이 유지
+OptionsFreeCamSmoothing	자유 카메라: 움직임 부드럽게
+OptionsFreeCamSpeed	자유 카메라: 속도
+OptionsFriendAlias	귓속말에 친구 별칭 표시:
+OptionsFriendJoinOutpost	친구가 내 전진기지에 들어오면 채팅 메시지 표시
+OptionsFriendLeaveOutpost	친구가 내 전진기지를 떠나면 채팅 메시지 표시
+OptionsFriendLogin	친구가 로그인하면 채팅 메시지 표시
+OptionsFriendLogout	친구가 로그아웃하면 채팅 메시지 표시
+OptionsFriendsAddOfflineWhispered	귓속말한 오프라인 플레이어를 잠시 친구로 추가
+OptionsFriendsExplorableShowAs	친구: 탐험 지역에서 표시 방식
+OptionsFriendsHoverColour	위젯 배경 마우스 오버 색
+OptionsFriendsLockMove	위젯일 때 이동 고정
+OptionsFriendsLockSize	위젯일 때 크기 고정
+OptionsFriendsOutpostShowAs	친구: 전진기지에서 표시 방식
+OptionsFriendsShowAsHidden	숨김
+OptionsFriendsShowAsWidget	위젯
+OptionsFriendsShowAsWindow	창
+OptionsFriendsShowMyStatus	내 상태 표시
+OptionsGamePreferencesWindow	길드워 환경 설정
+OptionsGoldTextColour	골드 위젯: 글자 색
+OptionsGoldTextSize	골드 위젯: 글자 크기
+OptionsGoldWidget	골드
+OptionsGraphicsHeader	Eden 그래픽 옵션
+OptionsGwtbHeader	GWToolbox 기능
+OptionsHealthBarHeight	체력 바 높이
+OptionsHealthBarWidth	체력 바 너비
+OptionsHealthClickPrint	Ctrl+클릭으로 대상 체력 출력
+OptionsHealthTextAbsolute	체력 위젯: 절대값 글자 크기
+OptionsHealthTextHeader	체력 위젯: 머리글 글자 크기
+OptionsHealthTextPercent	체력 위젯: 백분율 글자 크기
+OptionsHealthWidget	대상의 체력 표시 (체력 위젯)
+OptionsHeatHaze	열 아지랑이
+OptionsHeroBuildsFilterProfession	주 직업으로 필터링
+OptionsHeroBuildsHideExplorable	탐험 지역에 들어가면 영웅 빌드 창 숨기기
+OptionsHeroBuildsSortProfession	영웅을 직업순으로 정렬
+OptionsHeroBuildsWindow	영웅 빌드 창
+OptionsHeroFlagNumbers	영웅 4~7 깃발
+OptionsHeroPanelByHero	영웅 명령 패널 위치를 파티 슬롯이 아닌 영웅별로 기억
+OptionsHeroPanelSnap	영웅 명령 패널끼리 붙이기
+OptionsHideCompassPings	나침반 핑 숨기기
+OptionsHideDropBlue	주울 수 있는 파란색 전리품 숨기기
+OptionsHideDropGold	주울 수 있는 금색 전리품 숨기기
+OptionsHideDropGreen	주울 수 있는 녹색 전리품 숨기기
+OptionsHideDropPartyBlue	파티원에게 할당된 파란색 전리품 숨기기
+OptionsHideDropPartyGold	파티원에게 할당된 금색 전리품 숨기기
+OptionsHideDropPartyGreen	파티원에게 할당된 녹색 전리품 숨기기
+OptionsHideDropPartyPurple	파티원에게 할당된 보라색 전리품 숨기기
+OptionsHideDropPartyWhite	파티원에게 할당된 흰색 전리품 숨기기
+OptionsHideDropPurple	주울 수 있는 보라색 전리품 숨기기
+OptionsHideDropWhite	주울 수 있는 흰색 전리품 숨기기
+OptionsHideDungeonChestPopup	던전 상자를 열 때 전체 화면 팝업 숨기기
+OptionsHideInExplorable	탐험 지역에 들어가면 옵션 숨기기
+OptionsHideInOutpost	전진기지에서 숨기기
+OptionsHideItemDescExplorable	탐험 지역에서 아이템 설명 숨기기 (Alt로 표시)
+OptionsHideItemDescOutpost	전진기지에서 아이템 설명 숨기기 (Alt로 표시)
+OptionsHideKnownSkills	교본 사용, 스킬 포획, 스킬 훈련사와 대화할 때 이미 아는 스킬 숨기기
+OptionsHideNames	화면의 캐릭터 이름을 무작위로 바꾸기
+OptionsHideNamesFriends	친구 이름을 별칭으로 바꾸기
+OptionsHideNamesOthers	다른 플레이어 이름 바꾸기
+OptionsHideNamesSelf	내 이름 바꾸기
+OptionsHideNonElitesOnCapture	스킬을 포획할 때 엘리트가 아닌 스킬을 모두 숨기기
+OptionsHideSkillDescExplorable	탐험 지역에서 스킬 설명 숨기기 (Alt로 표시)
+OptionsHideSkillDescOutpost	전진기지에서 스킬 설명 숨기기 (Alt로 표시)
+OptionsHideStorePromo	캐릭터 선택 화면에서 상점 메시지 숨기기
+OptionsHighPriceThreshold	아이템 설명: 고가 기준
+OptionsHotkeyAutoTriggers	단축키가 스스로 발동하도록 허용 (지도 변경, 창 포커스)
+OptionsHotkeyClicker	클리커 단축키
+OptionsHotkeyClickerDelay	자동 클릭 간격 (ms)
+OptionsHotkeyCoinDrop	동전 버리기 단축키
+OptionsHotkeysActiveInHeader	'활성' 체크를 머리글에 표시
+OptionsHotkeysRunInHeader	'실행' 버튼을 머리글에 표시
+OptionsHotkeysWindow	단축키 창
+OptionsIdentifyAllCtrlClick	Ctrl+클릭으로 모두 감정
+OptionsIdentifyAllMenu	키트 메뉴에 "모두 감정"
+OptionsIdentifyGreens	녹색 아이템 감정
+OptionsInfoShowDialog	대화 표시
+OptionsInfoShowItem	아이템 표시
+OptionsInfoShowMap	지도 표시
+OptionsInfoShowMobcount	적 수 표시
+OptionsInfoShowOpenChest	'잔라이 금고 열기' 버튼 표시
+OptionsInfoShowPlayer	플레이어 표시
+OptionsInfoShowQuest	퀘스트 표시
+OptionsInfoShowResignlog	기권 기록 표시
+OptionsInfoShowTarget	대상 표시
+OptionsInfoShowWidgets	위젯 전환 표시
+OptionsInfoWindow	정보
+OptionsInterfaceHeader	Eden 인터페이스 옵션
+OptionsInventoryMarketSearch	아이템 메뉴에 'GWMarket에서 검색' 표시
+OptionsInventoryMenuExplorable	탐험 지역의 아이템 메뉴
+OptionsInventoryMenuOutpost	전진기지의 아이템 메뉴
+OptionsInventoryWholeStacks	기본으로 묶음 전체 옮기기
+OptionsInventoryWikiLink	아이템 메뉴에 'Guild Wars 위키' 표시
+OptionsItemHighlight	인벤토리에서 사용 가능한 아이템 윤곽 표시
+OptionsItemOverlayExplorable	탐험 지역에서 윤곽 표시
+OptionsItemOverlayOutpost	전진기지에서 윤곽 표시
+OptionsKeepChat	캐릭터 변경 시 채팅 기록과 보낸 메시지 유지
+OptionsLastToResign	내가 마지막으로 항복하지 않은 플레이어일 때 채팅 메시지 표시
+OptionsLatencyAverage	평균 핑 표시
+OptionsLatencyRedThreshold	빨간 핑 기준값
+OptionsLatencyTextSize	지연 시간 위젯: 글자 크기
+OptionsLatencyWidget	지연 시간 표시
+OptionsLazyChestLooting	간편한 상자 루팅
+OptionsLimitSignetsOfCapture	스킬 창의 포획의 인장을 10개로 제한
+OptionsListChatAuthors	채팅 필터: 숨길 플레이어
+OptionsListChatPatterns	그리고 정규식과 일치하는 메시지:
+OptionsListChatWords	채팅 필터: 숨길 단어
+OptionsListCommandAliases	채팅 명령 별칭
+OptionsListDropsHideParty	파티원에게 항상 숨길 아이템(모델 ID)
+OptionsListDropsHideYours	나에게 항상 숨길 아이템(모델 ID)
+OptionsListDropsKeepParty	파티원에게 숨기지 않을 아이템(모델 ID)
+OptionsListDropsKeepYours	나에게 숨기지 않을 아이템(모델 ID)
+OptionsListHealth	체력 위젯: 기준값
+OptionsListHideNamesOwn	내 캐릭터 이름 설정
+OptionsListLootBeacons	사용자 아이템 신호등
+OptionsListMinimapLines	미니맵 선
+OptionsListMinimapMarkers	미니맵 표식
+OptionsListMinimapPolygons	미니맵 다각형
+OptionsListPartySort	파티 창 사용자 정렬
+OptionsListPcons	Pcons: 기준값과 순서
+OptionsListPreferredSkillOrders	선호 스킬 순서
+OptionsListRangeCircles	범위 원
+OptionsListRerollExcluded	/reroll 명령어에서 제외할 캐릭터
+OptionsListRerollPreferred	직업별 선호 캐릭터
+OptionsListSpecialNpcs	파티 창의 특별 NPC
+OptionsListTeamspeak3ApiKey	Teamspeak 3 ClientQuery API 키
+OptionsListTradeAlerts	거래 알림:
+OptionsListTransmo	트랜스모 NPC 목록
+OptionsListTravelAliases	/tp용 전진기지 별칭
+OptionsListTravelDestinations	이동 창: 사용자 목적지
+OptionsListTtsKeyElevenLabs	ElevenLabs API 키:
+OptionsListTtsKeyGoogle	Google Cloud API 키:
+OptionsListTtsKeyKokoro	Kokoro(자체 호스팅) API 키:
+OptionsListTtsKeyOpenAi	OpenAI API 키:
+OptionsListTtsKeyPlayHt	Play.ht API 키:
+OptionsListTtsNpcVoices	현재 사용자 음성 지정:
+OptionsListTwitchChannel	Twitch 채널
+OptionsListTwitchToken	Twitch OAuth 토큰
+OptionsLiveSplit	목표 타이머용 LiveSplit 서버 (127.0.0.1)
+OptionsLiveSplitFormat	LiveSplit 형식 (0: LiveSplit One JSON, 1: 서버 명령)
+OptionsLiveSplitPort	LiveSplit 서버 포트
+OptionsLockAlliesOnCall	호출한 대상에 영웅과 펫을 자동으로 고정
+OptionsLockpickLine	잠긴 상자 이름 아래에 '자물쇠 따개 N개 보유' 표시
+OptionsLoginLogo	로그인 화면 로고
+OptionsLootBeaconsBeamHeight	빛기둥 높이
+OptionsLootBeaconsBlue	파란색 아이템
+OptionsLootBeaconsEnabled	드롭에 전리품 신호등 표시
+OptionsLootBeaconsGold	금색 아이템
+OptionsLootBeaconsGreen	녹색 아이템
+OptionsLootBeaconsHeader	전리품 신호등
+OptionsLootBeaconsPurple	보라색 아이템
+OptionsLootBeaconsReserved	다른 파티원에게 예약된 아이템에도 신호등 표시
+OptionsLootBeaconsValueHigh	골드 가치로 신호등: 높은 단계
+OptionsLootBeaconsValueHighColour	높은 단계: 색
+OptionsLootBeaconsValueHighThreshold	높은 단계(골드)
+OptionsLootBeaconsValueLow	골드 가치로 신호등: 낮은 단계
+OptionsLootBeaconsValueLowColour	낮은 단계: 색
+OptionsLootBeaconsValueLowThreshold	낮은 단계(골드)
+OptionsLootBeaconsWhite	흰색 아이템
+OptionsLunarsDelay	루나 간격 (밀리초):
+OptionsMainWindow	메인 창
+OptionsMainWindowCentre	텍스트 가운데 정렬
+OptionsMainWindowIcons	아이콘 표시
+OptionsMainWindowOnePanel	새 창을 열 때 다른 창 닫기
+OptionsMainWindowShown	메인 창 표시
+OptionsMapModsHeader	지도 모드
+OptionsMapModsNone	설치된 지도 모드가 없습니다.
+OptionsMarketAutoRefresh	자동 새로 고침
+OptionsMarketPurchaseReport	GWMarket: 귓속말 후 구매 보고 (gwmarket.net)
+OptionsMarketRefreshInterval	간격(초)
+OptionsMarketWindow	GWMarket 창 (gwmarket.net)
+OptionsMaterialPricesWindow	재료 가격 창 표시
+OptionsMaterialsManageGold	골드 자동 관리
+OptionsMaterialsUseStock	가진 재료 사용
+OptionsMaterialsWindow	재료
+OptionsMediumThreshold	중간 지속 시간 색 기준 (최대 180초):
+OptionsMerchantHideGolds	상인 창에서 골드 아이템 숨기기
+OptionsMerchantHideUnsellable	상인 창에서 판매할 수 없는 아이템 숨기기
+OptionsMerchantHideWeaponSets	상인 창에서 무기 세트와 맞춤 아이템 숨기기
+OptionsMerchantPriceInAccord	Melandru's Accord에서는 거래상 시세 대신 상인 고정가 표시
+OptionsMinimapAgentAppearance	에이전트 외형 규칙으로 나침반 에이전트 색칠
+OptionsMinimapAllQuests	모든 퀘스트 표식 그리기
+OptionsMinimapBackgroundColour	지도 배경
+OptionsMinimapChainAggroColour	연쇄 어그로 범위(적 대상)
+OptionsMinimapCompassSymbols	나침반에 미니맵 기호 그리기
+OptionsMinimapDrawKey	그리기 키
+OptionsMinimapDrawingsColour	그림
+OptionsMinimapHeroControlsBackground	영웅 깃발 조작 배경
+OptionsMinimapHeroFlagColour	영웅 깃발 원 색
+OptionsMinimapHeroFlagThickness	영웅 깃발 원 굵기
+OptionsMinimapHideCompassAgents	나침반 에이전트 숨기기
+OptionsMinimapHideCompassDrawings	나침반 그림 숨기기
+OptionsMinimapHideQuestMarker	나침반 퀘스트 표식 숨기기
+OptionsMinimapHosColour	유령의 본질 범위
+OptionsMinimapMarkerColour	사용자 표식 색
+OptionsMinimapMaxRangeBegin	최대 거리 시작
+OptionsMinimapMaxRangeEnd	최대 거리 끝
+OptionsMinimapMoveToKey	이동 키
+OptionsMinimapNorthColour	북쪽 표시
+OptionsMinimapPingsColour	플레이어 신호
+OptionsMinimapReducePingSpam	에이전트 신호 남발 줄이기
+OptionsMinimapResAggroColour	부활 어그로 범위(죽은 아군 대상)
+OptionsMinimapShadowStepColour	순간 이동 범위
+OptionsMinimapShadowStepLineColour	순간 이동 선
+OptionsMinimapShadowStepLineMaxColour	순간 이동 선(최대 거리)
+OptionsMinimapShadowStepMarkColour	순간 이동 표식
+OptionsMinimapShowHiddenNpcs	숨겨진 NPC 표시
+OptionsMinimapSymbolModifier	기호 보정
+OptionsMinimapTargetGadgets	장치 대상 지정
+OptionsMinimapTargetKey	대상 키
+OptionsMissionMapAgents	에이전트
+OptionsMissionMapClickTarget	클릭해 대상 지정
+OptionsMissionMapEffects	효과
+OptionsMissionMapMinimap	미션 지도에 미니맵 표시
+OptionsMissionMapPings	신호와 그림
+OptionsMissionMapRanges	범위 고리
+OptionsMissionMapSymbols	기호
+OptionsMissionMapWalkBorder	걸을 수 있는 곳 테두리
+OptionsMissionMapWalkShade	걸을 수 없는 곳 음영
+OptionsMissionMapWalkable	걸을 수 있는 지형 표시
+OptionsModulesHeader	다음 기능 켜기:
+OptionsModulesNote	체크를 해제하면 그 기능의 초기화와 실행을 완전히 끕니다.
+OptionsNameTagColoursPointer	에이전트와 이름표 색: Eden > 그래픽 > 에이전트 외형
+OptionsNavmeshConnectionColour	연결 색(지면)
+OptionsNavmeshConnectionColourHi	연결 색(다른 면)
+OptionsNavmeshOverlay	내비메시 오버레이
+OptionsNavmeshSampleSpacing	지형 표본 간격
+OptionsNavmeshWallColour	벽 색(지면)
+OptionsNavmeshWallColourHi	벽 색(다른 면)
+OptionsNavmeshWorldWidth	세계 지도 선 너비:
+OptionsNavmeshWorldWidthUnit	단위:
+OptionsNicholasColour	니콜라스 정보 글자 색
+OptionsNotepad	메모장 창 표시
+OptionsNotepadTextSize	메모장: 글자 크기
+OptionsNpcBubblesAsChat	NPC 말풍선을 감정 표현 채널에 표시
+OptionsNpcDialogToEmote	NPC 대화를 감정 표현 채널로 보내기
+OptionsObjectiveAutoAge	완료 후 자동으로 /age 전송
+OptionsObjectiveCurrentRunWindow	현재 런을 별도 창에 표시
+OptionsObjectiveDebugEvents	디버그: 이벤트 기록
+OptionsObjectiveDecimal	소수점 표시
+OptionsObjectiveDetailed	세부 목표 표시
+OptionsObjectiveEndColumn	'종료' 열 표시
+OptionsObjectivePastRuns	지난 런 표시
+OptionsObjectiveSaveRuns	런을 디스크에 저장/불러오기
+OptionsObjectiveStartColumn	'시작' 열 표시
+OptionsObjectiveStartDate	런 시작 날짜/시간 표시
+OptionsObjectiveTimeColumn	'시간' 열 표시
+OptionsObjectiveTimer	목표 타이머 표시
+OptionsObsPartyAttacksDealt	다른 파티에 한 공격 표시(A+)
+OptionsObsPartyAttacksReceived	다른 파티에서 받은 공격 표시(A-)
+OptionsObsPartyCancels	취소 표시(C)
+OptionsObsPartyCritsDealt	다른 파티에 준 치명타 표시(Cr+)
+OptionsObsPartyCritsReceived	다른 파티에서 받은 치명타 표시(Cr-)
+OptionsObsPartyDamageDealt	준 피해 표시(Dmg+)
+OptionsObsPartyDamageReceived	받은 피해 표시(Dmg-)
+OptionsObsPartyDeaths	사망 표시(D)
+OptionsObsPartyGuildRank	플레이어 길드 순위 표시(Rnk)
+OptionsObsPartyGuildRating	플레이어 길드 레이팅 표시(Rtg)
+OptionsObsPartyGuildTag	플레이어 길드 태그 표시(Tag)
+OptionsObsPartyHealingDealt	준 치유 표시(Heal+)
+OptionsObsPartyHealingReceived	받은 치유 표시(Heal-)
+OptionsObsPartyInterrupts	방해 표시(I)
+OptionsObsPartyKdr	KDR 표시(KDR)
+OptionsObsPartyKills	처치 표시(K)
+OptionsObsPartyKnockdowns	넘어뜨리기 표시(Kd)
+OptionsObsPartyMaxHp	최대 체력 표시(MaxHP)
+OptionsObsPartyPlayerNumber	플레이어 번호 표시(#)
+OptionsObsPartyProfession	직업 표시(Prf)
+OptionsObsPartySkillsDealt	다른 파티에 쓴 스킬 표시(Sk+)
+OptionsObsPartySkillsReceived	다른 파티에서 받은 스킬 표시(Sk-)
+OptionsObsPartySkillsUsed	쓴 스킬 표시(Sk)
+OptionsObsPlayerAttempts	시도 표시 (Atm)
+OptionsObsPlayerCancels	취소 표시 (C)
+OptionsObsPlayerComparison	플레이어 비교 표시
+OptionsObsPlayerDamage	피해 표시
+OptionsObsPlayerDamageDetails	피해 세부 정보 표시
+OptionsObsPlayerFinishes	완료 표시 (F)
+OptionsObsPlayerIntegrity	무결성 표시 (Dbg)
+OptionsObsPlayerInterrupts	방해 표시 (I)
+OptionsObsPlayerOnSelf	자신에게 사용한 스킬 표시
+OptionsObsPlayerTracking	추적 플레이어 표시
+OptionsObserverExplorable	모든 탐험 지역에서 사용 (실험적, 지원되지 않음)
+OptionsObserverExportWindow	관전 내보내기
+OptionsObserverModule	관전 모드에서 데이터 수집
+OptionsObserverPartyWindow	관전 파티
+OptionsObserverPlayerWindow	관전 플레이어
+OptionsObserverTargetWindow	관전 대상
+OptionsObserverTrimHench	용병 이름 줄이기
+OptionsOit	순서 독립 투명도
+OptionsOnlyShowHintsOnce	힌트를 한 번만 표시
+OptionsPacketLoggerShowHours	시 표시
+OptionsPacketLoggerShowMillis	밀리초 표시
+OptionsPacketLoggerShowMinutes	분 표시
+OptionsPacketLoggerShowSeconds	초 표시
+OptionsPacketLoggerTimestamp	타임스탬프
+OptionsPacketLoggerWindow	패킷 로거
+OptionsParticles	파티클
+OptionsPartyBroadcast	Party Broadcast: 전진기지의 파티 찾기 업로드 (party.gwtoolbox.com)
+OptionsPartyEliteSummons	텐구와 황실 경비대 소환을 각 엘리트 스킬 이름으로 바꾸기
+OptionsPartyPlayerNumbers	파티 창에 플레이어 번호 추가
+OptionsPartyRemoveDeadImperials	죽은 황실 경비대 아군 제거
+OptionsPartySearchShown	파티 찾기: 표시할 종류
+OptionsPartySearchWindow	파티 찾기 창
+OptionsPartySort	파티 창의 플레이어를 직업별로 정렬 (규칙: party-sort.txt)
+OptionsPartySpecialNpcs	파티 창에 특별 NPC 추가
+OptionsPathingMapCompass	나침반의 경로 지도
+OptionsPathingMapContourStep	등고선 간격
+OptionsPathingMapContours	등고선
+OptionsPathingMapDimBlocked	경로 지도에서 닫힌 면을 흐리게
+OptionsPathingMapFillColour	경로 지도 색
+OptionsPathingMapGradient	경로 지도 높이 그라데이션
+OptionsPathingMapMissionMap	미션 지도의 경로 지도
+OptionsPathingMapOff	끔
+OptionsPathingMapOutlineColour	경로 지도 윤곽
+OptionsPathingMapOver	지형 위에
+OptionsPathingMapReplace	지형 대신
+OptionsPathingMapShadowColour	경로 지도 그림자
+OptionsPathingMapWorldMap	세계 지도의 경로 지도
+OptionsPconsByCharacter	캐릭터별 소모품 전환
+OptionsPconsDelay	소모품 간격 (밀리초):
+OptionsPconsDisableNotFound	찾지 못한 소모품 끄기
+OptionsPconsEnabledColour	Pcons: 활성 배경
+OptionsPconsHideAirText	우월의 오라 글자 숨기기
+OptionsPconsHideCity	탐험 지역에서 도시 Pcons 숨기기
+OptionsPconsHideDrunkEffect	설날과 취함 화면 효과 숨기기
+OptionsPconsHideDrunkEmotes	취한 감정 표현 숨기기
+OptionsPconsHideDrunkText	설날과 취함 글자 숨기기
+OptionsPconsHideLunarSkills	심령의 지배와 상서로운 기운 숨기기
+OptionsPconsOffCinematic	시네마틱 시작 시 소모품 끄기
+OptionsPconsOffDungeon	던전 완료 시 소모품 끄기
+OptionsPconsOffFinalRoom	우르고즈 서식처/악령의 은신처 마지막 방에서 자동으로 끄기
+OptionsPconsOffMapChange	지도 이동 시 끄기
+OptionsPconsOffMission	미션 완료 시 소모품 끄기
+OptionsPconsOffObjectives	최종 목표 완료 시 자동으로 끄기
+OptionsPconsOffVanquish	정복 완료 시 소모품 끄기
+OptionsPconsPerRow	Pcons: 줄당 아이템 수
+OptionsPconsRefill	보관함에서 채우기
+OptionsPconsShiftCategory	Shift+클릭으로 분류 전환
+OptionsPconsShowAutoOff	소모품 자동 끄기 체크 상자 표시
+OptionsPconsShowEnableButton	켜기/끄기 버튼 표시
+OptionsPconsShowStorage	전진기지에서 보관함 수량 표시
+OptionsPconsSize	Pcons: 아이콘 크기
+OptionsPconsTickWithPcons	소모품과 함께 준비 표시
+OptionsPconsTitleStatus	접힌 제목 표시줄에 체크/X 아이콘 표시
+OptionsPconsWindow	소모품 창 표시 (켜진 소모품을 스스로 사용)
+OptionsPerformanceSlowThreshold	느린 모듈 기준 (us)
+OptionsPerformanceStreamCsv	타이밍을 CSV로 기록
+OptionsPerformanceWindow	성능
+OptionsPlaybookDrawMinimap	나침반에 Playbooks 그리기
+OptionsPlaybookDrawMissionMap	미션 지도에 Playbooks 그리기
+OptionsPlaybookDrawWorld	게임 세계에 Playbooks 그리기
+OptionsPlaybookDrawWorldMap	세계 지도에 Playbooks 그리기
+OptionsPlaybookShowButton	Playbooks 버튼 표시
+OptionsPlaybookShowDistance	거리 표시
+OptionsPlaybookShowEmpty	켜진 Playbook이 없어도 위젯 표시
+OptionsPlaybookTextColour	Playbook 위젯: 글자 색
+OptionsPlaybookTextSize	Playbook 위젯: 글자 크기
+OptionsPlaybookWidget	현재 Playbook
+OptionsPlaybooksWindow	Playbooks
+OptionsPlayerJoinOutpost	플레이어가 내 전진기지에 들어오면 채팅 메시지 표시
+OptionsPlayerJoinParty	플레이어가 내 파티에 들어오면 채팅 메시지 표시
+OptionsPlayerLeaveOutpost	플레이어가 내 전진기지를 떠나면 채팅 메시지 표시
+OptionsPlayerLeaveParty	플레이어가 내 파티를 떠나면 채팅 메시지 표시
+OptionsPlaystyleEnforce	이 프로필 적용
+OptionsPlaystyleWindow	플레이 스타일 제한 창 표시(챌린지 런의 규칙)
+OptionsPriceColour	상인 가격 글자 색상
+OptionsQolHeader	GWToolbox: 편의 기능
+OptionsQuestDoubleClickTravel	퀘스트 기록에서 퀘스트를 더블 클릭하면 가장 가까운 전진기지로 이동
+OptionsQuestFetchMissing	지도를 불러올 때마다 빠진 퀘스트 정보 요청
+OptionsQuestKeepCurrent	새 퀘스트를 수락해도 현재 퀘스트 유지
+OptionsQuestLineColour	퀘스트 선 색상
+OptionsQuestLineDistance	퀘스트 선 표시 거리:
+OptionsQuestLineFog	퀘스트 선 안개 (퍼센트):
+OptionsQuestLineLerp	퀘스트 선 보간 단위:
+OptionsQuestLineLift	퀘스트 선 높이 올림:
+OptionsQuestLineOcclude	지형 뒤의 퀘스트 선 숨기기
+OptionsQuestPath	활성 퀘스트 표시까지 경로 그리기
+OptionsQuestPathAllQuests	모든 퀘스트까지 경로 표시
+OptionsQuestPathCompass	나침반에 표시
+OptionsQuestPathDotted	지면의 퀘스트 경로를 점선으로 표시
+OptionsQuestPathMissionMap	미션 지도에 표시
+OptionsQuestPathRecalc	이동 후 다시 계산 (게임 단위):
+OptionsQuestPathTerrain	월드의 지면에 표시
+OptionsQuestPathThickness	선 굵기:
+OptionsQuestPathWidthUnit	단위:
+OptionsQuestPathWorldMap	세계 지도에 표시
+OptionsReflectionProbe	반사 프로브
+OptionsRememberOnlineStatus	캐릭터 선택에서도 온라인 상태 기억
+OptionsRemoveMinSkillWarmup	시전 바 표시의 1.5초 최소 시간 없애기.
+OptionsRenderScale	렌더 배율:
+OptionsRenderScale150	150%
+OptionsRenderScale200	200%
+OptionsRenderScaleOff	100% (끄기)
+OptionsRerollRejoinParty	변경 후 파티에 다시 참가
+OptionsRerollReturnOnFail	실패하면 원래 캐릭터로 돌아가기
+OptionsRerollTravelBack	변경 후 같은 장소로 이동
+OptionsRerollWindow	캐릭터 변경 창
+OptionsRestartNote	그림자, 투명도, 앰비언트 오클루전, 물 반사, 파티클, 스테이지 제한은 즉시 바뀌고, 나머지는 다음 지도를 불러올 때 바뀝니다.
+OptionsRetryMapTravel	구역이 가득 차면 자동으로 다시 시도
+OptionsReuseIdKit	감정 키트 자동 재사용
+OptionsReuseSalvageKit	분해 키트 자동 재사용
+OptionsRoundUp	정수 올림
+OptionsSalvageAllCtrlClick	Ctrl+클릭으로 모두 분해
+OptionsSalvageAllMenu	키트 메뉴에 "모두 분해"
+OptionsSalvageColour	아이템 정보: 분해 정보 색
+OptionsSalvageFromBackpack	모두 분해: 배낭에서
+OptionsSalvageFromBag1	모두 분해: 가방 1에서
+OptionsSalvageFromBag2	모두 분해: 가방 2에서
+OptionsSalvageFromBeltPouch	모두 분해: 허리 주머니에서
+OptionsSalvageNicholasItems	니콜라스 아이템 분해
+OptionsSalvageRareMats	희귀 재료 분해
+OptionsSaveChat	채팅 기록을 디스크에 저장 (계정별)
+OptionsSaveLocationData	위치 데이터 저장
+OptionsScreenLight	화면 공간 조명
+OptionsSearchHint	옵션 검색
+OptionsSearchKey	검색 키 지정
+OptionsSearchNone	일치하는 옵션이 없습니다
+OptionsServerInfoWidget	서버 정보 위젯
+OptionsServerLocation	서버의 도시와 국가 표시 (api.ipgeolocation.io에 요청)
+OptionsShadowFarHalf	먼 그림자 캐스케이드: 절반 해상도
+OptionsShadowSize	그림자 맵 크기:
+OptionsShadowSize2048	2048
+OptionsShadowSize3072	3072
+OptionsShadowSize4096	4096
+OptionsShadowTransmit	투명한 물체의 색 있는 그림자
+OptionsShadows	그림자:
+OptionsShadowsBaked	구운 그림자 (클라이언트)
+OptionsShadowsDynamic	동적
+OptionsShadowsOff	끄기
+OptionsShareExport	설정 내보내기...
+OptionsShareImport	설정 가져오기...
+OptionsShareUndo	마지막 가져오기 취소
+OptionsShoreFoam	해안 거품
+OptionsShortThreshold	짧은 지속 시간 색 기준 (최대 180초):
+OptionsShorthandItemPing	무기 세트 알림에 아이템 요약 설명 포함
+OptionsShotOnBossKill	보스 처치 시 자동 스크린샷
+OptionsShotOnDungeon	던전 완료 시 자동 스크린샷
+OptionsShotOnMission	미션 완료 시 자동 스크린샷
+OptionsShotOnTitleMaxed	타이틀 최대 달성 시 자동 스크린샷
+OptionsShotOnVanquish	정복 완료 시 자동 스크린샷
+OptionsShowAccountInventory	아이템 툴팁에 계정 인벤토리 표시
+OptionsShowInMainWindow	메인 창에 표시
+OptionsShowNicholasInfo	아이템 툴팁에 여행자 니콜라스 정보 표시
+OptionsShowSalvageInfo	아이템 툴팁에 분해 재료 표시
+OptionsSkillColourBorder	스킬 바: 테두리 색
+OptionsSkillColourLong	스킬 바: 긴 효과 색
+OptionsSkillColourMedium	스킬 바: 중간 효과 색
+OptionsSkillColourOutline	스킬 바: 글자 외곽선 색
+OptionsSkillColourShort	스킬 바: 짧은 효과 색
+OptionsSkillColourText	스킬 바: 글자 색
+OptionsSkillEffectBarColour	스킬 바 효과: 효과 지속 시간에 따라 색칠
+OptionsSkillEffectColourBackground	스킬 바 효과: 배경 색
+OptionsSkillEffectColourBorder	스킬 바 효과: 테두리 색
+OptionsSkillEffectColourProgress	스킬 바 효과: 진행 바 색
+OptionsSkillEffectColourText	스킬 바 효과: 글자 색
+OptionsSkillEffectFlipOrder	스킬 바 효과: 효과 순서 뒤집기
+OptionsSkillEffectMonitor	스킬 바: 효과 모니터 표시
+OptionsSkillEffectMultiple	스킬 바 효과: 여러 효과 표시
+OptionsSkillEffectOffset	스킬 바 효과: 오프셋(200 = 0)
+OptionsSkillEffectSize	스킬 바 효과: 효과 높이
+OptionsSkillEffectSymmetric	스킬 바 효과: 스킬 바 양쪽에 효과 표시
+OptionsSkillEffectTextColour	스킬 바 효과: 효과 지속 시간에 따라 글자 색칠
+OptionsSkillEffectTextSize	스킬 바 효과: 글자 크기
+OptionsSkillListWindow	스킬 목록
+OptionsSkillMonitorAllies	스킬 모니터: 파티원이 아닌 아군도 표시
+OptionsSkillMonitorBackground	스킬 모니터: 배경
+OptionsSkillMonitorBorder	스킬 모니터: 상태 테두리 굵기
+OptionsSkillMonitorCancelled	스킬 모니터: 취소됨
+OptionsSkillMonitorCasting	스킬 모니터: 시전 중
+OptionsSkillMonitorCompleted	스킬 모니터: 완료
+OptionsSkillMonitorFlip	스킬 모니터: 기록 방향 뒤집기(왼쪽/오른쪽)
+OptionsSkillMonitorHideOutpost	스킬 모니터: 전진기지에서 숨기기
+OptionsSkillMonitorIndicatorColour	스킬 모니터: 시전 표시기 색
+OptionsSkillMonitorIndicatorHeight	스킬 모니터: 시전 표시기 높이
+OptionsSkillMonitorInterrupted	스킬 모니터: 방해됨
+OptionsSkillMonitorLength	스킬 모니터: 기록 길이
+OptionsSkillMonitorOffset	스킬 모니터: 파티 창 간격(500 = 0)
+OptionsSkillMonitorOverlay	스킬 모니터: 체력 바 위에 표시
+OptionsSkillMonitorThreshold	스킬 모니터: 시전 표시기 임계값(ms)
+OptionsSkillMonitorTimeout	스킬 모니터: 기록 유지 시간(ms)
+OptionsSkillMonitorWidget	스킬 모니터 표시
+OptionsSkillRecharge	스킬에 재사용 대기 카운트다운 표시
+OptionsSkillRingsAoeColour	범위 효과 반경
+OptionsSkillRingsAtTarget	범위 효과 고리를 현재 대상에 표시
+OptionsSkillRingsDistance	그리기 거리
+OptionsSkillRingsEarshotColour	소리 범위(외침, 성가)
+OptionsSkillRingsEffectColour	지속 효과
+OptionsSkillRingsEnabled	마우스를 올린 스킬의 범위를 땅에 표시
+OptionsSkillRingsHeader	스킬 범위 고리
+OptionsSkillRingsLift	높이 올림
+OptionsSkillRingsOpacity	불투명도(%)
+OptionsSkillRingsThickness	고리 굵기
+OptionsSkillStatsAbsValues	스킬 사용 횟수 표시
+OptionsSkillStatsClickPrint	Ctrl+왼쪽 클릭으로 스킬 통계 출력
+OptionsSkillStatsPercValues	스킬 사용 비율 표시
+OptionsSkillStatsWindow	파티 스킬 통계 창 표시
+OptionsSkillbarHeader	GWToolbox 스킬 바
+OptionsSkipFactionDonateName	진영 포인트를 기부할 때 캐릭터 이름 입력 건너뛰기
+OptionsSkipGoldSellConfirm	금색/녹색 아이템 판매 확인 끄기
+OptionsSnowGlint	눈이 햇빛에 반짝임
+OptionsSortEquipmentPack	장비 가방 포함
+OptionsSortInventoryMenu	아이템 메뉴에 "인벤토리 정렬"
+OptionsSpawnBlockedDrops	차단한 아이템 모두 표시(%num1%)
+OptionsStageClamp	텍스처 스테이지 제한 (Direct3D 9)
+OptionsStopScreenShake	스킬이나 효과로 인한 화면 흔들림 끄기
+OptionsStorageCtrlClick	Ctrl+클릭으로 아이템을 창고에 넣고 빼기
+OptionsStorageMaterialsToPane	클릭하면 재료를 열린 창고 탭으로 옮기기
+OptionsStorageToPane	클릭하면 아이템을 열린 창고 탭으로 옮기기
+OptionsStringDecoderWindow	문자열 디코더
+OptionsTabEden	Eden
+OptionsTabGraphics	Eden 그래픽
+OptionsTabInterface	Eden 인터페이스
+OptionsTargetInfoAutoHide	아무것도 대상으로 지정하지 않으면 자동으로 숨기기
+OptionsTargetInfoWindow	대상 정보
+OptionsTbAutoSize	자동 크기
+OptionsTbCollapseResize	접기/펴기 시 자동 크기 조정
+OptionsTbCollapsedH	접었을 때 높이
+OptionsTbCollapsedW	접었을 때 너비
+OptionsTbExpandedH	폈을 때 높이
+OptionsTbExpandedW	폈을 때 너비
+OptionsTbLayout	창 배치
+OptionsTbLockPosition	위치 고정
+OptionsTbLockSize	크기 고정
+OptionsTbPositionX	위치 X
+OptionsTbPositionY	위치 Y
+OptionsTbSettingFilterHint	설정 필터...
+OptionsTbSettingHelp	Toolbox 설정용 채팅 명령어
+OptionsTbShowClose	닫기 버튼 표시
+OptionsTbShowTitlebar	제목 표시줄 표시
+OptionsTbSizeH	크기 높이
+OptionsTbSizeW	크기 너비
+OptionsTbSnapCompass	나침반
+OptionsTbSnapEffects	스킬 효과 표시
+OptionsTbSnapInventory	인벤토리
+OptionsTbSnapMissionMap	미션 지도
+OptionsTbSnapNone	없음
+OptionsTbSnapOffsetX	붙기 오프셋 X
+OptionsTbSnapOffsetY	붙기 오프셋 Y
+OptionsTbSnapQuestLog	퀘스트 기록
+OptionsTbSnapSkillbar	스킬 단축키 창
+OptionsTbSnapTarget	대상
+OptionsTbSnapToFrame	프레임에 붙기
+OptionsTbSnapUpkeep	강화 마법 표시
+OptionsTbSnapWeaponBar	무기 단축키 창
+OptionsTeamspeak3Enabled	Teamspeak 3 연동 켜기
+OptionsTeamspeak3Host	호스트:
+OptionsTeamspeak3Note	/ts3 명령어로 현재 서버 정보를 채팅에 보냅니다
+OptionsTeamspeak3Server	서버:
+OptionsTeamspeak3Users	사용자:
+OptionsTeamspeak5Enabled	Teamspeak 5 연동 켜기
+OptionsTeamspeak5Note	/ts5 명령어로 현재 서버 정보를 채팅에 보냅니다
+OptionsTerrainGloss	지형 광택
+OptionsTextSize	글자 크기
+OptionsTickIsToggle	준비 체크를 토글로 사용
+OptionsTimerAlsoInstance	인스턴스 타이머도 표시
+OptionsTimerClickPrint	타이머를 Ctrl+클릭해 시간 출력
+OptionsTimerDecimals	소수점 자릿수
+OptionsTimerDeep	심연의 형상
+OptionsTimerDoa	DoA 동굴
+OptionsTimerExtraTextSize	타이머 위젯: 추가 타이머 글자 크기
+OptionsTimerHideOutpost	전진기지에서 숨기기
+OptionsTimerInstance	인스턴스 타이머 (끄면 실제 시간)
+OptionsTimerNeverReset	초기화하지 않음
+OptionsTimerPrintObjective	목표 완료 시 시간 출력
+OptionsTimerPrintZoning	탐험 지역을 떠날 때 시간 출력
+OptionsTimerSpiritDisplacement	변칙의 영혼
+OptionsTimerSpiritEoe	EoE
+OptionsTimerSpiritFamine	고갈의 영혼
+OptionsTimerSpiritFrozenSoil	동결의 영혼
+OptionsTimerSpiritLife	회생의 영혼
+OptionsTimerSpiritQz	QZ
+OptionsTimerSpiritRecuperation	휴식의 영혼
+OptionsTimerSpiritShelter	보호
+OptionsTimerSpiritSymbiosis	공동체의 영혼
+OptionsTimerSpiritUnion	화합의 영혼
+OptionsTimerSpiritWinds	바람의 영혼
+OptionsTimerSpiritWinnowing	힘의 영혼
+OptionsTimerSpirits	영혼 타이머 표시
+OptionsTimerStopAtObjective	목표 완료 시 타이머 정지
+OptionsTimerTextSize	타이머 위젯: 글자 크기
+OptionsTimerTraps	던전 함정
+OptionsTimerUrgoz	우르고즈의 문
+OptionsTimerWidget	타이머 표시
+OptionsTitleAutoMap	현재 지도의 타이틀 표시 (예: 아수라 지역의 아수라)
+OptionsTitleBarHeight	타이틀 막대 높이 (px):
+OptionsTitleColourBackground	타이틀 추적기: 진행 막대 배경색
+OptionsTitleColourBar	타이틀 추적기: 진행 막대 색
+OptionsTitleColourLabel	타이틀 추적기: 타이틀 이름 색
+OptionsTitleColourOverlay	타이틀 추적기: 막대 위 글자 색
+OptionsTitleColourTier	타이틀 추적기: 등급 색
+OptionsTitleCommandDefault	'/title' 명령의 기본 동작
+OptionsTitleHeroSort	영웅 창의 타이틀을 진행도순으로 정렬
+OptionsTitleHideCompleted	완료한 타이틀 숨기기
+OptionsTitleTierProgress	현재 등급 기준으로 진행도 표시
+OptionsTitleTracker	타이틀 진행 표시
+OptionsToastAllowHeader	게임 창이 다음 상태일 때 알림 허용
+OptionsToastBackground	백그라운드
+OptionsToastChangeTitle	알림 시 창 제목 변경
+OptionsToastEveryoneTicked	모두 준비
+OptionsToastExplorable	탐험 지역
+OptionsToastFlashHeader	작업 표시줄 깜박이기
+OptionsToastFocus	포커스
+OptionsToastHeader	데스크톱 알림 보내기
+OptionsToastLastToTick	마지막 준비
+OptionsToastMinimised	최소화
+OptionsToastOutpost	전진기지
+OptionsToastResurrection	부활
+OptionsToastTest	테스트 알림 보내기
+OptionsToastTestOutcome	테스트 알림
+OptionsToastWhisper	귓속말
+OptionsToolboxAlpha	Toolbox 창 불투명도(%)
+OptionsToolboxClampWindows	커지는 창을 화면 안에 맞추기
+OptionsToolboxCloseExplorable	닫기 버튼 표시: 탐험 지역
+OptionsToolboxCloseOutpost	닫기 버튼 표시: 전진기지
+OptionsToolboxCogExplorable	톱니바퀴 표시: 탐험 지역
+OptionsToolboxCogOutpost	톱니바퀴 표시: 전진기지
+OptionsToolboxHideOnLoading	로딩 화면에서 Toolbox 숨기기
+OptionsToolboxShotExplorable	스크린샷 버튼 표시: 탐험 지역
+OptionsToolboxShotOutpost	스크린샷 버튼 표시: 전진기지
+OptionsTradeFeedAscalon	불길의 전쟁 이전 아스칼론 AE1 거래 채팅을 내 거래 채팅으로 보내기 (ascalon.gwtoolbox.com에 연결)
+OptionsTradeFeedKamadan	카마단 AE1 거래 채팅을 내 거래 채팅으로 보내기 (kamadan.gwtoolbox.com에 연결)
+OptionsTradeFilterAlerts	거래 알림을 포함한 메시지만 표시
+OptionsTradeFilterLocal	거래 필터를 현지 거래 메시지에 적용
+OptionsTradeOnAltClick	Alt+클릭으로 아이템을 거래에 올리기
+OptionsTradeOnDoubleClick	더블 클릭으로 아이템을 거래에 올리기
+OptionsTradeWindow	거래 창 (열려 있는 동안 kamadan.gwtoolbox.com을 검색)
+OptionsTraderPrices	아이템 툴팁에 거래상 시세 표시 (GWToolbox 시세를 가져옴)
+OptionsTraderValueForMats	분해 재료 옆에 거래상 시세 표시 (GWToolbox 시세를 받아옴)
+OptionsTravelCloseOnTravel	이동 시 닫기
+OptionsTravelCollapseOnTravel	이동하면 접기
+OptionsTravelSearchEnglish	영어 지도 이름 사용
+OptionsTravelWindow	이동 창
+OptionsTravelZaishenButtons	자이센 퀘스트 버튼 표시
+OptionsTtsApiConfig	API 설정:
+OptionsTtsBubbleRange	NPC 말풍선 범위
+OptionsTtsBubblesExplorable	탐험 지역에서 말풍선 읽기
+OptionsTtsBubblesOutpost	전진기지에서 말풍선 읽기
+OptionsTtsBubblesParty	다른 파티원의 말풍선 읽기
+OptionsTtsDialogs	NPC 대화 읽어 주기
+OptionsTtsExplorable	탐험 지역에서 읽기
+OptionsTtsFirstDialog	NPC의 첫 대화만 처리
+OptionsTtsFirstSentence	대화의 첫 문장만 처리
+OptionsTtsFirstSentenceNote	참고: 고른 TTS API에서는 NPC 대화의 첫 문장만 처리됩니다.
+OptionsTtsGoodbyes	NPC 대화를 닫을 때 작별 인사 재생
+OptionsTtsNonFriendly	우호적이지 않은 NPC의 대사 읽기
+OptionsTtsNoteGoogle	참고: Google Cloud 프로젝트에서 Text-to-Speech API를 켜 두세요
+OptionsTtsNoteGwDevHub	GWDevHub가 제공하는, Guild Wars 플레이어를 위한 무료 TTS 서비스입니다
+OptionsTtsNoteKokoro	API 키 칸에 Kokoro-FastAPI 서버 URL을 넣으세요(기본값: http://localhost:8880)
+OptionsTtsNotePlayHt	참고: Play.ht에는 API 키와 사용자 ID가 모두 필요합니다
+OptionsTtsOutposts	전진기지에서 읽기
+OptionsTtsProvider	TTS 서비스
+OptionsTtsProviderElevenLabs	ElevenLabs
+OptionsTtsProviderGoogle	Google Cloud
+OptionsTtsProviderGwDevHub	GWDevHub TTS
+OptionsTtsProviderHeading	TTS 제공자:
+OptionsTtsProviderKokoro	Kokoro(자체 호스팅)
+OptionsTtsProviderOpenAi	OpenAI
+OptionsTtsProviderPlayHt	Play.ht
+OptionsTtsRaceAsura	읽을 종족: 아수라
+OptionsTtsRaceCentaur	읽을 종족: 켄타우로스
+OptionsTtsRaceCharr	읽을 종족: 차르
+OptionsTtsRaceDwarf	읽을 종족: 드워프
+OptionsTtsRaceHuman	읽을 종족: 인간
+OptionsTtsRaceNorn	읽을 종족: 노른
+OptionsTtsRaceTengu	읽을 종족: 텐구
+OptionsTtsSignup	여기를 클릭해 %str1% API 자격 증명 받기
+OptionsTtsStopOnClose	대화 창을 닫으면 읽기 중지
+OptionsTtsVendors	상인과 거래상의 인사 재생
+OptionsTtsVoiceLog	최근 활동:
+OptionsTtsVoiceLogEmpty	최근 활동 없음
+OptionsTtsVoicesHeading	NPC 사용자 음성 지정:
+OptionsTtsVoicesHelp1	NPC ID로 각 NPC에 특정 음성을 지정합니다.
+OptionsTtsVoicesHelp2	음성 설정(안정성, 유사도 등)은 NPC의 지역/성별에서 이어받습니다.
+OptionsTtsWarning	경고: 대화 줄을 더 많이 처리할수록 API 크레딧을 더 많이 씁니다!
+OptionsTwitchColour	Twitch 색
+OptionsTwitchEnabled	Twitch 연동 켜기
+OptionsTwitchGetToken	여기를 클릭해 Twitch OAuth 토큰 받기
+OptionsTwitchNote	바꾼 뒤 다시 연결해야 새 정보가 쓰입니다
+OptionsTwitchNotifyJoin	사용자 입장 알림
+OptionsTwitchNotifyLeave	사용자 퇴장 알림
+OptionsTwitchShowMessages	채팅 창에 메시지 표시
+OptionsValueDays	%num1%일
+OptionsValueDecimal	.
+OptionsValueDegrees	%num1%°
+OptionsValueFps	%num1%FPS
+OptionsValueHz	%num1% Hz
+OptionsValueMinutes	%num1%분
+OptionsValueMs	%num1%ms
+OptionsValuePercent	%num1%%
+OptionsValuePx	%num1%px
+OptionsValueSeconds	%num1%초
+OptionsVanquishColourAlive	적(생존)
+OptionsVanquishColourBorder	지도 경계
+OptionsVanquishColourCompass	나침반 범위
+OptionsVanquishColourFog	탐험하지 않은 안개
+OptionsVanquishColourFrontier	경계선
+OptionsVanquishColourInaccessible	갈 수 없는 영역
+OptionsVanquishColourOutline	적 윤곽
+OptionsVanquishColourStale	적(마지막으로 알려진 위치)
+OptionsVanquishCompass	나침반에
+OptionsVanquishMarkerSize	적 표식 크기
+OptionsVanquishMissionMap	미션 지도에
+OptionsVanquishOverlay	섬멸 오버레이
+OptionsVanquishWidget	정복 위젯 표시
+OptionsVanquishWorldMap	세계 지도에
+OptionsWaterDepth	물 깊이와 빛 무늬
+OptionsWaterReflections	물 반사
+OptionsWeather	날씨 표시 (비, 눈, 안개, 먼지)
+OptionsWeatherAshfall	화산재 허용
+OptionsWeatherAuto	자동 날씨 (지도의 기후를 따름)
+OptionsWeatherBlizzard	눈보라 허용
+OptionsWeatherChanceAshfall	화산재 확률
+OptionsWeatherChanceBlizzard	눈보라 확률
+OptionsWeatherChanceFog	안개 확률
+OptionsWeatherChanceHeavyRain	폭우 확률
+OptionsWeatherChanceLightRain	가랑비 확률
+OptionsWeatherChanceSandstorm	모래 폭풍 확률
+OptionsWeatherChanceSnow	눈 확률
+OptionsWeatherChangeMax	날씨 변화 사이의 최대 시간 (분)
+OptionsWeatherChangeMin	날씨 변화 사이의 최소 시간 (분)
+OptionsWeatherClear	맑음: %num1%%
+OptionsWeatherClimate	기후 고정
+OptionsWeatherClimateArid	날씨 확률: 건조
+OptionsWeatherClimateDesertous	날씨 확률: 사막
+OptionsWeatherClimateMountainous	날씨 확률: 산악
+OptionsWeatherClimateNameArid	건조
+OptionsWeatherClimateNameDesertous	사막
+OptionsWeatherClimateNameMountainous	산악
+OptionsWeatherClimateNameTemperate	온대
+OptionsWeatherClimateNameTropical	열대
+OptionsWeatherClimateNameVolcanic	화산
+OptionsWeatherClimateNone	없음(지도의 기후)
+OptionsWeatherClimateTemperate	날씨 확률: 온대
+OptionsWeatherClimateTropical	날씨 확률: 열대
+OptionsWeatherClimateVolcanic	날씨 확률: 화산
+OptionsWeatherClimatesHeader	기후
+OptionsWeatherConditionsHeader	날씨 상태
+OptionsWeatherFog	안개 허용
+OptionsWeatherHeavyRain	폭우 허용
+OptionsWeatherHideMapOwn	게임 자체의 비와 눈 숨기기
+OptionsWeatherLightRain	가랑비 허용
+OptionsWeatherSandstorm	모래폭풍 허용
+OptionsWeatherSnow	눈 허용
+OptionsWeatherVolumetric	볼류메트릭 안개
+OptionsWeatherWindow	날씨 설정 창 표시
+OptionsWhisperEchoToWhisper	보낸 귓속말을 귓속말 채널로 보내기
+OptionsWidgetsUnlocked	모두 이동 잠금 해제
+OptionsWindowTitle	창 제목을 플레이 중인 캐릭터 이름으로 설정
+OptionsWorldMapEliteLocations	엘리트 스킬 포획 위치 표시
+OptionsWorldMapLockedColour	잠긴 지역
+OptionsWorldMapQuestActiveColour	진행 중인 퀘스트
+OptionsWorldMapQuestMenu	세계 지도에서 퀘스트 목적지를 오른쪽 클릭하여 퀘스트 작업 표시
+OptionsWorldMapQuestOtherColour	다른 퀘스트
+OptionsWorldMapWheelZoom	마우스 휠로 세계 지도 확대/축소
+OptionsXpProgress	경험치 바에 현재 레벨 대신 경험치 진행도 표시
+PacketLoggerInstanceTimestamp	인스턴스 시간
+PacketLoggerLocalTimestamp	현지 시각
+PacketLoggerNoTimestamp	타임스탬프 없음
+PadActionBack	뒤로 (닫기, 대상 해제)
+PadActionCursor	게임패드 커서
+PadActionInteract	선택한 상호작용 사용
+PadActionInventory	인벤토리
+PadActionNames	이름 표시
+PadActionNextInteraction	다음 상호작용
+PadActionNextOnScreen	화면의 다음 대상
+PadActionNextWeaponSet	다음 무기 세트
+PadActionParty	파티 창
+PadActionPrevOnScreen	화면의 이전 대상
+PadActionPrevWeaponSet	이전 무기 세트
+PadActionStartMenu	시작 메뉴
+PadActionTargetCycle	같은 종류의 대상 순환
+PadButtonBack	Back
+PadButtonDpadDown	방향 패드 아래
+PadButtonDpadLeft	방향 패드 왼쪽
+PadButtonDpadRight	방향 패드 오른쪽
+PadButtonDpadUp	방향 패드 위
+PadButtonLeftStick	왼쪽 스틱 클릭
+PadButtonRightStick	오른쪽 스틱 클릭
+PadButtonStart	Start
+PadHeader	게임패드 버튼
+PadHold	길게 누르기
+PadNone	(없음)
+PadPress	누르기
+PadSet	버튼 조합:
+PadSetLt	LT 누른 상태
+PadSetNone	트리거 없음
+PadSetRt	RT 누른 상태
+PartyBroadcastNotice	파티 방송이 켜져 있습니다: 전진기지에서 Eden은 구역의 파티 찾기(각 리더의 이름과 메시지)와 파티에 있는 근처 플레이어의 이름을 party.gwtoolbox.com에 보냅니다. 옵션의 "파티 방송"으로 끌 수 있습니다.
+PartySearchDescription	설명
+PartySearchDistrict	구역
+PartySearchGuild	길드
+PartySearchHardMode	고급 난이도
+PartySearchHunting	사냥
+PartySearchLeader	파티 리더
+PartySearchLocal	지역
+PartySearchMission	미션
+PartySearchQuest	퀘스트
+PartySearchSize	인원
+PartySearchTitle	파티 찾기
+PartySearchTrade	거래
+PconAlcohol	알코올
+PconApple	사과
+PconArmor	갑옷
+PconBirdsEye	조감
+PconBlueRock	파란 사탕
+PconCity	도시 가속
+PconCorn	옥수수
+PconCupcake	컵케이크
+PconEgg	달걀
+PconEssence	정수
+PconFeast	연회
+PconGrail	성배
+PconGreenRock	초록 사탕
+PconKabob	케밥
+PconLunars	루나
+PconPie	파이
+PconRedRock	빨간 사탕
+PconRefillAmber	Amber
+PconRefillArctic	Arctic
+PconRefillCelestial	Celest
+PconRefillChitinous	Chitin
+PconRefillDemonic	Demon
+PconRefillFossilized	Fossil
+PconRefillFrosty	Frosty
+PconRefillGelatinous	Gel
+PconRefillGhastly	Ghast
+PconRefillGhostInTheBox	Ghost
+PconRefillHoneycomb	벌집
+PconRefillImperialGuard	경비대
+PconRefillJadeite	Jade
+PconRefillLockpick	따개
+PconRefillMercantile	Merch
+PconRefillMischievous	Mischf
+PconRefillMobstopper	구속기
+PconRefillMysterious	Myst
+PconRefillMystical	Mystic
+PconRefillNameAmber	Amber Summoning Stone
+PconRefillNameArctic	Arctic Summoning Stone
+PconRefillNameCelestial	Celestial Summoning Stone
+PconRefillNameChitinous	Chitinous Summoning Stone
+PconRefillNameDemonic	Demonic Summoning Stone
+PconRefillNameFossilized	Fossilized Summoning Stone
+PconRefillNameFrosty	Frosty Summoning Stone
+PconRefillNameGelatinous	Gelatinous Summoning Stone
+PconRefillNameGhastly	Ghastly Summoning Stone
+PconRefillNameGhostInTheBox	Ghost in the Box
+PconRefillNameHoneycomb	벌집
+PconRefillNameImperialGuard	황실 경비대 지원병 소환장
+PconRefillNameJadeite	Jadeite Summoning Stone
+PconRefillNameLockpick	자물쇠따개
+PconRefillNameMercantile	Mercantile Summoning Stone
+PconRefillNameMischievous	Mischievous Summoning Stone
+PconRefillNameMobstopper	영속의 구속기
+PconRefillNameMysterious	Mysterious Summoning Stone
+PconRefillNameMystical	Mystical Summoning Stone
+PconRefillNamePowerstone	Powerstone of Courage
+PconRefillNamePumpkinCookie	Pumpkin Cookie
+PconRefillNameResScroll	Scroll of Resurrection
+PconRefillNameSeal	용의 제국 인장
+PconRefillNameTengu	텐구 지원 폭죽
+PconRefillNameWarHorn	빛나는 칼날 전투뿔피리
+PconRefillNameZaishen	Zaishen Summoning Stone
+PconRefillPowerstone	Pstone
+PconRefillPumpkinCookie	Cookie
+PconRefillResScroll	Res
+PconRefillSeal	인장
+PconRefillTengu	텐구
+PconRefillWarHorn	뿔피리
+PconRefillZaishen	Zaish
+PconSalad	샐러드
+PconScroll	경험치 두루마리
+PconSoup	수프
+PconStalker	추적자
+PconTrifecta	트라이펙타
+PconWarSupply	전쟁 물자
+PconsDisabled	꺼짐
+PconsEnabled	켜짐
+PconsLow	{} 부족
+PconsNoMore	{} 아이템이 더 이상 없습니다
+PconsOffBoss	보스에서 끔
+PconsOffEnd	끝에서 끔
+PconsTitle	소모품
+PhoneBackAgain	뒤로를 한 번 더 누르면 종료됩니다
+PickerAllCampaigns	모든 캠페인
+PickerAllProfessions	모든 직업
+PickerByCampaign	캠페인별
+PickerByProfession	직업별
+PickerClear	지우기
+PickerNoMatch	일치하는 스킬 없음
+PickerNoProfession	직업 없음
+PickerProfessionsTitle	직업
+PickerSearch	스킬 검색
+PickerSelected	%num1%개 선택됨
+PickerSkillsTitle	스킬
+PlaybookAway	%num1% 거리
+PlaybookEditorAddCorner	꼭짓점 추가
+PlaybookEditorAddEntry	항목 추가
+PlaybookEditorArrowSize	크기
+PlaybookEditorArrowSpacing	간격
+PlaybookEditorAuthor	작성자
+PlaybookEditorCaption	Playbook: %str1%
+PlaybookEditorCentre	중심
+PlaybookEditorColour	색
+PlaybookEditorCorner	꼭짓점
+PlaybookEditorDirection	방향 화살표
+PlaybookEditorDrawOnMap	지도에 그리기
+PlaybookEditorEnd	끝
+PlaybookEditorEntries	항목 %num1%개
+PlaybookEditorExclude	...단, 스킬 바에 이 스킬이 하나도 없을 때
+PlaybookEditorFileExists	%str1%(이)라는 파일이 이미 있습니다
+PlaybookEditorFilled	채움
+PlaybookEditorGwinchesOf	gwinch 안:
+PlaybookEditorInclude	...스킬 바에 이 스킬이 있을 때
+PlaybookEditorLines	지시(한 줄에 하나)
+PlaybookEditorLoadFailed	Playbook을 읽을 수 없습니다
+PlaybookEditorMap	지도
+PlaybookEditorName	이름
+PlaybookEditorNoTitle	Playbook에 제목을 붙이세요
+PlaybookEditorNone	없음
+PlaybookEditorPicked	%num1%개 선택
+PlaybookEditorProfessions	...그리고 주 직업이 다음일 때
+PlaybookEditorRadius	반지름
+PlaybookEditorRemoveCorner	x
+PlaybookEditorRemoveEntry	항목 삭제
+PlaybookEditorReset	저장하지 않은 변경 사항을 버리고 이 Playbook을 디스크에서 다시 불러옵니다
+PlaybookEditorResetConfirm	저장하지 않은 변경을 버릴까요?
+PlaybookEditorSave	이 Playbook을 디스크에 저장합니다
+PlaybookEditorSaveFailed	Playbook을 저장할 수 없습니다
+PlaybookEditorStart	시작
+PlaybookEditorTeam	...파티 인원이 다음 사이일 때
+PlaybookEditorTeamAnd	~
+PlaybookEditorTeamPlayers	명
+PlaybookEditorThickness	굵기
+PlaybookEditorTitle	Playbook
+PlaybookEditorTitleField	제목
+PlaybookEditorTitleTaken	%str1%(이)라는 Playbook이 이미 있습니다
+PlaybookEditorTrigger	Playbook 작동 조건:
+PlaybookEditorUnnamed	(이름 없음)
+PlaybookEditorWithin	범위
+PlaybookMapAddEntry	항목 추가
+PlaybookMapCircleHint	중심을 클릭한 다음 가장자리의 점을 클릭하세요. Esc로 취소합니다.
+PlaybookMapColourTip	지도 색과 불투명도
+PlaybookMapDrawCircle	원 그리기
+PlaybookMapDrawLine	선 그리기
+PlaybookMapDrawPolygon	다각형 그리기
+PlaybookMapLineHint	선의 시작과 끝을 클릭하세요. Esc로 취소합니다.
+PlaybookMapNoWalkable	이 지도의 걸을 수 있는 곳 데이터가 없습니다
+PlaybookMapPolygonHint	각 꼭짓점을 클릭하세요. 첫 꼭짓점을 클릭하거나 Enter를 누르면 끝납니다. Esc로 취소합니다.
+PlaybookMapResetTip	확대와 회전 초기화
+PlaybookNoEntry	Playbook 항목 없음
+PlaybookNone	이 지도나 빌드의 Playbook이 없습니다
+PlaybooksAny	모두
+PlaybooksColEntries	항목
+PlaybooksColMap	지도
+PlaybooksColName	이름
+PlaybooksColProfessions	직업
+PlaybooksColSkills	스킬
+PlaybooksColTeam	팀
+PlaybooksDelete	삭제
+PlaybooksDeleteConfirm	이 Playbook을 삭제할까요?
+PlaybooksDown	아래로 이동
+PlaybooksEdit	Playbook 편집
+PlaybooksNew	새 Playbook
+PlaybooksOpenFolder	Playbooks 폴더 열기
+PlaybooksSkillCount	스킬 %num1%개
+PlaybooksTeamRange	%num1%-%num2%
+PlaybooksTitle	Playbooks
+PlaybooksUp	위로 이동
+PlaystyleAuthor	작성자
+PlaystyleBlockedModels	차단할 아이템 모델 ID
+PlaystyleBonuses	미션은 보너스 목표도 필요
+PlaystyleCampaignLine	%num1%. %str1%
+PlaystyleCampaignOrder	캠페인 순서 강제
+PlaystyleCampaignSection	캠페인 진행
+PlaystyleDenyBlockedItem	[플레이 스타일 제한] 차단됨: 그 아이템은 프로필의 차단 목록에 있습니다
+PlaystyleDenyCampaign	[플레이 스타일 제한] 차단됨: 프로필의 캠페인 순서에서 %str1%은(는) 아직 열리지 않았습니다
+PlaystyleDenyConsumable	[플레이 스타일 제한] 차단됨: 프로필이 소모품을 막습니다
+PlaystyleDenyEliteTome	[플레이 스타일 제한] 차단됨: 프로필이 엘리트 서적을 막습니다
+PlaystyleDenyHeroBlocked	[플레이 스타일 제한] 차단됨: 그 영웅은 프로필의 차단 목록에 있습니다
+PlaystyleDenyHeroCampaign	[플레이 스타일 제한] 차단됨: 그 영웅의 캠페인이 아직 열리지 않았습니다
+PlaystyleDenyHeroCap	[플레이 스타일 제한] 차단됨: 프로필이 영웅 수를 제한합니다
+PlaystyleDenyLockpick	[플레이 스타일 제한] 차단됨: 프로필은 자물쇠따개를 고급 난이도에서만 허용합니다
+PlaystyleDenyPreSearing	[플레이 스타일 제한] 차단됨: 프로필은 불길의 전쟁 이전 아스칼론을 떠나기 전에 더 많은 타이틀이 필요합니다
+PlaystyleDenyRune	[플레이 스타일 제한] 차단됨: 프로필은 전리품으로 주운 상급/최상급 룬만 허용합니다
+PlaystyleDenyScroll	[플레이 스타일 제한] 차단됨: 프로필이 두루마리를 막습니다
+PlaystyleDenyXunlai	[플레이 스타일 제한] 차단됨: 프로필이 준라이 보관함을 막습니다
+PlaystyleDenyZaishenCoin	[플레이 스타일 제한] 차단됨: 프로필이 자이센 주화 구매를 막습니다
+PlaystyleHardMode	미션은 고급 난이도로도 완료해야 인정
+PlaystyleHeroAllow	항상 허용할 영웅
+PlaystyleHeroBlock	절대 허용하지 않을 영웅
+PlaystyleHeroCampaigns	영웅을 열린 캠페인으로 제한
+PlaystyleHeroesSection	영웅
+PlaystyleItemsSection	아이템과 장비
+PlaystyleLockBar	스킬 바 완전히 고정
+PlaystyleLockHeroBars	영웅 스킬 바 고정
+PlaystyleLockpicksHardMode	자물쇠따개는 고급 난이도에서만
+PlaystyleMaxHeroes	파티의 최대 영웅 수
+PlaystyleMinLevel	제한 지역의 최소 레벨
+PlaystyleName	프로필 이름
+PlaystyleNoConsumables	소모품 금지
+PlaystyleNoEliteTomes	엘리트 서적 금지
+PlaystyleNoRunes	상급/최상급 룬 구매 금지
+PlaystyleNoScrolls	두루마리 금지
+PlaystyleNoXunlai	준라이 보관함 금지
+PlaystyleNoZaishenCoins	자이센 주화 구매 금지
+PlaystyleNotes	메모
+PlaystyleOneAttribute	특성 계열 하나만
+PlaystylePreSearing	불길의 전쟁 이전 아스칼론을 떠나기 전에 타이틀 필요
+PlaystyleRevertAttribute	[플레이 스타일 제한] 되돌림: 프로필은 특성 계열 하나만 허용합니다
+PlaystyleRevertCampaign	[플레이 스타일 제한] 되돌림: 그 바는 아직 열리지 않은 %str1% 스킬을 씁니다
+PlaystyleRevertHeroLocked	[플레이 스타일 제한] 되돌림: 프로필이 영웅 스킬 바를 고정합니다
+PlaystyleRevertLocked	[플레이 스타일 제한] 되돌림: 프로필이 스킬 바를 고정합니다
+PlaystyleSkillCampaigns	스킬을 열린 캠페인으로 제한
+PlaystyleSkillsSection	스킬
+PlaystyleStorageSection	보관함
+PlaystyleStoryOrder	미션은 이야기 순서대로 진행
+PlaystyleTitle	플레이 스타일 제한
+PlaystyleTitlesMaxed	이전 캠페인의 타이틀 최대 달성도 필요
+QolClickerOff	클리커가 꺼졌습니다
+QolClickerOn	클리커가 켜졌습니다
+QolClockAm	오전
+QolClockPm	오후
+QolCoinDropOff	동전 버리기가 꺼졌습니다
+QolCoinDropOn	동전 버리기가 켜졌습니다
+QolColourBlue	파랑
+QolColourCyan	청록
+QolColourDefault	기본값
+QolColourGreen	초록
+QolColourGrey	회색
+QolColourOrange	주황
+QolColourPurple	보라
+QolColourRed	빨강
+QolColourWhite	흰색
+QolColourYellow	노랑
+QolCorpseMany	이용 가능한 시체 %num1%구
+QolCorpseOne	이용 가능한 시체 %num1%구
+QolDistanceHeader	거리
+QolEnemyLevel	Lv %num1%
+QolFps	{} FPS
+QolGoldCarried	소지:
+QolGoldStorage	보관함:
+QolHealthHeader	체력
+QolHideNamesOff	플레이어 이름을 표시합니다
+QolHideNamesOn	플레이어 이름을 숨깁니다
+QolNotepadClose	닫기
+QolNotepadCloseAsk	이 탭을 닫을까요?
+QolNotepadRename	이름 바꾸기
+QolNotepadTitle	메모장
+QolObserverExportJson	JSON으로 내보내기 (버전 1.0)
+QolObserverExportMatRound	MAT 라운드
+QolObserverExportMatchDate	경기 날짜
+QolObserverExportMatchInfo	경기 정보
+QolObserverExportMatchType	경기 종류
+QolObserverExportSelect	선택...
+QolObserverExported	경기를 내보낸 위치:
+QolResignWarning	항복하지 않은 플레이어는 당신뿐입니다. 채팅에 /resign을 입력하면 항복합니다.
+QolSalvageCommon	일반 재료:\s
+QolSalvageRare	희귀 재료:\s
+QolTransmoAdded	트랜스모 항목 '{}' 추가됨
+QolTransmoNoTarget	선택된 대상이 없습니다
+QolTransmoNotNpc	대상은 NPC여야 합니다
+QolTransmoRefused	알 수 없는 변신이거나 Eden이 지원하지 않는 변신입니다 (크기, add).
+ReconnectTimer	%num1%
+RerollCmdNoCharacters	사용 가능한 캐릭터를 가져오지 못했습니다
+RerollCmdNoMatch	명령어의 직업이나 캐릭터 이름과 일치하지 않습니다
+RerollCmdNoProfession	그 직업으로 사용 가능한 캐릭터가 없습니다
+RerollCmdSyntax	잘못된 구문: /reroll [profession|character_name]
+RerollExplorablePrompt	현재 탐험 지역에 있습니다. 정말 캐릭터를 바꾸시겠습니까?
+RerollFailMapLocked	지도가 열리지 않았습니다
+RerollFailNoCharacter	캐릭터 선택 목록에서 사용 가능한 캐릭터를 찾지 못했습니다
+RerollFailNotPlayed	플레이할 캐릭터를 선택하지 못했습니다
+RerollFailTimedOut	캐릭터 변경 시간이 초과되었습니다
+RerollHint	캐릭터 이름을 클릭하면 그 캐릭터로 바꿉니다.
+RerollNoCharacters	사용 가능한 캐릭터를 기록하려면 캐릭터 선택 화면으로 가십시오
+RerollTitle	캐릭터 변경
+SalvageAllAbout	아이템 %num1%개를 분해하려고 합니다:
+SalvageAllAboutOne	아이템 %num1%개를 분해하려고 합니다:
+SalvageAllBlue	파란색 이하 아이템 모두 분해
+SalvageAllCancel	취소
+SalvageAllGold	금색 이하 아이템 모두 분해
+SalvageAllOk	확인
+SalvageAllPurple	보라색 이하 아이템 모두 분해
+SalvageAllRunning	아이템 분해 중...
+SalvageAllSelectAll	모두 선택
+SalvageAllSure	정말인가요?
+SalvageAllTitle	모두 분해할까요?
+SalvageAllUntick	체크를 해제한 아이템은 분해하지 않습니다
+SalvageAllWiki	위키
+SalvageCount	아이템 %num1%개 분해
+SavedFileHeld	{} 파일을 읽을 수 없습니다. Eden은 이 파일을 그대로 두고 저장하지 않습니다.
+ShareBuildNamesNote	영웅 빌드 이름에 캐릭터 이름이 들어 있을 수 있습니다.
+ShareCancel	취소
+ShareClose	닫기
+ShareFileHeroBuilds	영웅 빌드
+ShareFileHotkeys	단축키
+ShareFileMarkers	지도 표식
+ShareFileTeamBuilds	팀 빌드
+ShareImportBadFile	파일을 읽지 않았습니다: 일부가 Eden 자체 설정처럼 읽히지 않습니다.
+ShareImportBadValue	파일을 읽지 않았습니다: Eden이 받지 않는 값이 있습니다.
+ShareImportButton	가져오기
+ShareImportFilesNote	가져온 파일(빌드, 표식, 단축키, 배치, 키 설정)은 다음에 Eden을 시작할 때 적용됩니다.
+ShareImportNewer	파일을 읽지 않았습니다: 더 새로운 Eden이 쓴 파일입니다.
+ShareImportNotSettings	파일을 읽지 않았습니다: Eden 설정 파일이 아닙니다.
+ShareImportNote	가져올 것을 고르세요. 가져오기를 누르기 전에는 아무것도 바뀌지 않습니다.
+ShareImportRefused	항목 %num1%개는 여기서 허용되지 않아 빠졌습니다.
+ShareImportShownNote	보호된 옵션(보내기, 동작, 이름 숨기기)은 체크 해제된 채로 시작합니다. 나머지를 읽어 보세요:
+ShareImportTitle	설정 가져오기
+ShareImportTooLarge	파일을 읽지 않았습니다: 너무 큽니다.
+ShareImportTooMuch	파일을 읽지 않았습니다: 이 창이 다 보여 줄 수 있는 것보다 글이 많습니다(%num1%줄).
+ShareNote	비밀번호, 키, 이메일, 플레이어 이름 목록, 폴더 경로는 항상 빠집니다.
+SharePartBinds	키 설정
+SharePartBuilds	빌드
+SharePartLayout	창 배치
+SharePartLists	목록(별칭, 필터, 단축키)
+SharePartMarkers	지도 표식
+SharePartOptions	옵션
+ShareSave	저장...
+ShareShownBySize	너무 길어 여기 보이지 않습니다(%num1%바이트). 그대로 들어옵니다.
+ShareShownNote	누군가 입력한 글이 들어 있습니다. 파일을 공유하기 전에 읽어 보세요:
+ShareTitle	설정 내보내기
+ShareUndoAsk	마지막 가져오기 전의 설정으로 되돌릴까요? 그 뒤의 변경은 사라집니다. 옵션과 목록은 바로, 빌드, 표식, 단축키, 배치, 키 설정은 다음 시작 때 돌아옵니다.
+ShareUndoNone	되돌릴 가져오기가 없습니다.
+ShareUndoYes	되돌리기
+ShareValueOff	끔
+ShareValueOn	켬
+SkillStatsTitle	파티 통계
+SkillsExported	스킬을 %str1%에 내보냈습니다
+SkillsExportedIncomplete	스킬을 %str1%에 내보냈습니다(%num2%개 중 %num1%개는 해독이 불완전)
+SkillsNoTable	스킬 표 없음: Gw.exe를 찾지 못했습니다(로그 참고)
+SliderResetConfirm	다시 클릭하면 %str1%(으)로 초기화
+SliderResetTip	%str1%(으)로 초기화
+SortInventory	인벤토리 정렬
+TargetInfoAgent	에이전트 %num1%
+TargetInfoAgentId	에이전트 ID: %num1%
+TargetInfoAllegiance	소속:
+TargetInfoAlly	아군
+TargetInfoArmorRatings	방어력:
+TargetInfoEnemy	적
+TargetInfoEquipment	장비
+TargetInfoItemDye	염료:
+TargetInfoItemFile	모델 파일:
+TargetInfoItemFlags	플래그:
+TargetInfoItemLookedUp	조회한 값, 전송되지 않음
+TargetInfoItemMaterial	재질:
+TargetInfoItemModel	모델:
+TargetInfoItemNoData	아이템 데이터가 전송되지 않음
+TargetInfoItemNoLine	고유한 줄 없음
+TargetInfoItemNoWords	수정치가 전송되지 않음
+TargetInfoItemNotSent	전송되지 않음
+TargetInfoItemNumber	아이템 번호:
+TargetInfoItemTable	PvP 아이템 표:
+TargetInfoItemType	종류:
+TargetInfoItemUnnamed	이름이 전송되지 않음
+TargetInfoItemValue	가치:
+TargetInfoItemsDropped	떨어뜨린 아이템:
+TargetInfoLevel	레벨: %num1%
+TargetInfoMinion	미니언
+TargetInfoModelId	모델 ID: %num1%
+TargetInfoNeutral	중립
+TargetInfoNone	대상 정보 없음
+TargetInfoNotes	메모:
+TargetInfoNpc	NPC/미니펫
+TargetInfoPending	대상 정보를 가져오는 중...
+TargetInfoProfession	직업:
+TargetInfoSkillsOffered	배울 수 있는 스킬:
+TargetInfoSkillsUsed	사용하는 스킬:
+TargetInfoSpiritPet	영혼/펫
+TargetInfoViewMore	Guild Wars 위키에서 더 보기
+TextSize16	16 px
+TextSize18	18 px
+TextSize20	20 px
+TextSize24	24 px
+TextSize40	40 px
+TextSize48	48 px
+TextSizeNotDrawn	그리지 않음
+TimerDepletion	고갈: %num1%
+TimerDoaWave	웨이브 %num1%: %num2%
+TimerExhaustion	탈진: %num1%
+TimerFireJet	화염 분사: %num1%
+TimerFireSpout	화염 분출: %num1%
+TimerFireTrap	화염 함정: %num1%
+TimerIceJet	얼음 분사: %num1%
+TimerIceSpout	얼음 분출: %num1%
+TimerPoisonJet	독 분사: %num1%
+TimerPoisonSpout	독 분출: %num1%
+TimerPoisonTrap	독 함정: %num1%
+TimerPrint	시간: %str1%
+TimerResetting	다음 로딩 화면에서 타이머를 초기화합니다.
+TimerScorpion	전갈: %num1%
+TimerUrgozClosed	닫힘 - %num1%
+TimerUrgozOpen	열림 - %num1%
+ToastAllianceChat	동맹 채팅
+ToastEveryoneBody	파티 전원이 준비를 마쳤습니다!
+ToastGuildChat	길드 채팅
+ToastInviteBody	파티에 초대되었습니다!
+ToastLastBody	파티에서 당신만 아직 준비하지 않았습니다
+ToastPartyInvite	파티 초대
+ToastPartyReady	파티 준비 완료
+ToastResurrected	부활함
+ToastResurrectedBody	부활했습니다!
+ToastTeamChat	팀 채팅
+ToastTestBody	Eden의 알림은 이렇게 보입니다.
+ToastTestFailed	알림 실패:
+ToastTestNoBackend	이 시스템에는 Eden이 쓸 수 있는 데스크톱 알림이 없습니다.
+ToastTestNoNotifySend	알림 서비스 없음: notify-send가 설치되어 있지 않습니다.
+ToastTestNoWindow	알림을 보낼 게임 창이 없습니다.
+ToastTestSent	테스트 알림을 보냈습니다.
+ToastTestTitle	테스트 알림
+TomeSecondaryPrompt	보조 직업을 바꾸면 스킬과 특성이 바뀝니다.\n계속하시겠습니까?
+ToolboxCogTip	%str1% 설정 열기
+ToolboxShotTip	'%str1%'의 PNG 스크린샷 저장
+TradeAgeDay	%num1%일 전
+TradeAgeDays	%num1%일 전
+TradeAgeHour	%num1%시간 전
+TradeAgeHours	%num1%시간 전
+TradeAgeMinute	%num1%분 전
+TradeAgeMinutes	%num1%분 전
+TradeAgeMonth	%num1%개월 전
+TradeAgeMonths	%num1%개월 전
+TradeAgeNow	방금
+TradeAgeSecond	%num1%초 전
+TradeAgeSeconds	%num1%초 전
+TradeAgeWeek	%num1%주 전
+TradeAgeWeeks	%num1%주 전
+TradeAgeYear	%num1%년 전
+TradeAgeYears	%num1%년 전
+TradeFavorHours	%num1%시간 %num2%분
+TradeFavorMinutes	%num1%분 %num2%초
+TradeFavorNone	호의 없음
+TradeFavorTip	%str1%에서 알려 주는 미국 서버의 호의
+TradeSeekParty	파티 구함
+TradeWindowSearch	검색
+TradeWindowTitle	거래
+TransactAskBuy	살 수량 입력:
+TransactAskSell	팔 수량 입력:
+TransactBuying	아이템 구매 중...
+TransactCancel	취소
+TransactComplete	거래가 완료되었습니다
+TransactContinue	계속
+TransactGoldTimeout	골드 대기 시간이 초과되었습니다
+TransactQuoteFailed	아이템 시세를 확인하지 못했습니다
+TransactQuoteHelp	대량으로 사고팔려면? "시세"를 클릭할 때 Ctrl을 누르면 수량을 고를 수 있습니다.
+TransactQuoteOther	다른 아이템의 시세를 받았습니다
+TransactQuoteTimeout	시세 대기 시간이 초과되었습니다
+TransactRejected	상인이 거래를 거부했습니다
+TransactSelling	아이템 판매 중...
+TransactTimeout	거래 대기 시간이 초과되었습니다
+TransactTitle	거래 수량
+TravelCurrentDistrict	현재 구역
+TravelNoArgument	[오류] 인수를 지정하세요
+TravelNoFavourite	[오류] 즐겨찾기를 알 수 없습니다
+TravelNoOutpost	[오류] 전진기지 '{}'을(를) 알 수 없습니다
+TravelRefusedHere	[오류] 이미 그 전진기지에 있습니다
+TravelRefusedLocked	[오류] 캐릭터가 {}을(를) 열지 않았습니다
+TravelRefusedLockedMap	[오류] 캐릭터가 그 지도를 열지 않았습니다
+TravelRefusedNear	[오류] {} 근처에서 열린 전진기지를 찾지 못했습니다
+TravelSearchHint	이동할 곳...
+TravelTitle	이동
+Ts3AuthFailed	Teamspeak 3에 연결할 수 없습니다. 인증 실패 또는 빈 응답
+Ts3ConnectFailed	Teamspeak 3에 연결할 수 없습니다. 연결 실패 - Teamspeak 3가 ClientQuery 애드온을 켠 채로 실행 중인가요?
+Ts3Connected	Teamspeak 3 연결됨
+Ts3ConnectedButton	연결됨
+Ts3Connecting	연결 중
+Ts3Disconnected	연결 끊김
+Ts3InviteFailed	Teamspeak 초대 링크를 가져오지 못했습니다(%num1%)
+Ts3NoApiKey	API 키가 없습니다. Teamspeak > Tools > Options > Addons > ClientQuery > Settings에 있습니다
+Ts3NoServer	Teamspeak 3가 서버에 연결되어 있지 않습니다
+Ts3NotConnected	Eden이 Teamspeak 3에 연결되어 있지 않습니다
+Ts3NotConnectedServer	연결 안 됨
+Ts5ConnectFailed	Teamspeak 5 웹소켓에 연결할 수 없습니다. Teamspeak 5가 실행 중이고 'Remote Apps' 기능이 켜져 있는지 확인하세요
+Ts5Connected	Teamspeak 5 연결됨
+Ts5NoServer	Teamspeak 5가 서버에 연결되어 있지 않습니다
+Ts5NotConnected	Eden이 Teamspeak 5에 연결되어 있지 않습니다
+TwitchAuthInvalid	Twitch 인증 응답 항목이 잘못되었거나 없습니다
+TwitchAuthParse	Twitch 인증 응답을 해석하지 못했습니다
+TwitchConnectedTo	%str1%에 %str2%(으)로 연결됨
+TwitchExpired	Twitch 인증이 만료되었습니다. 자동 갱신을 켜려면 설정에서 새 OAuth 토큰을 받으세요.
+TwitchInvalidNick	Twitch 연결 실패 - 잘못된 사용자 이름
+TwitchJoined	%str1% 님이 채널에 참가했습니다.
+TwitchLeft	%str1% 님이 채널을 떠났습니다.
+TwitchRefreshFailed	Twitch 인증을 갱신하지 못했습니다. 다시 연결하거나, 인증이 만료되었거나 취소되었다면 설정에서 새 OAuth 토큰을 받으세요.
+TwitchRenewRejected	Twitch가 갱신된 OAuth 토큰을 거부했습니다. 설정에서 새 OAuth 토큰을 받으세요.
+TwitchSaveFailed	Twitch 인증을 설정에 저장하지 못했습니다.
+TwitchSendFailed	메시지를 보내지 못했습니다
+TwitchTokenUpdated	Twitch OAuth 토큰을 갱신했습니다
+VanquishButtonOff	섬멸 오버레이 숨김. 클릭하면 보입니다.
+VanquishButtonOn	섬멸 오버레이 켜짐. 클릭하면 숨깁니다.
+VanquishHeader	정복함
+VanquishLabelAlive	%num1%
+VanquishLabelAliveRemaining	%num1% / %num3% 남음
+VanquishLabelRemaining	%num3% 남음
+VanquishLabelStale	%num1% (+%num2%?)
+VanquishLabelStaleRemaining	%num1% (+%num2%?) / %num3% 남음
+WeatherEditorActive	지금 표시 중
+WeatherEditorAddClimate	기후 추가
+WeatherEditorAddCondition	날씨 추가
+WeatherEditorCentreCamera	카메라 중심으로
+WeatherEditorCloudBase	구름층 아래쪽(머리 위)
+WeatherEditorCloudCover	구름양
+WeatherEditorCloudDensity	구름 밀도(%)
+WeatherEditorCloudRadius	구름 반경
+WeatherEditorCloudSize	구름 덩어리 크기
+WeatherEditorCloudSpeed	구름 흐르는 속도
+WeatherEditorCloudTint	구름 색조
+WeatherEditorCloudTop	구름층 위쪽(머리 위)
+WeatherEditorCondition	날씨 상태
+WeatherEditorDecalAuto	자동
+WeatherEditorDecalChance	바닥 데칼 확률(%)
+WeatherEditorDecalNone	없음
+WeatherEditorDecalSettle	쌓임
+WeatherEditorDecalSplash	튀김
+WeatherEditorDensity	밀도(%)
+WeatherEditorDrift	흐름(비우면: 자동)
+WeatherEditorDropSize	방울 크기
+WeatherEditorDuplicate	복제
+WeatherEditorEnabled	켬
+WeatherEditorFallSpeed	떨어지는 속도
+WeatherEditorFloorDecal	바닥 데칼
+WeatherEditorForce	이 기후로 고정
+WeatherEditorHeight	높이
+WeatherEditorName	이름
+WeatherEditorOvercast	흐림(%)
+WeatherEditorOvercastTint	흐림 색조
+WeatherEditorRain	비
+WeatherEditorRange	범위
+WeatherEditorRemove	날씨 삭제
+WeatherEditorRemoveClimate	기후 삭제
+WeatherEditorRemoveEntry	삭제
+WeatherEditorReset	기본값으로 초기화
+WeatherEditorSnow	눈
+WeatherEditorSound3d	소리를 3D로 재생
+WeatherEditorSoundMax	소리 간격 최대(초)
+WeatherEditorSoundMin	소리 간격 최소(초)
+WeatherEditorSounds	소리(16진 파일 ID)
+WeatherEditorTint	색조
+WeatherEditorTitle	날씨
+WeatherEditorType	종류
+WeatherEditorWindCamera	카메라 기준 바람
+WeatherEditorWindTilt	바람 기울기(도)
+WebsiteFooter	제공: %str1%
+WorldMapCalculating	경로 계산 중...
+WorldMapEliteCore	기본
+WorldMapEliteFactions	깨어진 동맹
+WorldMapEliteHideCaptured	포획한 엘리트 스킬 숨기기
+WorldMapEliteNightfall	나이트폴
+WorldMapEliteProphecies	플레임시커 예언
+WorldMapPanel	세계 지도
+WorldMapPanelAllQuests	모든 퀘스트 표식 표시
+WorldMapPanelCartographer	지도 제작
+WorldMapPanelHardMode	고급 난이도
+WorldMapPanelHighlightLocked	잠긴 지역 강조
+WorldMapPanelPlaybooks	Playbooks 표시
+WorldMapPanelProfColours	스킬 아이콘을 직업별로 색칠
+WorldMapPanelQuestColours	퀘스트 표식 색 덮기
+WorldMapPanelQuestPath	퀘스트 경로 표시
+WorldMapPanelShowAll	모든 지역 표시
+WorldMapPanelToolboxLines	툴박스 미니맵 선 표시

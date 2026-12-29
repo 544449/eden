@@ -1,0 +1,59 @@
+doc-valid-idents = [
+  "..",
+  "ArenaNet", "GuildWars", "GWToolbox", "GWCA", "GWMarket",
+  "Vulkan", "Vulkano", "WebSocket", "DirectX",
+  "OpenTyria", "Headquarter",
+  "AoE", "PvP", "PvM", "EoE", "ToPK",
+]
+
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+
+disallowed-methods = [
+  { path = "tracing::subscriber::set_global_default", reason = "composition root only" },
+  { path = "tracing::dispatcher::set_global_default", reason = "composition root only" },
+  { path = "tracing_subscriber::fmt::init", reason = "composition root only" },
+  { path = "tracing_subscriber::fmt::SubscriberBuilder::init", reason = "composition root only" },
+  { path = "tracing_subscriber::util::SubscriberInitExt::init", reason = "composition root only" },
+  { path = "u8::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u8::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u16::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u16::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u32::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u32::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u64::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u64::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u128::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "u128::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "usize::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "usize::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i8::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i8::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i16::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i16::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i32::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i32::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i64::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i64::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i128::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "i128::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "isize::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "isize::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f32::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f32::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f64::from_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "f64::to_ne_bytes", reason = "external bytes have a defined byte order; use the _le / _be form" },
+  { path = "egui::Ui::text_edit_singleline", reason = "eden-ui draws its own edit box; no egui text-input widget" },
+  { path = "egui::Ui::text_edit_multiline", reason = "eden-ui draws its own edit box; no egui text-input widget" },
+]
+
+disallowed-macros = [
+  { path = "tracing::error", reason = "libraries return errors, they do not report them; the composition root logs" },
+  { path = "tracing::instrument", reason = "it records every argument; write the span by hand" },
+]
+
+disallowed-types = [
+  { path = "egui::TextEdit", reason = "eden-ui draws its own edit box; no egui text-input widget" },
+]

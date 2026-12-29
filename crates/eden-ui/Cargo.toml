@@ -1,0 +1,20 @@
+[package]
+name = "eden-ui"
+description = "The game's user interface: frames, windows and screens as neutral draw lists."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = []
+
+[dependencies]
+egui = { workspace = true }
+zune-jpeg = { workspace = true }
+eden-core = { workspace = true }
+eden-client = { workspace = true }

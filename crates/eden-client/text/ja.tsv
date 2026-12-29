@@ -1,0 +1,3720 @@
+AccountInvBagBackpack	バックパック
+AccountInvBagBag1	バッグ1
+AccountInvBagBag2	バッグ2
+AccountInvBagBeltPouch	ベルトポーチ
+AccountInvBagEquipmentPack	装備パック
+AccountInvBagEquipped	装備中のアイテム
+AccountInvBagMaterialStorage	素材倉庫
+AccountInvBagPlayer	（プレイヤー）
+AccountInvBagStorage	倉庫%num1%
+AccountInvBagUnclaimed	未受領アイテム
+AccountInvCharacter	キャラクター
+AccountInvChest	(倉庫)
+AccountInvFilterCount	フィルター   %num1%/%num2% アイテム
+AccountInvGather	インベントリ収集
+AccountInvGatherBusy	アカウントインベントリを読み込み中です。読み込みを中断しないでください。
+AccountInvGatherDone	インベントリの読み込みが完了しました
+AccountInvGatherPrompt	すべてのアイテムを読み込むため、全キャラクターを順にプレイします。キャラクターが多いと数分かかります。よろしいですか?
+AccountInvGatherTimeout	インベントリの読み込みがタイムアウトしました
+AccountInvItem	アイテム
+AccountInvLocation	場所 / ヒーロー
+AccountInvModelId	モデル ID
+AccountInvTitle	アカウントインベントリ
+AccountQuantity	アカウントの数量: %num1%
+AccountQuantityStorage	アカウントの数量: %num1%（倉庫: %num2%）
+AlcoholTitle	アルコール
+AppearanceActive	有効
+AppearanceAdd	追加
+AppearanceAgentBorder	エージェントの枠の太さ
+AppearanceAgentModifier	エージェント修飾
+AppearanceAllegiance	所属
+AppearanceAny	すべて
+AppearanceBorderColour	枠の色
+AppearanceBorderThickness	枠の太さ
+AppearanceBoss	ボス状態
+AppearanceBossNo	ボスではない
+AppearanceBossYes	ボス
+AppearanceBrightness	明るさ
+AppearanceBulk	一括操作
+AppearanceBulkCopy	このルールの見た目を表示中のルールにコピー
+AppearanceBulkDisable	表示中のルールを無効にする
+AppearanceBulkEnable	表示中のルールを有効にする
+AppearanceBulkExport	表示中のルールをエクスポート...
+AppearanceBulkPick	操作を選択
+AppearanceCircleFilled	既定の円を塗りつぶす
+AppearanceCircleLine	既定の円の線の太さ
+AppearanceClone	複製
+AppearanceColour	色
+AppearanceCombat	戦闘
+AppearanceDamagedModifier	負傷したエージェントの修飾
+AppearanceDead	死亡状態
+AppearanceDeadNo	生存
+AppearanceDeadYes	死亡
+AppearanceDefaultColour	既定の色
+AppearanceDefaultShape	既定の形
+AppearanceDefaultSize	既定のサイズ
+AppearanceDelete	削除
+AppearanceEncNamePrompt	例: 0x815 0xAE2
+AppearanceEncodedName	エンコード名
+AppearanceExport	ルールをエクスポート...
+AppearanceFilled	塗りつぶし
+AppearanceFilterHint	ラベルまたはグループで絞り込み...
+AppearanceGroup	グループ
+AppearanceHasWeapon	武器あり
+AppearanceHexNonePrompt	0xAARRGGBB (空欄: なし)
+AppearanceHexPrompt	0xAARRGGBB
+AppearanceIdentifier	識別子
+AppearanceImport	ルールをインポート...
+AppearanceInCombat	戦闘中
+AppearanceLabel	ラベル
+AppearanceLanguage	言語
+AppearanceLanguageCurrent	現在の言語
+AppearanceLayer	レイヤー
+AppearanceLayerBack	5 (背面)
+AppearanceLayerPrimary	1 (メイン)
+AppearanceLineThickness	線の太さ
+AppearanceMaps	マップ
+AppearanceMapsPrompt	カンマ区切り
+AppearanceMarked	マーク済み (/marktarget)
+AppearanceMarkedShort	マーク済み
+AppearanceMatchName	名前で一致
+AppearanceMoveDown	下へ移動
+AppearanceMoveUp	上へ移動
+AppearanceNameTag	ネームタグ
+AppearanceNoWeapon	武器なし
+AppearanceNotInCombat	戦闘中ではない
+AppearanceNotTargeted	ターゲットされていない
+AppearanceOutpostOnly	前哨地のみ
+AppearancePreviewAlpha	%str1% (アルファ %num1%%)
+AppearancePreviewBorder	枠: %str1%    太さ: %str2%
+AppearancePreviewLayer	レイヤーをプレビュー
+AppearancePreviewMarker	マーカー: %str1%
+AppearancePreviewNameTag	ネームタグ: %str1%
+AppearancePreviewNameTagGame	ネームタグ: ゲームの色
+AppearancePreviewNoBorder	枠: なし (透明なマーカー)
+AppearancePreviewNoMarker	このレイヤーにはマーカーがありません。
+AppearancePreviewSize	サイズ: %str1%    形: %str2%
+AppearancePreviewTarget	ターゲット #%num1% (一致ルール: %num2%、適用: %num3%)
+AppearanceProfession	ジョブ
+AppearanceQuest	クエスト状態
+AppearanceQuestNo	クエスト提供者ではない
+AppearanceQuestYes	クエスト提供者
+AppearanceRelation	プレイヤーとの関係
+AppearanceRelationFriend	フレンド
+AppearanceRelationGuild	ギルドメンバー
+AppearanceRelationInParty	パーティーに参加中
+AppearanceRelationMyParty	自分のパーティー
+AppearanceRelationOther	他のプレイヤー
+AppearanceRelationSelf	自分
+AppearanceRestore	既定に戻す
+AppearanceRestoreConfirm	すべての外観ルールを既定に置き換えますか? 色、サイズ、枠の太さもリセットされます。元に戻せません。
+AppearanceRule	ルール
+AppearanceScale	拡大率
+AppearanceSelectable	選択可能
+AppearanceShape	形
+AppearanceShapeCircle	円
+AppearanceShapeInherit	継承
+AppearanceShapeSquare	四角
+AppearanceShapeStar	星
+AppearanceShapeTear	しずく
+AppearanceStop	このレイヤーの処理を止める
+AppearanceTarget	ターゲット状態
+AppearanceTargetBorder	ターゲットの枠の太さ
+AppearanceTargeted	ターゲット中
+AppearanceTargettable	ターゲット可能
+AppearanceTargettableNo	ターゲット不可
+AppearanceTargettableYes	ターゲット可能
+AppearanceTextColour	文字の色
+AppearanceThicknessNonePrompt	0-100 (空欄: なし)
+AppearanceTitle	エージェントの外観
+AppearanceType	エージェントの種類
+AppearanceTypeGadget	ガジェット
+AppearanceTypeItem	アイテム
+AppearanceTypeNpc	NPC
+AppearanceTypeOther	その他
+AppearanceTypePlayer	プレイヤー
+AppearanceWeapon	武器
+ArmoryAxes	アックス
+ArmoryAxesCount	アックス（%num1%）
+ArmoryBows	ボウ
+ArmoryBowsCount	ボウ（%num1%）
+ArmoryCampaignAll	すべて
+ArmoryColours	色
+ArmoryCopyCommand	チャットコマンドをコピー
+ArmoryCostume	コスチューム
+ArmoryCostumeCount	コスチューム（%num1%）
+ArmoryCostumeHead	コスチュームの頭飾り
+ArmoryCostumeHeadCount	コスチュームの頭飾り（%num1%）
+ArmoryDyeSlotTip	染料スロット %num1%
+ArmoryEmptySlotTip	空きスロット
+ArmoryGuessed	種類未確認（%num1%）
+ArmoryGuessedHint	GWToolbox は複数の武器種が共有するリグからこれらの種類を推測しました。
+ArmoryHammers	ハンマー
+ArmoryHammersCount	ハンマー（%num1%）
+ArmoryNoSubject	操作中のキャラクターがいません：アーマリーはセッションのプレイヤーでプレビューします。
+ArmoryNone	なし
+ArmoryReset	リセット
+ArmoryResetTip	実際の装備に戻す
+ArmoryResultTip	結果
+ArmorySameColour	すべての部位に同じ色を使用
+ArmorySameColourTip1	これを選択すると、すべての防具が
+ArmorySameColourTip2	この色に染まります。
+ArmoryScythes	サイズ
+ArmoryScythesCount	サイズ（%num1%）
+ArmorySearchHint	防具と武器を検索...
+ArmoryShields	シールド
+ArmoryShieldsCount	シールド（%num1%）
+ArmoryShowLabels	名前を表示
+ArmorySpears	スピア
+ArmorySpearsCount	スピア（%num1%）
+ArmoryStaves	スタッフ
+ArmoryStavesCount	スタッフ（%num1%）
+ArmorySwords	ソード
+ArmorySwordsCount	ソード（%num1%）
+ArmoryTableError	アーマリーの装備表を読み込めませんでした。
+ArmoryTitle	アーマリー
+ArmoryUnnamed	名称なし（%num1%）
+ArmoryWands	ロッド
+ArmoryWandsCount	ロッド（%num1%）
+AudioBlock	ブロック
+AudioBlocked	ブロックしたゲームの音
+AudioClear	ログを消去
+AudioLog	ゲームの音のログ
+AudioPlay	再生
+AudioStop	停止
+AudioTitle	オーディオ設定
+BackupCreated	バックアップを作成しました:
+BackupFailed	バックアップを作成できませんでした。
+BackupNotZip	選択したファイルは有効な ZIP アーカイブではありません。
+BackupPreRestoreFailed	復元前のバックアップに失敗しました。そのまま復元を続けます。
+BackupRestoreFailed	バックアップから設定を復元できませんでした。
+BackupRestored	設定の復元元:
+BackupRestoredRestart	オプションとリストは今すぐ有効です。ほかのファイルは Eden を再起動すると有効になります。
+BreakoutObserverExport	観戦エクスポート: 独立ボタンを表示
+BreakoutObserverParties	観戦パーティー: 独立ボタンを表示
+BreakoutObserverPlayer	観戦プレイヤー: 独立ボタンを表示
+BreakoutObserverTarget	観戦ターゲット: 独立ボタンを表示
+BugReportCancel	キャンセル
+BugReportClose	閉じる
+BugReportCopyPath	パスをコピー
+BugReportFailed	保存されていません:
+BugReportIncluded	レポートの内容: あなたのメモ、インターフェース付きのゲームウィンドウのスクリーンショットと 3D 表示だけのもの、マークした場所にあるもの (マークがなければ画面中央、Ctrl+Shift+F9 ではポインター位置) のプロップ・キャラクター・エフェクト、マップ、カメラ、ウィンドウサイズ、描画設定、フレーム時間、Eden のバージョン、グラフィックカード・プロセッサー・メモリ、そしてシーンを再描画するコマンドライン (ホームフォルダーは隠されます)。保存すると captures フォルダーに .zip ファイルを 1 つ書き出します。何も送信されません。
+BugReportIncludedLogin	レポートの内容: あなたのメモ、アカウントとパスワード欄を黒塗りしたログイン画面のスクリーンショット、Eden のバージョン、ゲームのビルド、グラフィックカード・プロセッサー・メモリ、ウィンドウサイズ、描画設定 (ホームフォルダーは隠されます)。保存すると captures フォルダーに .zip ファイルを 1 つ書き出します。何も送信されません。
+BugReportMark	場所をマーク
+BugReportNote	何が問題ですか?
+BugReportOpenFolder	フォルダーを開く
+BugReportOptLog	今回のログ (最後の 2000 行) を追加: チャット、キャラクター名、サーバーアドレスを含む場合があります
+BugReportOptSettings	Eden の設定ファイルを追加 (キー、トークン、名前は除外。アカウント、パスワード、ログイン情報は含みません)
+BugReportSave	レポートを保存
+BugReportSaved	保存先:
+BugReportTitle	バグ報告
+BugReportWarning	スクリーンショットには名前やチャットを含め、画面に映っているものが写ります。
+BuildsLoad	ロード
+BuildsSend	送信
+BuildsTitle	ビルド
+CardMemoryShort	警告：ほかのプログラムがグラフィックカードのメモリの大半を使用しています。Eden がメッセージなしで終了することがあります。ほかのゲームやプログラムを終了してください。
+CartoDirE	東
+CartoDirN	北
+CartoDirNe	北東
+CartoDirNw	北西
+CartoDirS	南
+CartoDirSe	南東
+CartoDirSw	南西
+CartoDirW	西
+CartoStatusAnotherMap	（別のマップ）
+CartoStatusArrived	正しいマスにいます - 記録されない場合は一歩動くかクリック移動してください
+CartoStatusArrivedPoint	フォグポイントのマスにいます - 記録されない場合は一歩動くかクリック移動してください
+CartoStatusBlocked	（ここのフォグポイントは到達可能な場所から記録できません）
+CartoStatusHeading	フォグポイントへ移動中、%str1%に%num1%.%num2%k%str2%
+CartoStatusNoGoal	フォグポイントを記録できる到達可能なマスがありません - マップで右クリックして削除してください
+CartoStatusNothingLeft	このマップには探索する場所が残っていません
+CartoStatusNothingReachable	ここには到達できる場所が残っていません - 移動するかフォグポイントを追加してください
+CartoStatusScanning	このマップの霧を調べています...
+CartoStatusStandMany	%str1%に%num1%.%num2%k離れたマスに立つと%num3%マス探索できます%str2%
+CartoStatusStandOne	%str1%に%num1%.%num2%k離れたマスに立つと%num3%マス探索できます%str2%
+CartoStatusStandPoint	%str1%に%num1%.%num2%k離れたマスに立つとフォグポイントを探索できます
+ChatFontDefault	既定
+ChatFontLarge	大
+ChatFontLarger	より大
+ChatFontLargest	最大
+ChatFriendEntered	%str1% (%str2%) が前哨地に来ました。
+ChatFriendLeft	%str1% (%str2%) が前哨地を去りました。
+ChatFriendLoggedIn	%str1% (%str2%) がログインしました。
+ChatFriendLoggedOut	%str1% (%str2%) がログアウトしました。
+ChatJoinedParty	%str1% がパーティに参加しました。
+ChatLeftParty	%str1% がパーティを抜けました。
+ChatPlayerEntered	%str1% が前哨地に来ました。
+ChatPlayerLeft	%str1% が前哨地を去りました。
+CmdCamDistance	カメラ距離を %num1% にしました
+CmdCamSpeed	カメラ速度を %num1% にしました
+CmdCamSyntaxDistance	'/camera distance [number|default]' カメラの最大距離を gwinches 単位で設定します。
+CmdCamSyntaxFog	'/camera fog (on|off)' ゲームの霧エフェクトをオン/オフします。
+CmdCamSyntaxLock	'/camera (lock|unlock)' カメラをロック/ロック解除します。
+CmdCamSyntaxSpeed	'/camera speed [number|default]' ロック解除時のカメラ速度を設定します。
+CmdCamUnlocked	移動キー、Space、Ctrl でカメラを動かします
+CmdDepositSyntax	構文が正しくありません: '/deposit [数量 (1-65535)] [model_id1 model_id2 ...]' は model_id で指定したアイテムを [数量] 個インベントリから倉庫へ預けます。model_id がなければインベントリの [数量][k] ゴールドを預けます。数量が 'all' で model_id がなければ、インベントリのゴールドをすべて預けます。
+CmdDisableHeroSkillSyntax	'/disableheroskill <hero_index (1-7)> <slot (1-8)> [1|0]' ヒーローのスキルスロットを無効、有効、または切り替えます。\n最後の引数を省略すると現在の状態を切り替えます。
+CmdDropBuffSyntax	'/dropbuff [skill_id]' 維持中のスキル/効果を最初の 1 つ解除
+CmdDropItemExplorable	アイテムを落とせるのは探索地だけです
+CmdDropItemNone	モデル ID %1 の落とせるアイテムがインベントリにありません
+CmdDropItemSyntax	'/dropitem <model_id> [quantity]' そのモデル ID のアイテムをインベントリから落とします。\n数量を省略すると一致するスタックをすべて落とします。
+CmdFpsNotSet	フレームレート上限は設定されていません
+CmdFpsSet	フレームレート上限: %num1%fps
+CmdFpsSyntax	'/fps [上限 (15-400)]' でゲームのフレームレート上限を設定します。'0'で解除します。'/fps' で現在の上限を表示します。
+CmdHeroSyntax	'/hero [avoid|guard|attack|target] [hero_index] [silent]' 探索地でヒーローの行動またはターゲットを設定します。\nhero_index を省略すると全ヒーローの行動を変更します。\n'silent' を付けるとヒーローのチャットメッセージを抑えます。
+CmdHomBadName	殿堂コマンドのプレイヤー名が無効です
+CmdPcNoResults	取引の結果が見つかりません:
+CmdPcSyntax	'/pc [アイテム]' と入力してください
+CmdPingItemMissing	/pingitem の引数がありません
+CmdPingItemUnknown	/pingitem %1 は認識できません
+CmdResizeSyntax	書式: /resize 幅 高さ
+CmdTargetModelId	ターゲットのモデル ID (PlayerNumber): %1
+CmdTargetNone	ターゲットが選択されていません!
+CmdTargetPos	ターゲットの座標: (%1, %2)
+CmdTargetPriorityInvalid	無効な引数 '%1' です。1 から %2 の整数を指定してください
+CmdTargetSyntax	'/target closest' 最も近いエージェントをターゲットします。\n'/target ee' エボンエスケープに最適な相手をターゲットします。\n'/target hos' バイパー/ハート オブ シャドウに最適な相手をターゲットします。\n'/target [name|model_id] [index]' 名前または model_id で最も近い NPC をターゲットします。\n   index を指定すると ID 順で index 番目をターゲットします。\n'/target player [name|player_number]' 名前またはプレイヤー番号で最も近いプレイヤーをターゲットします。\n'/target gadget [name|gadget_id]' 名前または gadget_id で最も近い操作可能な物をターゲットします。\n'/target priority [partymember]' パーティーメンバーの優先ターゲットをターゲットします。
+CmdTbBadName	その名前はプロファイルファイルに使えません。
+CmdTbDataLeftOut	プロファイルのビルドとマップマーカーは除外しました: 設定ではなくあなたのデータです。
+CmdTbLoadedFiles	オプションとリストは今すぐ有効です。プロファイルのほかのファイル (%num1%) は次回 Eden 起動時に有効になります。
+CmdTbLoadedNow	プロファイルを読み込みました: 今すぐ有効です。
+CmdTbNoProfile	その名前のプロファイルはありません。
+CmdTbNotApplied	プロファイルは読み込まれませんでした: Eden が設定をバックアップできないか、ファイルを保持できませんでした。
+CmdTbNotPorted	Eden にはこの /tb コマンドはありません。
+CmdTbNotSaved	プロファイルは保存されませんでした: Eden がファイルを書き込めませんでした。
+CmdTbOverwriteAsk	この名前のプロファイルがあります。置き換えますか?
+CmdTbReplace	置き換える
+CmdTbResetAllConfirm	すべてのウィンドウを既定の位置に戻しますか?
+CmdTbResetAllDone	すべてのウィンドウを既定の位置に戻しました。
+CmdTbSaved	プロファイルを保存しました。
+CmdTbSavesItself	Eden は設定を自動で保存します。プロファイルとして保存するには名前を付けてください: /tb save <name>
+CmdTitleInvalid	無効な称号ID: %num1%
+CmdTitleSyntax	構文: /title [称号ID]
+CmdUseSkillSyntax	'/useskill [スロット]' でスキルをリチャージのたびに使用します。[スロット] にはスキルの番号を指定します（例: '/useskill 5'）。'/useskill [stop|off|スロット|0]' で停止します。
+CmdVolumeSyntax	構文: '/volume [master|music|background|effects|dialog|ui] [値 (0-100)]'
+CmdWithdrawSyntax	構文が正しくありません: '/withdraw [数量 (1-65535)] [model_id1 model_id2 ...]' は model_id で指定したアイテムを最低数量までインベントリに補充します。model_id がなければ倉庫から [数量][k] ゴールドを引き出します。数量が 'all' で model_id がなければ、持てるだけのゴールドを引き出します。
+CommandAboutA	同盟チャットに書き込みます
+CommandAboutAddHenchman	パーティーに傭兵を加えます
+CommandAboutAddHero	パーティーにヒーローを加えます
+CommandAboutAfk	ステータスを離席中にします
+CommandAboutAge	キャラクターのプレイ時間を表示します
+CommandAboutAge2	このエリアにいる時間を表示します
+CommandAboutAlly	同盟チャットに書き込みます
+CommandAboutArmory	防具を試着します (この PC のみ)
+CommandAboutBonus	ボーナスアイテムをサーバーに要求します
+CommandAboutBonusItems	予約特典アイテムをサーバーに要求します
+CommandAboutBug	次にクリックした場所をバグ報告用に記録します
+CommandAboutButton	画面上のボタンをラベルで押します
+CommandAboutCall	ターゲットをパーティーに知らせます
+CommandAboutCam	カメラを解放し、速度・距離・霧を設定します
+CommandAboutChat	チャットチャンネルを開きます
+CommandAboutChest	倉庫ウィンドウを開閉します
+CommandAboutClearMarkTarget	エージェントの外観のマークをすべて解除します
+CommandAboutClimate	天候エフェクトの気候を固定します
+CommandAboutConfig	Eden の設定を読み取り/設定します
+CommandAboutCustomMarker	ワールドマップにマーカーを置く/外します
+CommandAboutDeaths	キャラクターの死亡回数を表示します
+CommandAboutDeposit	ゴールドやアイテムを倉庫へ移します
+CommandAboutDialog	最後の NPC に会話の返答を送ります
+CommandAboutDisableHeroSkill	ヒーローのスキルスロットを無効/有効にします
+CommandAboutDropBuff	維持しているスキルを解除します
+CommandAboutDropItem	バッグからアイテムを落とします
+CommandAboutDuncan	ダンカンまでの進行状況をパーティーに知らせます
+CommandAboutEmote	エモート
+CommandAboutEnter	ミッションを開始するか、エリートエリアに入ります
+CommandAboutExplore	マップの探索表示を切り替えます
+CommandAboutExportSkills	全スキルのテキストをファイルに書き出します
+CommandAboutFame	エモート: 名声ランクを表示します
+CommandAboutFavor	神の恩恵の残り時間を表示します
+CommandAboutFps	フレーム上限を表示/設定します
+CommandAboutG	ギルドチャットに書き込みます
+CommandAboutGuild	エモート: ギルドのランクを表示します
+CommandAboutHealth	体力を表示します
+CommandAboutHelp	ヘルプウィンドウを開きます
+CommandAboutHero	ヒーローの戦い方やターゲットを設定します
+CommandAboutHide	ウィンドウを隠します
+CommandAboutHm	ハードモードに切り替えます
+CommandAboutHom	キャラクターの記念碑の間のページを開きます
+CommandAboutInvite	プレイヤーをパーティーに招待します
+CommandAboutIp	サーバーのアドレスを表示します
+CommandAboutKick	プレイヤーをパーティーから外します
+CommandAboutLeave	パーティーを抜けます
+CommandAboutLiteCensus	マップファイルのライトを一覧表示します
+CommandAboutLoad	スキルテンプレートを読み込みます
+CommandAboutMarkTarget	エージェントの外観ルール用にターゲットをマークします（clear: マーク解除、clearall: すべて解除）
+CommandAboutMorale	士気をパーティーに知らせます
+CommandAboutNamePet	ペットに名前を付けます
+CommandAboutNicholas	ニコラスの居場所を表示します
+CommandAboutNm	通常モードに切り替えます
+CommandAboutObfuscate	画面上のキャラクター名を隠す/表示します
+CommandAboutP	パーティーチャットに書き込みます
+CommandAboutPc	トレードチャットで価格を調べます
+CommandAboutPingBuild	保存したビルドをパーティーに知らせます
+CommandAboutPingItem	装備をパーティーに知らせます
+CommandAboutPref	ゲームのオプションを表示/設定します
+CommandAboutQuest	進行中のクエストをパーティーに知らせます
+CommandAboutReport	選んだプレイヤーを通報します
+CommandAboutReroll	自分の別のキャラクターに切り替えます
+CommandAboutResetTimer	エリアのタイマーを再開します
+CommandAboutResign	戦闘を降参します
+CommandAboutResize	ゲームウィンドウのサイズを設定します
+CommandAboutRoll	全員に見えるようにサイコロを振ります
+CommandAboutScWiki	スピードクリア wiki を検索します
+CommandAboutShow	ウィンドウを表示します
+CommandAboutSpecial	特別版のエフェクトを表示します
+CommandAboutStuck	動けないキャラクターを救出します
+CommandAboutTarget	近くの誰か/何かをターゲットします
+CommandAboutTb	Eden のメインウィンドウやほかのウィンドウを表示/非表示にするか、元の位置に戻します
+CommandAboutTbSetting	Eden の設定を 1 つ変更します
+CommandAboutTick	パーティーでの準備完了マークを切り替えます
+CommandAboutTitle	称号を再表示します
+CommandAboutToday	今日のクエストを表示します
+CommandAboutToggle	ウィンドウを表示/非表示にします
+CommandAboutTomorrow	明日のクエストを表示します
+CommandAboutTp	前哨地へ移動します
+CommandAboutTrade	トレードチャットに書き込みます
+CommandAboutTransmo	自分の見た目を変えます (この PC のみ)
+CommandAboutTransmoAgent	誰かの見た目を変えます (この PC のみ)
+CommandAboutTransmoParty	パーティーの見た目を変えます (この PC のみ)
+CommandAboutTransmoTarget	ターゲットの見た目を変えます (この PC のみ)
+CommandAboutTs	TeamSpeak サーバーをパーティーに知らせます
+CommandAboutTs3	TeamSpeak 3 サーバーをパーティーに知らせます
+CommandAboutTs5	TeamSpeak 5 サーバーをパーティーに知らせます
+CommandAboutUseSkill	準備ができるたびにスキルを使います
+CommandAboutVanguard	今日の前衛部隊のクエストを表示します
+CommandAboutVersion	Eden のバージョンを表示します
+CommandAboutVolume	音量を設定します
+CommandAboutWanted	今日のシャイニングブレードの指名手配を表示します
+CommandAboutWeather	天候エフェクトを切り替えます
+CommandAboutWeekly	週間ボーナスを表示します
+CommandAboutWhisper	キャラクターにささやきます
+CommandAboutWiki	Guild Wars wiki を検索します
+CommandAboutWithdraw	倉庫からゴールドやアイテムを取り出します
+CommandAboutZaishen	エモート: ザイシンランクを表示します
+CommandAboutZb	今日のザイシン賞金首を表示します
+CommandAboutZc	今日のザイシン戦闘クエストを表示します
+CommandAboutZm	今日のザイシン ミッションを表示します
+CommandAboutZv	今日のザイシン ヴァンクィッシュを表示します
+CommandArgAction	アクション
+CommandArgAgent	エージェント ID
+CommandArgAmount	量
+CommandArgArea	エリア
+CommandArgBuild	ビルド
+CommandArgChannel	チャンネル
+CommandArgCharacter	キャラクター
+CommandArgCharacterMessage	キャラクター, メッセージ
+CommandArgClimate	気候
+CommandArgCondition	条件
+CommandArgDialog	会話 ID
+CommandArgDistrict	地区
+CommandArgDye	染料
+CommandArgFile	ファイル
+CommandArgFileId	ファイル ID
+CommandArgFlags	フラグ
+CommandArgHeight	高さ
+CommandArgHenchman	傭兵
+CommandArgHero	ヒーロー
+CommandArgInStep	ステップ内
+CommandArgItem	アイテム
+CommandArgLabel	ラベル
+CommandArgLook	見た目
+CommandArgMap	マップ ID
+CommandArgMember	パーティーメンバー
+CommandArgMessage	メッセージ
+CommandArgModel	モデル ID
+CommandArgModels	モデル ID
+CommandArgName	名前
+CommandArgNameOrId	名前またはモデル ID
+CommandArgNpc	NPC ID
+CommandArgNumber	番号
+CommandArgOrder	順序
+CommandArgOutpost	前哨地
+CommandArgPercent	パーセント
+CommandArgPiece	部位
+CommandArgPlace	場所
+CommandArgPreference	オプション
+CommandArgProfile	プロファイル
+CommandArgSection	セクション
+CommandArgSetting	設定
+CommandArgSides	面の数
+CommandArgSilent	silent
+CommandArgSize	サイズ
+CommandArgSkill	スキル ID
+CommandArgSlot	スロット
+CommandArgSound	サウンド
+CommandArgState	状態
+CommandArgTarget	ターゲット
+CommandArgTitle	称号 ID
+CommandArgValue	値
+CommandArgWhen	タイミング
+CommandArgWidth	幅
+CommandArgWindow	ウィンドウ
+CommandArgWindows	ウィンドウ
+CommandArgWords	語句
+CommandArgX	x
+CommandArgY	y
+CompletionBonus	ボーナス
+CompletionCampaign	%str1% (%num2%件中%num1%件完了) - %num3%%
+CompletionCampaignUnlocked	%str1% (%num2%件中%num1%件封印解除) - %num3%%
+CompletionCharacter	キャラクター
+CompletionCount	%num1%
+CompletionDone	完了
+CompletionEliteSkills	エリートスキル
+CompletionHard	ハードモード
+CompletionHardBonus	ハードモードのボーナス
+CompletionHats	帽子: %str1% (%num2%個中%num1%個収集済み) - %num3%%
+CompletionHeroes	ヒーロー
+CompletionMissions	ミッション
+CompletionMonument	%str1% (%num2%ポイント中%num1%ポイント獲得、%num4%件中%num3%件奉納) - %num5%%
+CompletionNext	次のキャラクター
+CompletionNormal	通常モード
+CompletionOutposts	前哨地
+CompletionPveSkills	PvE スキル
+CompletionTitle	達成状況
+CompletionVanquishes	ヴァンクィッシュ
+DailyCmdLine	%str1%: %str2%
+DailyCmdLineFrom	%str1%, %1 @ %2: %str2%
+DailyDate	日付
+DailyInDay	%num1% 日後
+DailyInDays	%num1% 日後
+DailyInHour	%num1% 時間後
+DailyInHours	%num1% 時間後
+DailyInMinute	%num1% 分後
+DailyInMinutes	%num1% 分後
+DailyInMonth	%num1% か月後
+DailyInMonths	%num1% か月後
+DailyInSecond	%num1% 秒後
+DailyInSeconds	%num1% 秒後
+DailyInWeek	%num1% 週間後
+DailyInWeeks	%num1% 週間後
+DailyInYear	%num1% 年後
+DailyInYears	%num1% 年後
+DailyNicholas	旅人ニコラス
+DailyNicholasWithdraw	%num1% GOTT 分を取り出す (%num2% 個)
+DailySandford	ニコラス サンドフォード
+DailyTitle	デイリークエスト
+DailyToday	今日
+DailyTomorrow	明日
+DailyTravelTake	移動してクエストを受ける
+DailyVanguard	前衛部隊のクエスト
+DailyWanted	指名手配
+DailyWeeklyPve	週間ボーナス PvE
+DailyWeeklyPvp	週間ボーナス PvP
+DailyZaishenBounty	ザイシン 賞金首
+DailyZaishenCombat	ザイシン 対戦
+DailyZaishenMission	ザイシン ミッション
+DailyZaishenVanquish	ザイシン ヴァンクィッシュ
+DailyZmAlertLine	今日のザイシン ミッション: %str1%
+DamageTitle	ダメージ
+DayNightAdvanced	詳細設定
+DayNightAmbience	地域の雰囲気
+DayNightAurora	オーロラ
+DayNightAuroraAlways	毎晩
+DayNightAuroraAutomatic	極北のみ
+DayNightAuroraNever	なし
+DayNightAuroraStrength	オーロラの明るさ
+DayNightAutomatic	自動
+DayNightChangeTime	時刻を変える
+DayNightCharacterShadowDistance	キャラクターの影の距離
+DayNightCharacterShadows	キャラクターの影を細かく描く
+DayNightClock	時計
+DayNightClockCycle	短縮した一日
+DayNightClockFixed	固定時刻
+DayNightClockMap	マップ本来の時刻
+DayNightClockSystem	システム時刻
+DayNightCloudAltocumulus	高積雲
+DayNightCloudAltostratus	高層雲
+DayNightCloudCirrus	巻雲
+DayNightCloudCumulonimbus	積乱雲
+DayNightCloudCumulus	積雲
+DayNightCloudKind	雲の種類
+DayNightCloudLenticular	レンズ雲
+DayNightCloudSpeed	雲の速さ
+DayNightCloudStratus	層雲
+DayNightClouds	カスタムの雲
+DayNightContrast	コントラスト
+DayNightCycleMinutes	一日の長さ
+DayNightEffects	Mod の効果
+DayNightExposure	露出
+DayNightFireCount	同時に照らす光の数
+DayNightFireFlicker	火のゆらめき
+DayNightFireLights	火や輝きの光
+DayNightFireRadius	光の届く範囲
+DayNightFireShadows	光が影を落とす
+DayNightFireStrength	明るさ
+DayNightFixedHour	時刻
+DayNightGalaxyAngle	天の川の角度
+DayNightGalaxyStrength	天の川の明るさ
+DayNightGlowLights	光る装備や物の光
+DayNightGrade	色調補正
+DayNightHaze	遠くのかすみ
+DayNightHighResShadows	高解像度の影
+DayNightHighlights	光沢のある装備のハイライト
+DayNightHintChangeTime	ゲームの時刻を昼と夜の移り変わりに置き換えます。ゲームの空は時刻に応じて色づきます。オフにすると、マップの太陽が示す本来の時刻のままになります。
+DayNightHintClock	時刻の決め方: コンピューターの時計、全プレイヤー共通の短縮した一日、変わらない一つの時刻、またはマップの太陽が示す時刻。
+DayNightHintCycle	短縮した一日の昼と夜が実際に何分かかるか。
+DayNightHintFixedHour	時刻を合わせます。固定時刻はそのまま止まり、短縮した一日はそこから進みます。
+DayNightHintPlaceSun	時刻に従わず、太陽 (夜は月) を好きな方角と高さに固定します。
+DayNightHintSunAzimuth	太陽を自分で置くときの方角。
+DayNightHintSunElevation	太陽を自分で置くときの地平線からの高さ。
+DayNightHours	%num1% 時
+DayNightLightGlow	炎や呪文のまわりの輝き
+DayNightMapCanopy	マップの樹冠
+DayNightMapClouds	マップの雲
+DayNightMilkyWay	天の川
+DayNightMoonRays	月の光芒
+DayNightMoonStrength	月の強さ
+DayNightMoonlight	月明かり
+DayNightNightLight	夜の明るさ
+DayNightPlaceSun	太陽を自分で置く
+DayNightRegion	気候
+DayNightRegionAscalon	アスカロン (大火災前)
+DayNightRegionCantha	キャンサ
+DayNightRegionCrystalDesert	クリスタル デザート
+DayNightRegionElona	イロナ
+DayNightRegionKryta	クリタ
+DayNightRegionMaguuma	マグーマ
+DayNightRegionRingOfFire	火山諸島
+DayNightRegionRuinedAscalon	アスカロン (大火災後)
+DayNightRegionShiverpeaks	シヴァーピーク
+DayNightReplaceShadows	ゲーム本来の影を置き換える
+DayNightReplaceSky	空を置き換える
+DayNightShadowDistance	距離
+DayNightShadowHardening	高いほど柔らかく
+DayNightShadowStrength	暗さ
+DayNightShadowTint	日陰の空の色
+DayNightShadows	太陽と月の影
+DayNightSharpen	シャープ化
+DayNightSharpenStrength	シャープ化の強さ
+DayNightSkyStyle	地域ごとの空の色
+DayNightSpellLights	光る効果の光
+DayNightStars	星
+DayNightStyleStrength	絵画風の光
+DayNightSunAndMoon	太陽と月
+DayNightSunAzimuth	方角
+DayNightSunElevation	高さ
+DayNightSunGlow	太陽の輝き
+DayNightSunRays	太陽の光芒
+DayNightTip	空を時刻に応じて色づけ、昼と夜の移り変わり、太陽と火の影、地域ごとの色で世界を照らし直します。
+DayNightTitle	昼と夜
+DayNightVibrance	鮮やかさ
+DayNightWarmth	暖かさ
+DayNightWater	川と湖の改良
+DayNightWaterRipples	さざ波
+DayNightWaterSparkle	太陽と月のきらめき
+DayNightWaterSpeed	流れの速さ
+DayNightWaterStrength	強さ
+DayNightWaterTint	色
+DayNightWindowCloudsInPlace	カスタムの雲がマップの雲の代わりになります。
+DayNightWindowCustom	カスタム
+DayNightWindowDawn	夜明け
+DayNightWindowDay	昼
+DayNightWindowDusk	夕暮れ
+DayNightWindowGameSky	マップは本来の時刻を保ちます。昼と夜の移り変わりを使うには「時刻を変える」をオンにしてください（詳細設定、時刻）。
+DayNightWindowHeadAtmosphere	大気
+DayNightWindowHeadClouds	雲
+DayNightWindowHeadColour	色
+DayNightWindowHeadImage	画質
+DayNightWindowHeadMoon	月と夜
+DayNightWindowHeadNightSky	夜空
+DayNightWindowHeadSky	空
+DayNightWindowHeadSun	太陽
+DayNightWindowHelpCharacterDistance	カメラからどこまでのキャラクターに細かい影を付けるか。遠くするほど多くのキャラクターに届きますが、影は柔らかくなり、描画の負荷が少し増えます。
+DayNightWindowHelpClimate	「自動」はマップに従い、特別な空のマップは独自の空と時刻を保ちます。ここで地域を選ぶと、そのマップにも昼夜ができます。屋内のマップは常に独自の空と時刻を保ちますが、光と影はそこでも働きます。
+DayNightWindowHelpClouds	マップの雲の代わりに、時刻に応じて照らされる流れる雲を描きます。オフにするとマップの雲に戻ります。
+DayNightWindowHelpFireShadows	画面に映っているものが、火や輝きの光で影を落とします。動的な影か環境遮蔽が必要です。「ゲーム本来の影を置き換える」か、グラフィック設定の「環境遮蔽」をオンにしてください。
+DayNightWindowHelpGlow	火、たいまつ、光る呪文の効果が周囲に柔らかくにじみます。
+DayNightWindowHelpHardening	影は物が地面に触れる所ではくっきりし、影を落とす部分が高いほど柔らかくなります。木の梢の影は柵の杭の影より柔らかくなります。
+DayNightWindowHelpHighlights	磨かれた武器や鎧など、ゲームが反射するものとして描く部分に、火、輝き、太陽、月の鋭いハイライトが入ります。
+DayNightWindowHelpMapCanopy	一部のマップは、空を覆う枝の樹冠を描きます。オフにすると開けた空が見えます。
+DayNightWindowHelpMapClouds	このマップでゲームが描く雲を表示します。オフにすると晴れた空になります。
+DayNightWindowHelpPerformance	影の解像度と距離、周囲を照らす光の数を設定します。詳細設定のページでどれかを変えると「カスタム」になります。
+DayNightWindowHelpReplaceSky	雲や樹冠を含むマップの空の代わりに、地域ごとの色の空を描きます。オフにすると、時刻に応じて色づくマップの空のままになります。
+DayNightWindowHelpShadeTint	日陰は太陽ではなく青空に照らされるため冷たい色を帯び、太陽が低いほど青くなります。
+DayNightWindowHelpSunAndMoon	ゲームが空に描く太陽の代わりに、時刻に応じた位置に太陽を、夜は月を描きます。
+DayNightWindowHint	「昼と夜」の設定です。時計、太陽、そのほか変わるものすべてを設定します。
+DayNightWindowNight	夜
+DayNightWindowNoCanopy	このマップの空に樹冠はありません。
+DayNightWindowOff	効果はオフです。
+DayNightWindowOwnSky	このマップは独自の空と時刻を保ちます（屋内または特別な空）。光と影はゲームの太陽に従います。
+DayNightWindowPerformance	パフォーマンス
+DayNightWindowProfileBalanced	バランス
+DayNightWindowProfileQuality	品質
+DayNightWindowProfileSmooth	なめらか
+DayNightWindowProfileSpeed	速度
+DayNightWindowReset	リセット
+DayNightWindowResetAsk	「昼と夜」の設定をすべて既定に戻しますか？
+DayNightWindowResetTip	「昼と夜」の設定をすべて既定に戻します。「Mod の効果」と「詳細設定」はそのままです。
+DayNightWindowShow	「昼と夜」のウィンドウを表示
+DayNightWindowSkyReplaced	描かれた空がマップの空の代わりになります。
+DayNightWindowSunLine	太陽の方角 %str1% 度、高さ %str2% 度
+DayNightWindowTabAtmosphere	大気
+DayNightWindowTabImage	画像
+DayNightWindowTabLights	光
+DayNightWindowTabShadows	影
+DayNightWindowTabSky	空
+DayNightWindowTabTime	時刻
+DayNightWindowTabWater	水
+DayNightWindowThreeHours	3 時間周期
+DayNightWindowTipBalanced	影 2048、影の距離 2400、光 12。
+DayNightWindowTipQuality	影 4096、影の距離 2400、光 16。
+DayNightWindowTipSmooth	影 2048、影の距離 1800、光 8。
+DayNightWindowTipSpeed	影 2048、影の距離 1400、キャラクターの影はゲームのもの、光 4。
+DayNightWindowWaiting	マップの読み込みを待っています。
+DialogSyntax	「/dialog [ダイアログID]」（例：「/dialog 0x184」）は、話しているNPCにダイアログIDを送ります。
+DialogSyntaxTake	「/dialog take」は、話しているNPCの最初のクエストまたは報酬を自動で受け取ります。
+DropClear	クリア
+DropColAvgValue	平均価値
+DropColCount	件数
+DropColDamage	ダメージ範囲
+DropColIcon	アイコン
+DropColItem	アイテム
+DropColQty	数
+DropColRequirement	必要条件
+DropColTime	時刻
+DropColTotalQty	合計数
+DropColValue	価値(ゴールド)
+DropColWeaponType	武器の種類
+DropDamageBlunt	打撃
+DropDamageChaos	カオス
+DropDamageCold	冷気
+DropDamageDark	闇
+DropDamageEarth	地
+DropDamageFire	炎
+DropDamageGeneric	汎用
+DropDamageHoly	聖
+DropDamageLightning	雷
+DropDamageNature	自然
+DropDamagePiercing	刺突
+DropDamageSacrifice	犠牲
+DropDamageSlashing	斬撃
+DropDisabled	ドロップ記録は無効です。使うにはオプションで有効にしてください。
+DropGoldTotal	合計ゴールド価値: %num1%
+DropGroupBy	グループ:
+DropGroupItemName	アイテム名
+DropGroupMap	マップ
+DropGroupNone	なし
+DropGroupRarity	レア度
+DropGroupType	種類
+DropGroupWeapon	武器
+DropNonWeapon	武器以外
+DropRarityBlue	青
+DropRarityGold	金
+DropRarityGreen	緑
+DropRarityPurple	紫
+DropRarityWhite	白
+DropTotal	ドロップ数: %num1%
+DropTypeAxe	斧
+DropTypeBag	バッグ
+DropTypeBoots	ブーツ
+DropTypeBow	弓
+DropTypeBundle	荷物
+DropTypeCcShards	キャンディケインの欠片
+DropTypeChestpiece	胴防具
+DropTypeCostume	コスチューム
+DropTypeCostumeHeadpiece	コスチュームの頭装備
+DropTypeDaggers	ダガー
+DropTypeDye	染料
+DropTypeGloves	手袋
+DropTypeGold	ゴールド
+DropTypeHammer	ハンマー
+DropTypeHeadpiece	頭防具
+DropTypeKey	鍵
+DropTypeKit	キット
+DropTypeLeggings	脚防具
+DropTypeMaterials	素材
+DropTypeMinipet	ミニチュア
+DropTypeOffhand	オフハンド
+DropTypePresent	プレゼント
+DropTypeQuestItem	クエストアイテム
+DropTypeRune	ルーン/強化
+DropTypeSalvage	回収アイテム
+DropTypeScroll	スクロール
+DropTypeScythe	サイズ
+DropTypeShield	盾
+DropTypeSpear	スピア
+DropTypeStaff	杖
+DropTypeStorybook	物語の本
+DropTypeSword	剣
+DropTypeTrophy	トロフィー
+DropTypeUnknown	不明
+DropTypeUsable	使用アイテム
+DropTypeWand	ワンド
+DropUnknownKey	(不明)
+DupingCounter	%str1%: %num1%
+DupingMinds	マインド
+DupingSouls	ソウル
+DupingWaters	ウォーター
+EditKeyNotSent	アクセスキーは送信されませんでした。
+EditKeyUnknown	アクセスキーの追加中に接続が切れました。追加されたかどうかは不明です。アカウントの内容を確認してください。
+EnterPromptToHard	通常モードでクリア済みです。ハードモードに切り替えますか?
+EnterPromptToNormal	ハードモードでクリア済みです。通常モードに切り替えますか?
+ExploreConfirm	見回している間もキャラクターはこのエリアに残り、攻撃されることがあります。探索ビューを開きますか?
+ExploreOff	探索ビューをオフにしました。
+ExploreOn	探索ビューをオンにしました。キャラクターはその場に残ります。戻るには /explore と入力してください。
+ExplorePulledBack	探索ビューを終了しました: キャラクターの操作が必要です。
+ExploreRefused	ロード中、観戦中、死亡中、カットシーン中は探索ビューを使えません。
+FactionAllegiance	忠誠
+FactionEmpty	データを見るにはキャンサの前哨地に入ってください
+FactionFaction	勢力
+FactionGuild	ギルド
+FactionOutpost	前哨地
+FactionRank	ランク
+FactionTitle	勢力ランキング
+FactionWarnKurzickEarned	獲得したカーツィックのファクション：%num1% / %num2%
+FactionWarnKurzickGreater	獲得したカーツィックのファクションがルクソンを上回っています
+FactionWarnLuxonEarned	獲得したルクソンのファクション：%num1% / %num2%
+FactionWarnLuxonGreater	獲得したルクソンのファクションがカーツィックを上回っています
+FactionWiki	Wiki
+FriendAliasAppend	追加
+FriendAliasNone	なし
+FriendAliasReplace	置き換え
+GuildWarsWiki	Guild Wars Wiki
+HairTransformNotSent	イメージチェンジは適用されませんでした: 見た目の変更がオフになっています。
+HeroBuildsAddTeam	チームビルドを追加
+HeroBuildsDate	%num2%年%str1%%num1%日 %str2%
+HeroBuildsTeamName	%str1% のチームビルド、%str2%
+HeroBuildsTitle	ヒーロービルド
+HeroEditAddHero	ヒーロー枠を追加
+HeroEditAddPlayer	プレイヤー枠を追加
+HeroEditChooseHero	ヒーローを選択
+HeroEditClose	閉じる
+HeroEditConfirmDelete	チームビルドを削除しますか? 元に戻せません。
+HeroEditConfirmReroll	よろしいですか?
+HeroEditConfirmSendAll	ビルドごとに別のメッセージで送信
+HeroEditCopy	ビルドコードをコピー
+HeroEditCopyCode	チームビルドコードをコピー
+HeroEditDelete	ビルドを削除
+HeroEditDeleteTeam	削除
+HeroEditDown	下へ
+HeroEditDuplicate	複製
+HeroEditEdit	編集
+HeroEditGroup	グループ
+HeroEditGuard	防御
+HeroEditMode	モード
+HeroEditModeHard	ハードモード
+HeroEditModeKeep	変更しない
+HeroEditModeNormal	通常モード
+HeroEditMoveDown	下へ移動
+HeroEditMoveUp	上へ移動
+HeroEditPanelHide	パネル: 隠す
+HeroEditPanelShow	パネル: 表示
+HeroEditPcons	消耗品:
+HeroEditSendAll	すべてのビルドをチャットに送信
+HeroEditSendCode	チームビルドコードをチャットに送信
+HeroEditTeamName	ヒーロービルド名
+HeroEditTipEdit	ビルドを編集
+HeroEditTipLoad	ビルドを読み込む
+HeroEditTipMenu	その他のオプション
+HeroEditTipReroll	%str1% に切り替えてビルドを読み込む
+HeroEditTipSend	チームチャットに送信
+HeroEditTipStop	編集を終了
+HeroEditUp	上へ
+HeroEditView	ビルドを見る
+HintAccountInvDetailedView	詳細リストとアイコングリッド表示を切り替えます。
+HintAccountInvGather	「インベントリを集める」ボタンを表示します。各キャラクターで一度ずつプレイしてアイテムを読み取ります。
+HintAccountInvHideEquipment	装備中のアイテムを隠します。
+HintAccountInvHideEquipmentPack	装備パックの中身を隠します。
+HintAccountInvHideHeroArmor	ヒーローが着ている防具を隠します。
+HintAccountInvHideOtherAccounts	現在のアカウントのものではないアイテムを隠します。
+HintAccountInvHideUnclaimed	未受領アイテムウィンドウのアイテムを隠します。
+HintAccountInvMergeStacks	スタックできないものも含め、同じアイテムをまとめます。
+HintAccountInvWindow	このパソコンに保存したデータから、全キャラクターのアイテムを 1 つのウィンドウに表示します。
+HintActiveQuestWidget	進行中のクエスト名と目標、またはミッションの目標を表示します
+HintAgentAppearanceWindow	エージェントの外観ウィンドウを開きます: コンパスのエージェントの点を色分けするルールです (「エージェントの外観ルールでコンパスのエージェントを色分け」がオンのとき)。編集はすぐに保存されます。
+HintAgentShadowCut	Eden独自の設定: カメラから2500より遠いキャラクターは日光の影を落としません。混雑した町で処理時間を節約します。遠くの影は画面上で小さいです。既定ではオンです。
+HintAlcoholOnlyDrunk	アルコールが効いていないときはウィジェットを隠します。
+HintAlcoholWidget	キャラクターの酔い具合をバーで表示します (探索地のみ)。
+HintAmbientOcclusion	くぼみや面が接する部分を暗くします。
+HintAoHalf	Eden 独自: アンビエントオクルージョンを半分の解像度 (ピクセル数は 4 分の 1) で計算します。性能の低いグラフィックカードで速くなり、陰影がわずかに粗くなります。既定でオン。すぐに反映されます。
+HintAoeColour	アルファ 0 でその側を隠します。ミッションマップとコンパスの範囲効果の円に使われます。
+HintArmoryWindow	アーモリーを表示: キャラクターで防具と武器をプレビューします。
+HintAudioWindow	オーディオ設定ウィンドウを表示します: ゲームの音と音楽のブロック。
+HintAutoAcceptFrom	チェックの有無にかかわらず、その人たちのパーティー招待をすぐ受け入れます。
+HintAutoAcceptInvites	他の人のパーティーに招待されたとき。
+HintAutoAcceptJoin	プレイヤーがあなたのパーティーに参加したいとき。
+HintAutoAge2	チャットに /age が表示された後、Eden が /age2 の時間を表示します。
+HintAutoAgeVanquish	ヴァンクィッシュが完了したらすぐにゲームサーバーへ /age を送り、サーバー側の完了時間を受け取ります。
+HintAutoChestKey	鍵のかかったチェストを開けるとき、合う鍵を自動で使います。
+HintAutoChestLockpick	鍵のかかったチェストを開けるとき、ロックピックを自動で使います。
+HintAutoReturnOnDefeat	パーティーを率いているなら、全滅時にパーティーを自動で前哨地へ戻します。
+HintAutoSetAway	「オンライン」だったときのみ。
+HintAutoSetAwayDelay	ステータスが「離席中」になるまでの無操作の分数。
+HintAutoSetOnline	「離席中」だったときのみ。
+HintAutoShot	これが完了すると自動でスクリーンショットを撮ります。
+HintAutoSkipCinematic	ムービーを自動でスキップします。
+HintBackupAudioFiles	バックアップには設定フォルダーのサウンドも含めます。
+HintBackupBrowse	ここで作った ZIP アーカイブを選び、そのファイルを設定フォルダーに書き戻します。
+HintBackupCreate	設定フォルダーの選んだファイルを、指定した場所に 1 つの ZIP アーカイブとして保存します。キーとトークン (Twitch、TeamSpeak、読み上げ) は含まれず、保存したチャットは含まれます。プレイヤー名とキャラクター名 (リスト、アカウントの所持品、別名、チャット) も含まれます。
+HintBackupImageFiles	バックアップには設定フォルダーの画像も含めます。
+HintBackupTextFiles	バックアップには設定フォルダーのテキストファイル (設定、リスト、ログ) を含めます。
+HintBindSearchKey	次に押したキーで設定の検索が開きます。
+HintBlockAvatarForm	ダルウィッシュのアバターエリートを使ってもキャラクターの外見を保ちます。
+HintBlockDropSparkle	この設定を変えた後に現れるドロップに適用されます。
+HintBlockEnterArea	マップの読み込み時に画面に表示されるエリアの名前と種類を隠します。
+HintBlockFloat	キャラクターの上に浮かぶこの種類の数字を隠します。
+HintBlockFx	これらのアニメーションと音をブロックします。
+HintBlockOthersFx	他のプレイヤーにのみ適用されます。
+HintBlockVanquishPopup	ヴァンクィッシュ完了時に画面に表示される報酬画面を隠します。チャットの行は残ります。
+HintBlockWeaponSkin	プレイヤーの武器の武器呪文の見た目を隠します。
+HintBondRefrain	自分と自分のヒーローにのみ表示されます。ほかのプレイヤーのリフレインはクライアントに通知されないため、維持していても表示できません。
+HintBonds	各パーティーメンバーにかけている維持エンチャントを表示します。
+HintBondsAllies	「味方」とは、召喚石などパーティーウィンドウに表示されるものを指します。
+HintBondsClickCast	探索地で、空のボンド欄をクリックすると、スキルのリチャージ後にそのパーティーメンバーへそのボンドを詠唱します。
+HintBondsClickDrop	結束をクリックしたときの動作: エンチャントを解除する、または何もしない。
+HintBondsEnabled	このボンドがスキルバーにあるとき、ボンドウィジェットに列が作られます。
+HintBondsLowAttributeOverlay	現在の特性レベルより低く詠唱された効果を覆います。自分とヒーローのみで、絆は含みません。
+HintBondsOffset	パーティ ウィンドウからの距離
+HintBondsOverlayParty	チェックを外すとこのウィジェットをパーティーウィンドウの左 (または右) に表示します。チェックするとパーティーウィンドウ内の体力バーの上に重ねて表示します。
+HintBondsWeaponSpells	グレート ドワーフ ウェポンやスプリンター ウェポンなど、スキルバーの武器呪文を表示します。自分と自分のヒーローにのみ表示されます: ほかのプレイヤーの武器呪文はクライアントに通知されないため、その欄は空のままです。
+HintBountyKillTextSize	カウンターの文字サイズ (px、16～48)。
+HintBountyKillTracker	有効な賞金エフェクトのアイコンに討伐数を重ねて表示します (ハードモードのアイコンの殲滅カウンターと同様)。
+HintBreakoutButton	このウィンドウを表示・非表示にする小さなボタンを画面に置きます。メイン ウィンドウにドラッグして戻すと削除されます。
+HintBreakoutLock	この分離ボタンはドラッグできません。クリックすればウィンドウを開閉できます。
+HintBreakoutPos	この設定を使うには分離ボタンを表示する必要があります
+HintBreakoutSnap	ドラッグ中の独立ボタンは、サイズのこの割合以内で画面端や他のボタンにスナップします。Shift を押すと同じ間隔のグリッドにスナップします。
+HintBuildsAutoLoadPcons	キャラクターにビルドを読み込んだとき、そのビルドの消耗品も自動で読み込みます。
+HintBuildsHideExplorable	探索地に入ると、ビルドウィンドウと開いているチームビルドを閉じます。
+HintBuildsOneTeam	新しいチームビルドを開くと、他のチームビルドを閉じます。
+HintBuildsOrderByName	チームビルドを名前順に並べます。オフではビルドファイルの順です。
+HintBuildsSendPcons	チームチャットでビルドテンプレートの後に、ビルドが使う消耗品を示す 2 通目のメッセージを自動で送ります。送信ボタンはビルド本体を送ります。
+HintBuildsWindow	ビルドウィンドウを表示します: キャラクターに読み込むかチャットに送るチームビルド。
+HintCameraMaxDistance	カメラをどこまで引けるか (ゲーム単位)。900 がゲーム本来の上限です。
+HintCameraNoSmoothingPad	カメラの動きは既定では即時ではなく、なめらかにされます。チェックすると、コントローラーのカーソルモード中はなめらかさをオフにします。
+HintCameraRotationMultiplier	右ボタンでドラッグしたときのカメラの回転速度を拡大縮小します。ゲームの「カメラ回転速度」設定に掛け合わせます。
+HintCameraSmoothing	マウスでカメラを動かすとき、即座にではなく滑らかに動かします。
+HintCartoBirdsEye	バーズアイコンパスは記録されるブロックを各方向1マスから3マスに広げます。
+HintCartoEnabled	まだ探索する価値のあるワールドマップのマスを、ワールドマップとミッションマップに表示します。次のマップ読み込みで反映されます。
+HintCartoGateGlitch	移動ポータルの向こうの地面を到達可能として扱います（シャドウステップでゲートを抜けるプレイヤー向け）。
+HintCartoGrid	マスの境界を描きます。探索は 1 マス単位で記録されます。縮小しすぎると隠れます。
+HintCartoQuestMarker	霧のポイントは、立つべきマスにカスタムのクエストマーカーを置きます。そのポイントに到達するか削除されると自動で消え、手で消した場合は消えたままです。提案されたマスには影響しません。
+HintCartoShowFog	このマップのいずれかのマスで記録できる未探索の範囲を描画します。
+HintCartoStandCells	歩いて入る価値のあるマスをすべて描き、そこに立つと記録される霧のマスの数で濃淡を付けます。
+HintCartoUncoverable	どの地面からも記録できない霧のマスを示します。灰色は到達不可、黄色はゲートグリッチでのみ到達可能です。
+HintCartoUnexpected	範囲内に立てる地面がないのに探索済みになっているマスを示します。
+HintCartoWholeContinent	ワールドマップを開いているとき、このマップだけでなく大陸全体の探索する価値のあるマスを描画します。
+HintChangeSecondaryForTome	持っていないジョブの書物を使うと、まずそれをサブジョブにするか確認し、その後書物を使います。
+HintChatAutoUrl	'http://' または 'https://' で始まるメッセージを書くと、テンプレート形式に変換されます
+HintChatBlockInactiveChannels	ゲームのチャット履歴は無制限ではありません。\n\nこれを有効にすると、オフにしたチャンネルのメッセージをゲームが記録しなくなります。
+HintChatByAuthor	非表示のプレイヤーのメッセージをすべて隠します (1 行に 1 人、大文字小文字は区別しません)。
+HintChatByContent	チェックしたチャンネルで、非表示の語を含むメッセージを隠します (1 行に 1 つ、大文字小文字は区別しません)。
+HintChatContentChannel	非表示の語をこのチャンネルに適用します。
+HintChatFilter	これらのメッセージをチャットから隠します。
+HintChatFilterAway	…ステータスが離席中に設定されているためです」
+HintChatFilterChallenge	例:「耐久ボーナス: +2 ポイント」
+HintChatFilterInvalidTarget	「無効な呪文/攻撃のターゲットです。」\n「呪文失敗。スピリットにはこの呪文は効きません。」\n「ターゲットが見えません。」\n「このスキルには別の種類の武器が必要です。」\n「ターゲットが範囲外です。」\n「ターゲットは出血/病気/毒に耐性があります (肉体なし)。」
+HintChatFilterItemCannotBeUsed	「このアイテムは町か前哨地でのみ使用できます/使用できません。」\n「このアイテムはここでは使用できません。」\n「死亡したパーティーメンバーがいないと使用できません。」\n「このインスタンスにはすでに召喚石の味方がいます。」\n「過去 10 分以内にすでに召喚石を使用しています。」\n「このアイテムは使用回数が残っていません。」\n「別のトニックを使うには待つ必要があります。」\n「このアイテムはギルドホールでのみ使用できます。」
+HintChatFilterOpeningChests	「チェストは使用中です」\n「チェストには鍵がかかっています。開けるにはロックピックを使う必要があります。」\n「チェストには鍵がかかっています。正しい鍵かロックピックが必要です。」\n「チェストは空です。」
+HintChatFilterPvp	例:「PvP 用にスキルが更新されました!」
+HintChatFilterTargeting	「<ターゲット> についていきます。」\n「<ターゲット> を攻撃します。」\n「<ターゲット> を狙います。」\n「<ターゲット> に <スキル> を使います」
+HintChatFontSize	チャットウィンドウの文字サイズです。
+HintChatHideFriendlyBubbles	ゲーム内の吹き出しを一切表示しません
+HintChatHidePlayerBubbles	チャットでメッセージを送ったプレイヤーキャラクターの上に吹き出しを表示しません
+HintChatNotice	これが起きたらチャットに 1 行書きます。
+HintChatOpenLinks	名前が URL のテンプレートをクリックすると、その URL をブラウザーで開きます
+HintChatTimestamp24h	チャットのタイムスタンプを 24 時間表記にします (ゲームのタイムスタンプがオンのとき)。
+HintChatTimestampSeconds	チャットのタイムスタンプに秒も表示します (ゲームのタイムスタンプがオンのとき)。
+HintClearChatOnHide	チャットウィンドウが隠れると入力中のメッセージを消します。
+HintClock24h	午前/午後の代わりに 24 時間表記を使います。
+HintClockSeconds	秒も表示します。
+HintClockTextSize	文字サイズ (px)
+HintClockWidget	パソコンの現在時刻を表示します。
+HintCloudSheet	空を流れる雲の層を描画します。
+HintCollectorsEdition	自分のキャラクターにのみ適用されます。
+HintColour	見本をクリックして色を選びます: 四角で彩度と明るさ、バーで色相と不透明度を選ぶか、#RRGGBBAA を入力して Enter を押します。
+HintCombineFloaters	キャラクターの上に重なるダメージ/回復の数字を 1 つにまとめ、画面の煩雑さを減らします。
+HintCommandSuggest	「/」で始まる行を入力中に、一致するコマンドと続けられる内容を一覧表示します。Enter を押すまで何も送信されません。
+HintCompassAoe	近くの範囲効果 (罠、メイルストローム、メテオ シャワーなど) の円をコンパスに描きます。
+HintCompassFlagLayout	クライアントのボタン：コンパス上のクライアント自身のボタン（パーティー、ヒーロー 1～3、キャンセル）。Eden の列：コンパスの下に全員フラグ、ヒーローごとのボタン、解除の列。Eden の弧：同じボタンをコンパスの下縁に沿って配置。非表示：コンパスにフラグのボタンを表示しません（GWToolbox の「Hide GW compass flagging controls」）。ミッションマップのボタンは残ります。
+HintCompassRanges	ミニマップの範囲円 (自分、シャドウ ハート、敵対範囲、瞬間移動) をコンパスに描きます。
+HintCompletionHeroPortraits	達成状況ウィンドウに各ヒーローの肖像を表示します。github.com の GWToolbox リポジトリから一度だけダウンロードし、Eden のデータフォルダーに保存します。
+HintCompletionHideAchievements	すでに記念碑の間に奉納した項目を達成状況ウィンドウから除きます。
+HintCompletionHideDone	完了済みの項目を隠します。
+HintCompletionHideHats	このキャラクターが集めた祭りの帽子を達成状況ウィンドウから除きます。リストを更新するには帽子職人に話しかけて新しい帽子を頼んでください。
+HintCompletionHideMissions	完了した前哨地とミッションを達成状況ウィンドウから除きます。
+HintCompletionHideSkills	このキャラクターが習得したスキルを達成状況ウィンドウから除きます。
+HintCompletionHideUnlocked	アカウントでアンロックしたスキルを達成状況ウィンドウから除きます。
+HintCompletionHideVanquishes	完了したヴァンクィッシュを達成状況ウィンドウから除きます。
+HintCompletionHomFetch	表示中のキャラクターの記念碑の間を hom.guildwars2.com から (セッションごとに 1 回) 読み込み、達成状況ウィンドウに使います。
+HintCompletionShowAsList	各項目を名前付きの行にします。オフにするとアイコンのグリッドで表示します。
+HintCompletionThisAccount	このアカウントのキャラクターだけを一覧にします。オフにすると Eden が見たほかのアカウントのキャラクターも続けて表示します。
+HintCompletionWindow	キャラクターごとに完了したミッション、ヴァンクィッシュ、スキル、ヒーローを表示します。
+HintContactShadows	Eden 独自: 物体と地面が接する所に短い影を付け、動的な太陽の影に加えます。ゲームにはないため、既定でオフです。すぐに反映されます。
+HintCorpseOnlyWithSkill	そのようなスキルがバーにあるときだけウィジェットを表示します。
+HintCorpseRange	死体を数える距離 (ゲーム単位)。
+HintCorpseWidget	死体を利用するスキルが使える近くの死体を数えます。
+HintCursorSize	マウスカーソルのサイズ (ピクセル)。ゲーム本来は 32 です。変更はすぐに反映されます。
+HintDailyColumn	デイリークエストウィンドウにこの列を表示します。
+HintDailyDays	ウィンドウが何日先まで一覧にするか。
+HintDailyNicholasGotts	旅人ニコラスのメニューの「取り出す」が、何個分のプレゼントのために倉庫からアイテムを取り出すか。
+HintDailyOtherSearing	大火災の反対側のデイリーも表示します。
+HintDailyQuestsWindow	デイリークエストウィンドウを表示します: ザイシンクエスト、ニコラス、指名手配、週替わりボーナス。
+HintDailyZmAlert	今日のザイシンミッションの前哨地に入ると、ミッション名とコイン報酬をチャットに表示します。
+HintDamageBarsLeft	オフにすると右へ伸びます
+HintDamageClickPrint	メンバーの行を Ctrl+クリックすると、順位、ジョブ、名前、ダメージの割合をチームチャットに送ります。
+HintDamageOffset	パーティ ウィンドウからの距離
+HintDamageOverlayParty	チェックを外すとこのウィジェットをパーティーウィンドウの左 (または右) に表示します。チェックするとパーティーウィンドウ内の体力バーの上に重ねて表示します
+HintDamageShowConditionDps	ダメージ列の上に、パーティーの戦闘時間中に敵へ与えた出血、燃焼、毒、病気の秒間ダメージを表示します。
+HintDamageShowDamage	各メンバーのダメージ、パーティー全体に対する割合、最近のダメージの帯を表示します。
+HintDamageShowDps	パーティーの戦闘時間に対する各メンバーの毎秒ダメージを表示します。
+HintDamageShowHealing	各メンバーの回復量と、バー上部に最近の回復の帯を表示します。
+HintDamageTimeout	この時間が経つと、各プレイヤーの最近のダメージ/回復バーがリセットされます
+HintDamageWidth	各プレイヤーのダメージ バーの幅 (ピクセル)。
+HintDamageWindow	各パーティーメンバーが与えたダメージを表示します。
+HintDangerRingsDistance	カメラの注視点からこれより遠いリングは描かれず、そこへ向かって薄れていきます。
+HintDangerRingsEnabled	敵の範囲効果 (メテオ シャワー、罠など) をゲーム世界の地面に危険リングとして描きます。色はマップの範囲効果の色を使い、アルファ 0 でその側を隠します。クエスト線の遮蔽設定で地形の陰に隠れます。
+HintDangerRingsFillOpacity	リングの内側の不透明度です。
+HintDangerRingsLift	リングを掛けた面より少し持ち上げ、地形とちらつかずに上に描かれるようにします。
+HintDangerRingsPulse	0 = 脈動なし。
+HintDangerRingsRimOpacity	リングの外縁の不透明度です。
+HintDangerRingsThickness	地面上の各リングの外縁の幅 (ゲーム単位)。
+HintDecimals	小数を表示し始めるタイミング (ミリ秒)。
+HintDefaultChoice	初期値:\s
+HintDefaultColour	既定: GWToolbox の色 (名前タグはクライアントの色)。
+HintDefaultOff	初期値: オフ。
+HintDefaultOn	初期値: オン。
+HintDefaultValue	初期値: %num1%。
+HintDistanceWidget	ターゲットまでの距離をコンパス範囲に対するパーセントとゲーム単位で表示します。
+HintDoorMonitorWindow	探索地でサーバーが開閉するすべてのドアを表示します: 最初に送られた時刻、最初と最後に開閉した時刻、状態。ドアのボタンは次のアニメーションをローカルで再生します (何も送信されません)。
+HintDownloadSpeed	ファイルのダウンロードで、小さなチャンクに合わせて下げる代わりに、対応する最大の 32 KiB の受信チャンクを使います。既存の接続はそのまま、新しい接続は最大サイズで始まります。
+HintDropTrackerIconSize	ドロップ記録の表での各ドロップのアイコンサイズ。0 で表示しません。
+HintDropTrackerWindow	記録されたドロップを表示するドロップトラッカーウィンドウを表示します。
+HintDropTracking	プレイ中にドロップしたアイテムを記録します (ドロップトラッカーの記録)。
+HintDropUaOnCast	アンイールディング オーラを再び唱えると解除します。
+HintDupingCounters	範囲内にいるこれらのトーメンターの数を Duping ウィンドウの上部に表示します。
+HintDupingHideEmpty	Domain of Anguish の外や、数えた/一覧にしたトーメンターがいないとき、Duping ウィンドウを隠します。
+HintDupingRange	トーメンターを数えて一覧にする、あなたからの距離 (ゲーム単位)。
+HintDupingThreshold	敵の Duping 情報を表示する体力のしきい値
+HintDupingWindow	Domain of Anguish で、近くのソウル、ウォーター、マインド トーメンターと、それぞれがコール トゥ トルメントを何回、どれくらい前に詠唱したかを一覧にします。
+HintDurationPaint	長/中/短の持続時間の色に応じてスキルの色を変えます。
+HintEffectDurations	効果モニターで効果の残り時間を表示します。
+HintEffectMaxSeconds	この秒数より長く続く効果はカウントダウンを表示しません。
+HintEffectTrackSpirits	召喚した精霊 (ブラッドソング、ヴァンパリズムなど) の残り時間を、精霊が死ぬまで効果モニターに表示します。
+HintEffectVanquishCounter	殲滅中、倒した敵の数と総数を効果モニターのハードモードのアイコンに表示します。
+HintEffectsColourBackground	効果モニターの残り時間の背後の箱。完全に透明なら描きません。
+HintEffectsColourShadow	効果モニターの残り時間の影 (1 ピクセル右下)。完全に透明なら描きません。
+HintEffectsColourText	効果モニターのアイコンに描く残り時間の色です。
+HintEnemyHpPercent	敵の情報を表示する HP のしきい値
+HintEnemyLastSkill	各敵が最後に使ったスキルを表示します。
+HintEnemyLastSkillMs	敵の最後のスキルを名前の横に表示し続ける時間 (ミリ秒)。
+HintEnemyLevel	各敵のレベルを表示します。
+HintEnemyRange	敵を一覧に表示する距離 (ゲーム単位)。
+HintEnemyWindow	近くの敵を体力、レベル、最後のスキルとともに一覧表示します。
+HintEnterPrompt	ミッション開始時にハードモード/通常モードの設定を忘れることがあります。\nEden はこれを検知して今のキャラクターの実績を確認し、\n選んだモードですでにクリアしたミッションを始めようとすると\n「本当によろしいですか?」と確認できます。
+HintFactionLeaderboardWindow	いる前哨地から、キャンサの前哨地を保持するギルドとその勢力を表示します。
+HintFactionWarn	チャレンジミッションまたはエリートミッションの前哨地で表示されます。
+HintFactionWarnPercent	警告を表示する勢力上限の割合 (パーセント)。
+HintFavorAutoCheck	神の恩恵を確認するため 30 秒ごとに /favor を送ります。その返答はチャットから隠されます。
+HintFavorCheckNow	今すぐ /favor を送ります。返答はチャットから隠されます。
+HintFavorHideNone	自分のワールドに恩恵がない間はオーバーレイを隠します。
+HintFavorSound	あなたの世界で神の恩恵が始まったときにサウンドを鳴らします。
+HintFavorSoundFile	恩恵の開始時に鳴らすサウンド (ゲームデータ内のファイル番号)。
+HintFavorSoundPlay	恩恵のサウンドを今すぐ鳴らします。
+HintFavorSoundReset	恩恵のサウンドを既定に戻します。
+HintFavorTextColour	恩恵オーバーレイの文字の色です。
+HintFavorTextSize	恩恵ウィジェットの残り時間のサイズ。ラベルはこの半分より少し大きく描かれます。
+HintFavorWidget	ワールドごとの神の恩恵を、/favor への応答から読み取って表示します。
+HintFlashEvent	これが起きたら、下で許可されていればタスクバーのアイコンを点滅させます。
+HintFlashGroup	ゲームがアクティブなウィンドウでないときだけ動作します。
+HintFocusGroup	有効にすると、インスタンスへの入場など重要な出来事が\n起きたときに、最小化されたウィンドウを\nEden が自動で元に戻せます。
+HintFpsTextColour	FPS ウィジェットの文字の色です。
+HintFpsWidget	クライアントの現在のフレームレートを表示します
+HintFrameCap	GWToolboxの'/fps': 毎秒15～400フレームの固定上限です。設定中はフレームリミッターの代わりになります。0で解除します。
+HintFreeCamKeepHeight	フリーカメラで前進するとき、傾きに従わず高さを保ちます。
+HintFreeCamSmoothing	フリーカメラの加速と減速をなめらかにします。
+HintFreeCamSpeed	フリーカメラ (Ctrl+Shift+F) の飛ぶ速さを倍率で指定します。1000 が本来の速さです。
+HintFriendAliasWhisper	フレンドの別名がキャラクター名と異なる場合のみ。
+HintFriendsAddOfflineWhispered	オフラインの人にささやくと、Eden はその人を一時的にフレンドリストに追加し、別のキャラクターでオンラインかどうかを調べます。オンラインなら、ささやきはそのキャラクターに送られます。その後、フレンドリストから外します。
+HintFriendsExplorableShowAs	探索地でのフレンドウィンドウの表示方法: ウィンドウ、ウィジェット (タイトルバーと背景なし)、または非表示。
+HintFriendsHoverColour	ポインターの下にあるフレンドウィジェットの行です。
+HintFriendsLockMove	ウィジェット表示中はフレンドウィンドウを動かせません。
+HintFriendsLockSize	ウィジェット表示中はフレンドウィンドウのサイズを変えられません。
+HintFriendsOutpostShowAs	前哨地でのフレンドウィンドウの表示方法: ウィンドウ、ウィジェット (タイトルバーと背景なし)、または非表示。
+HintFriendsShowMyStatus	例: 「あなた: オンライン」
+HintGamePreferencesWindow	ゲームに保存されたウィンドウの配置を表示します: 各インターフェースウィンドウの名前、表示の有無、位置、サイズ。
+HintGoldTextColour	ゴールドウィジェットの文字の色です。
+HintGoldWidget	キャラクターの所持金と倉庫のプラチナとゴールドを表示します
+HintHealthBarHeight	キャラクターの上に出る体力バーの高さ。100% がゲーム本来の大きさです。バーは上に伸び、ターゲットの矢印も一緒に上がります。
+HintHealthBarWidth	キャラクターの上に出る体力バーの幅。100% がゲーム本来の大きさです。ターゲットのバーも同じ割合で大きくなります。
+HintHealthClickPrint	ウィジェットを Ctrl+クリックすると、ターゲットの体力をチームチャットに送ります: 「<name> の体力は <hp> / <max> (<percent>%)。」
+HintHealthWidget	ターゲットの体力をパーセントと数値で表示します。
+HintHeatHaze	溶岩や炎などの熱源の上の空気を揺らめかせます。
+HintHeroBuildsFilterProfession	最初のビルドがあなたのメインジョブのヒーローチームビルドだけを表示します。
+HintHeroBuildsHideExplorable	探索地に入ると、ヒーロービルドウィンドウと開いているチームビルドを閉じます。
+HintHeroBuildsSortProfession	チームエディターのヒーローリストをジョブ順、次に名前順に並べます。
+HintHeroBuildsWindow	ヒーロービルドウィンドウを表示します: ヒーローのビルド。
+HintHeroFlagNumbers	コンパス、ミッションマップ、フラグカーソルで、ヒーロー 4～7 のフラグに各自の番号を付けます。オフならクライアントと同じ見た目: コンパスとカーソルではヒーロー 1 のフラグ、ミッションマップでは表示なし。
+HintHeroPanelByHero	各ヒーローがパネルの位置を保ち、パーティーの枠やキャラクターが変わってもヒーローについていきます。
+HintHeroPanelSnap	ヒーローのコマンドパネルをほかのパネルの上端や下端の近くにドラッグすると、ぴったり下や上に付きます。ぴったり重ねたパネルは 1 つの枠になり、一番上をドラッグすると全体が動き、下のパネルをドラッグすると引き離せます。
+HintHideCompassPings	他のプレイヤーのピンはコンパスに表示されません。
+HintHideDrop	地面に落ちているこれらのアイテムを隠します。
+HintHideDungeonChestPopup	ダンジョンの宝箱を開けたときに画面に表示される報酬画面を隠します。チャットの行は残ります。
+HintHideInExplorable	探索地に入るとこのウィンドウを閉じます。
+HintHideItemDesc	インベントリや武器セットのアイテムにカーソルを合わせたとき、\nツールチップにはアイテム名だけを表示します。
+HintHideKnownSkills	書物をダブルクリックすると、スキルウィンドウにそのジョブの全スキルが表示されます。\n今のキャラクターがすでに持っているスキルを隠すにはチェックします。
+HintHideNames	キャラクター選択とゲーム内でプレイヤー名を隠して置き換えます。\nこの変更は次のマップ変更から適用されます。
+HintHideNamesFriends	キャラクター名をランダムにしている間、フレンドのキャラクターはランダムな名前ではなくフレンドリストの名前（別名）で表示されます。
+HintHideNamesOthers	他のプレイヤーにも架空の名前を付けます。
+HintHideNamesSelf	ゲーム内とキャラクター選択で自分の名前を変えます。
+HintHideNonElitesOnCapture	捕獲のシグネットのウィンドウには、範囲内のボスのエリートスキルだけが表示されます。
+HintHideOutpost	前哨地では隠します。
+HintHideSkillDesc	ゲーム内でスキルにカーソルを合わせたとき、\nツールチップにはスキル名や再使用時間などだけを表示します。
+HintHideStorePromo	キャラクター選択画面のゲーム内ストアのメッセージを隠します。
+HintHighPriceThreshold	この価格 (ゴールド) を超える素材の値は強調表示されます。
+HintHotkeyAutoTriggers	マップ変更やウィンドウのフォーカス変化で動くよう設定したホットキーを、キー入力なしで実行させます。
+HintHotkeyClicker	オンの間、クリッカーのホットキーが左ボタンを繰り返しクリックできるようにします。既定はオフ。
+HintHotkeyClickerDelay	クリッカーのクリックの間隔です。
+HintHotkeyCoinDrop	オンの間、探索地で0.5秒ごとに1ゴールドを落とせるようにします。既定はオフ。
+HintHotkeysActiveInHeader	各ホットキーの「有効」チェックを、エディターではなくホットキーウィンドウのリストの行に置きます。
+HintHotkeysRunInHeader	「実行」ボタンを、エディターではなくホットキーウィンドウのリストの各行に置きます。
+HintHotkeysWindow	ホットキーウィンドウを表示します: チャット送信、アイテム使用、会話選択、準備チェックの切り替えを行うキー。
+HintIdentifyAllCtrlClick	鑑定キットを Ctrl+クリックすると、そのキットで全アイテムを鑑定します。
+HintIdentifyAllMenu	鑑定キットのメニューに「すべて鑑定」を追加します。
+HintIdentifyGreens	チェックを外すと「すべて鑑定する」で緑のアイテムを飛ばします
+HintInfoSection	情報ウィンドウにこの項目を表示します
+HintInfoWindow	カメラ、プレイヤー、ターゲット、マップ、会話の値をコピーできる欄で表示します
+HintInventoryMarketSearch	取引可能なアイテムのメニューに「GWMarketで検索」を追加します。アイテムの英語名で GWMarket ウィンドウが開きます。
+HintInventoryMenuIn	アイテムを右クリックしてメニューを開ける場所 (キットの「すべて鑑定する」と「すべて分解」、インベントリの整理、商人の項目)。
+HintInventoryWholeStacks	Shift を押しながらドラッグすると数量を尋ね、Shift なしでドラッグすると数量を尋ねずにスタック全体を移動します。
+HintInventoryWikiLink	アイテムメニューに「Guild Wars Wiki」を追加します。アイテムの英語名で wiki を検索し、ブラウザーで開きます。
+HintItemHighlight	使用できるインベントリのアイテムを枠で囲みます。
+HintItemOverlayWhere	バッグ内の使えるアイテムの輪郭を、前哨地または探索地で表示します。
+HintKeepChat	キャラクターを変えてもチャット履歴と送信したメッセージを残します。
+HintLastToResign	パーティーの他の全員が降参したらチャットに 1 行書きます。
+HintLatencyAverage	直近 10 回の ping の平均も表示します。
+HintLatencyRed	このミリ秒を超える ping は赤で表示します。
+HintLatencyWidget	ゲームサーバーへの ping を表示します。
+HintLazyChestLooting	チェストのそばで「最も近いアイテムを選択」キーを使って\n物を拾うとき、Eden は近くの予約済みアイテムを\n選択しようとします。
+HintLimitSignetsOfCapture	キャラクターが捕獲のシグネットを10個より多く購入している場合、スキルウィンドウには10個だけ表示します。
+HintListChatAuthors	1 行に 1 人のプレイヤー名。大文字小文字は区別しません。非表示のプレイヤーのスイッチがオンの間有効です。
+HintListChatPatterns	1行に1つ。^...$ でメッセージ全体、/パターン/i で大文字小文字を区別しません。後方参照や先読み・後読みは使えません。basic、extended、awk、grep の構文には対応していません。
+HintListChatWords	1 行に 1 つ。大文字小文字は区別しません。非表示の語のスイッチがオンの間有効です。
+HintListCommandAliases	最初に一致した別名が実行されます: /別名 と入力すると、その行を 1 行ずつ送ります (各行の先頭はチャンネル記号 / # ! @ $ %)。
+HintListDropsHideParty	パーティーメンバーに予約されたとき、レア度の設定に関係なく常にブロックするアイテム (モデル ID)。
+HintListDropsHideYours	レア度の設定に関係なく、自分に対して常にブロックするアイテム (モデル ID)。
+HintListDropsKeepParty	パーティーメンバーに予約されても決してブロックしないアイテム (モデル ID)。常に隠すリストが優先されます。
+HintListDropsKeepYours	自分に対して決してブロックしないアイテム (モデル ID)。常に隠すリストが優先されます。
+HintListHealth	最初に一致したしきい値を使います: その割合を下回るとターゲットの体力の文字がその色になります。モデル ID、スキル ID (バーにある)、マップ ID は任意 (0 = 全)。
+HintListHideNamesOwn	「自分の名前を変える」がオンのとき、あなたとキャラクターに表示する名前。空欄ならランダムな名前を選びます。
+HintListLootBeacons	名前にこの文字列を含むドロップには、価値に関係なく既定でレア度の色のビーコンが付きます。大文字小文字を区別せず、ゲーム内に表示されるアイテム名で照合します (例: "scroll"、"glob of ectoplasm")。スラッシュで囲んだ文字列は正規表現になります (例: /^Superb Charr Carving$/)。閉じスラッシュの後にチャットフィルターと同じフラグを付けられます (I で大文字小文字の区別を戻します)。照合するレア度にチェックを入れます (なしならルールは無効)。色を選ぶと既定の色を上書きし、透明なら既定を使います。名前のルールが先に確認され、このリストで最初に一致したルールが優先されます。
+HintListMinimapLines	そのマップのコンパス (とミッションマップ) に描く線。マップ 0 はすべてのマップに描きます。GWToolbox のファイル Markers.json に保存されます。
+HintListMinimapMarkers	そのマップのある地点のコンパスに描く円。マップ 0 はすべてのマップに描きます。GWToolbox のファイル Markers.json に保存されます。
+HintListMinimapPolygons	そのマップでその点を通ってコンパスに描く図形。マップ 0 はすべてのマップに描きます。点はセミコロンで区切った x,y の組です。GWToolbox のファイル Markers.json に保存されます。
+HintListMods	ゲームのテクスチャを置き換える gMod / TexMod パック（.tpf、.zip、.dds）。同じテクスチャを置き換える場合は一覧で上にあるものが使われます。ファイルをウィンドウにドロップするとインストールされます。
+HintListPartySort	マップ (0 = 全) とパーティ人数 (0 = 全) ごとに、ジョブを 主/副 の組で順に: W R Mo N Me E A Rt P D または Any (例: Mo/Any E/Any)。
+HintListPcons	しきい値を下回ると pcon の数字が黄色になります。順番は Pcons ウィンドウの並びです。「表示」がオフの pcon は Pcons ウィンドウに表示されず、倉庫からも補充されません。末尾の補充専用アイテムは最初は非表示です。チェックするとアウトポストで表示され、そこで有効にすると倉庫から補充されます。
+HintListPreferredSkillOrders	1 行に 1 つのビルドコード: 同じ 8 スキルのテンプレートを (自分またはヒーローに) 読み込むと、スキルがこの行の順序になります。
+HintListRangeCircles	ミニマップに描く円: それぞれプレイヤーまたは現在のターゲットを中心に、半径 (ゲーム単位)、線の幅、色を指定します。
+HintListRerollExcluded	/reroll が決して選ばないキャラクター (名前。大文字小文字と記号は無視)。キャラクター変更ウィンドウのボタンからは引き続き遊べます。
+HintListRerollPreferred	ジョブごとに切り替え先のキャラクターを選びます。ジョブを空けておくと最初に使えるキャラクターになります。
+HintListSpecialNpcs	探索地でのみ、NPC にのみ有効です (敵・ミニオン・スピリットは除く)。マップ ID 0 = 全マップ。
+HintListTeamspeak3ApiKey	Teamspeak > Tools > Options > Addons > ClientQuery > Settings にあります
+HintListTradeAlerts	1行に1つ。単語は大文字小文字を区別せずどこでも一致し、/パターン/ は正規表現です。
+HintListTransmo	/transmo [名前]、/transmotarget [名前]、/transmoparty [名前] で使う名前付き NPC モデル。大きさとフラグは保存しますが Eden は描画しません。
+HintListTravelAliases	/tp コマンドで使う独自の短い別名。区域は省略できます。
+HintListTravelDestinations	トラベル ウィンドウに半幅のボタンで表示する行き先 (/tp fav1、fav2… でも)。現在以外の区域はウィンドウの区域より優先します。
+HintListTtsKey	プロバイダーから渡されたキー。各行と一緒にそのプロバイダーへ送られます。
+HintListTtsNpcVoices	この声で話す NPC (NPC ID)。ほかの声の設定は地域と性別から決まります。
+HintListTwitchChannel	接続したいチャンネルの持ち主の Twitch ユーザー名。配信中に自分のチャンネルのメッセージを受け取るには、自分の Twitch ユーザー名を入れてください。
+HintListTwitchToken	Twitch への接続に使います。例: oauth:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+HintLiveSplit	このコンピューターのプログラム (LiveSplit One、LiveSplit Server コンポーネント) が目標タイマーのリセット、開始、スプリットを受け取ります。
+HintLiveSplitFormat	LiveSplit One は JSON コマンドを、LiveSplit Server コンポーネントは通常のコマンドを読みます。
+HintLiveSplitPort	LiveSplit サーバーが待ち受けるローカルポートです (既定は 9001)。
+HintLockAlliesOnCall	ターゲットをコールすると、ヒーローがそのターゲットにロックされ、ペットは「戦闘」に設定されます。Eden がそのコマンドを代わりに送ります。
+HintLockpickLine	鍵のかかったチェストの名前の下に、持っているロックピックの数を表示します。
+HintLoginLogo	ログイン画面のロゴをクリックすると次のロゴを表示します。表示中のロゴは記憶されます。
+HintLootBeaconsBeamHeight	ドロップの上に立つ光の柱の高さ (ゲーム単位)。
+HintLootBeaconsBlue	ビーコンの色は常にアイテムのネームタグと同じなので、ここでは変更できません。
+HintLootBeaconsEnabled	レア度、トレーダー価格、カスタムのアイテムルールで選んだドロップに、ゲーム世界で光の柱を描きます。クエスト線の遮蔽設定で地形の陰に隠れます。
+HintLootBeaconsGold	ビーコンの色は常にアイテムのネームタグと同じなので、ここでは変更できません。
+HintLootBeaconsGreen	ビーコンの色は常にアイテムのネームタグと同じなので、ここでは変更できません。
+HintLootBeaconsPurple	ビーコンの色は常にアイテムのネームタグと同じなので、ここでは変更できません。
+HintLootBeaconsReserved	薄く描かれます。オフ: 予約されていないドロップと自分に割り当てられたドロップのみ。
+HintLootBeaconsValueHigh	トレーダー価格 (カマダーン) がしきい値に達したドロップには、レア度に関係なくビーコンが付きます。エクトプラズム、宝石、染料など白レアの貴重品も拾えます。両方のしきい値を超えたアイテムは上位の色を使います。
+HintLootBeaconsValueHighColour	この段階のドロップのビーコンの色。アルファがリングの不透明度です。
+HintLootBeaconsValueHighThreshold	この段階になるためにドロップが達する必要のあるトレーダー価格 (ゴールド)。0 でこの段階をオフにします。
+HintLootBeaconsValueLow	トレーダー価格 (カマダーン) がしきい値に達したドロップには、レア度に関係なくビーコンが付きます。エクトプラズム、宝石、染料など白レアの貴重品も拾えます。両方のしきい値を超えたアイテムは上位の色を使います。
+HintLootBeaconsValueLowColour	この段階のドロップのビーコンの色。アルファがリングの不透明度です。
+HintLootBeaconsValueLowThreshold	この段階になるためにドロップが達する必要のあるトレーダー価格 (ゴールド)。0 でこの段階をオフにします。
+HintLootBeaconsWhite	ビーコンの色は常にアイテムのネームタグと同じなので、ここでは変更できません。
+HintLunarsDelay	ラッキーフォーチュンを使った後、次を使うまでこのミリ秒だけ待ちます。
+HintMainWindowCentre	各ボタンのテキストを中央に揃えます。
+HintMainWindowIcons	各行は名前の前にウィンドウのアイコンを表示します。
+HintMainWindowOnePanel	ウィンドウ (タイトル バー付き) のみに影響し、ウィジェットには影響しません
+HintMainWindowShown	「メイン ウィンドウに表示」でチェックしたウィンドウを開閉するボタンのウィンドウ。
+HintMarketAutoRefresh	ウィンドウを開いている間、マーケットの出品を自動で更新します。
+HintMarketPurchaseReport	マーケットの注文で「ウィスパー」を押し、1 分以内にそのプレイヤーへウィスパーと、アイテム・注文の種類・価格を gwmarket.net に送ります。
+HintMarketRefreshInterval	自動更新の間隔（秒）。
+HintMarketWindow	GWToolbox の GWMarket ブラウザー。ウィンドウ表示中は出品と注文のため gwmarket.net に接続します。
+HintMaterialPricesWindow	kamadan.gwtoolbox.com のトレーダーの買取・販売価格をタブ別に、各アイテムの価格履歴とともに表示します。ウィンドウが開いている間だけ取得します。
+HintMaterialsManageGold	素材の購入中にゴールドを自動で引き出し/預け入れします
+HintMaterialsUseStock	素材を買うとき、インベントリと倉庫にある素材を考慮します
+HintMaterialsWindow	開いている素材トレーダーで、素材の価格確認、購入、売却を 1 取引ずつ行います。
+HintMediumThreshold	中の色を使い始める効果の残り時間 (ミリ秒)。
+HintMerchantHideGolds	金色のアイテムを売却リストから隠します。
+HintMerchantHideUnsellable	商人が買い取らないアイテムを売却リストから隠します。
+HintMerchantHideWeaponSets	武器セットのアイテムとカスタマイズ済みアイテムを売却リストから隠します。
+HintMerchantPriceInAccord	メランドルの協定では、現在の取引価格の代わりに素材の固定の商人価格を表示します。
+HintMinimapAgentAppearance	コンパスの点の色を、ゲームの色ではなく GWToolbox のエージェントの外観の既定ルール (敵は赤、味方は緑、自分はオレンジなど) から取ります。
+HintMinimapAllQuests	進行中のクエストだけでなく、クエストログのすべてのクエストのマーカーを描きます
+HintMinimapBackgroundColour	パスマップが地形の代わりになるとき、パスマップの背後に見えるコンパスの円盤の色です。
+HintMinimapChainAggroColour	敵ターゲットの周りに連鎖敵対範囲で描く円。完全に透明なら隠れます。
+HintMinimapCompassSymbols	ミニマップのクエストマーカー、端の矢印、北の矢印をコンパスに描きます。
+HintMinimapDrawKey	コンパスで合図と描画をします。
+HintMinimapDrawingsColour	ミッションマップのミニマップ層に描かれるほかのプレイヤーの描画の色です。
+HintMinimapHeroControlsBackground	コンパスの下のヒーローフラグボタンの背後の色です。
+HintMinimapHeroFlagColour	コンパスで各ヒーローフラグの周りと、より大きくパーティーフラグの周りに描く円です。
+HintMinimapHeroFlagThickness	線の太さ (ピクセル)
+HintMinimapHideCompassAgents	ゲーム本来のコンパスのエージェントの点を隠します。
+HintMinimapHideCompassDrawings	ほかのプレイヤーの描画がコンパスに表示されなくなります
+HintMinimapHideQuestMarker	ゲーム本来のコンパスのクエストマーカーを隠します。
+HintMinimapHosColour	シャドウ ハートの円と線。シャドウ ハートかヴァイパー ディフェンスがスキルバーにあるときに描かれます。
+HintMinimapMarkerColour	自身の色が透明なカスタムマーカーの、コンパス上と地面上での色です。
+HintMinimapMaxRangeBegin	リコールの線が最大距離の色に変わり始める位置 (コンパス範囲の 1000 分率)。
+HintMinimapMaxRangeEnd	リコールの線が完全に最大距離の色になる位置 (コンパス範囲の 1000 分率)。
+HintMinimapMoveToKey	キャラクターを選んだ場所へ歩かせます。
+HintMinimapNorthColour	ミニマップのシンボルが描く北の矢印の色です。
+HintMinimapPingsColour	アルファ値はゲームの合図にも使われます
+HintMinimapReducePingSpam	同じエージェントへの追加の合図は、新しい合図を作らず、既存の合図の時間を延ばします。
+HintMinimapResAggroColour	探索地でターゲットした死亡した味方の周りに描く敵対範囲の円です。
+HintMinimapShadowStepColour	瞬間移動した元の地点 (ヘイスト シャドウ、シャドウ ウォーク) の周りに、効果が続く間描く敵対範囲の円です。
+HintMinimapShadowStepLineColour	コンパス上のその地点から自分への線と、自分からリコールのターゲットへの線です。
+HintMinimapShadowStepLineMaxColour	ターゲットがコンパス範囲に近づいたときのリコールの線の色です。
+HintMinimapShadowStepMarkColour	瞬間移動した元の地点 (ヘイスト シャドウ、シャドウ ウォーク) に、効果が続く間コンパスに描く点です。
+HintMinimapShowHiddenNpcs	ミニマップに通常は表示されない NPC (ミニペット、見えない NPC など) を表示します
+HintMinimapSymbolModifier	北の矢印の中心に加える陰影。0 で単色、値が大きいほど陰影が濃くなります。
+HintMinimapTargetGadgets	ミニマップをクリックして、生きているエージェントだけでなくガジェット (宝箱、標識など) もターゲットできるようにします。
+HintMinimapTargetKey	クリックでエージェントをターゲットします。
+HintMissionMapAgents	ミッションマップにすべてのエージェントを点で描きます。
+HintMissionMapClickTarget	ミッションマップを (ドラッグせずに) 左クリックすると、最も近いエージェントをターゲットします
+HintMissionMapEffects	近くの範囲効果 (罠、メイルストローム、メテオ シャワーなど) の円をミッションマップに描きます。
+HintMissionMapMinimap	ミニマップの層をミッションマップに描きます。
+HintMissionMapPings	コンパスの合図と描画をミッションマップに描きます。
+HintMissionMapRanges	ミッションマップで自分の周りにミニマップの範囲円を描きます: 敵対範囲、詠唱範囲、精霊範囲、拡張精霊範囲、コンパス範囲。
+HintMissionMapSymbols	ミニマップのクエストマーカー、端の矢印、北の矢印をミッションマップに描きます。
+HintMissionMapWalkBorder	ミッションマップ上の歩ける地形の輪郭です。
+HintMissionMapWalkShade	ミッションマップ上の歩けない地形の陰影です。
+HintMissionMapWalkable	マップの歩けない部分を灰色にし、歩ける地形の輪郭を描きます。\n殲滅オーバーレイとは別物で、敵の追跡、霧、ナビゲーションはありません。
+HintNavmeshConnectionColour	ナビメッシュオーバーレイの接続の色: 隣の歩ける領域と共有する辺です。
+HintNavmeshOverlay	近くの地面に、正しい地形の高さ (橋を含む) でナビメッシュの多角形の辺を描きます。
+HintNavmeshSampleSpacing	辺を地面に沿わせるとき、オーバーレイが地形の高さを調べる間隔 (ゲーム単位)。小さいほど線が床や段差に正確に沿いますが、作って描く頂点が増えます。
+HintNavmeshWallColour	ナビメッシュオーバーレイの壁の色: 歩ける場所がどこにも接しない辺です。
+HintNavmeshWorldWidth	ワールドマップに描くナビメッシュオーバーレイの線の太さ: gwinch はマップのズームに合わせて変わり、ピクセルは固定です。
+HintNotImplemented	まだ実装されていません。
+HintNotepad	メモ帳ウィンドウを表示します。内容はセッション間で保持されます。
+HintNpcBubblesAsChat	NPCとヒーローの吹き出しがチャットにエモートメッセージとして表示されます
+HintNpcDialogToEmote	通常は画面とチームチャットに表示されるNPCのメッセージを、代わりにエモートチャンネルに送ります
+HintObjectiveAutoAge	最終目標が完了したらすぐにゲームサーバーへ /age を送り、サーバー側の完了時間を受け取ります。
+HintObjectiveColumn	目標タイマーにこの列を表示します。
+HintObjectiveCurrentRunWindow	現在のランを専用のウィジェットにも表示します。
+HintObjectiveDebugEvents	目標タイマーで使うイベントをチャットに大量に出力します。デバッグや、項目追加の依頼に使ってください。
+HintObjectiveDecimal	時間に 10 分の 1 秒を表示します。
+HintObjectiveDetailed	現在は苦悶の領域の目標にのみ影響します。
+HintObjectivePastRuns	目標タイマーウィンドウに以前の日のランを表示します。
+HintObjectiveSaveRuns	ランの記録をディスクに保存し、Eden の起動時に過去のランを読み込みます。
+HintObjectiveStartDate	時間の前に、ランの開始時刻 (別の日なら日付も) を表示します。
+HintObjectiveTimer	目標タイマーを表示します: ミッションとダンジョンの区間タイム。
+HintObsPartyAttacksDealt	各行がほかのパーティーに行った攻撃を加えます。
+HintObsPartyAttacksReceived	各行がほかのパーティーから受けた攻撃を加えます。
+HintObsPartyCancels	各行のキャンセルしたスキルを加えます。
+HintObsPartyCritsDealt	各行がほかのパーティーに与えたクリティカルヒットを加えます。
+HintObsPartyCritsReceived	各行がほかのパーティーから受けたクリティカルヒットを加えます。
+HintObsPartyDamageDealt	各行の与えたダメージを表示します。
+HintObsPartyDamageReceived	各行の受けたダメージを表示します。
+HintObsPartyDeaths	各行の死亡数を加えます。
+HintObsPartyGuildRank	各メンバーのギルドのラダー順位を加えます。
+HintObsPartyGuildRating	各メンバーのギルドのレーティングを加えます。
+HintObsPartyGuildTag	各メンバーのギルドタグ ([TAG]) を加えます。
+HintObsPartyHealingDealt	各行の回復量を加えます。
+HintObsPartyHealingReceived	各行の受けた回復量を加えます。
+HintObsPartyInterrupts	各行の妨害数を加えます。
+HintObsPartyKdr	各行の 1 死亡あたりの撃破数を加えます。
+HintObsPartyKills	各行の撃破数を加えます。
+HintObsPartyKnockdowns	各行のノックダウン数を加えます。
+HintObsPartyMaxHp	各メンバーの最大体力 (最後に見た値) を加えます。
+HintObsPartyPlayerNumber	各メンバーの行に番号を付けます (# 1.、# 2.、...)。
+HintObsPartyProfession	各メンバーのジョブ (W/Mo) を加えます。
+HintObsPartySkillsDealt	各行がほかのパーティーに使ったスキルを加えます。
+HintObsPartySkillsReceived	ほかのパーティーが各行に使ったスキルを加えます。
+HintObsPartySkillsUsed	各行の使ったスキルを加えます。
+HintObsPlayerAttempts	各スキルの開始回数を加えます。
+HintObsPlayerCancels	各スキルのキャンセル回数を加えます。
+HintObsPlayerComparison	観戦中のプレイヤーが比較対象に使ったスキルと、二人の間の統計を表示します。
+HintObsPlayerDamage	各スキルのダメージを加えます。
+HintObsPlayerDamageDetails	ダメージと回復の概要、味方と敵の表、比較対象との統計を表示します。
+HintObsPlayerFinishes	各スキルの完了回数を加えます。
+HintObsPlayerIntegrity	まだ終わっていない開始の数を加えます（デバッグ用）。
+HintObsPlayerInterrupts	各スキルの中断回数を加えます。
+HintObsPlayerOnSelf	比較対象が観戦中のプレイヤー自身でも比較します。
+HintObsPlayerTracking	観戦中のプレイヤーが使ったスキルを表示します。
+HintObserverExplorable	探索地でも観戦データを収集します (実験的)。
+HintObserverExport	観戦した試合の統計を JSON ファイルに書き出します。
+HintObserverModule	観戦モードでのデータ収集を有効にします。\nこの機能を使わないなら、観戦モードで余分な CPU とメモリを使わないよう無効にしてください。
+HintObserverTrimHench	観戦ウィンドウと観戦エクスポートで、傭兵の名前の括弧部分 ("[Henchman]") を削ります。
+HintObserverWindow	観戦モジュールが有効になっていることを確認してください。
+HintOit	葉や水、エフェクトなど重なり合う半透明の面を正しい順序で描画します。
+HintOnlyShowHintsOnce	ゲームのヒント（例:「キャラクターに繰り返し攻撃を命じる」）を2回以上表示しません。
+HintPacketLoggerTimestamp	記録された各行の先頭: 時刻なし、ローカル時刻、またはインスタンス開始からの経過時間。
+HintPacketLoggerTimestampPart	記録された各行のタイムスタンプにこの部分を含めます。
+HintPacketLoggerWindow	パケットロガーを表示します: ゲームサーバーとの送受信メッセージを1行ずつウィンドウにのみ表示します (ファイルには書き込みません)。
+HintParticles	呪文、煙、火花などのパーティクル効果を描画します。
+HintPartyBroadcast	前哨地で、区域のパーティー募集をリーダー名を含めて party.gwtoolbox.com に自動送信します。
+HintPartyEliteSummons	テングや近衛兵の召喚のパーティーバーに、エリートスキルの名前を表示します。
+HintPartyPlayerNumbers	探索地 (PvP 以外) で、各プレイヤーのパーティーバーの名前の後にプレイヤー番号を表示します。
+HintPartyRemoveDeadImperials	死亡した近衛兵の召喚のパーティーバーは、遺体が消えると消えます。
+HintPartySearchWindow	パーティー検索ウィンドウを表示します: ここでメンバーを募集しているパーティー。
+HintPartySort	ジョブやマップに応じてパーティーウィンドウのプレイヤーを自動で並べ替えます。
+HintPartySpecialNpcs	コンパス範囲内の特別な NPC をパーティーウィンドウの味方欄に追加します。
+HintPathingMapCompass	コンパス上の GWToolbox のパスマップ (歩ける台形)。灰色でドロップシャドウ付き、橋などの高い面は輪郭付きです。「地形の上」はコンパスの地形画像の上に、「地形の代わり」は黒い円盤の上に描きます。
+HintPathingMapContourStep	パスマップの 2 本の等高線の間の高さ (ゲーム単位)。
+HintPathingMapContours	パスマップの地面に等高線を描き、高さ 200 単位ごとに濃い線を引きます。
+HintPathingMapDimBlocked	ゲームが閉じた面 (閉じた門、上げた橋) をパスマップに薄く描きます。オフなら開いている面と同じに見えます。
+HintPathingMapFillColour	コンパス、ミッションマップ、ワールドマップでのパスマップの塗り。高さのグラデーションでもアルファは適用されます。
+HintPathingMapGradient	コンパス、ミッションマップ、ワールドマップでパスマップを高さで陰影付けします: 低い所は濃い灰色、高い所は薄い灰色。橋などの高い面はその高さの灰色になります。
+HintPathingMapMissionMap	ミッションマップ上の GWToolbox のパスマップ (歩ける台形)。灰色でドロップシャドウ付き、橋などの高い面は輪郭付きです。
+HintPathingMapOutlineColour	パスマップの橋などの高い面の周りに描く枠線です。
+HintPathingMapShadowColour	パスマップのドロップシャドウです。
+HintPathingMapWorldMap	今いるマップのパスマップ (歩ける台形) を、ワールドマップの自分のゾーンの上だけに描きます。灰色でドロップシャドウ付き、橋などの高い面は輪郭付きです。
+HintPconsByCharacter	チェックすると消耗品のオン/オフをキャラクターごとに記憶します。外すと現在のキャラクターに関係なくオン/オフします。
+HintPconsDelay	pcon を使った後、Eden はこの時間それを再び使いません。\n効果が出る前に Eden が pcon を二度使うのを防ぐためです。\nping が良くてよく死ぬなら値を減らしてください。
+HintPconsDisableNotFound	インベントリに見つからない pcon は Eden が無効にします。
+HintPconsHideAirText	キャラクターの上に出るスーペリオリティ エアの吹き出しを隠します。
+HintPconsHideCity	探索地にいる間、Pcons ウィンドウの街用スピードブーストを隠します。
+HintPconsHideDrunkEffect	キャラクターが酔っているときや旧正月の運勢を受けているとき、画面のぼかし、色付け、揺れをなくします。
+HintPconsHideDrunkEmotes	酔っているとき、キャラクターがひざまずく、退屈そうにする、うめく、力こぶを見せる、拳を振る、吠えるのをやめます。酔いのエモートを防ぐには、これの代わりにレベル 1 のアルコールを使うことをおすすめします。
+HintPconsHideDrunkText	自分とほかのキャラクターの上に出る酔いと旧正月のメッセージを隠します
+HintPconsHideLunarSkills	効果モニターのそのスキルを隠します
+HintPconsOffCinematic	ムービーが始まると消耗品ウィンドウのメインスイッチをオフにします。
+HintPconsOffDungeon	ダンジョンを完了すると pcons をオフにします。
+HintPconsOffFinalRoom	アーゴズの棲処と深淵で最後の部屋に着いたら消耗品をオフにします
+HintPconsOffMapChange	探索地を出ると Eden が pcons を無効にします
+HintPconsOffMission	最終目標を達成すると消耗品をオフにします。
+HintPconsOffObjectives	最終目標を達成したら消耗品をオフにします
+HintPconsOffVanquish	ヴァンクィッシュを完了すると消耗品をオフにします。
+HintPconsPerRow	Pcons ウィンドウの各行に並ぶ pcon の数。
+HintPconsRefill	しきい値を下回ると、Eden が倉庫から消耗品を補充します
+HintPconsShiftCategory	チェックすると、Shift を押しながら消耗品をクリックしたとき同じカテゴリーをすべてオン/オフします\nカテゴリー: Conset、ロック キャンディ、ケバブ+スープ+サラダ
+HintPconsShowAutoOff	エリートエリアにいるとき、消耗品ウィンドウにチェックボックスを表示します
+HintPconsShowEnableButton	Pcons ウィンドウ上部の、pcons をオン/オフするボタンを表示します。
+HintPconsShowStorage	各消耗品アイコンの下に、倉庫にある総数を表示します。\n前哨地にいるときだけ表示されます。
+HintPconsSize	画面上の各 Pcon アイコンのサイズ
+HintPconsTickWithPcons	消耗品をオン/オフすると、パーティーリストの準備完了マークも付け外しします
+HintPconsTitleStatus	ウィンドウを折りたたんだとき、タイトルバーに緑のチェックか赤いバツのアイコンを重ねます
+HintPconsWindow	Pcons ウィンドウを表示します。探索地ではそこで有効にした消耗品を自動で使います。
+HintPerformanceSlowThreshold	平均の更新時間と描画時間の合計がこのマイクロ秒に達した段階は、名前が赤で表示されます。
+HintPerformanceStreamCsv	パフォーマンスウィンドウが開いている間、毎秒のタイミングを Eden の設定フォルダーの performance_log_<build>.csv に追記します。比較タブで2つ読み込むとビルドを比較できます。
+HintPerformanceWindow	パフォーマンスウィンドウを表示します: 直近5秒間に Eden の各フレーム段階と描画パスにかかった時間 (マイクロ秒)。
+HintPlaybookDraw	このマップの有効な Playbooks (線、円、多角形) を、ここでオンにした各面に描きます。
+HintPlaybookShowButton	ウィジェットの右上の Playbooks ボタンで Playbooks ウィンドウを開きます。
+HintPlaybookShowDistance	指示の地点からどれだけ離れているかを表示します。
+HintPlaybookShowEmpty	適用される Playbook がないとき、「このマップかビルドの Playbook はありません」と表示してウィジェットを残します。
+HintPlaybookTextColour	ウィジェットの文字の色です。背景は透明です。
+HintPlaybookTextSize	ウィジェットの文字のサイズ (ピクセル)。
+HintPlaybookWidget	ここで適用される Playbook の、立っている場所の指示を表示します: Playbook フォルダーのマップ別ガイド (GWToolbox のファイル)。
+HintPlaybooksWindow	Playbooks ウィンドウを表示します: 各 Playbook のマップ、チーム人数、ジョブ、スキル。有効化、並べ替え、追加、削除ができます。
+HintPlaystyleEnforce	オフにするとプロファイルは残したまま、何もブロックしなくなります
+HintPlaystyleWindow	プレイスタイル制限ウィンドウを表示します: チャレンジランのルールで、Eden 独自のファイルに保存されます。
+HintQuestDoubleClickTravel	クエストログでクエストをダブルクリックすると、マーカーに最も近い前哨地へ移動します。
+HintQuestFetchMissing	マップを読み込むたびに、クエストログで詳細が欠けているクエストを問い合わせます。
+HintQuestKeepCurrent	通常、ゲームは選択中のクエストを NPC から受けたばかりのクエストに切り替えます。\nクエストマーカーが別の場所を指すようになったことに気づかないと困ることがあります!\n新しいクエストがログに追加されても今のクエストが変わらないようにするにはチェックします。
+HintQuestLineColour	地面に描くクエスト経路の色です。
+HintQuestLineDistance	地形上にクエスト経路を描く最大距離です。
+HintQuestLineFog	その距離のうち経路がフェードアウトする割合: 0 (無効) から 100。
+HintQuestLineLerp	補間する点の数です。描画の滑らかさに影響します。
+HintQuestLineLift	クエスト経路を置かれた面より上に持ち上げ、地形とちらつかずに地形の上へ描きます。
+HintQuestLineOcclude	ゲームの深度バッファを使い、壁・建物・地形の後ろのクエスト経路を隠します。
+HintQuestPath	下でチェックしたマップに、自分から有効なクエストのマーカーまでの経路を描きます。
+HintQuestPathAllQuests	進行中のクエストだけでなく、クエストログのすべてのクエストへの経路を計画します。
+HintQuestPathDotted	地面のクエストパスを破線で描きます。
+HintQuestPathRecalc	描画中のクエスト経路を再計算するまでに移動する必要がある距離 (ゲーム単位)。小さいほど反応が良いが重くなります。再計算は毎秒約 30 回に制限されます。
+HintQuestPathThickness	マップと地面に描くクエスト経路の太さ: gwinch はマップのズームに合わせて変わり、ピクセルは固定です。
+HintQuestPathWhere	ここにもクエストの経路を描きます。
+HintReflectionProbe	Eden独自の設定: 周囲の世界を反射として取り込み、光沢のある面や濡れた面に映します。移動中は毎フレーム少し負荷がかかります。既定ではオフです。
+HintRememberOnlineStatus	ゲームはキャラクター選択画面に戻るときフレンドリストのステータスを覚えておらず、\nプレイするキャラクターを選ぶと「オンライン」にします。\nキャラクターを替えるたびに変更しなくて済むようにするにはチェックします。
+HintRemoveMinSkillWarmup	スキルを使うとき、ゲームの詠唱バーは詠唱時間が1.5秒を超える場合にだけ表示されます。\nチェックすると詠唱時間に関係なく表示します。
+HintRenderScale	Eden独自: ワールドを高い解像度で描画してウィンドウの大きさに縮小し、すべての輪郭を滑らかにします (スーパーサンプリング)。GPUの負荷が増えます: 200%では4倍のピクセルを描画します。インターフェースはウィンドウの大きさのままです。
+HintRerollWindow	リロールウィンドウを表示します: 別のキャラクターで遊んで戻ってきます。
+HintRetryMapTravel	/tp stop で再試行をやめます。
+HintReuseIdKit	鑑定キットを右クリックせずに使うと、\nアイテムを鑑定するたびにキットがすぐ「再使用」の準備状態になります。
+HintReuseSalvageKit	分解キットを右クリックせずに使うと、\nアイテムを分解するたびにキットがすぐ「再使用」の準備状態になります。
+HintRoundUp	カウントダウンを整数秒に切り上げます。
+HintSalvageAllCtrlClick	分解キットを Ctrl+クリックすると「すべて分解」ウィンドウが開きます。
+HintSalvageAllMenu	分解キットのメニューに「すべて分解」を追加します。
+HintSalvageFromBag	「すべて分解」がアイテムを取るバッグです。
+HintSalvageNicholasItems	チェックを外すと、分解できるアイテムを調べるとき旅人ニコラスが集めるアイテムを飛ばします
+HintSalvageRareMats	チェックを外すと、分解できるアイテムを調べるとき分解できるレア素材を飛ばします
+HintSaveChat	アカウントごとにチャット履歴をディスクに保存し、次回起動時に読み込みます。
+HintSaveLocationData	Toolbox が毎秒、現在地を設定フォルダーのファイルに保存します。
+HintScreenLight	炎や呪文など、画面に映っている光るものが周囲の表面を照らします。
+HintServerInfoWidget	ゲームサーバーのアドレスと今いる区域を表示します。
+HintServerLocation	ゲームサーバーのアドレスを api.ipgeolocation.io に送り、サーバー情報の行に都市と国を表示します。
+HintShadowFarHalf	Eden独自の設定: 最も近いもの以外の太陽の影のカスケードを半分の解像度で描画します。大きな画面で約1～2ミリ秒速くなり、中距離の影の輪郭がやや粗くなりますが、最も近い影は変わりません。初期設定はオフ。すぐに反映されます。
+HintShadowSize	Eden独自: 動的な太陽の影の各カスケードの解像度です。2048: 約1～2ミリ秒速くなり、細い物体の影の輪郭が少し柔らかくなります。3072: その中間です。すぐに反映されます。
+HintShadowTransmit	Eden 独自: ガラス、葉など透ける物体が色付きの動的な太陽の影を落とします。オフなら普通の暗い影を落とします。ゲームにはありません。専用グラフィックカードでは既定でオン、内蔵グラフィックやスマートフォンではオフ。すぐに反映されます。
+HintShadows	ダイナミック: Eden 独自のシャドウマップ。事前計算: クライアントの焼き込み影。オフ: 影なし。
+HintShareExport	選んだ設定を、ほかの人に渡せる 1 つのファイルに書き出します。何も送信されません。
+HintShareImport	設定ファイルを読み込みます。すべての変更を先に確認でき、「インポート」を押すまで何も変わりません。
+HintShareUndo	最後のインポート前の設定に戻します。
+HintShoreFoam	水と岸が接する場所に泡を描画します。
+HintShortThreshold	短の色を使い始める効果の残り時間 (ミリ秒)。
+HintShorthandItemPing	武器セットをCtrl+クリックしたとき、装備中の武器の簡潔な説明を含めます
+HintShowAccountInventory	アカウントの数量、倉庫の数量、このアイテムを持つキャラクターを表示します
+HintShowInMainWindow	このウィンドウのボタンをメイン ウィンドウに置きます。
+HintShowNicholasInfo	ニコラスが集めるアイテムにカーソルを合わせると、いつ、何個集めるかを表示します。
+HintShowSalvageInfo	分解できるアイテムにカーソルを合わせると、得られる一般素材とレア素材を表示します。
+HintSkillEffectBarColour	進行バーの色を、長/中/短の効果時間の色で変えます。
+HintSkillEffectFlipOrder	最新の効果を最初ではなく最後に表示します。
+HintSkillEffectMonitor	スキルバーの横の箱に、各スキルの効果の残り時間を表示します。
+HintSkillEffectMultiple	詠唱したエンチャントの重複効果を表示します (例: ディストレス シュラウドとシャドウ フォーム)。
+HintSkillEffectOffset	効果をスキルの上下 (縦のバーなら左右) にどれだけ離すか。200 未満は負の値: 上になります。
+HintSkillEffectSize	効果モニターの効果 1 つの高さ (縦のバーなら幅) (ピクセル)。
+HintSkillEffectSymmetric	2 行または 2 列のバーで、前半の効果を反対側に表示します。
+HintSkillEffectTextColour	文字の色を、長/中/短の効果時間の色で変えます。
+HintSkillEffectTextSize	効果の残り時間の文字サイズ (ピクセル)。
+HintSkillListWindow	ゲームのスキル表のすべてのスキルを表示します: ID、アイコン、名前、特性、ジョブ、種類、検索とスキルごとの Wiki リンク付き。
+HintSkillMonitorAllies	パーティー外の味方も表示します。
+HintSkillMonitorBorder	各スキルの結果の色の枠の幅。0 で無効。
+HintSkillMonitorFlip	最新のスキルを右端ではなく左端に置きます。
+HintSkillMonitorHideOutpost	前哨地ではスキルモニターを隠します。
+HintSkillMonitorIndicatorHeight	体力バーの下端に沿った詠唱インジケーターの高さ (ピクセル)。
+HintSkillMonitorLength	各メンバーが表示するスキルの数。
+HintSkillMonitorOffset	パーティーウィンドウからの距離。500 未満は負のオフセット: 反対側になります。
+HintSkillMonitorOverlay	チェックを外すとこのウィジェットをパーティーウィンドウの左 (または右) に表示します。チェックするとパーティーの体力バーの上に重ねて表示します。
+HintSkillMonitorThreshold	インジケーターを表示するのに必要な最小詠唱時間。即時スキルでは表示されません。
+HintSkillMonitorTimeout	スキルがスキル履歴から消えるまでの時間。0 で無効。
+HintSkillMonitorWidget	パーティーウィンドウの横に各メンバーの最近のスキルを、結果の色の枠付きで表示します。
+HintSkillRecharge	スキルバーで再使用待ちのスキルの残り秒数を表示します。
+HintSkillRingsAoeColour	スキルの範囲効果のリングの色です。
+HintSkillRingsAtTarget	範囲効果のあるターゲットスキル用。オフ: 常に自分の周り。
+HintSkillRingsDistance	カメラの注視点からこれより遠いリングは描かれず、その手前で薄れていきます。
+HintSkillRingsEarshotColour	シャウト、チャント、エコーの声の届く範囲のリングの色です。
+HintSkillRingsEffectColour	精霊の範囲など、スキルの常時効果のリングの色です。
+HintSkillRingsEnabled	カーソルを合わせたスキルの効果範囲 (範囲効果の半径、声の届く範囲、精霊の範囲) をゲーム世界の地面にリングで表示します。
+HintSkillRingsLift	リングを掛けた面より少し持ち上げ、地形とちらつかずに上に描かれるようにします。
+HintSkillRingsOpacity	リングの不透明度です。
+HintSkillRingsThickness	地面上の各リングの幅 (ゲーム単位)。
+HintSkillStatsAbsValues	各スキルの使用回数を表示します。
+HintSkillStatsClickPrint	メンバーの行を Ctrl+クリックすると、使った各スキルと回数を 1 行ずつチームチャットに送ります。
+HintSkillStatsPercValues	メンバーのスキル使用に占める各スキルの割合を表示します。
+HintSkillStatsWindow	各パーティーメンバーが各スキルを何回使ったかを表示します。
+HintSkillTextSize	スキルバーのカウントダウン文字の大きさ (ピクセル)。
+HintSkipFactionDonateName	派閥ポイント寄付の手紙にあなたの名前が自動で記入されます。派閥ポイントが足りればすぐに署名できます。
+HintSkipGoldSellConfirm	2019 年 2 月 5 日のアップデートで導入された\n金色と緑色のアイテムを売るときの\n確認を無効にします。
+HintSnowGlint	Eden独自の設定（ゲームにはありません）: 天候で地面に積もった雪の上で、氷の結晶が日光を受けて一粒ずつきらめき、カメラの動きに合わせて変わります。天候の雪だけに働き、マップに元からある雪には働きません。既定ではオフです。すぐに反映されます。
+HintSortEquipmentPack	インベントリの整理で装備パックも整理します (オフ: バックパックからバッグ 2 まで)。
+HintSortInventoryMenu	アイテムのメニューに「インベントリを整理」を追加します。
+HintSpawnBlockedDrops	フィルターが隠したドロップを表示します。数字はその数です。
+HintStageClamp	Direct3D 9 と同じくテクスチャ合成段階を制限し、シーンをクライアントと同じ明るさにします。
+HintStopScreenShake	例: 余震、アースシェイカー、雪崩。
+HintStorageCtrlClick	アイテムを Ctrl+クリックすると、インベントリと開いている倉庫の間で移動します。
+HintStorageMaterials	素材を素材倉庫ではなく、開いている倉庫タブへ移動します。
+HintStorageToCurrentPane	アイテムを空きのある最初のタブではなく、開いている倉庫タブへ移動します。
+HintStringDecoderWindow	文字列デコーダーを表示します: 文字列 ID、コード単位、またはマップ ID を入力すると、デコードされたテキストがチャットに表示されます (何も送信されません)。
+HintTargetInfoAutoHide	生きているキャラクターをターゲットしていない間はターゲット情報を隠します
+HintTargetInfoWindow	現在のターゲットの情報を GWW のメモも含めて表示します
+HintTbAutoSize	ウィンドウは内容に合わせたサイズを保ち、サイズを変えられません。
+HintTbCollapseResize	このウィンドウを折りたたんだり広げたりしたときに自動でサイズを変えます
+HintTbCollapsedSize	タイトルバーを折りたたんだときの幅と高さ。0 = 現在のまま
+HintTbExpandedSize	ウィンドウを広げたときの幅と高さ。0 = 現在のまま
+HintTbGeometry	この設定を使うにはウィンドウを表示する必要があります
+HintTbLockPosition	ウィンドウはドラッグできず、位置は灰色になります。
+HintTbLockSize	ウィンドウはサイズを変えられず、サイズは灰色になります。
+HintTbSettingHelp	これらのコマンドで、プレイ中に Toolbox 内の値を直接切り替えたり変えたりできます。
+HintTbShowClose	ウィンドウのタイトルバーの閉じるボタンです。
+HintTbShowTitlebar	ウィンドウのタイトルバー。ないとウィンドウには閉じるボタンがなく、折りたためません。背景をドラッグして動かします。
+HintTbSnapOffset	吸着したゲームフレームの左上からのピクセルオフセット
+HintTbSnapToFrame	これが追従するクライアントのフレーム: フレームの左上に吸着オフセットを足した位置に留まります。フレームを選んでも今の場所のままです。位置の固定がオンの間は灰色になります (ウィジェットはウィジェットが固定されている間)。
+HintTbWidgetGeometry	この設定を使うにはウィジェットを表示する必要があります
+HintTbWidgetLockPosition	ウィジェットはドラッグできず、位置とフレームへの吸着は灰色になります。「すべての移動ロックを解除」では動かせます。
+HintTbWidgetLockSize	ウィジェットはサイズを変えられず、サイズは灰色になります。「すべての移動ロックを解除」では動かせます。
+HintTeamspeak3Enabled	Eden が Teamspeak 3 から情報を取得できるようにします
+HintTeamspeak3Status	クリックで接続、もう一度クリックで切断します
+HintTeamspeak5Enabled	Eden が Teamspeak 5 から情報を取得できるようにします
+HintTerrainGloss	濡れた地面や光沢のある地面につやを与えます。
+HintTextSize	文字のサイズ (ピクセル)。
+HintTextSizeNotDrawn	文字のサイズ (ピクセル)。「表示しない」で行を隠します。
+HintTickIsToggle	パーティーウィンドウでのチェックがメニューを開かずに切り替わるようになります。
+HintTimerAlsoInstance	実時間タイマーの下にインスタンス時間を表示します。
+HintTimerClickPrint	タイマーを Ctrl+クリックすると、時間をチャットに表示し (/age が表示しない場合)、/age を送ります。
+HintTimerDecimals	タイマーに表示する小数の桁数。
+HintTimerExtra	ウィジェットにこの追加タイマーを表示します。
+HintTimerInstance	チェック: インスタンス自身の時間。チェックなし: 実時間で、探索地間を移動してもリセットされません。
+HintTimerNeverReset	前哨地、(前哨地からの) 探索地、ダンジョンに入ってもリセットしません。\n長いランを計るのに便利です。\n上の「インスタンスタイマー」がチェックされていない必要があります。
+HintTimerPrintObjective	最終目標を達成するとチャットに時間を書きます。
+HintTimerPrintZoning	探索地を離れるときにチャットへ時間を書きます。
+HintTimerSpirit	「スピリットのタイマーを表示する」がオンの間、タイマーウィジェットにこの精霊の自分への効果の残り秒数を表示します。
+HintTimerSpirits	スピリットが消えるまでの秒数。
+HintTimerStopObjective	最終目標を達成するとタイマーを止めます。
+HintTimerWidget	ランタイマーを表示します。
+HintTitleAutoMap	例: アスラのエリアではアスラの称号の進行を表示します。
+HintTitleBarHeight	各称号のバーの高さ (ピクセル)。
+HintTitleHeroSort	ヒーローウィンドウの称号を進行度順に並べます。
+HintTitleHideCompleted	最大まで上げた称号を隠します。
+HintTitleShow	トラッカーに表示する称号を選びます。
+HintTitleTierProgress	バーが最大値ではなく現在の段階内での進行を表示します。
+HintTitleTracker	称号の進行バーを表示します。
+HintToastChangeTitle	フォーカスがないとき、ウィンドウタイトルに「(PM) Eden」のような短い表示が付きます。\nウィンドウにフォーカスすると元のタイトルに戻ります。
+HintToastEvent	これが起きたら、下で許可されていればデスクトップ通知を送ります。
+HintToastTest	上の設定に関係なく今すぐ通知を 1 つ送り、このシステムが通知を表示するか確認します。できなかった場合は下の行に表示されます。Eden 独自で、GWToolbox にはこのボタンはありません。
+HintToastWhen	ゲームがこの状態のときの通知を許可します。
+HintToastWhere	この種類のエリアでの通知を許可します。
+HintToolboxAlpha	Toolbox のウィンドウの不透明度。20% から完全な不透明まで。
+HintToolboxClampWindows	各 Toolbox ウィンドウは残りの領域より大きい間は画面内に留まり、収まるようになると元の場所に戻ります。
+HintToolboxCloseExplorable	探索地での Toolbox ウィンドウの閉じるボタンです。
+HintToolboxCloseOutpost	前哨地での Toolbox ウィンドウの閉じるボタンです。
+HintToolboxCogExplorable	各ウィンドウのタイトルバーに歯車ボタンを表示します。\nクリックするとそのウィンドウの設定をすぐ開けます。
+HintToolboxCogOutpost	各ウィンドウのタイトルバーに歯車ボタンを表示します。\nクリックするとそのウィンドウの設定をすぐ開けます。
+HintToolboxHideOnLoading	オン: ロード画面が Toolbox のウィンドウを覆います。オフ: その上に描かれたままです。
+HintToolboxShotExplorable	各ウィンドウのタイトルバーにカメラボタンを表示します。\nクリックするとそのウィンドウだけの PNG を Captures フォルダーに保存します。\nドキュメントやバグ報告用のスクリーンショット向けです。
+HintToolboxShotOutpost	各ウィンドウのタイトルバーにカメラボタンを表示します。\nクリックするとそのウィンドウだけの PNG を Captures フォルダーに保存します。\nドキュメントやバグ報告用のスクリーンショット向けです。
+HintTradeClick	他のプレイヤーと取引するときは、通常アイテムをインベントリから取引ウィンドウへドラッグする必要があります。下のオプションを有効にすると簡単になります。
+HintTradeFeedAscalon	取引チャンネル表示中のみ。ゲームが既に表示している大火災前アスカロンのアメリカ第1区域を除く。
+HintTradeFeedKamadan	取引チャンネル表示中のみ。ゲームが既に表示しているカマダンのアメリカ第1区域を除く。
+HintTradeFilterAlerts	取引チャットに送られるカマダン／アスカロンの取引メッセージは、取引アラートのいずれかの行に一致する必要があります。
+HintTradeFilterLocal	オンにすると、アラートに一致する取引メッセージだけがチャットに表示されます。
+HintTradeWindow	取引フィードを表示して検索します。開いている間は GWToolbox の取引フィードに接続します。
+HintTraderPrices	GWToolbox の価格サービスから取得したルーン、記章、改造パーツの現在価格をアイテムのツールチップに表示します。
+HintTraderValueForMats	GWToolbox の価格サービスから取得した分解素材の取引価格を表示します。
+HintTravelCloseOnTravel	移動先をクリックすると移動ウィンドウを閉じます。
+HintTravelCollapseOnTravel	移動先をクリックすると移動ウィンドウを折りたたみます
+HintTravelSearchEnglish	オフにすると、/tp コマンドは現在の言語のマップ名を使用します。
+HintTravelWindow	トラベルウィンドウを表示します: 1 クリックで前哨地へ移動。
+HintTravelZaishenButtons	移動ウィンドウにザイシン懸賞・ミッション・ヴァンクィッシュ・対戦の移動ボタンを表示します。
+HintTtsBubbleRange	NPC の吹き出しを処理する範囲。0 で無効。
+HintTtsBubblesParty	有効にすると、吹き出しの範囲内のパーティーメンバーのスキルの吹き出しやセリフも処理します。
+HintTtsDialogs	NPC の会話を TTS プロバイダーの声で読み上げます。各行は「TTS サービス」で選んだプロバイダーに送られます。
+HintTtsExplorable	有効にすると、吹き出し範囲内のスキルの吹き出しと敵や味方のセリフを処理します。
+HintTtsFirstDialog	有効にすると、NPC との会話の最初の会話だけを処理します。
+HintTtsFirstSentence	有効にすると、NPC の会話の最初の文だけを処理します。
+HintTtsGoodbyes	有効にすると、会話を閉じたとき NPC がランダムな別れのあいさつを言います。英語のみ対応です。
+HintTtsInExplorable	探索地で NPC のセリフを読み上げます。
+HintTtsInOutposts	前哨地で NPC のセリフを読み上げます。
+HintTtsNonFriendly	敵の NPC のセリフも読み上げます。
+HintTtsOutposts	有効にすると、前哨地で NPC の上の吹き出しを処理します。
+HintTtsProvider	NPC のセリフを読み上げに送る先。GWDevHub TTS は無料で、ほかは自分のキーが必要です。
+HintTtsRace	この種族の NPC のセリフを読み上げます。
+HintTtsSignup	選んだプロバイダーのページをブラウザーで開きます。そこで API キーを入手できます。
+HintTtsStopOnClose	会話を閉じると読み上げを止めます。
+HintTtsVendors	注意: 一部の種類の商人は、現在英語のみ対応です。
+HintTwitchColour	チャットウィンドウでの Twitch の送信者名の色です。
+HintTwitchEnabled	Eden がゲーム内のチャットウィンドウで Twitch のメッセージを送受信できるようにします。
+HintTwitchGetToken	Twitch のサインインページをブラウザーで開きます。承認するとトークンが入力されます。
+HintTwitchNotifyJoin	視聴者が Twitch チャンネルに参加したとき、チャットウィンドウにメッセージを表示します
+HintTwitchNotifyLeave	視聴者が Twitch チャンネルから退出したとき、チャットウィンドウにメッセージを表示します
+HintTwitchShowMessages	Twitch チャンネルのメッセージをチャットウィンドウに表示します。
+HintVanquishColourAlive	見えている敵、またはその後行っていない場所に残っている敵のマーカーです。
+HintVanquishColourBorder	殲滅オーバーレイの歩ける領域の輪郭です。
+HintVanquishColourCompass	コンパス範囲 (5000) で自分の周りに描く円です。
+HintVanquishColourFog	このインスタンスで近づいていないマップの部分を覆う霧です。
+HintVanquishColourFrontier	探索済みの領域と未探索の領域の境界線です。
+HintVanquishColourInaccessible	殲滅オーバーレイで、行けないマップ部分の陰影です。
+HintVanquishColourOutline	すべての敵マーカーの下に描く輪郭です。
+HintVanquishColourStale	最後に見た場所からいなくなった敵のマーカーです。
+HintVanquishCompass	殲滅オーバーレイをコンパスにも描きます: 円盤内の霧、境界、敵マーカー。
+HintVanquishMarkerSize	マップ上の各敵マーカーの半径 (ピクセル)。
+HintVanquishMissionMap	殲滅オーバーレイをミッションマップに描きます (GWToolbox ではここだけ)。
+HintVanquishOverlay	殲滅の敵の位置を表示します: 見た敵は青、最後に分かった場所からいなくなった敵はオレンジ。このインスタンスで近づいていないマップの部分は霧で覆い、境界を明るく描きます。探索地のみ。ミッションマップのドクロボタンでも切り替えられます。
+HintVanquishWidget	ハードモードの探索地で倒した敵と残りの敵を表示します。
+HintVanquishWorldMap	殲滅オーバーレイをワールドマップの今いるゾーンの上に描きます。
+HintWaterDepth	Eden独自の設定（ゲームにはありません）: 水が深いほど暗くなり、岸ではなだらかに始まり、水底に揺れる光の模様を落とします。対応するグラフィックカードが必要で、非対応の場合はゲームの水のままです。既定ではオンです（スマートフォンではオフ）。すぐに反映されます。
+HintWaterReflections	水面に景色を映します。
+HintWeather	Eden独自の天候（ゲームには天候がありません）：雨、雪、霧、砂塵。止んだ後もしばらく地面が濡れたり、雪や砂ぼこりが残ったりします。初期設定はオフです。
+HintWeatherAuto	マップの気候に応じて天候を選び、数分ごとに選び直します。オンの間は気候が表示される天候を決めます。
+HintWeatherChance	この気候での自動の天候抽選ごとに、この天候が選ばれる確率。残りは晴れになります。
+HintWeatherChangeMax	自動天候が選び直すまでの最長の待ち時間（分）。
+HintWeatherChangeMin	自動天候が選び直すまでの最短の待ち時間（分）。
+HintWeatherClimate	自動の天候を、マップの気候ではなく、どこにいてもこの気候から抽選します。GWToolbox の /climate <name> と同じです。
+HintWeatherCondition	自動の天候と /weather がこの天候を使えるようにします。
+HintWeatherFog	霧は周囲を見えにくくするため、初期設定はオフです。
+HintWeatherHideMapOwn	天候の表示中は、冬のイベント中の街など、もともと雨や雪が降るマップの雨や雪を止め、この天候だけを降らせます。初期設定はオン。
+HintWeatherSandstorm	砂嵐は周囲を見えにくくするため、初期設定はオフです。
+HintWeatherVolumetric	Eden独自の設定: 空気中の霧・砂ぼこり・雪を、光が通り抜ける3Dボリュームで表現します。対応するグラフィックカードが必要で、非対応の場合は簡易な霧のままです。初期設定はオフ。
+HintWeatherWindow	GWToolbox の天候設定と同じ、すべての天候の設定と各気候の確率です。
+HintWhisperEchoToWhisper	送信したウィスパーは通常、全体チャンネルの色（緑）で表示されます。\nこの設定では受信メッセージのように青で、名前の前に -> を付けて表示します。
+HintWidgetsUnlocked	すべてのウィジェットとウィンドウの移動とサイズ変更を許可します
+HintWindowTitle	ゲームウィンドウのタイトルにプレイ中のキャラクター名を表示します。
+HintWorldMapEliteLocations	各エリートスキルのボスがいる場所をワールドマップに表示します。マーカーにカーソルを合わせると、ボス、スキル、エリアが表示されます。
+HintWorldMapLockedColour	このキャラクターでアンロックされていないエリアに重ねる色です。
+HintWorldMapQuestActiveColour	進行中のクエストに重ねる色です。
+HintWorldMapQuestMenu	ワールドマップでクエストの目的地を右クリックするとメニューが開きます。
+HintWorldMapQuestOtherColour	進行中でないクエストに重ねる色です。
+HintWorldMapWheelZoom	オン: 全体表示でホイールを上に回すとカーソル位置で拡大、拡大中に下に回すと縮小。オフ: ゲームと同じく、ホイールで拡大した地図を移動します。
+HintXpProgress	レベル 20 以降、経験値バーはレベルの代わりに次のスキルポイントまでの経験値を表示します。
+HotkeysActionChest	スンライ倉庫を開く
+HotkeysActionDropGold	ゴールドを 1 枚落とす
+HotkeysActionEnter	チャレンジに入る
+HotkeysActionPrompt	アクション
+HotkeysActionTitle	適切な称号を再表示
+HotkeysActive	有効
+HotkeysActiveGroupTip	Shift+クリックでこのグループのホットキーをすべて有効/無効にします
+HotkeysActiveTip	選択されているときだけホットキーが発動します
+HotkeysAddAction	実行...
+HotkeysAddChat	チャット送信
+HotkeysAddClicker	クリッカーを切り替え
+HotkeysAddCoinDrop	コイン落としを切り替え
+HotkeysAddCommandPet	ペットに命令
+HotkeysAddDialog	ダイアログ
+HotkeysAddDropUseBuff	効果の解除または使用
+HotkeysAddEquipItem	アイテムを装備
+HotkeysAddFlagHero	ヒーローに旗
+HotkeysAddGameKey	ゲームのキー
+HotkeysAddItem	アイテム使用
+HotkeysAddMove	移動
+HotkeysAddTarget	ターゲット
+HotkeysAddTick	準備完了の切り替え
+HotkeysAnyInstance	すべてのエリア
+HotkeysBagPrompt	バッグ (1-5)
+HotkeysBlockKey	ゲーム内でキーをブロック
+HotkeysBlockOthers	他のホットキーをブロック
+HotkeysBuffHolyVeil	ホーリー ベール
+HotkeysBuffOther	その他
+HotkeysBuffRecall	リコール
+HotkeysBuffUnyieldingAura	アンイールディング オーラ
+HotkeysClearKeys	キーを消去
+HotkeysControllerMode	ゲームパッド使用時にホットキーを発動
+HotkeysCreate	ホットキーを作成...
+HotkeysCreateGroup	ホットキーグループ
+HotkeysCreateToggle	切り替え...
+HotkeysDegreePrompt	角度
+HotkeysDelete	削除
+HotkeysDesktopMode	キーボード/マウス使用時にホットキーを発動
+HotkeysDialogNamePrompt	会話の名前
+HotkeysDialogPrompt	ダイアログ ID
+HotkeysDistancePrompt	距離
+HotkeysDuplicate	複製
+HotkeysEquipCancel	キャンセル
+HotkeysEquipEdit	編集
+HotkeysEquipNone	アイテムが選ばれていません
+HotkeysExcludeMaps	マップを除外
+HotkeysExcludeMapsCaption	選んだマップでは発動しない:
+HotkeysExplorable	探索地
+HotkeysFromPrompt	位置からの距離
+HotkeysGroupDesc	グループ:
+HotkeysGroupUnnamed	(名前なし)
+HotkeysHeroPrompt	ヒーロー
+HotkeysIncludeMaps	マップを指定
+HotkeysIncludeMapsCaption	選んだマップでのみ発動:
+HotkeysIncludeMapsHelp	複数のマップを選べます。何も選ばなければどのマップでも可。
+HotkeysItemNamePrompt	アイテム名
+HotkeysKeyUp	キーを離したときに発動
+HotkeysLabelPrompt	説明をラベルに使う
+HotkeysMessagePrompt	メッセージ
+HotkeysModelPrompt	アイテムモデル ID
+HotkeysMoveDown	下へ
+HotkeysMoveLocation	位置
+HotkeysMoveNamePrompt	名前
+HotkeysMoveUp	上へ
+HotkeysMsgEquipFailed	アイテムを装備できませんでした
+HotkeysMsgEquipSlotFailed	バッグのスロットのアイテムを装備できませんでした
+HotkeysMsgInvalidSlot	無効なバッグのスロット %1/%2!
+HotkeysMsgItemNotFound	アイテム #%1 が見つかりません!
+HotkeysMsgMovingTo	%1 へ移動中
+HotkeysMsgNamedNotFound	%1 が見つかりません!
+HotkeysMsgNoEquippable	ホットキーに一致する装備可能なアイテムがありません
+HotkeysMsgNoEquippableInSlot	バッグ %1 のスロット %2 に装備可能なアイテムがありません
+HotkeysMsgNoItemInSlot	バッグ %1 のスロット %2 にアイテムがありません!
+HotkeysMsgSentDialog	会話 %1 (%2) を送信しました
+HotkeysMsgTriggeredTarget	ターゲット %1 を発動しました
+HotkeysNewGroup	新しいグループ
+HotkeysNoGroup	(グループなし)
+HotkeysNoKeys	(キーなし)
+HotkeysNpcRangePrompt	範囲内 (単位)
+HotkeysOnExplorable	探索地に入ったときに発動
+HotkeysOnGainFocus	ウィンドウがフォーカスを得たときに発動
+HotkeysOnLoseFocus	ウィンドウがフォーカスを失ったときに発動
+HotkeysOnOutpost	前哨地に入ったときに発動
+HotkeysOnPvp	PvP キャラクターでも許可
+HotkeysOutpost	前哨地
+HotkeysPetAvoid	戦闘回避
+HotkeysPetFight	戦闘
+HotkeysPetGuard	防御
+HotkeysPlayerNamesPrompt	キャラクター名 (カンマ区切り、空欄: すべて)
+HotkeysRangeNpcPrompt	NPC ID から
+HotkeysRangePrompt	範囲内でのみ実行
+HotkeysRun	実行
+HotkeysSaveKeys	キーを保存
+HotkeysSetKeys	キーを設定
+HotkeysShowError	失敗時にエラーメッセージを表示
+HotkeysShowMessage	発動時にメッセージを表示
+HotkeysSkillPrompt	スキル ID
+HotkeysSlotPrompt	スロット (1-25)
+HotkeysStop	停止
+HotkeysStrict	これらのキーのみ押下
+HotkeysTargetItem	アイテム
+HotkeysTargetItemPrompt	アイテムのモデル ID または名前
+HotkeysTargetLabelPrompt	ホットキーのラベル (任意)
+HotkeysTargetNpc	NPC
+HotkeysTargetNpcPrompt	モデル ID または名前
+HotkeysTargetSignpost	標識
+HotkeysTargetSignpostPrompt	ガジェット ID または名前
+HotkeysTitle	ホットキー
+HotkeysUseByItem	アイテム
+HotkeysUseBySlot	スロット
+HotkeysXPrompt	x
+HotkeysYPrompt	y
+IdentifyAll	すべてのアイテムを鑑定
+IdentifyAllGold	すべての金アイテムを鑑定
+IdentifyAllPurple	すべての紫アイテムを鑑定
+ItemMenuSearchOnMarket	GWMarketで検索
+ItemMenuSellOnMarket	GWMarketでアイテムを売る
+ItemMenuWiki	Guild Wars Wiki
+LineWidthGwinches	gwinch
+LineWidthPixels	ピクセル
+ListAdd	追加
+ListAddTarget	現在のターゲットを追加
+ListColActive	有効
+ListColAlias	別名
+ListColApiKey	API キー
+ListColBlue	青
+ListColBuildCode	ビルドコード
+ListColColour	色
+ListColCommand	コマンド
+ListColDistrict	区域
+ListColDistrictNumber	区域番号
+ListColFilled	塗りつぶし
+ListColFlags	フラグ
+ListColGold	金
+ListColGreen	緑
+ListColItemName	アイテム名
+ListColMap	マップ ID
+ListColModel	モデル ID
+ListColModelFile	モデル ファイル
+ListColModelFileId	モデル ファイル ID
+ListColName	名前
+ListColNpcId	NPC ID
+ListColOrder	並び順
+ListColOrigin	基準
+ListColPack	パック
+ListColPartySize	パーティ人数
+ListColPattern	パターン
+ListColPcon	Pcon
+ListColPercent	パーセント
+ListColPlayer	プレイヤー名
+ListColPoints	点
+ListColProfession	ジョブ
+ListColPurple	紫
+ListColRadius	半径
+ListColRarities	レア度
+ListColScale	大きさ
+ListColShape	形状
+ListColSize	サイズ
+ListColSkill	スキル ID
+ListColTerrain	地形
+ListColTextures	テクスチャ
+ListColThreshold	しきい値
+ListColTwitchChannel	チャンネル
+ListColTwitchToken	トークン
+ListColUnit	単位
+ListColUserId	ユーザー ID
+ListColVisible	表示
+ListColVoiceId	音声 ID
+ListColWhite	白
+ListColWidth	幅
+ListColWord	語
+ListColX	X
+ListColX1	X1
+ListColX2	X2
+ListColY	Y
+ListColY1	Y1
+ListColY2	Y2
+ListDelete	削除
+ListDown	下へ
+ListFlagsNone	なし
+ListHideSecret	隠す
+ListMapAny	全マップ
+ListOriginPlayer	プレイヤー
+ListOriginTarget	ターゲット
+ListPatternInvalid	無効なパターン: スキップ
+ListPatternSyntax	未対応の構文フラグ: スキップ
+ListReset	既定に戻す
+ListResetConfirm	もう一度押すと戻します
+ListShapeFullCircle	塗りつぶし円
+ListShapeLineCircle	線の円
+ListShowSecret	表示
+ListSort	並べ替え
+ListUp	上へ
+LoginFailedEden	ログインに失敗しました。(EDEN-%num1%)
+MainBoxObserverExport	観戦エクスポート: メイン ウィンドウに表示
+MainBoxObserverParties	観戦パーティー: メイン ウィンドウに表示
+MainBoxObserverPlayer	観戦プレイヤー: メイン ウィンドウに表示
+MainBoxObserverTarget	観戦ターゲット: メイン ウィンドウに表示
+MainObjectives	目標
+MainSettings	設定
+MainWindowTitle	ツールボックス
+MapCartoAdd	ここにフォグポイントを追加
+MapCartoClear	%num1%個のフォグポイントをすべて消去
+MapCartoLeft	このマップで残り%num1%マス
+MapCartoNever	この場所を今後提案しない
+MapCartoRemove	フォグポイントを削除
+MapCartoRemoveThis	このフォグポイントを削除
+MapCartoSkip	この提案をスキップ
+MapPickerAnyMap	すべてのマップ
+MapPickerClear	選択を解除
+MapPickerCount	%num1% 個のマップを選択中
+MapPickerMap	マップ %num1%
+MapPickerNoMatch	一致するマップはありません
+MapPickerNone	なし
+MapPickerSearch	名前か ID で検索
+MapPickerSelect	マップを選択...
+MapPickerUnavailable	(利用不可)
+MapPlaceMarker	マーカーを置く
+MapQuestWiki	Guild Wars Wiki
+MapRemoveMarker	マーカーを消す
+MapSetActiveQuest	アクティブなクエストにする
+MapTravelNearest	最寄りの前哨地へ移動
+MapVanquishNavigate	最も近い敵へ案内
+MapVanquishStop	案内を停止
+MarketAll	すべて
+MarketBuyOrders	買い注文:
+MarketBuyers	買い手 %num1% 人
+MarketConnected	接続済み
+MarketConnecting	接続中...
+MarketDisconnected	切断
+MarketItem	アイテム: %str1%
+MarketMostRecent	最新
+MarketMyShop	自分のショップ
+MarketRefresh	更新
+MarketSelectItem	アイテムを選択
+MarketSellOrders	売り注文:
+MarketSellers	売り手 %num1% 人
+MarketSellersBuyers	売り手 %num1% 人、買い手 %num2% 人
+MarketShopAddItem	アイテムを追加
+MarketShopAddTitle	ショップのアイテムを追加
+MarketShopArms	Arms
+MarketShopCancel	キャンセル
+MarketShopClose	閉じる
+MarketShopCurrency	通貨
+MarketShopDescription	説明
+MarketShopEcto	Ecto
+MarketShopEdit	編集
+MarketShopEditTitle	ショップのアイテムを編集
+MarketShopEmpty	ショップにアイテムがありません
+MarketShopEnterName	アイテム名を入れると相場が表示されます
+MarketShopInscribable	刻印可能
+MarketShopItemName	アイテム名
+MarketShopLoading	読み込み中...
+MarketShopNoOrders	有効な注文はありません
+MarketShopNotVerified	ショップの状態: 未確認
+MarketShopPlatinum	プラチナ
+MarketShopPrice	価格
+MarketShopPricePer	単価
+MarketShopPricesFor	相場:
+MarketShopQuantity	数量
+MarketShopQuantityCell	x%num1%
+MarketShopRemove	アイテムを削除
+MarketShopRequirement	必要 %num1% %str1%
+MarketShopSave	保存
+MarketShopVerified	ショップの状態: 確認済み
+MarketShopZkeys	Zkeys
+MarketShow	表示:
+MarketSortCurrency	通貨
+MarketVerifyShop	ショップを確認
+MarketWantsToBuy	%num1% 個を %str1% で買いたい (1 個 %str2%)
+MarketWantsToSell	%num1% 個を %str1% で売りたい (1 個 %str2%)
+MarketWhisper	ウィスパー
+MarketWindowTitle	GWMarket
+MarketWtb	WTB
+MarketWts	WTS
+MatPricesBack	戻る
+MatPricesBuy	買取
+MatPricesCommon	一般素材
+MatPricesDyes	染料
+MatPricesEarlier	前へ
+MatPricesHistory	価格履歴
+MatPricesItem	アイテム
+MatPricesLater	次へ
+MatPricesPer100k	(100k = %num1%)
+MatPricesRare	レア素材
+MatPricesRunes	ルーン
+MatPricesSell	販売
+MatPricesTitle	素材価格
+MatPricesUpdated	更新
+MatPricesWaiting	価格を待っています...
+MaterialsBuy	購入
+MaterialsCancel	キャンセル
+MaterialsCancelTip	現在の処理の列をキャンセルします
+MaterialsConsetPrice	コンセット一式の価格: %str1%
+MaterialsNotAvailable	（素材の取り扱いなし）
+MaterialsPrice	価格: %str1%
+MaterialsPriceCheck	価格確認
+MaterialsPriceQueued	計算中（待機中）
+MaterialsPriceSent	計算中（問い合わせ済み）
+MaterialsReady	準備完了 [%num1% / %num2%]
+MaterialsSell	売却
+MaterialsWorking	処理中 [%num1% / %num2%]
+MercenaryNotSent	何も送信されませんでした: 傭兵の登録と削除はオフになっています。
+MerchantHideWhenSelling	売却時に隠す
+MerchantShowWhenSelling	売却時に表示する
+ModsAdd	追加...
+ModsApplyNote	変更はインターフェースにはすぐに、読み込み済みのマップの地形、オブジェクト、植物、クリーチャーには数秒以内に反映されます。空と水は次のマップ読み込み時に変わります。
+ModsInstalled	テクスチャパックをインストールしました: {}（有効）
+ModsListHeld	{} は追加されませんでした: mods.txt を読み込めません
+ModsNotCopied	{} は追加されませんでした: ファイルをコピーできません
+ModsRefused	テクスチャパックではありません: {}
+ModsTitle	テクスチャパック（上が優先）
+ModuleBackup	バックアップ
+ModuleCameraUnlock	カメラ解放
+ModuleCartographer	地図製作
+ModuleChatFilter	チャットフィルター
+ModuleDangerRings	危険リング
+ModuleDiscord	Discord
+ModuleDownloadSpeed	ダウンロード速度
+ModuleGamepad	ゲームパッド
+ModuleHints	ヒント
+ModuleInGameRendering	ゲーム内描画
+ModuleItemFilter	アイテムフィルター
+ModuleItemTooltip	アイテムのツールチップ
+ModuleLogin	ログイン
+ModuleLootBeacons	戦利品ビーコン
+ModuleMouseSettings	マウス設定
+ModuleNotifications	通知
+ModuleObfuscator	名前隠し
+ModuleObserver	観戦
+ModulePartyBroadcast	パーティ配信
+ModulePartyWindow	パーティーウィンドウ
+ModulePathfinding	経路探索
+ModulePriceChecker	価格確認
+ModuleQuest	クエスト
+ModuleResignLog	降参ログ
+ModuleSkillRangeRings	スキル範囲リング
+ModuleTeamspeak3	Teamspeak 3
+ModuleTeamspeak5	Teamspeak 5
+ModuleTipBackup	GWToolbox の設定ファイルの ZIP アーカイブを作成・復元します
+ModuleTipCameraUnlock	/cam unlock による自由移動カメラなど、カメラ関連の機能を使えるようにします
+ModuleTipCartographer	周りの霧を晴らすために立つ必要がある 32x32 のワールドマップのマスを求め、ワールドマップとミッションマップに描きます。
+ModuleTipDangerRings	敵の範囲効果 (メテオ シャワー、罠など) をゲーム世界の地面に危険リングとして描きます。
+ModuleTipDownloadSpeed	Gw.dat のダウンロードで、小さなチャンクに合わせる代わりに、対応する最大の 32 KiB のチャンクサイズを強制します。
+ModuleTipGamepad	ゲームパッドで Toolbox を操作できるようにします
+ModuleTipInGameRendering	カスタムのマーカー、線、多角形を 3D のゲーム世界に描きます。地形で遮られ、ゲーム内 UI の下に描かれます。
+ModuleTipLogin	キャラクター名の引数付きで GW を起動したときに再接続できるよう修正します。
+ModuleTipLootBeacons	レア度、トレーダー価格、カスタムのアイテムルールで選んだドロップに、ゲーム世界で光の柱を描きます。
+ModuleTipMouseSettings	 - ゲーム内で見回すときにまれに起きるカメラの不具合を修正\n - カーソルサイズを拡大縮小するオプションを追加
+ModuleTipNotifications	ゲーム内のイベントが起きたときにデスクトップ通知を出します。
+ModuleTipPartyBroadcast	パーティー検索を https://party.gwtoolbox.com に配信します
+ModuleTipPartyWindow	次の機能を含みます:\n探索地でパーティーウィンドウにプレイヤー番号を付ける\nほかの NPC をパーティーウィンドウに加える
+ModuleTipQuest	クエストログと関連動作の使い勝手を改善する機能のセット
+ModuleTipResignLog	探索地でプレイヤーの降参状態を追跡し、/resignlog コマンドを追加します
+ModuleTipSkillRangeRings	カーソルを合わせたスキルの効果範囲 (範囲効果の半径、声の届く範囲、精霊の範囲) をゲーム世界の地面にリングで表示します。
+ModuleTipTeamspeak3	/teamspeak コマンドで現在の Teamspeak 3 サーバー情報をチャットに送れるようにします
+ModuleTipTeamspeak5	/teamspeak コマンドで現在の Teamspeak 5 サーバー情報をチャットに送れるようにします
+ModuleTipTts	ElevenLabs または OpenAI TTS を使った NPC の AI 音声 (コストを最適化)
+ModuleTipTwitch	 - 配信中の Twitch のライブチャットをチャットに直接表示します。\n - 'Twitch' にささやくと、ゲームから Twitch にメッセージを送れます
+ModuleTipWeather	カメラに固定した雨を 3D のゲーム世界に描きます。ゲーム内 UI の下に合成され、地形で遮られます。
+ModuleTts	読み上げ
+ModuleTwitch	Twitch
+ModuleVanquishOverlay	殲滅オーバーレイ
+ModuleWeather	天候
+NestActiveQuest	進行中のクエスト
+NestAudio	オーディオ
+NestAutoActions	自動アクション
+NestBackup	バックアップ
+NestBountyKills	賞金討伐カウンター
+NestClock	時計
+NestCommands	コマンドとエイリアス
+NestDialogs	会話とNPC
+NestDiscord	Discord
+NestDownloadSpeed	ダウンロード速度
+NestDrops	ドロップ
+NestEffects	効果
+NestFavor	神の恩恵
+NestFilter	フィルター
+NestFloaters	フローティングテキスト
+NestFps	FPS
+NestFpsWidget	FPS ウィジェット
+NestFriendList	フレンドリスト
+NestGameEffects	ゲームエフェクト
+NestGameplay	ゲームプレイ
+NestGeneral	全般
+NestGold	ゴールド
+NestHeroPanels	ヒーローパネル
+NestHideNames	名前を隠す
+NestHints	ヒント
+NestLatency	遅延
+NestMinimap	ミニマップ
+NestMods	MOD
+NestNameTags	ネームタグ
+NestNotifications	通知
+NestObserver	観戦
+NestParty	パーティとビルド
+NestPartyBroadcast	パーティ配信
+NestPartyWindow	パーティウィンドウ
+NestPathfinding	経路探索
+NestPriceChecker	価格チェック
+NestRenderer	レンダラー
+NestServerInfo	サーバー情報
+NestSkillMonitor	スキルモニター
+NestSkillbar	スキルバー
+NestSpeech	読み上げ
+NestTeamspeak	Teamspeak
+NestTeamspeak3	Teamspeak 3
+NestTeamspeak5	Teamspeak 5
+NestTimer	タイマー
+NestTitleTracker	称号トラッカー
+NestToolboxWindows	Toolbox のウィンドウ
+NestTooltip	ツールチップ
+NestTrackers	トラッカー
+NestTransmo	変身
+NestTwitch	Twitch
+NestWeather	天候
+NestWidgets	ウィジェット
+NestWindowFocus	ウィンドウとフォーカス
+NestWindows	ウィンドウ
+NestWorldMap	ワールドマップ
+NestWorldRender	ゲーム内描画
+NicholasCollects	%str2%、%str1%がこれを%num1%個集めます！
+NicholasCraft	これを%num1%個集めると、旅人ニコラスのアイテムを%num2%個作れます（%str1%）！
+NicholasNow	現在
+ObjectiveFailed	 [失敗]
+ObjectiveLevel	レベル %num1%
+ObjectiveStartDay	%str1%%num1%日 %str2%
+ObsAgent	エージェント %num1%
+ObsHeadAttacksDealt	A+
+ObsHeadAttacksReceived	A-
+ObsHeadAttempts	Atm
+ObsHeadCancels	C
+ObsHeadCritsDealt	Cr+
+ObsHeadCritsReceived	Cr-
+ObsHeadDamage	ダメージ
+ObsHeadDamageDealt	Dmg+
+ObsHeadDamageReceived	Dmg-
+ObsHeadDeaths	D
+ObsHeadFinishes	F
+ObsHeadGuildRank	Rnk
+ObsHeadGuildRating	Rtg
+ObsHeadGuildTag	Tag
+ObsHeadHealingDealt	Heal+
+ObsHeadHealingReceived	Heal-
+ObsHeadIntegrity	Dbg
+ObsHeadInterrupts	I
+ObsHeadKdr	KDR
+ObsHeadKills	K
+ObsHeadKnockdowns	Kd
+ObsHeadMaxHp	MaxHP
+ObsHeadName	名前
+ObsHeadNumber	#
+ObsHeadPlayer	プレイヤー
+ObsHeadProfession	Prf
+ObsHeadSkillsDealt	Sk+
+ObsHeadSkillsReceived	Sk-
+ObsHeadSkillsUsed	Sk
+ObsKdr	%num1%.%num2%%num3%
+ObsNumber	%num1%
+ObsPlayerAllies	味方:
+ObsPlayerDamageDealt	与えたダメージ: %num1%
+ObsPlayerDamageReceived	受けたダメージ: %num1%
+ObsPlayerHealingDealt	回復量: %num1%
+ObsPlayerHealingReceived	受けた回復: %num1%
+ObsPlayerHp	体力: %num1% / %num2%
+ObsPlayerNumber	# %num1%.
+ObsPlayerOpponents	敵:
+ObsPlayerSkills	スキル:
+ObsPlayerSkillsUsedOn	使われた相手:
+ObsPlayerStatsWith	対象との統計
+ObsPlayerSummary	ダメージと回復のまとめ:
+ObsPlayerTotalDamageDealt	与えたダメージ合計: %num1%
+ObsPlayerTotalDamageReceived	受けたダメージ合計: %num1%
+ObsPlayerTotalHealingDealt	回復量合計: %num1%
+ObsPlayerTotalHealingReceived	受けた回復合計: %num1%
+ObsSkill	スキル %num1%
+OptionsAccountInvDetailedView	詳細表示
+OptionsAccountInvGather	「インベントリ収集」ボタンを表示 (全キャラクターを一度ずつプレイ)
+OptionsAccountInvHideEquipment	装備品を隠す
+OptionsAccountInvHideEquipmentPack	装備パックを隠す
+OptionsAccountInvHideHeroArmor	ヒーローの防具を隠す
+OptionsAccountInvHideOtherAccounts	ほかのアカウントを隠す
+OptionsAccountInvHideUnclaimed	未受領アイテムを隠す
+OptionsAccountInvMergeStacks	スタックをまとめる
+OptionsAccountInvWindow	アカウントインベントリを表示 (全キャラクターのアイテム、このPCに保存)
+OptionsActiveQuestWidget	進行中のクエスト情報
+OptionsAgentAppearanceWindow	エージェントの外観
+OptionsAgentShadowCut	遠くのキャラクターの影を省く
+OptionsAlcoholOnlyDrunk	酔っているときのみ表示
+OptionsAlcoholWidget	アルコールウィジェットを表示（探索地のみ）
+OptionsAmbientOcclusion	環境遮蔽
+OptionsAoHalf	環境遮蔽: 半解像度
+OptionsAoeAllyColour	味方の範囲効果
+OptionsAoeEnemyColour	敵の範囲効果
+OptionsAudioWindow	オーディオ設定ウィンドウを表示 (ゲームの音をブロック)
+OptionsAutoAcceptAlliance	同盟メンバーからのパーティー招待を常に承諾する
+OptionsAutoAcceptFriends	フレンドからのパーティー招待を常に承諾する
+OptionsAutoAcceptGuild	ギルドメンバーからのパーティー招待を常に承諾する
+OptionsAutoAcceptInvites	準備完了中はパーティー招待を自動で承諾する
+OptionsAutoAcceptJoinRequests	準備完了中はパーティー参加申請を自動で承諾する
+OptionsAutoAge2OnAge	/age の後に自動で /age2
+OptionsAutoAgeOnVanquish	ヴァンクィッシュ完了時に自動で /age
+OptionsAutoChestKey	鍵のかかった宝箱に手持ちの鍵を自動で使う
+OptionsAutoChestLockpick	鍵のかかった宝箱にロックピックを自動で使う
+OptionsAutoReturnOnDefeat	全滅時に自動で前哨地へ戻る (パーティーリーダーのとき)
+OptionsAutoSetAway	操作がないと自動で「離席中」にする
+OptionsAutoSetAwayDelay	「離席中」までの無操作時間 (分)
+OptionsAutoSetOnline	入力があると自動で「オンライン」にする
+OptionsAutoSkipCinematic	ムービーを自動でスキップ
+OptionsBackupAndRestore	バックアップと復元
+OptionsBackupAskFirst	先に現在の設定のバックアップを作成しますか?
+OptionsBackupAudioFiles	音声ファイル (.mp3, .wav, .ogg)
+OptionsBackupAuto	先にバックアップすると選んだ復元の前に、テキストファイルのバックアップが自動で作成されます。
+OptionsBackupBrowse	バックアップを参照...
+OptionsBackupCancel	キャンセル
+OptionsBackupCreate	今すぐバックアップを作成...
+OptionsBackupFolder	自動バックアップのフォルダー:
+OptionsBackupImageFiles	画像ファイル (.png, .jpg, .bmp, .dds)
+OptionsBackupKinds	バックアップに含めるファイルの種類:
+OptionsBackupOverwrite	既存の Eden の設定を上書きします。
+OptionsBackupRestoreFrom	復元元:
+OptionsBackupRestoreHeading	以前に作成したバックアップアーカイブから復元:
+OptionsBackupRestoreNow	今すぐ復元
+OptionsBackupTextFiles	テキストファイル (.ini, .json, .txt, .csv, .tsv, .xml, .toml)
+OptionsBlockAvatarForm	ダルウィーシュのアバター系エリートでキャラクターの外見を変えない
+OptionsBlockBottleRocketFx	他のプレイヤーのボトルロケットのアニメーションと音を止める
+OptionsBlockDamageDealtFloat	浮かび上がる与ダメージを隠す
+OptionsBlockDamageReceivedFloat	浮かび上がる被ダメージを隠す
+OptionsBlockDropSparkle	ドロップしたアイテムのきらめき効果をブロックする
+OptionsBlockEnterArea	新しいエリアに入ったときの全画面メッセージを隠す
+OptionsBlockFactionFloat	浮かび上がるファクション獲得を隠す
+OptionsBlockFireworkFx	花火のアニメーションと音を止める
+OptionsBlockHealGivenFloat	浮かび上がる与回復を隠す
+OptionsBlockHealReceivedFloat	浮かび上がる被回復を隠す
+OptionsBlockPartyPopperFx	パーティークラッカーのアニメーションと音を止める
+OptionsBlockSnowmanFx	他のプレイヤーのスノーマン召喚のアニメーションと音を止める
+OptionsBlockSweetFx	他のプレイヤーのお菓子のアニメーションと音を止める
+OptionsBlockTonicFx	他のプレイヤーのトニックのアニメーションと音を止める
+OptionsBlockVanquishPopup	ヴァンクィッシュ完了時の全画面ポップアップを隠す
+OptionsBlockWeaponSkin	プレイヤーの武器にウェポンスペルの外見を表示しない
+OptionsBlockXpFloat	浮かび上がる経験値獲得を隠す
+OptionsBlockZeroFloat	浮かび上がる0のダメージ・回復・エナジーを隠す
+OptionsBlockZeroXpFloat	浮かび上がる経験値0の獲得を隠す
+OptionsBonds	ボンド
+OptionsBondsAllies	味方のボンドを表示
+OptionsBondsBackground	ボンド ウィジェット: 背景色
+OptionsBondsClickCast	クリックでボンドを詠唱
+OptionsBondsClickDrop	クリックでボンドを解除
+OptionsBondsEnabled	ボンドモニターで有効なスキル:
+OptionsBondsLowAttributeOverlay	絆: 低い特性のオーバーレイ
+OptionsBondsOffset	ボンド ウィジェット: パーティ ウィンドウとの間隔
+OptionsBondsOverlayParty	体力バーの上に表示
+OptionsBondsWeaponSpells	武器呪文を表示
+OptionsBountyKillColourBackground	背景
+OptionsBountyKillColourShadow	文字の影
+OptionsBountyKillColourText	文字の色
+OptionsBountyKillTracker	賞金討伐カウンターを表示
+OptionsBreakoutButton	独立ボタンを表示
+OptionsBreakoutLock	分離ボタンの位置を固定
+OptionsBreakoutSnap	独立ボタンのスナップ距離とグリッド
+OptionsBreakoutSnapHalf	ボタンの 1/2
+OptionsBreakoutSnapQuarter	ボタンの 1/4
+OptionsBreakoutSnapThird	ボタンの 1/3
+OptionsBreakoutX	分離ボタンの位置 X
+OptionsBreakoutY	分離ボタンの位置 Y
+OptionsBuildsAutoLoadPcons	消耗品を自動で読み込む
+OptionsBuildsHideExplorable	探索地に入るとビルドウィンドウを隠す
+OptionsBuildsOneTeam	チームビルドを一度に一つだけ表示
+OptionsBuildsOrderByName	チームビルドを名前順に並べる
+OptionsBuildsSendPcons	ビルドを知らせるときに消耗品も送る
+OptionsBuildsWindow	ビルドウィンドウ
+OptionsCameraHeader	カメラ
+OptionsCameraMaxDistance	カメラの最大距離
+OptionsCameraNoSmoothingPad	コントローラーでカメラのなめらかさを無効にする
+OptionsCameraRotationMultiplier	カメラ速度の倍率 (%)
+OptionsCameraSmoothing	カメラのスムージング
+OptionsCartoBirdsEye	バーズアイコンパスを使用中
+OptionsCartoEnabled	有効
+OptionsCartoGateGlitch	ゲートグリッチを含める
+OptionsCartoGrid	地図製作のグリッドを表示
+OptionsCartoHeader	カートグラファー
+OptionsCartoQuestMarker	霧のポイントにクエストマーカーを置く
+OptionsCartoShowFog	残りの霧を表示
+OptionsCartoStandCells	立つべきマスを表示
+OptionsCartoUncoverable	探索できないマスを表示
+OptionsCartoUnexpected	予期しない探索済みマスを表示
+OptionsCartoWholeContinent	大陸全体を表示
+OptionsCategoryMaps	マップ
+OptionsCategorySystem	システム
+OptionsChangeSecondaryForTome	書物を使うときにサブジョブの変更を確認する
+OptionsChatAutoUrl	URL を自動でビルドテンプレートに変える。
+OptionsChatBlockInactiveChannels	無効なチャットチャンネルのメッセージをブロック
+OptionsChatByAuthor	フィルター: 非表示のプレイヤーのメッセージを隠す
+OptionsChatByContent	フィルター: 非表示の語を含むメッセージを隠す
+OptionsChatColoursHeader	チャットの色
+OptionsChatContentAlliance	非表示の語: 同盟
+OptionsChatContentEmotes	非表示の語: エモート
+OptionsChatContentGuild	非表示の語: ギルド
+OptionsChatContentLocal	非表示の語: ローカル
+OptionsChatContentTeam	非表示の語: チーム
+OptionsChatContentTrade	非表示の語: トレード
+OptionsChatFontSize	チャットウィンドウの文字サイズ
+OptionsChatHideAllyDropCommon	チャットで非表示: 味方にコモンアイテムがドロップ
+OptionsChatHideAllyDropRare	チャットで非表示: 味方にレアアイテムがドロップ
+OptionsChatHideAllyPickupCommon	チャットで非表示: 味方がコモンアイテムを拾う
+OptionsChatHideAllyPickupRare	チャットで非表示: 味方がレアアイテムを拾う
+OptionsChatHideAlreadyIdentified	チャットで非表示: すでに鑑定済みのアイテム
+OptionsChatHideAshes	チャットで非表示: 遺灰ドロップのメッセージ
+OptionsChatHideAway	チャットで非表示: 「プレイヤーxは返事をしないかもしれません...」
+OptionsChatHideChallenge	チャットで非表示: チャレンジミッションのメッセージ
+OptionsChatHideFaction	チャットで非表示: 「x派閥ポイントを獲得」
+OptionsChatHideFavor	チャットで非表示: 神の恩恵のお知らせ
+OptionsChatHideFriendlyBubbles	味方の吹き出しをすべて隠す
+OptionsChatHideGuildAnnouncement	チャットで非表示: ギルドのお知らせ
+OptionsChatHideHoh	チャットで非表示: 英雄の殿堂の勝者
+OptionsChatHideInvalidTarget	チャットで非表示: 無効なターゲット
+OptionsChatHideInventoryFull	チャットで非表示: 「インベントリがいっぱいです」
+OptionsChatHideItemCannotBeUsed	チャットで非表示: アイテムを使用できない
+OptionsChatHideLunars	チャットで非表示: 旧正月の占いのメッセージ
+OptionsChatHideNineRings	チャットで非表示: 9つのリングのメッセージ
+OptionsChatHideNoOneHears	チャットで非表示: 「誰にも聞こえていません...」
+OptionsChatHideNotEnoughEnergy	チャットで非表示: アドレナリン/エナジー不足
+OptionsChatHideOpeningChests	チャットで非表示: チェストを開ける
+OptionsChatHidePlayerBubbles	プレイヤーのチャットの吹き出しを隠す
+OptionsChatHidePlayerPickupCommon	チャットで非表示: 自分がコモンアイテムを拾う
+OptionsChatHidePlayerPickupRare	チャットで非表示: 自分がレアアイテムを拾う
+OptionsChatHidePlayingFor	チャットで非表示: 「プレイ時間が...」
+OptionsChatHidePvp	チャットで非表示: PvPメッセージ
+OptionsChatHideSalvage	チャットで非表示: サルベージのメッセージ
+OptionsChatHideSelfDropCommon	チャットで非表示: 自分にコモンアイテムがドロップ
+OptionsChatHideSelfDropRare	チャットで非表示: 自分にレアアイテムがドロップ
+OptionsChatHideSkillPoints	チャットで非表示: スキルポイント獲得
+OptionsChatHideTargetingMine	チャットで非表示: 自分のターゲットメッセージ
+OptionsChatHideTargetingOthers	チャットで非表示: 他人のターゲットメッセージ
+OptionsChatHideTitle	チャットで非表示: 「プレイヤーxが称号を獲得...」
+OptionsChatLogHeader	チャット履歴
+OptionsChatMessageAlliance	同盟: メッセージの色
+OptionsChatMessageEmotes	エモート: メッセージの色
+OptionsChatMessageGuild	ギルド: メッセージの色
+OptionsChatMessageLocal	ローカル: メッセージの色
+OptionsChatMessageOther	その他: メッセージの色
+OptionsChatMessageTeam	チーム: メッセージの色
+OptionsChatMessageTrade	トレード: メッセージの色
+OptionsChatMessageWhispers	ウィスパー: メッセージの色
+OptionsChatOpenLinks	テンプレートの Web リンクを開く
+OptionsChatSenderAlliance	同盟: 送信者の色
+OptionsChatSenderEmotes	エモート: 送信者の色
+OptionsChatSenderGuild	ギルド: 送信者の色
+OptionsChatSenderLocal	ローカル: 送信者の色
+OptionsChatSenderOther	その他: 送信者の色
+OptionsChatSenderTeam	チーム: 送信者の色
+OptionsChatSenderTrade	トレード: 送信者の色
+OptionsChatSenderWhispers	ウィスパー: 送信者の色
+OptionsChatTimestamp24h	チャットの時刻: 24時間表示
+OptionsChatTimestampColour	タイムスタンプの色
+OptionsChatTimestampSeconds	チャットの時刻: 秒を表示
+OptionsChatTokenCinName	CinName
+OptionsChatTokenColoursHeader	チャットのトークンの色
+OptionsChatTokenItemAssign	ItemAssign
+OptionsChatTokenItemBasic	ItemBasic
+OptionsChatTokenItemBonus	ItemBonus
+OptionsChatTokenItemCommon	ItemCommon
+OptionsChatTokenItemCustom	ItemCustom
+OptionsChatTokenItemDull	ItemDull
+OptionsChatTokenItemEnhance	ItemEnhance
+OptionsChatTokenItemRare	ItemRare
+OptionsChatTokenItemRestrict	ItemRestrict
+OptionsChatTokenItemSell	ItemSell
+OptionsChatTokenItemUncommon	ItemUncommon
+OptionsChatTokenItemUnique	ItemUnique
+OptionsChatTokenItemUniquePvp	ItemUniquePvp
+OptionsChatTokenLabel	Label
+OptionsChatTokenQuest	Quest
+OptionsChatTokenSkillDull	SkillDull
+OptionsChatTokenWarning	Warning
+OptionsClearChatOnHide	チャットウィンドウを隠すときにチャットの入力を消去する
+OptionsClickKeyAlt	Alt
+OptionsClickKeyCtrl	Ctrl
+OptionsClickKeyDisabled	無効
+OptionsClickKeyNone	なし
+OptionsClickKeyShift	Shift
+OptionsClock24h	24時間表示の時計を使う
+OptionsClockSeconds	秒を表示する
+OptionsClockTextSize	時計の文字サイズ（px）:
+OptionsClockWidget	時計を表示する（時計ウィジェット）
+OptionsCloudSheet	雲の層
+OptionsCollectorsEditionEmotes	プレイヤーのダンスにコレクターズエディションのアニメーションを適用する
+OptionsCombineFloaters	キャラクターの上に浮かぶ数値をまとめる
+OptionsCommandSuggest	入力中にチャットコマンドを提案
+OptionsCompassAoe	コンパスに範囲効果
+OptionsCompassFlagArc	Eden の弧
+OptionsCompassFlagClient	クライアントのボタン
+OptionsCompassFlagHidden	非表示
+OptionsCompassFlagLayout	コンパスのフラグボタン
+OptionsCompassFlagRow	Eden の列
+OptionsCompassRanges	コンパスに範囲円
+OptionsCompletionHeroPortraits	達成状況ウィンドウ: ヒーローの肖像 (github.com からダウンロード)
+OptionsCompletionHideAchievements	達成済みの実績を隠す
+OptionsCompletionHideDone	達成状況ウィンドウで完了した項目を隠す
+OptionsCompletionHideHats	集めた帽子を隠す
+OptionsCompletionHideMissions	完了したミッションを隠す
+OptionsCompletionHideSkills	習得済みスキルを隠す
+OptionsCompletionHideUnlocked	アンロックしたスキルを隠す
+OptionsCompletionHideVanquishes	完了したヴァンクィッシュを隠す
+OptionsCompletionHomFetch	記念碑の間を hom.guildwars2.com から読み込む
+OptionsCompletionShowAsList	リストで表示
+OptionsCompletionThisAccount	このアカウント
+OptionsCompletionWindow	達成状況ウィンドウを表示 (キャラクターごとのミッション、ヴァンクィッシュ、スキル、ヒーロー)
+OptionsContactShadows	接触影
+OptionsCorpseOnlyWithSkill	死体を利用するスキルがある場合のみ表示
+OptionsCorpseRange	利用できる死体: 範囲
+OptionsCorpseWidget	利用できる死体
+OptionsCorpsesTextSize	利用できる死体: 文字サイズ
+OptionsCursorSize	ゲームのカーソルサイズ
+OptionsDailyDays	今後N日分のデイリークエストを表示:
+OptionsDailyNicholasGotts	アイテムを取り出す GOTT の数 (ニコラス)
+OptionsDailyOther	大火災の反対側のデイリーも表示
+OptionsDailyQuests	デイリークエストのウィンドウを表示 (ザイシン、ニコラス、指名手配、週間ボーナス)
+OptionsDailyZmAlert	今日のザイシン ミッションの前哨地に入ったら通知
+OptionsDamageBarsLeft	ダメージ メーター: バーを左向きに
+OptionsDamageClickPrint	Ctrl+クリックでプレイヤーのダメージを表示
+OptionsDamageColourBackground	ダメージ メーター: 背景
+OptionsDamageColourDamage	ダメージ メーター: ダメージ
+OptionsDamageColourHealing	ダメージ メーター: 回復
+OptionsDamageColourRecent	ダメージ メーター: 最近のダメージ
+OptionsDamageHideOutpost	前哨地ではダメージメーターを隠す
+OptionsDamageOffset	パーティーウィンドウからのずれ
+OptionsDamageOverlayParty	体力バーの上に表示
+OptionsDamageShowConditionDps	状態異常の DPS を表示
+OptionsDamageShowDamage	ダメージ メーター: ダメージを表示
+OptionsDamageShowDps	ダメージ メーター: DPS を表示
+OptionsDamageShowHealing	ダメージ メーター: 回復を表示
+OptionsDamageTimeout	ダメージ メーター: タイムアウト (ミリ秒)
+OptionsDamageWidth	ダメージ メーター: バーの幅
+OptionsDamageWindow	パーティのダメージメーターを表示
+OptionsDangerRingsDistance	描画距離
+OptionsDangerRingsEnabled	敵の範囲効果を危険リングで表示
+OptionsDangerRingsFillOpacity	塗りの不透明度 (%)
+OptionsDangerRingsHeader	危険リング
+OptionsDangerRingsLift	持ち上げる高さ
+OptionsDangerRingsPulse	脈動の速さ
+OptionsDangerRingsRimOpacity	縁の不透明度 (%)
+OptionsDangerRingsThickness	リングの太さ
+OptionsDecimalThreshold	小数を表示する残り時間（0～10 秒）:
+OptionsDiscordEnabled	Discord 連携を有効にする
+OptionsDiscordHideOffline	オフライン表示中はゲーム内の情報を隠す
+OptionsDiscordShowCharacter	キャラクター情報を表示
+OptionsDiscordShowLocation	ゲーム内の場所の情報を表示
+OptionsDiscordShowParty	パーティー情報を表示
+OptionsDistanceColourAdjacent	距離ウィジェット: 隣接範囲の色
+OptionsDistanceColourArea	距離ウィジェット: エリア範囲の色
+OptionsDistanceColourCast	距離ウィジェット: 詠唱範囲の色
+OptionsDistanceColourCompass	距離ウィジェット: コンパス範囲の色
+OptionsDistanceColourEarshot	距離ウィジェット: 聴覚範囲の色
+OptionsDistanceColourNearby	距離ウィジェット: 近距離範囲の色
+OptionsDistanceColourSpirit	距離ウィジェット: スピリット範囲の色
+OptionsDistanceTextAbsolute	距離ウィジェット: 実数値の文字サイズ
+OptionsDistanceTextHeader	距離ウィジェット: 見出しの文字サイズ
+OptionsDistanceTextPercent	距離ウィジェット: パーセントの文字サイズ
+OptionsDistanceWidget	ターゲットまでの距離を表示する（距離ウィジェット）
+OptionsDoorMonitorWindow	ドアモニター
+OptionsDownloadSpeed	ダウンロード速度: ダウンロードの最大チャンクサイズ (32 KiB)
+OptionsDropTrackerIconSize	アイテムのアイコンサイズ
+OptionsDropTrackerWindow	ドロップ記録
+OptionsDropTracking	ドロップ記録を有効にする
+OptionsDropUaOnCast	アンイールディング オーラを再詠唱するとき自動で解除
+OptionsDupingHideEmpty	Duping: 表示するものがないときは隠す
+OptionsDupingMindsPercent	Duping のしきい値: マインド
+OptionsDupingRange	Duping ウィンドウの範囲
+OptionsDupingShowMinds	Duping: マインドを表示
+OptionsDupingShowSouls	Duping: ソウルを表示
+OptionsDupingShowWaters	Duping: ウォーターを表示
+OptionsDupingSoulsPercent	Duping のしきい値: ソウル
+OptionsDupingWatersPercent	Duping のしきい値: ウォーター
+OptionsDupingWindow	Duping
+OptionsDurationPaint	効果の持続時間に応じてスキルを色付け
+OptionsEffectDurations	効果に持続時間のカウントダウンを表示
+OptionsEffectMaxSeconds	これより長い効果の持続時間は表示しない（3600 秒まで）:
+OptionsEffectTrackSpirits	近くの精霊のタイマーを追跡 (ブラッドソング、ヴァンパリズムなど)
+OptionsEffectVanquishCounter	ハードモードの効果アイコンに殲滅カウンターを表示
+OptionsEffectsColourBackground	効果時間の背景
+OptionsEffectsColourShadow	効果時間の文字の影
+OptionsEffectsColourText	効果時間の文字の色
+OptionsEffectsHeader	GWToolbox 効果の持続時間
+OptionsEffectsTextSize	効果モニター: 文字サイズ
+OptionsEnemyHpPercent	敵ウィンドウ: HPしきい値 (%)
+OptionsEnemyLastSkill	敵が最後に使ったスキルを表示
+OptionsEnemyLastSkillMs	敵ウィンドウ: 最後のスキルの表示時間 (ms)
+OptionsEnemyLevel	レベルを表示
+OptionsEnemyRange	敵ウィンドウ: 範囲
+OptionsEnemyWindow	敵ウィンドウ
+OptionsEnterPrompt	クリア済みのミッションに入るとき確認する
+OptionsEnvNote	環境変数で固定された設定はグレー表示になります。
+OptionsExperienceHeader	経験値
+OptionsFactionLeaderboardWindow	勢力ランキングウィンドウ
+OptionsFactionWarn	獲得したルクソンまたはカーツィックのファクションが下の割合に達したら警告する（各エリート・チャレンジの前哨地で）
+OptionsFactionWarnPercent	ファクション警告の割合（％）：
+OptionsFavorAutoCheck	恩恵の追跡を有効にする
+OptionsFavorCheckNow	今すぐ確認
+OptionsFavorHideNone	世界に恩恵がないときは恩恵の表示を隠す
+OptionsFavorMessage	恩恵のメッセージ
+OptionsFavorSound	恩恵の開始時にサウンドを鳴らす
+OptionsFavorSoundFile	サウンドのファイル ID
+OptionsFavorSoundFileCheck	恩恵のサウンドファイルの確認
+OptionsFavorSoundFileInvalid	ファイル ID %num1% は有効なサウンドファイルではありません
+OptionsFavorSoundFileValid	ファイル ID %num1% は有効なサウンドファイルです
+OptionsFavorSoundPlay	再生
+OptionsFavorSoundReset	リセット
+OptionsFavorSoundResetConfirm	続けてもよろしいですか?
+OptionsFavorTextColour	恩恵ウィジェット: 文字の色
+OptionsFavorTextSize	恩恵ウィジェット: 文字サイズ
+OptionsFavorWidget	神の恩恵の表示を出す
+OptionsFlashCinematic	ムービーの開始・終了時にタスクバーを点滅させる
+OptionsFlashNamePing	パーティメンバーが自分の名前を示したときタスクバーを点滅させる
+OptionsFlashTrade	プレイヤーがトレードを開始したときタスクバーを点滅させる
+OptionsFlashZoning	新しいマップに入ったときタスクバーを点滅させる
+OptionsFocusLaunch	Eden の起動時にウィンドウを前面に表示する
+OptionsFocusTrade	プレイヤーがトレードを開始したときにウィンドウを前面に表示する
+OptionsFocusZoning	探索地に入ったときにウィンドウを前面に表示する
+OptionsFpsTextColour	FPS ウィジェット: 文字の色
+OptionsFpsTextSize	FPS ウィジェット: 文字サイズ
+OptionsFpsWidget	FPS
+OptionsFrameCap	フレームレート上限 ('/fps'):
+OptionsFreeCamKeepHeight	フリーカメラ：前進時に高さを保つ
+OptionsFreeCamSmoothing	フリーカメラ: 動きをなめらかに
+OptionsFreeCamSpeed	フリーカメラ: 速度
+OptionsFriendAlias	ウィスパーにフレンドの別名を表示:
+OptionsFriendJoinOutpost	フレンドが前哨地に来たときチャットに表示する
+OptionsFriendLeaveOutpost	フレンドが前哨地を去ったときチャットに表示する
+OptionsFriendLogin	フレンドがログインしたときチャットに表示する
+OptionsFriendLogout	フレンドがログアウトしたときチャットに表示する
+OptionsFriendsAddOfflineWhispered	ささやいたオフラインのプレイヤーを一時的にフレンドに追加
+OptionsFriendsExplorableShowAs	フレンド: 探索地での表示
+OptionsFriendsHoverColour	ウィジェットの背景のホバー色
+OptionsFriendsLockMove	ウィジェット時は移動を固定
+OptionsFriendsLockSize	ウィジェット時はサイズを固定
+OptionsFriendsOutpostShowAs	フレンド: 前哨地での表示
+OptionsFriendsShowAsHidden	非表示
+OptionsFriendsShowAsWidget	ウィジェット
+OptionsFriendsShowAsWindow	ウィンドウ
+OptionsFriendsShowMyStatus	自分のステータスを表示
+OptionsGamePreferencesWindow	ギルドウォーズの設定
+OptionsGoldTextColour	ゴールドウィジェット: 文字の色
+OptionsGoldTextSize	ゴールドウィジェット: 文字サイズ
+OptionsGoldWidget	ゴールド
+OptionsGraphicsHeader	Eden グラフィック設定
+OptionsGwtbHeader	GWToolbox の機能
+OptionsHealthBarHeight	体力バーの高さ
+OptionsHealthBarWidth	体力バーの幅
+OptionsHealthClickPrint	Ctrl+クリックでターゲットの体力を表示
+OptionsHealthTextAbsolute	体力ウィジェット: 実数値の文字サイズ
+OptionsHealthTextHeader	体力ウィジェット: 見出しの文字サイズ
+OptionsHealthTextPercent	体力ウィジェット: パーセントの文字サイズ
+OptionsHealthWidget	ターゲットのヘルスを表示する（ヘルスウィジェット）
+OptionsHeatHaze	陽炎
+OptionsHeroBuildsFilterProfession	メインジョブで絞り込む
+OptionsHeroBuildsHideExplorable	探索地に入るとヒーロービルドウィンドウを隠す
+OptionsHeroBuildsSortProfession	ヒーローをジョブ順に並べる
+OptionsHeroBuildsWindow	ヒーロービルドウィンドウ
+OptionsHeroFlagNumbers	ヒーロー 4～7 のフラグ
+OptionsHeroPanelByHero	ヒーロー指令パネルの位置をパーティーの枠ではなくヒーローごとに記憶
+OptionsHeroPanelSnap	ヒーローのコマンドパネルを吸着させる
+OptionsHideCompassPings	コンパスのピンを隠す
+OptionsHideDropBlue	拾える青のドロップを隠す
+OptionsHideDropGold	拾える金のドロップを隠す
+OptionsHideDropGreen	拾える緑のドロップを隠す
+OptionsHideDropPartyBlue	パーティーメンバーに割り当てられた青のドロップを隠す
+OptionsHideDropPartyGold	パーティーメンバーに割り当てられた金のドロップを隠す
+OptionsHideDropPartyGreen	パーティーメンバーに割り当てられた緑のドロップを隠す
+OptionsHideDropPartyPurple	パーティーメンバーに割り当てられた紫のドロップを隠す
+OptionsHideDropPartyWhite	パーティーメンバーに割り当てられた白のドロップを隠す
+OptionsHideDropPurple	拾える紫のドロップを隠す
+OptionsHideDropWhite	拾える白のドロップを隠す
+OptionsHideDungeonChestPopup	ダンジョンの宝箱を開けたときの全画面ポップアップを隠す
+OptionsHideInExplorable	探索地に入るとオプションを隠す
+OptionsHideInOutpost	前哨地では隠す
+OptionsHideItemDescExplorable	探索地ではアイテムの説明を隠す（Altで表示）
+OptionsHideItemDescOutpost	前哨地ではアイテムの説明を隠す（Altで表示）
+OptionsHideKnownSkills	書物の使用、スキルの習得、スキルトレーナーとの会話で習得済みスキルを隠す
+OptionsHideNames	画面上のキャラクター名をランダムに置き換える
+OptionsHideNamesFriends	フレンドを別名で表示する
+OptionsHideNamesOthers	他のプレイヤーの名前を変える
+OptionsHideNamesSelf	自分の名前を変える
+OptionsHideNonElitesOnCapture	スキルを捕獲するときエリート以外のスキルをすべて隠す
+OptionsHideSkillDescExplorable	探索地ではスキルの説明を隠す（Altで表示）
+OptionsHideSkillDescOutpost	前哨地ではスキルの説明を隠す（Altで表示）
+OptionsHideStorePromo	キャラクター選択画面のストアのメッセージを隠す
+OptionsHighPriceThreshold	アイテム説明: 高価格のしきい値
+OptionsHotkeyAutoTriggers	ホットキーの自動発動を許可する (マップ移動、ウィンドウのフォーカス)
+OptionsHotkeyClicker	クリッカーのホットキー
+OptionsHotkeyClickerDelay	オートクリックの間隔 (ms)
+OptionsHotkeyCoinDrop	コイン落としのホットキー
+OptionsHotkeysActiveInHeader	「有効」チェックをヘッダーに表示
+OptionsHotkeysRunInHeader	「実行」ボタンをヘッダーに表示
+OptionsHotkeysWindow	ホットキーウィンドウ
+OptionsIdentifyAllCtrlClick	Ctrl+クリックですべて鑑定
+OptionsIdentifyAllMenu	キットのメニューに「すべて鑑定」
+OptionsIdentifyGreens	緑のアイテムを鑑定する
+OptionsInfoShowDialog	ダイアログを表示
+OptionsInfoShowItem	アイテムを表示
+OptionsInfoShowMap	マップを表示
+OptionsInfoShowMobcount	敵の数を表示
+OptionsInfoShowOpenChest	「ザンライ チェストを開く」ボタンを表示
+OptionsInfoShowPlayer	プレイヤーを表示
+OptionsInfoShowQuest	クエストを表示
+OptionsInfoShowResignlog	投降ログを表示
+OptionsInfoShowTarget	ターゲットを表示
+OptionsInfoShowWidgets	ウィジェットの切り替えを表示
+OptionsInfoWindow	情報
+OptionsInterfaceHeader	Eden インターフェース設定
+OptionsInventoryMarketSearch	アイテムのメニューに「GWMarketで検索」を表示
+OptionsInventoryMenuExplorable	探索地でのアイテムのメニュー
+OptionsInventoryMenuOutpost	前哨地でのアイテムのメニュー
+OptionsInventoryWholeStacks	既定でスタック全体を移動
+OptionsInventoryWikiLink	アイテムのメニューに「Guild Wars Wiki」を表示
+OptionsItemHighlight	インベントリ内の使用可能なアイテムを縁取る
+OptionsItemOverlayExplorable	探索地で輪郭を表示
+OptionsItemOverlayOutpost	前哨地で輪郭を表示
+OptionsKeepChat	キャラクター変更時にチャット履歴と送信メッセージを保持
+OptionsLastToResign	最後の未降参プレイヤーになったときチャットに表示する
+OptionsLatencyAverage	平均 ping を表示する
+OptionsLatencyRedThreshold	ping が赤になるしきい値
+OptionsLatencyTextSize	レイテンシ ウィジェット: 文字サイズ
+OptionsLatencyWidget	レイテンシを表示する
+OptionsLazyChestLooting	宝箱のらくらく回収
+OptionsLimitSignetsOfCapture	スキルウィンドウの捕獲のシグネットを10個までにする
+OptionsListChatAuthors	チャット フィルター: 非表示のプレイヤー
+OptionsListChatPatterns	および正規表現に一致するメッセージ:
+OptionsListChatWords	チャット フィルター: 非表示の語
+OptionsListCommandAliases	チャット コマンドの別名
+OptionsListDropsHideParty	パーティーメンバー向けに常に隠すアイテム (モデル ID)
+OptionsListDropsHideYours	自分向けに常に隠すアイテム (モデル ID)
+OptionsListDropsKeepParty	パーティーメンバー向けに隠さないアイテム (モデル ID)
+OptionsListDropsKeepYours	自分向けに隠さないアイテム (モデル ID)
+OptionsListHealth	体力ウィジェット: しきい値
+OptionsListHideNamesOwn	自分のキャラクター名を設定
+OptionsListLootBeacons	カスタムのアイテムビーコン
+OptionsListMinimapLines	ミニマップの線
+OptionsListMinimapMarkers	ミニマップのマーカー
+OptionsListMinimapPolygons	ミニマップの多角形
+OptionsListPartySort	パーティ ウィンドウの並び替え
+OptionsListPcons	Pcons: しきい値と順番
+OptionsListPreferredSkillOrders	スキルの優先順序
+OptionsListRangeCircles	範囲円
+OptionsListRerollExcluded	/reroll コマンドから除外するキャラクター
+OptionsListRerollPreferred	ジョブごとの優先キャラクター
+OptionsListSpecialNpcs	パーティ ウィンドウの特別な NPC
+OptionsListTeamspeak3ApiKey	Teamspeak 3 ClientQuery API キー
+OptionsListTradeAlerts	取引アラート：
+OptionsListTransmo	トランスモ NPC リスト
+OptionsListTravelAliases	/tp 用の前哨地の別名
+OptionsListTravelDestinations	トラベル ウィンドウ: ユーザーの行き先
+OptionsListTtsKeyElevenLabs	ElevenLabs API キー:
+OptionsListTtsKeyGoogle	Google Cloud API キー:
+OptionsListTtsKeyKokoro	Kokoro (セルフホスト) API キー:
+OptionsListTtsKeyOpenAi	OpenAI API キー:
+OptionsListTtsKeyPlayHt	Play.ht API キー:
+OptionsListTtsNpcVoices	現在のカスタム音声の割り当て:
+OptionsListTwitchChannel	Twitch チャンネル
+OptionsListTwitchToken	Twitch OAuth トークン
+OptionsLiveSplit	目標タイマー用 LiveSplit サーバー (127.0.0.1)
+OptionsLiveSplitFormat	LiveSplit の形式 (0: LiveSplit One JSON、1: サーバーコマンド)
+OptionsLiveSplitPort	LiveSplit サーバーのポート
+OptionsLockAlliesOnCall	コールしたターゲットにヒーローとペットを自動でロック
+OptionsLockpickLine	鍵のかかったチェストの名前の下に「ロックピックをN個所持」を表示する
+OptionsLoginLogo	ログイン画面のロゴ
+OptionsLootBeaconsBeamHeight	光の柱の高さ
+OptionsLootBeaconsBlue	青のアイテム
+OptionsLootBeaconsEnabled	ドロップに戦利品ビーコンを表示
+OptionsLootBeaconsGold	金のアイテム
+OptionsLootBeaconsGreen	緑のアイテム
+OptionsLootBeaconsHeader	戦利品ビーコン
+OptionsLootBeaconsPurple	紫のアイテム
+OptionsLootBeaconsReserved	ほかのパーティーメンバーに予約されたアイテムにもビーコンを表示
+OptionsLootBeaconsValueHigh	ゴールドの価値でビーコン: 上位
+OptionsLootBeaconsValueHighColour	上位: 色
+OptionsLootBeaconsValueHighThreshold	上位 (ゴールド)
+OptionsLootBeaconsValueLow	ゴールドの価値でビーコン: 下位
+OptionsLootBeaconsValueLowColour	下位: 色
+OptionsLootBeaconsValueLowThreshold	下位 (ゴールド)
+OptionsLootBeaconsWhite	白のアイテム
+OptionsLunarsDelay	ルナーの間隔（ミリ秒）：
+OptionsMainWindow	メイン ウィンドウ
+OptionsMainWindowCentre	テキストを中央揃え
+OptionsMainWindowIcons	アイコンを表示
+OptionsMainWindowOnePanel	新しいウィンドウを開くときに他のウィンドウを閉じる
+OptionsMainWindowShown	メイン ウィンドウを表示
+OptionsMapModsHeader	マップ MOD
+OptionsMapModsNone	マップ MOD はインストールされていません。
+OptionsMarketAutoRefresh	自動更新
+OptionsMarketPurchaseReport	GWMarket: ウィスパー後に購入を報告 (gwmarket.net)
+OptionsMarketRefreshInterval	間隔（秒）
+OptionsMarketWindow	GWMarket ウィンドウ (gwmarket.net)
+OptionsMaterialPricesWindow	素材価格ウィンドウを表示
+OptionsMaterialsManageGold	ゴールドを自動で管理
+OptionsMaterialsUseStock	手持ちを使う
+OptionsMaterialsWindow	素材
+OptionsMediumThreshold	中程度の持続時間の色（180 秒まで）:
+OptionsMerchantHideGolds	商人ウィンドウでゴールドアイテムを隠す
+OptionsMerchantHideUnsellable	商人ウィンドウで売却できないアイテムを隠す
+OptionsMerchantHideWeaponSets	武器セットとカスタマイズ品を商人のウィンドウに表示しない
+OptionsMerchantPriceInAccord	Melandru's Accord ではトレーダー価格の代わりに商人の固定価格を表示
+OptionsMinimapAgentAppearance	エージェントの外観ルールでコンパスのエージェントを色分け
+OptionsMinimapAllQuests	すべてのクエストマーカーを描く
+OptionsMinimapBackgroundColour	マップの背景
+OptionsMinimapChainAggroColour	連鎖敵対範囲 (敵ターゲット)
+OptionsMinimapCompassSymbols	コンパスにミニマップのシンボルを描く
+OptionsMinimapDrawKey	描画キー
+OptionsMinimapDrawingsColour	描画
+OptionsMinimapHeroControlsBackground	ヒーローフラグ操作の背景
+OptionsMinimapHeroFlagColour	ヒーローフラグの円の色
+OptionsMinimapHeroFlagThickness	ヒーローフラグの円の太さ
+OptionsMinimapHideCompassAgents	コンパスのエージェントを隠す
+OptionsMinimapHideCompassDrawings	コンパスの描画を隠す
+OptionsMinimapHideQuestMarker	コンパスのクエストマーカーを隠す
+OptionsMinimapHosColour	シャドウ ハートの範囲
+OptionsMinimapMarkerColour	カスタムマーカーの色
+OptionsMinimapMaxRangeBegin	最大距離の開始
+OptionsMinimapMaxRangeEnd	最大距離の終了
+OptionsMinimapMoveToKey	移動キー
+OptionsMinimapNorthColour	北の目印
+OptionsMinimapPingsColour	プレイヤーの合図
+OptionsMinimapReducePingSpam	エージェントへの合図の連打を減らす
+OptionsMinimapResAggroColour	蘇生時の敵対範囲 (死亡した味方のターゲット)
+OptionsMinimapShadowStepColour	瞬間移動の範囲
+OptionsMinimapShadowStepLineColour	瞬間移動の線
+OptionsMinimapShadowStepLineMaxColour	瞬間移動の線 (最大距離)
+OptionsMinimapShadowStepMarkColour	瞬間移動のマーカー
+OptionsMinimapShowHiddenNpcs	隠れた NPC を表示
+OptionsMinimapSymbolModifier	シンボルの補正
+OptionsMinimapTargetGadgets	ガジェットをターゲット
+OptionsMinimapTargetKey	ターゲットキー
+OptionsMissionMapAgents	エージェント
+OptionsMissionMapClickTarget	クリックでターゲット
+OptionsMissionMapEffects	効果
+OptionsMissionMapMinimap	ミッションマップにミニマップを表示
+OptionsMissionMapPings	合図と描画
+OptionsMissionMapRanges	範囲リング
+OptionsMissionMapSymbols	シンボル
+OptionsMissionMapWalkBorder	歩ける範囲の境界
+OptionsMissionMapWalkShade	歩けない範囲の陰影
+OptionsMissionMapWalkable	歩ける地形を表示
+OptionsModulesHeader	次の機能を有効にする:
+OptionsModulesNote	チェックを外すと、その機能の初期化と動作を完全に無効にします。
+OptionsNameTagColoursPointer	エージェントと名前タグの色: Eden > グラフィック > エージェントの外観
+OptionsNavmeshConnectionColour	接続の色 (地面)
+OptionsNavmeshConnectionColourHi	接続の色 (ほかの面)
+OptionsNavmeshOverlay	ナビメッシュオーバーレイ
+OptionsNavmeshSampleSpacing	地形のサンプル間隔
+OptionsNavmeshWallColour	壁の色 (地面)
+OptionsNavmeshWallColourHi	壁の色 (ほかの面)
+OptionsNavmeshWorldWidth	ワールドマップの線の幅:
+OptionsNavmeshWorldWidthUnit	単位:
+OptionsNicholasColour	ニコラス情報の文字の色
+OptionsNotepad	メモ帳ウィンドウを表示する
+OptionsNotepadTextSize	メモ帳: 文字サイズ
+OptionsNpcBubblesAsChat	NPCの吹き出しをエモートチャンネルに表示
+OptionsNpcDialogToEmote	NPCの会話をエモートチャンネルに送る
+OptionsObjectiveAutoAge	完了後に自動で /age を送る
+OptionsObjectiveCurrentRunWindow	現在のランを別ウィンドウに表示
+OptionsObjectiveDebugEvents	デバッグ: イベントを記録
+OptionsObjectiveDecimal	小数点を表示する
+OptionsObjectiveDetailed	詳細な目標を表示
+OptionsObjectiveEndColumn	「終了」列を表示する
+OptionsObjectivePastRuns	過去のランを表示
+OptionsObjectiveSaveRuns	ランをディスクに保存/読み込み
+OptionsObjectiveStartColumn	「開始」列を表示する
+OptionsObjectiveStartDate	ランの開始日時を表示
+OptionsObjectiveTimeColumn	「時間」列を表示する
+OptionsObjectiveTimer	目標タイマーを表示する
+OptionsObsPartyAttacksDealt	ほかのパーティーへの攻撃を表示 (A+)
+OptionsObsPartyAttacksReceived	ほかのパーティーからの攻撃を表示 (A-)
+OptionsObsPartyCancels	キャンセルを表示 (C)
+OptionsObsPartyCritsDealt	ほかのパーティーへのクリティカルを表示 (Cr+)
+OptionsObsPartyCritsReceived	ほかのパーティーからのクリティカルを表示 (Cr-)
+OptionsObsPartyDamageDealt	与えたダメージを表示 (Dmg+)
+OptionsObsPartyDamageReceived	受けたダメージを表示 (Dmg-)
+OptionsObsPartyDeaths	死亡を表示 (D)
+OptionsObsPartyGuildRank	プレイヤーのギルド順位を表示 (Rnk)
+OptionsObsPartyGuildRating	プレイヤーのギルドのレーティングを表示 (Rtg)
+OptionsObsPartyGuildTag	プレイヤーのギルドタグを表示 (Tag)
+OptionsObsPartyHealingDealt	回復量を表示 (Heal+)
+OptionsObsPartyHealingReceived	受けた回復を表示 (Heal-)
+OptionsObsPartyInterrupts	妨害を表示 (I)
+OptionsObsPartyKdr	KDR を表示 (KDR)
+OptionsObsPartyKills	撃破を表示 (K)
+OptionsObsPartyKnockdowns	ノックダウンを表示 (Kd)
+OptionsObsPartyMaxHp	最大体力を表示 (MaxHP)
+OptionsObsPartyPlayerNumber	プレイヤー番号を表示 (#)
+OptionsObsPartyProfession	ジョブを表示 (Prf)
+OptionsObsPartySkillsDealt	ほかのパーティーに使ったスキルを表示 (Sk+)
+OptionsObsPartySkillsReceived	ほかのパーティーからのスキルを表示 (Sk-)
+OptionsObsPartySkillsUsed	使ったスキルを表示 (Sk)
+OptionsObsPlayerAttempts	試行回数を表示 (Atm)
+OptionsObsPlayerCancels	キャンセルを表示 (C)
+OptionsObsPlayerComparison	プレイヤー比較を表示
+OptionsObsPlayerDamage	ダメージを表示
+OptionsObsPlayerDamageDetails	ダメージ詳細を表示
+OptionsObsPlayerFinishes	完了を表示 (F)
+OptionsObsPlayerIntegrity	整合性を表示 (Dbg)
+OptionsObsPlayerInterrupts	中断を表示 (I)
+OptionsObsPlayerOnSelf	自分に使ったスキルを表示
+OptionsObsPlayerTracking	追跡プレイヤーを表示
+OptionsObserverExplorable	すべての探索地で有効にする (実験的・サポート対象外)
+OptionsObserverExportWindow	観戦エクスポート
+OptionsObserverModule	観戦モードでデータを収集する
+OptionsObserverPartyWindow	観戦パーティー
+OptionsObserverPlayerWindow	観戦プレイヤー
+OptionsObserverTargetWindow	観戦ターゲット
+OptionsObserverTrimHench	傭兵の名前を短くする
+OptionsOit	順序非依存の透明度
+OptionsOnlyShowHintsOnce	ヒントを一度だけ表示
+OptionsPacketLoggerShowHours	時を表示
+OptionsPacketLoggerShowMillis	ミリ秒を表示
+OptionsPacketLoggerShowMinutes	分を表示
+OptionsPacketLoggerShowSeconds	秒を表示
+OptionsPacketLoggerTimestamp	タイムスタンプ
+OptionsPacketLoggerWindow	パケットロガー
+OptionsParticles	パーティクル
+OptionsPartyBroadcast	Party Broadcast: 前哨地のパーティー募集をアップロード (party.gwtoolbox.com)
+OptionsPartyEliteSummons	テングと近衛兵の召喚をそれぞれのエリートスキル名に変える
+OptionsPartyPlayerNumbers	パーティーウィンドウにプレイヤー番号を付ける
+OptionsPartyRemoveDeadImperials	死亡した近衛兵の味方を外す
+OptionsPartySearchShown	パーティー検索: 表示する種類
+OptionsPartySearchWindow	パーティー検索ウィンドウ
+OptionsPartySort	パーティーウィンドウのプレイヤーをジョブ順に並べ替える（ルールは party-sort.txt）
+OptionsPartySpecialNpcs	特別なNPCをパーティーウィンドウに追加する
+OptionsPathingMapCompass	コンパスのパスマップ
+OptionsPathingMapContourStep	等高線の間隔
+OptionsPathingMapContours	等高線
+OptionsPathingMapDimBlocked	パスマップで閉じた面を薄く表示
+OptionsPathingMapFillColour	パスマップの色
+OptionsPathingMapGradient	パスマップの高さグラデーション
+OptionsPathingMapMissionMap	ミッションマップのパスマップ
+OptionsPathingMapOff	オフ
+OptionsPathingMapOutlineColour	パスマップの輪郭
+OptionsPathingMapOver	地形の上
+OptionsPathingMapReplace	地形の代わり
+OptionsPathingMapShadowColour	パスマップの影
+OptionsPathingMapWorldMap	ワールドマップのパスマップ
+OptionsPconsByCharacter	消耗品をキャラクターごとに切り替え
+OptionsPconsDelay	消耗品の間隔（ミリ秒）：
+OptionsPconsDisableNotFound	見つからない消耗品を無効にする
+OptionsPconsEnabledColour	Pcons: 有効時の背景
+OptionsPconsHideAirText	スーペリオリティ エアの文字を抑える
+OptionsPconsHideCity	探索地では街用の Pcons を隠す
+OptionsPconsHideDrunkEffect	旧正月と酔いの画面効果を抑える
+OptionsPconsHideDrunkEmotes	酔いのエモートを抑える
+OptionsPconsHideDrunkText	旧正月と酔いの文字を抑える
+OptionsPconsHideLunarSkills	憑依と幸運のきざしを隠す
+OptionsPconsOffCinematic	ムービー開始時に消耗品をオフにする
+OptionsPconsOffDungeon	ダンジョン完了時に消耗品をオフにする
+OptionsPconsOffFinalRoom	アーゴズの棲処/深淵の最後の部屋で自動オフ
+OptionsPconsOffMapChange	マップ移動時に無効化
+OptionsPconsOffMission	ミッション完了時に消耗品をオフにする
+OptionsPconsOffObjectives	最終目標の達成時に自動オフ
+OptionsPconsOffVanquish	ヴァンクィッシュ完了時に消耗品をオフにする
+OptionsPconsPerRow	Pcons: 1 行のアイテム数
+OptionsPconsRefill	倉庫から補充
+OptionsPconsShiftCategory	Shift+クリックでカテゴリーを切り替え
+OptionsPconsShowAutoOff	消耗品の自動オフのチェックボックスを表示
+OptionsPconsShowEnableButton	有効/無効ボタンを表示
+OptionsPconsShowStorage	前哨地で倉庫の数量を表示
+OptionsPconsSize	Pcons: アイコンのサイズ
+OptionsPconsTickWithPcons	消耗品と一緒に準備完了マーク
+OptionsPconsTitleStatus	折りたたんだタイトルバーにチェック/バツのアイコンを表示
+OptionsPconsWindow	消耗品ウィンドウを表示（有効な消耗品を自動で使用）
+OptionsPerformanceSlowThreshold	低速モジュールのしきい値 (us)
+OptionsPerformanceStreamCsv	タイミングを CSV に記録
+OptionsPerformanceWindow	パフォーマンス
+OptionsPlaybookDrawMinimap	コンパスに Playbooks を描く
+OptionsPlaybookDrawMissionMap	ミッションマップに Playbooks を描く
+OptionsPlaybookDrawWorld	ゲーム世界に Playbooks を描く
+OptionsPlaybookDrawWorldMap	ワールドマップに Playbooks を描く
+OptionsPlaybookShowButton	Playbooks ボタンを表示
+OptionsPlaybookShowDistance	距離を表示
+OptionsPlaybookShowEmpty	有効な Playbook がなくてもウィジェットを表示
+OptionsPlaybookTextColour	Playbook ウィジェット: 文字の色
+OptionsPlaybookTextSize	Playbook ウィジェット: 文字サイズ
+OptionsPlaybookWidget	現在の Playbook
+OptionsPlaybooksWindow	Playbooks
+OptionsPlayerJoinOutpost	プレイヤーが前哨地に来たときチャットに表示する
+OptionsPlayerJoinParty	プレイヤーがパーティに参加したときチャットに表示する
+OptionsPlayerLeaveOutpost	プレイヤーが前哨地を去ったときチャットに表示する
+OptionsPlayerLeaveParty	プレイヤーがパーティを抜けたときチャットに表示する
+OptionsPlaystyleEnforce	このプロファイルを適用する
+OptionsPlaystyleWindow	プレイスタイル制限ウィンドウを表示 (チャレンジランのルール)
+OptionsPriceColour	トレーダー価格の文字色
+OptionsQolHeader	GWToolbox: 便利機能
+OptionsQuestDoubleClickTravel	クエストログでクエストをダブルクリックすると最寄りの前哨地へ移動する
+OptionsQuestFetchMissing	マップ読み込みごとに不足しているクエスト詳細を取得する
+OptionsQuestKeepCurrent	新しいクエストを受けても現在のクエストを維持する
+OptionsQuestLineColour	クエストラインの色
+OptionsQuestLineDistance	クエストラインの描画距離:
+OptionsQuestLineFog	クエストラインのフォグ (パーセント):
+OptionsQuestLineLerp	クエストラインの補間の細かさ:
+OptionsQuestLineLift	クエストラインの高さ:
+OptionsQuestLineOcclude	地形の後ろのクエストラインを隠す
+OptionsQuestPath	アクティブなクエストのマーカーまでの経路を表示する
+OptionsQuestPathAllQuests	すべてのクエストへの経路を表示
+OptionsQuestPathCompass	コンパスに表示
+OptionsQuestPathDotted	地面のクエスト経路を破線で表示
+OptionsQuestPathMissionMap	ミッションマップに表示
+OptionsQuestPathRecalc	移動後に再計算（ゲーム単位）：
+OptionsQuestPathTerrain	ワールドの地面に表示
+OptionsQuestPathThickness	線の太さ:
+OptionsQuestPathWidthUnit	単位:
+OptionsQuestPathWorldMap	ワールドマップに表示
+OptionsReflectionProbe	反射プローブ
+OptionsRememberOnlineStatus	キャラクター選択でもオンライン状態を記憶する
+OptionsRemoveMinSkillWarmup	詠唱バーを表示する1.5秒の下限をなくす。
+OptionsRenderScale	レンダースケール:
+OptionsRenderScale150	150%
+OptionsRenderScale200	200%
+OptionsRenderScaleOff	100% (オフ)
+OptionsRerollRejoinParty	変更後にパーティーに再参加する
+OptionsRerollReturnOnFail	失敗したら元のキャラクターに戻る
+OptionsRerollTravelBack	変更後に同じ場所へ移動する
+OptionsRerollWindow	キャラクター変更ウィンドウ
+OptionsRestartNote	影、透明度、環境遮蔽、水面の反射、パーティクル、ステージ制限はすぐに変わります。その他は次のマップ読み込み時に変わります。
+OptionsRetryMapTravel	区域が満員なら自動で再試行する
+OptionsReuseIdKit	鑑定キットを自動で再使用
+OptionsReuseSalvageKit	分解キットを自動で再使用
+OptionsRoundUp	整数を切り上げる
+OptionsSalvageAllCtrlClick	Ctrl+クリックですべて分解
+OptionsSalvageAllMenu	キットのメニューに「すべて分解」
+OptionsSalvageColour	アイテム説明: サルベージ情報の色
+OptionsSalvageFromBackpack	「すべて分解」の対象にバックパックを含める
+OptionsSalvageFromBag1	「すべて分解」の対象にバッグ 1 を含める
+OptionsSalvageFromBag2	「すべて分解」の対象にバッグ 2 を含める
+OptionsSalvageFromBeltPouch	「すべて分解」の対象にベルトポーチを含める
+OptionsSalvageNicholasItems	ニコラスのアイテムを分解
+OptionsSalvageRareMats	レア素材を分解
+OptionsSaveChat	チャット履歴をディスクに保存（アカウントごと）
+OptionsSaveLocationData	位置データを保存
+OptionsScreenLight	スクリーンスペースの光
+OptionsSearchHint	オプションを検索
+OptionsSearchKey	検索キーを割り当て
+OptionsSearchNone	一致するオプションはありません
+OptionsServerInfoWidget	サーバー情報ウィジェット
+OptionsServerLocation	サーバーの都市と国を表示 (api.ipgeolocation.io に問い合わせ)
+OptionsShadowFarHalf	遠方の影のカスケード: 半解像度
+OptionsShadowSize	シャドウマップのサイズ:
+OptionsShadowSize2048	2048
+OptionsShadowSize3072	3072
+OptionsShadowSize4096	4096
+OptionsShadowTransmit	透ける物体の色付きの影
+OptionsShadows	影:
+OptionsShadowsBaked	ベイク済み（クライアント）
+OptionsShadowsDynamic	動的
+OptionsShadowsOff	オフ
+OptionsShareExport	設定をエクスポート...
+OptionsShareImport	設定をインポート...
+OptionsShareUndo	最後のインポートを元に戻す
+OptionsShoreFoam	岸辺の泡
+OptionsShortThreshold	短い持続時間の色（180 秒まで）:
+OptionsShorthandItemPing	武器セット通知でアイテムの短い説明を送る
+OptionsShotOnBossKill	ボスを倒したとき自動でスクリーンショット
+OptionsShotOnDungeon	ダンジョン完了時に自動でスクリーンショット
+OptionsShotOnMission	ミッション完了時に自動でスクリーンショット
+OptionsShotOnTitleMaxed	称号が最大になったとき自動でスクリーンショット
+OptionsShotOnVanquish	ヴァンクィッシュ完了時に自動でスクリーンショット
+OptionsShowAccountInventory	アイテムのツールチップにアカウントの所持品を表示
+OptionsShowInMainWindow	メイン ウィンドウに表示
+OptionsShowNicholasInfo	アイテムのツールチップに旅人ニコラスの情報を表示
+OptionsShowSalvageInfo	アイテムのツールチップに分解で得られる素材を表示する
+OptionsSkillColourBorder	スキル バー: 枠の色
+OptionsSkillColourLong	スキル バー: 長い効果の色
+OptionsSkillColourMedium	スキル バー: 中程度の効果の色
+OptionsSkillColourOutline	スキル バー: 文字の縁取りの色
+OptionsSkillColourShort	スキル バー: 短い効果の色
+OptionsSkillColourText	スキル バー: 文字の色
+OptionsSkillEffectBarColour	スキルバーの効果: 効果時間に応じて効果を色分け
+OptionsSkillEffectColourBackground	スキルバーの効果: 背景の色
+OptionsSkillEffectColourBorder	スキルバーの効果: 枠の色
+OptionsSkillEffectColourProgress	スキルバーの効果: 進行バーの色
+OptionsSkillEffectColourText	スキルバーの効果: 文字の色
+OptionsSkillEffectFlipOrder	スキルバーの効果: 効果の順序を逆に
+OptionsSkillEffectMonitor	スキルバー: 効果モニターを表示
+OptionsSkillEffectMultiple	スキルバーの効果: 複数の効果を表示
+OptionsSkillEffectOffset	スキルバーの効果: オフセット (200 = 0)
+OptionsSkillEffectSize	スキルバーの効果: 効果の高さ
+OptionsSkillEffectSymmetric	スキルバーの効果: スキルバーの両側に効果を表示
+OptionsSkillEffectTextColour	スキルバーの効果: 効果時間に応じて文字を色分け
+OptionsSkillEffectTextSize	スキルバーの効果: 文字サイズ
+OptionsSkillListWindow	スキル一覧
+OptionsSkillMonitorAllies	スキルモニター: パーティー外 (味方) も表示
+OptionsSkillMonitorBackground	スキルモニター: 背景
+OptionsSkillMonitorBorder	スキルモニター: 状態の枠の太さ
+OptionsSkillMonitorCancelled	スキルモニター: キャンセル
+OptionsSkillMonitorCasting	スキルモニター: 詠唱中
+OptionsSkillMonitorCompleted	スキルモニター: 完了
+OptionsSkillMonitorFlip	スキルモニター: 履歴の向きを反転 (左/右)
+OptionsSkillMonitorHideOutpost	スキルモニター: 前哨地で隠す
+OptionsSkillMonitorIndicatorColour	スキルモニター: 詠唱インジケーターの色
+OptionsSkillMonitorIndicatorHeight	スキルモニター: 詠唱インジケーターの高さ
+OptionsSkillMonitorInterrupted	スキルモニター: 妨害された
+OptionsSkillMonitorLength	スキルモニター: 履歴の長さ
+OptionsSkillMonitorOffset	スキルモニター: パーティーウィンドウからのずれ (500 = 0)
+OptionsSkillMonitorOverlay	スキルモニター: 体力バーの上に表示
+OptionsSkillMonitorThreshold	スキルモニター: 詠唱インジケーターのしきい値 (ms)
+OptionsSkillMonitorTimeout	スキルモニター: 履歴の保持時間 (ms)
+OptionsSkillMonitorWidget	スキルモニターを表示
+OptionsSkillRecharge	スキルにリチャージのカウントダウンを表示
+OptionsSkillRingsAoeColour	範囲効果の半径
+OptionsSkillRingsAtTarget	範囲効果のリングを現在のターゲットに表示
+OptionsSkillRingsDistance	描画距離
+OptionsSkillRingsEarshotColour	声の届く範囲 (シャウト、チャント)
+OptionsSkillRingsEffectColour	常時効果
+OptionsSkillRingsEnabled	カーソルを合わせたスキルの範囲を地面に表示
+OptionsSkillRingsHeader	スキル範囲リング
+OptionsSkillRingsLift	持ち上げる高さ
+OptionsSkillRingsOpacity	不透明度 (%)
+OptionsSkillRingsThickness	リングの太さ
+OptionsSkillStatsAbsValues	スキル使用回数を表示
+OptionsSkillStatsClickPrint	Ctrl+左クリックでスキル統計を表示
+OptionsSkillStatsPercValues	スキル使用率を表示
+OptionsSkillStatsWindow	パーティのスキル統計ウィンドウを表示
+OptionsSkillbarHeader	GWToolbox スキルバー
+OptionsSkipFactionDonateName	派閥ポイントを寄付するときキャラクター名の入力を省く
+OptionsSkipGoldSellConfirm	金色/緑色アイテム売却時の確認を無効にする
+OptionsSnowGlint	雪が日光できらめく
+OptionsSortEquipmentPack	装備パックを含める
+OptionsSortInventoryMenu	アイテムのメニューに「インベントリを整理」
+OptionsSpawnBlockedDrops	ブロックしたアイテムをすべて出す (%num1%)
+OptionsStageClamp	テクスチャステージを制限（Direct3D 9）
+OptionsStopScreenShake	スキルや効果による画面の揺れを止める
+OptionsStorageCtrlClick	Ctrl+クリックでアイテムを倉庫に出し入れする
+OptionsStorageMaterialsToPane	クリックで素材を開いている倉庫のタブに移す
+OptionsStorageToPane	クリックでアイテムを開いている倉庫のタブに移す
+OptionsStringDecoderWindow	文字列デコーダー
+OptionsTabEden	Eden
+OptionsTabGraphics	Eden グラフィック
+OptionsTabInterface	Eden インターフェース
+OptionsTargetInfoAutoHide	何もターゲットしていないときは自動的に隠す
+OptionsTargetInfoWindow	ターゲット情報
+OptionsTbAutoSize	自動サイズ
+OptionsTbCollapseResize	折りたたみ/展開時に自動でサイズ変更
+OptionsTbCollapsedH	折りたたみ時の高さ
+OptionsTbCollapsedW	折りたたみ時の幅
+OptionsTbExpandedH	展開時の高さ
+OptionsTbExpandedW	展開時の幅
+OptionsTbLayout	ウィンドウのレイアウト
+OptionsTbLockPosition	位置を固定
+OptionsTbLockSize	サイズを固定
+OptionsTbPositionX	位置 X
+OptionsTbPositionY	位置 Y
+OptionsTbSettingFilterHint	設定を絞り込む...
+OptionsTbSettingHelp	Toolbox の設定用チャットコマンド
+OptionsTbShowClose	閉じるボタンを表示
+OptionsTbShowTitlebar	タイトルバーを表示
+OptionsTbSizeH	サイズの高さ
+OptionsTbSizeW	サイズの幅
+OptionsTbSnapCompass	コンパス
+OptionsTbSnapEffects	エフェクト モニター
+OptionsTbSnapInventory	インベントリ
+OptionsTbSnapMissionMap	ミッションマップ
+OptionsTbSnapNone	なし
+OptionsTbSnapOffsetX	吸着オフセット X
+OptionsTbSnapOffsetY	吸着オフセット Y
+OptionsTbSnapQuestLog	クエストログ
+OptionsTbSnapSkillbar	スキル バー
+OptionsTbSnapTarget	ターゲット
+OptionsTbSnapToFrame	フレームに吸着
+OptionsTbSnapUpkeep	持続モニター
+OptionsTbSnapWeaponBar	武器バー
+OptionsTeamspeak3Enabled	Teamspeak 3 連携を有効にする
+OptionsTeamspeak3Host	ホスト:
+OptionsTeamspeak3Note	/ts3 コマンドで現在のサーバー情報をチャットに送ります
+OptionsTeamspeak3Server	サーバー:
+OptionsTeamspeak3Users	ユーザー:
+OptionsTeamspeak5Enabled	Teamspeak 5 連携を有効にする
+OptionsTeamspeak5Note	/ts5 コマンドで現在のサーバー情報をチャットに送ります
+OptionsTerrainGloss	地形の光沢
+OptionsTextSize	文字サイズ
+OptionsTickIsToggle	準備完了チェックを切り替え式にする
+OptionsTimerAlsoInstance	インスタンスタイマーも表示する
+OptionsTimerClickPrint	タイマーを Ctrl+クリックして時間を表示
+OptionsTimerDecimals	小数点以下の桁数
+OptionsTimerDeep	ディープのアスペクト
+OptionsTimerDoa	DoA の洞窟
+OptionsTimerExtraTextSize	タイマー ウィジェット: 追加タイマーの文字サイズ
+OptionsTimerHideOutpost	前哨地では隠す
+OptionsTimerInstance	インスタンスタイマー（オフで実時間）
+OptionsTimerNeverReset	リセットしない
+OptionsTimerPrintObjective	目標達成時に時間を表示する
+OptionsTimerPrintZoning	探索地を出るときに時間を表示する
+OptionsTimerSpiritDisplacement	ディスプレイス
+OptionsTimerSpiritEoe	EoE
+OptionsTimerSpiritFamine	ファミン
+OptionsTimerSpiritFrozenSoil	フローズン ソイル
+OptionsTimerSpiritLife	ライフ
+OptionsTimerSpiritQz	QZ
+OptionsTimerSpiritRecuperation	リキューパレーション
+OptionsTimerSpiritShelter	シェルター
+OptionsTimerSpiritSymbiosis	シンビオシス
+OptionsTimerSpiritUnion	ユニオン
+OptionsTimerSpiritWinds	ウインド
+OptionsTimerSpiritWinnowing	ウィノウイング
+OptionsTimerSpirits	スピリットのタイマーを表示する
+OptionsTimerStopAtObjective	目標達成時にタイマーを止める
+OptionsTimerTextSize	タイマー ウィジェット: 文字サイズ
+OptionsTimerTraps	ダンジョンの罠
+OptionsTimerUrgoz	ウルゴズの扉
+OptionsTimerWidget	タイマーを表示する
+OptionsTitleAutoMap	現在のマップの称号を表示 (例: アスラ地域ではアスラ)
+OptionsTitleBarHeight	称号バーの高さ (px):
+OptionsTitleColourBackground	称号トラッカー: 進行バーの背景色
+OptionsTitleColourBar	称号トラッカー: 進行バーの色
+OptionsTitleColourLabel	称号トラッカー: 称号名の色
+OptionsTitleColourOverlay	称号トラッカー: 進行バー上の文字の色
+OptionsTitleColourTier	称号トラッカー: ランクの色
+OptionsTitleCommandDefault	'/title' コマンドの既定の動作
+OptionsTitleHeroSort	ヒーロー画面の称号を進行度順に並べる
+OptionsTitleHideCompleted	完了した称号を隠す
+OptionsTitleTierProgress	現在のランクで進行度を表示
+OptionsTitleTracker	称号の進行状況を表示
+OptionsToastAllowHeader	ゲームが次の状態のときに通知を許可
+OptionsToastBackground	バックグラウンド
+OptionsToastChangeTitle	通知時にウィンドウのタイトルを変更する
+OptionsToastEveryoneTicked	全員準備完了
+OptionsToastExplorable	探索地
+OptionsToastFlashHeader	タスクバーを点滅させるとき
+OptionsToastFocus	フォーカス中
+OptionsToastHeader	デスクトップ通知を送るとき
+OptionsToastLastToTick	最後の準備待ち
+OptionsToastMinimised	最小化
+OptionsToastOutpost	前哨地
+OptionsToastResurrection	蘇生
+OptionsToastTest	テスト通知を送る
+OptionsToastTestOutcome	テスト通知
+OptionsToastWhisper	ウィスパー
+OptionsToolboxAlpha	Toolbox のウィンドウの不透明度 (%)
+OptionsToolboxClampWindows	大きくなったウィンドウを画面内に収める
+OptionsToolboxCloseExplorable	閉じるボタンを表示: 探索地
+OptionsToolboxCloseOutpost	閉じるボタンを表示: 前哨地
+OptionsToolboxCogExplorable	歯車を表示: 探索地
+OptionsToolboxCogOutpost	歯車を表示: 前哨地
+OptionsToolboxHideOnLoading	ロード画面で Toolbox を隠す
+OptionsToolboxShotExplorable	スクリーンショットボタンを表示: 探索地
+OptionsToolboxShotOutpost	スクリーンショットボタンを表示: 前哨地
+OptionsTradeFeedAscalon	大火災前アスカロン AE1 の取引チャットを自分の取引チャットに送る (ascalon.gwtoolbox.com に接続)
+OptionsTradeFeedKamadan	カマダン AE1 の取引チャットを自分の取引チャットに送る (kamadan.gwtoolbox.com に接続)
+OptionsTradeFilterAlerts	取引アラートを含むメッセージのみ表示
+OptionsTradeFilterLocal	取引フィルターをローカルの取引メッセージにも適用
+OptionsTradeOnAltClick	Alt+クリックでアイテムをトレードに出す
+OptionsTradeOnDoubleClick	ダブルクリックでアイテムをトレードに出す
+OptionsTradeWindow	取引ウィンドウ (開いている間 kamadan.gwtoolbox.com を検索)
+OptionsTraderPrices	アイテムのツールチップにトレーダー価格を表示 (GWToolbox の相場を取得)
+OptionsTraderValueForMats	分解素材の横にトレーダー価格を表示 (GWToolbox の相場を取得)
+OptionsTravelCloseOnTravel	移動時に閉じる
+OptionsTravelCollapseOnTravel	移動時に折りたたむ
+OptionsTravelSearchEnglish	英語のマップ名を使用
+OptionsTravelWindow	移動ウィンドウ
+OptionsTravelZaishenButtons	ザイシンクエストのボタンを表示
+OptionsTtsApiConfig	API の設定:
+OptionsTtsBubbleRange	NPC の吹き出しの範囲
+OptionsTtsBubblesExplorable	探索地で吹き出しを読み上げる
+OptionsTtsBubblesOutpost	前哨地で吹き出しを読み上げる
+OptionsTtsBubblesParty	ほかのパーティーメンバーの吹き出しを読み上げる
+OptionsTtsDialogs	NPC の会話を読み上げる
+OptionsTtsExplorable	探索地で読み上げる
+OptionsTtsFirstDialog	NPC の最初の会話だけを処理
+OptionsTtsFirstSentence	会話の最初の文だけを処理
+OptionsTtsFirstSentenceNote	注意: 選んだ TTS API では、NPC の会話の最初の文だけが処理されます。
+OptionsTtsGoodbyes	NPC の会話を閉じたときに別れのあいさつを再生
+OptionsTtsNonFriendly	友好的でない NPC のセリフを読み上げる
+OptionsTtsNoteGoogle	注意: Google Cloud プロジェクトで Text-to-Speech API を有効にしてください
+OptionsTtsNoteGwDevHub	GWDevHub が提供する、Guild Wars プレイヤー専用の無料 TTS サービスです
+OptionsTtsNoteKokoro	API キーの欄に Kokoro-FastAPI サーバーの URL を入れてください (既定: http://localhost:8880)
+OptionsTtsNotePlayHt	注意: Play.ht には API キーとユーザー ID の両方が必要です
+OptionsTtsOutposts	前哨地で読み上げる
+OptionsTtsProvider	TTS サービス
+OptionsTtsProviderElevenLabs	ElevenLabs
+OptionsTtsProviderGoogle	Google Cloud
+OptionsTtsProviderGwDevHub	GWDevHub TTS
+OptionsTtsProviderHeading	TTS プロバイダー:
+OptionsTtsProviderKokoro	Kokoro (セルフホスト)
+OptionsTtsProviderOpenAi	OpenAI
+OptionsTtsProviderPlayHt	Play.ht
+OptionsTtsRaceAsura	読み上げる種族: アスラ
+OptionsTtsRaceCentaur	読み上げる種族: ケンタウロス
+OptionsTtsRaceCharr	読み上げる種族: チャール
+OptionsTtsRaceDwarf	読み上げる種族: ドワーフ
+OptionsTtsRaceHuman	読み上げる種族: 人間
+OptionsTtsRaceNorn	読み上げる種族: ノルン
+OptionsTtsRaceTengu	読み上げる種族: テング
+OptionsTtsSignup	ここをクリックして %str1% の API 認証情報を取得
+OptionsTtsStopOnClose	会話ウィンドウを閉じたら読み上げを止める
+OptionsTtsVendors	商人やトレーダーのあいさつを再生
+OptionsTtsVoiceLog	最近のアクティビティ:
+OptionsTtsVoiceLogEmpty	最近のアクティビティはありません
+OptionsTtsVoicesHeading	NPC のカスタム音声の割り当て:
+OptionsTtsVoicesHelp1	NPC ID で個々の NPC に特定の音声を割り当てます。
+OptionsTtsVoicesHelp2	音声の設定 (安定性、類似度など) は NPC の地域/性別から引き継がれます。
+OptionsTtsWarning	警告: 会話の行を多く処理するほど API クレジットを多く消費します!
+OptionsTwitchColour	Twitch の色
+OptionsTwitchEnabled	Twitch 連携を有効にする
+OptionsTwitchGetToken	ここをクリックして Twitch OAuth トークンを取得
+OptionsTwitchNote	変更後は再接続すると新しい情報が使われます
+OptionsTwitchNotifyJoin	ユーザーの参加を通知
+OptionsTwitchNotifyLeave	ユーザーの退出を通知
+OptionsTwitchShowMessages	チャットウィンドウにメッセージを表示
+OptionsValueDays	%num1% 日
+OptionsValueDecimal	.
+OptionsValueDegrees	%num1%°
+OptionsValueFps	%num1% FPS
+OptionsValueHz	%num1% Hz
+OptionsValueMinutes	%num1% 分
+OptionsValueMs	%num1% ms
+OptionsValuePercent	%num1%%
+OptionsValuePx	%num1% px
+OptionsValueSeconds	%num1% 秒
+OptionsVanquishColourAlive	敵 (生存)
+OptionsVanquishColourBorder	マップの境界
+OptionsVanquishColourCompass	コンパス範囲
+OptionsVanquishColourFog	未探索の霧
+OptionsVanquishColourFrontier	境界線
+OptionsVanquishColourInaccessible	行けない領域
+OptionsVanquishColourOutline	敵の輪郭
+OptionsVanquishColourStale	敵 (最後に分かった位置)
+OptionsVanquishCompass	コンパス上
+OptionsVanquishMarkerSize	敵マーカーのサイズ
+OptionsVanquishMissionMap	ミッションマップ上
+OptionsVanquishOverlay	殲滅オーバーレイ
+OptionsVanquishWidget	ヴァンクィッシュウィジェットを表示する
+OptionsVanquishWorldMap	ワールドマップ上
+OptionsWaterDepth	水の深さと光の模様
+OptionsWaterReflections	水面の反射
+OptionsWeather	天候を表示（雨・雪・霧・砂塵）
+OptionsWeatherAshfall	降灰を許可
+OptionsWeatherAuto	自動天候（マップの気候に従う）
+OptionsWeatherBlizzard	吹雪を許可
+OptionsWeatherChanceAshfall	降灰の確率
+OptionsWeatherChanceBlizzard	吹雪の確率
+OptionsWeatherChanceFog	霧の確率
+OptionsWeatherChanceHeavyRain	大雨の確率
+OptionsWeatherChanceLightRain	小雨の確率
+OptionsWeatherChanceSandstorm	砂嵐の確率
+OptionsWeatherChanceSnow	雪の確率
+OptionsWeatherChangeMax	天候が変わるまでの最長時間（分）
+OptionsWeatherChangeMin	天候が変わるまでの最短時間（分）
+OptionsWeatherClear	晴れ: %num1%%
+OptionsWeatherClimate	気候を固定
+OptionsWeatherClimateArid	天候の確率: 乾燥
+OptionsWeatherClimateDesertous	天候の確率: 砂漠
+OptionsWeatherClimateMountainous	天候の確率: 山岳
+OptionsWeatherClimateNameArid	乾燥
+OptionsWeatherClimateNameDesertous	砂漠
+OptionsWeatherClimateNameMountainous	山岳
+OptionsWeatherClimateNameTemperate	温帯
+OptionsWeatherClimateNameTropical	熱帯
+OptionsWeatherClimateNameVolcanic	火山
+OptionsWeatherClimateNone	なし (マップの気候)
+OptionsWeatherClimateTemperate	天候の確率: 温帯
+OptionsWeatherClimateTropical	天候の確率: 熱帯
+OptionsWeatherClimateVolcanic	天候の確率: 火山
+OptionsWeatherClimatesHeader	気候
+OptionsWeatherConditionsHeader	天候
+OptionsWeatherFog	霧を許可
+OptionsWeatherHeavyRain	大雨を許可
+OptionsWeatherHideMapOwn	ゲーム本来の雨と雪を隠す
+OptionsWeatherLightRain	小雨を許可
+OptionsWeatherSandstorm	砂嵐を許可
+OptionsWeatherSnow	雪を許可
+OptionsWeatherVolumetric	ボリュームフォグ
+OptionsWeatherWindow	天候の設定ウィンドウを表示
+OptionsWhisperEchoToWhisper	送信したウィスパーをウィスパーチャンネルに送る
+OptionsWidgetsUnlocked	すべての移動ロックを解除
+OptionsWindowTitle	ウィンドウのタイトルをプレイ中のキャラクター名にする
+OptionsWorldMapEliteLocations	エリートスキルの取得場所を表示
+OptionsWorldMapLockedColour	ロックされたエリア
+OptionsWorldMapQuestActiveColour	進行中のクエスト
+OptionsWorldMapQuestMenu	ワールドマップでクエストの目的地を右クリックしてクエスト操作を表示する
+OptionsWorldMapQuestOtherColour	ほかのクエスト
+OptionsWorldMapWheelZoom	マウスホイールでワールドマップを拡大縮小
+OptionsXpProgress	経験値バーに現在のレベルの代わりに経験値の進行状況を表示
+PacketLoggerInstanceTimestamp	インスタンス時間
+PacketLoggerLocalTimestamp	ローカル時刻
+PacketLoggerNoTimestamp	タイムスタンプなし
+PadActionBack	戻る（閉じる、ターゲット解除）
+PadActionCursor	ゲームパッドカーソル
+PadActionInteract	選択した操作を実行
+PadActionInventory	インベントリ
+PadActionNames	名前を表示
+PadActionNextInteraction	次の操作
+PadActionNextOnScreen	画面上の次
+PadActionNextWeaponSet	次の武器セット
+PadActionParty	パーティーウィンドウ
+PadActionPrevOnScreen	画面上の前
+PadActionPrevWeaponSet	前の武器セット
+PadActionStartMenu	スタートメニュー
+PadActionTargetCycle	同じ種類のターゲットを順に選択
+PadButtonBack	Back
+PadButtonDpadDown	十字キー下
+PadButtonDpadLeft	十字キー左
+PadButtonDpadRight	十字キー右
+PadButtonDpadUp	十字キー上
+PadButtonLeftStick	左スティック押し込み
+PadButtonRightStick	右スティック押し込み
+PadButtonStart	Start
+PadHeader	ゲームパッドのボタン
+PadHold	長押し
+PadNone	(なし)
+PadPress	押す
+PadSet	ボタンの組み合わせ:
+PadSetLt	LT を押したまま
+PadSetNone	トリガーなし
+PadSetRt	RT を押したまま
+PartyBroadcastNotice	パーティ配信がオンです: 前哨地で、Eden は地区のパーティー検索 (各リーダーの名前とメッセージ) と、パーティーにいる近くのプレイヤーの名前を party.gwtoolbox.com に送ります。オプションの「パーティ配信」でオフにできます。
+PartySearchDescription	説明
+PartySearchDistrict	区域
+PartySearchGuild	ギルド
+PartySearchHardMode	ハードモード
+PartySearchHunting	狩り
+PartySearchLeader	パーティーリーダー
+PartySearchLocal	ローカル
+PartySearchMission	ミッション
+PartySearchQuest	クエスト
+PartySearchSize	人数
+PartySearchTitle	パーティー検索
+PartySearchTrade	トレード
+PconAlcohol	アルコール
+PconApple	リンゴ
+PconArmor	鎧
+PconBirdsEye	鳥瞰
+PconBlueRock	青ロック
+PconCity	街の加速
+PconCorn	コーン
+PconCupcake	カップケーキ
+PconEgg	卵
+PconEssence	エッセンス
+PconFeast	ごちそう
+PconGrail	聖杯
+PconGreenRock	緑ロック
+PconKabob	ケバブ
+PconLunars	ルナー
+PconPie	パイ
+PconRedRock	赤ロック
+PconRefillAmber	Amber
+PconRefillArctic	Arctic
+PconRefillCelestial	Celest
+PconRefillChitinous	Chitin
+PconRefillDemonic	Demon
+PconRefillFossilized	Fossil
+PconRefillFrosty	Frosty
+PconRefillGelatinous	Gel
+PconRefillGhastly	Ghast
+PconRefillGhostInTheBox	Ghost
+PconRefillHoneycomb	巣
+PconRefillImperialGuard	近衛兵
+PconRefillJadeite	Jade
+PconRefillLockpick	カギ
+PconRefillMercantile	Merch
+PconRefillMischievous	Mischf
+PconRefillMobstopper	ホイホイ
+PconRefillMysterious	Myst
+PconRefillMystical	Mystic
+PconRefillNameAmber	Amber Summoning Stone
+PconRefillNameArctic	Arctic Summoning Stone
+PconRefillNameCelestial	Celestial Summoning Stone
+PconRefillNameChitinous	Chitinous Summoning Stone
+PconRefillNameDemonic	Demonic Summoning Stone
+PconRefillNameFossilized	Fossilized Summoning Stone
+PconRefillNameFrosty	Frosty Summoning Stone
+PconRefillNameGelatinous	Gelatinous Summoning Stone
+PconRefillNameGhastly	Ghastly Summoning Stone
+PconRefillNameGhostInTheBox	Ghost in the Box
+PconRefillNameHoneycomb	ミツバチの巣
+PconRefillNameImperialGuard	近衛兵の支援要請書
+PconRefillNameJadeite	Jadeite Summoning Stone
+PconRefillNameLockpick	万能カギ
+PconRefillNameMercantile	Mercantile Summoning Stone
+PconRefillNameMischievous	Mischievous Summoning Stone
+PconRefillNameMobstopper	ワルモノ ホイホイ
+PconRefillNameMysterious	Mysterious Summoning Stone
+PconRefillNameMystical	Mystical Summoning Stone
+PconRefillNamePowerstone	Powerstone of Courage
+PconRefillNamePumpkinCookie	Pumpkin Cookie
+PconRefillNameResScroll	Scroll of Resurrection
+PconRefillNameSeal	龍の帝国の証
+PconRefillNameTengu	テング サポート フレア
+PconRefillNameWarHorn	シャイニングブレード ウォー ホーン
+PconRefillNameZaishen	Zaishen Summoning Stone
+PconRefillPowerstone	Pstone
+PconRefillPumpkinCookie	Cookie
+PconRefillResScroll	Res
+PconRefillSeal	証
+PconRefillTengu	テング
+PconRefillWarHorn	ホーン
+PconRefillZaishen	Zaish
+PconSalad	サラダ
+PconScroll	経験値の巻物
+PconSoup	スープ
+PconStalker	ストーカー
+PconTrifecta	トライフェクタ
+PconWarSupply	軍需品
+PconsDisabled	無効
+PconsEnabled	有効
+PconsLow	{} が残りわずかです
+PconsNoMore	{} のアイテムがもうありません
+PconsOffBoss	ボスでオフ
+PconsOffEnd	終了時にオフ
+PconsTitle	消耗品
+PhoneBackAgain	もう一度「戻る」を押すと終了します
+PickerAllCampaigns	すべてのキャンペーン
+PickerAllProfessions	すべてのジョブ
+PickerByCampaign	キャンペーン別
+PickerByProfession	ジョブ別
+PickerClear	クリア
+PickerNoMatch	一致するスキルはありません
+PickerNoProfession	ジョブなし
+PickerProfessionsTitle	ジョブ
+PickerSearch	スキルを検索
+PickerSelected	%num1% 個選択中
+PickerSkillsTitle	スキル
+PlaybookAway	あと %num1%
+PlaybookEditorAddCorner	角を追加
+PlaybookEditorAddEntry	項目を追加
+PlaybookEditorArrowSize	サイズ
+PlaybookEditorArrowSpacing	間隔
+PlaybookEditorAuthor	作者
+PlaybookEditorCaption	Playbook: %str1%
+PlaybookEditorCentre	中心
+PlaybookEditorColour	色
+PlaybookEditorCorner	角
+PlaybookEditorDirection	方向の矢印
+PlaybookEditorDrawOnMap	マップに描画
+PlaybookEditorEnd	終点
+PlaybookEditorEntries	%num1% 項目
+PlaybookEditorExclude	...ただし、スキルバーにこれらのスキルがひとつもないとき
+PlaybookEditorFileExists	%str1% というファイルはすでにあります
+PlaybookEditorFilled	塗りつぶし
+PlaybookEditorGwinchesOf	gwinch 以内:
+PlaybookEditorInclude	...スキルバーにこれらのスキルがあるとき
+PlaybookEditorLines	指示 (1 行に 1 つ)
+PlaybookEditorLoadFailed	Playbook を読み込めませんでした
+PlaybookEditorMap	マップ
+PlaybookEditorName	名前
+PlaybookEditorNoTitle	Playbook にタイトルを付けてください
+PlaybookEditorNone	なし
+PlaybookEditorPicked	%num1% 個選択
+PlaybookEditorProfessions	...かつ、メインジョブが次のとき
+PlaybookEditorRadius	半径
+PlaybookEditorRemoveCorner	x
+PlaybookEditorRemoveEntry	項目を削除
+PlaybookEditorReset	保存していない変更を破棄し、この Playbook をディスクから再読み込みします
+PlaybookEditorResetConfirm	保存していない変更を破棄しますか?
+PlaybookEditorSave	この Playbook をディスクに保存します
+PlaybookEditorSaveFailed	Playbook を保存できませんでした
+PlaybookEditorStart	始点
+PlaybookEditorTeam	...パーティー人数が次の範囲
+PlaybookEditorTeamAnd	～
+PlaybookEditorTeamPlayers	人
+PlaybookEditorThickness	太さ
+PlaybookEditorTitle	Playbook
+PlaybookEditorTitleField	タイトル
+PlaybookEditorTitleTaken	%str1% という名前の Playbook はすでにあります
+PlaybookEditorTrigger	Playbook を発動する条件:
+PlaybookEditorUnnamed	(名前なし)
+PlaybookEditorWithin	範囲
+PlaybookMapAddEntry	項目を追加
+PlaybookMapCircleHint	中心をクリックし、次に縁の点をクリックします。Esc で取り消し。
+PlaybookMapColourTip	マップの色と不透明度
+PlaybookMapDrawCircle	円を描く
+PlaybookMapDrawLine	線を描く
+PlaybookMapDrawPolygon	多角形を描く
+PlaybookMapLineHint	線の始点と終点をクリックします。Esc で取り消し。
+PlaybookMapNoWalkable	このマップの歩ける範囲のデータが見つかりません
+PlaybookMapPolygonHint	各角をクリックします。最初の角をクリックするか Enter で完了。Esc で取り消し。
+PlaybookMapResetTip	ズームと回転をリセット
+PlaybookNoEntry	Playbook の項目はありません
+PlaybookNone	このマップかビルドの Playbook はありません
+PlaybooksAny	すべて
+PlaybooksColEntries	項目
+PlaybooksColMap	マップ
+PlaybooksColName	名前
+PlaybooksColProfessions	ジョブ
+PlaybooksColSkills	スキル
+PlaybooksColTeam	チーム
+PlaybooksDelete	削除
+PlaybooksDeleteConfirm	この Playbook を削除しますか?
+PlaybooksDown	下へ移動
+PlaybooksEdit	Playbook を編集
+PlaybooksNew	新しい Playbook
+PlaybooksOpenFolder	Playbooks フォルダーを開く
+PlaybooksSkillCount	%num1% スキル
+PlaybooksTeamRange	%num1%-%num2%
+PlaybooksTitle	Playbooks
+PlaybooksUp	上へ移動
+PlaystyleAuthor	作者
+PlaystyleBlockedModels	ブロックするアイテムのモデル ID
+PlaystyleBonuses	ミッションはボーナス目標も必要
+PlaystyleCampaignLine	%num1%. %str1%
+PlaystyleCampaignOrder	キャンペーンの順序を守る
+PlaystyleCampaignSection	キャンペーンの進行
+PlaystyleDenyBlockedItem	[プレイスタイル制限] ブロック: そのアイテムはプロファイルのブロックリストにあります
+PlaystyleDenyCampaign	[プレイスタイル制限] ブロック: プロファイルのキャンペーン順序では %str1% はまだ解放されていません
+PlaystyleDenyConsumable	[プレイスタイル制限] ブロック: プロファイルが消耗品をブロックしています
+PlaystyleDenyEliteTome	[プレイスタイル制限] ブロック: プロファイルがエリートの書をブロックしています
+PlaystyleDenyHeroBlocked	[プレイスタイル制限] ブロック: そのヒーローはプロファイルのブロックリストにあります
+PlaystyleDenyHeroCampaign	[プレイスタイル制限] ブロック: そのヒーローのキャンペーンはまだ解放されていません
+PlaystyleDenyHeroCap	[プレイスタイル制限] ブロック: プロファイルがヒーローの人数を制限しています
+PlaystyleDenyLockpick	[プレイスタイル制限] ブロック: プロファイルは万能カギをハードモードでのみ許可しています
+PlaystyleDenyPreSearing	[プレイスタイル制限] ブロック: プロファイルは大火災前アスカロンを出る前にさらに称号を必要とします
+PlaystyleDenyRune	[プレイスタイル制限] ブロック: プロファイルはドロップで拾ったメジャー/スーペリアのルーンのみ許可しています
+PlaystyleDenyScroll	[プレイスタイル制限] ブロック: プロファイルが巻物をブロックしています
+PlaystyleDenyXunlai	[プレイスタイル制限] ブロック: プロファイルがスンライ倉庫をブロックしています
+PlaystyleDenyZaishenCoin	[プレイスタイル制限] ブロック: プロファイルがザイシン コインの購入をブロックしています
+PlaystyleHardMode	ミッションはハードモードでも達成したときだけ数える
+PlaystyleHeroAllow	常に許可するヒーロー
+PlaystyleHeroBlock	決して許可しないヒーロー
+PlaystyleHeroCampaigns	ヒーローを解放済みのキャンペーンに限る
+PlaystyleHeroesSection	ヒーロー
+PlaystyleItemsSection	アイテムと装備
+PlaystyleLockBar	スキルバーを完全に固定
+PlaystyleLockHeroBars	ヒーローのスキルバーを固定
+PlaystyleLockpicksHardMode	万能カギはハードモードのみ
+PlaystyleMaxHeroes	パーティーのヒーローの最大数
+PlaystyleMinLevel	制限エリアの最低レベル
+PlaystyleName	プロファイル名
+PlaystyleNoConsumables	消耗品なし
+PlaystyleNoEliteTomes	エリートの書なし
+PlaystyleNoRunes	メジャー/スーペリアのルーンを買わない
+PlaystyleNoScrolls	巻物なし
+PlaystyleNoXunlai	スンライ倉庫なし
+PlaystyleNoZaishenCoins	ザイシン コインを買わない
+PlaystyleNotes	メモ
+PlaystyleOneAttribute	特性は 1 系統のみ
+PlaystylePreSearing	大火災前アスカロンを出る前に称号を必要とする
+PlaystyleRevertAttribute	[プレイスタイル制限] 元に戻しました: プロファイルは特性を 1 系統しか許可していません
+PlaystyleRevertCampaign	[プレイスタイル制限] 元に戻しました: そのバーはまだ解放されていない %str1% のスキルを使っています
+PlaystyleRevertHeroLocked	[プレイスタイル制限] 元に戻しました: プロファイルがヒーローのスキルバーを固定しています
+PlaystyleRevertLocked	[プレイスタイル制限] 元に戻しました: プロファイルがスキルバーを固定しています
+PlaystyleSkillCampaigns	スキルを解放済みのキャンペーンに限る
+PlaystyleSkillsSection	スキル
+PlaystyleStorageSection	倉庫
+PlaystyleStoryOrder	ミッションはストーリーの順に行う
+PlaystyleTitle	プレイスタイル制限
+PlaystyleTitlesMaxed	前のキャンペーンの称号の最大化も必要
+QolClickerOff	クリッカーが無効です
+QolClickerOn	クリッカーが有効です
+QolClockAm	午前
+QolClockPm	午後
+QolCoinDropOff	コイン落としが無効です
+QolCoinDropOn	コイン落としが有効です
+QolColourBlue	青
+QolColourCyan	シアン
+QolColourDefault	デフォルト
+QolColourGreen	緑
+QolColourGrey	灰色
+QolColourOrange	オレンジ
+QolColourPurple	紫
+QolColourRed	赤
+QolColourWhite	白
+QolColourYellow	黄
+QolCorpseMany	利用できる死体: %num1%
+QolCorpseOne	利用できる死体: %num1%
+QolDistanceHeader	距離
+QolEnemyLevel	Lv %num1%
+QolFps	{} FPS
+QolGoldCarried	所持:
+QolGoldStorage	倉庫:
+QolHealthHeader	ヘルス
+QolHideNamesOff	プレイヤー名を表示します
+QolHideNamesOn	プレイヤー名を隠します
+QolNotepadClose	閉じる
+QolNotepadCloseAsk	このタブを閉じてもよろしいですか?
+QolNotepadRename	名前を変更
+QolNotepadTitle	メモ帳
+QolObserverExportJson	JSONにエクスポート (バージョン1.0)
+QolObserverExportMatRound	MAT ラウンド
+QolObserverExportMatchDate	試合日
+QolObserverExportMatchInfo	試合情報
+QolObserverExportMatchType	試合の種類
+QolObserverExportSelect	選択...
+QolObserverExported	試合のエクスポート先:
+QolResignWarning	降参していないのはあなただけです。チャットで /resign と入力すると降参します。
+QolSalvageCommon	一般素材:\s
+QolSalvageRare	レア素材:\s
+QolTransmoAdded	トランスモ項目 '{}' を追加しました
+QolTransmoNoTarget	ターゲットが選択されていません
+QolTransmoNotNpc	ターゲットはNPCである必要があります
+QolTransmoRefused	不明な変身、または Eden が対応していない変身です (スケール、add)。
+ReconnectTimer	%num1%
+RerollCmdNoCharacters	使えるキャラクターを取得できませんでした
+RerollCmdNoMatch	コマンドのジョブまたはキャラクター名に一致しませんでした
+RerollCmdNoProfession	そのジョブで使えるキャラクターが見つかりません
+RerollCmdSyntax	構文が正しくありません: /reroll [profession|character_name]
+RerollExplorablePrompt	現在、探索地にいます。キャラクターを変更してもよろしいですか?
+RerollFailMapLocked	マップが解放されていません
+RerollFailNoCharacter	キャラクター選択リストから使えるキャラクターが見つかりませんでした
+RerollFailNotPlayed	プレイするキャラクターを選択できませんでした
+RerollFailTimedOut	キャラクター変更がタイムアウトしました
+RerollHint	キャラクター名をクリックすると、そのキャラクターに切り替えます。
+RerollNoCharacters	利用できるキャラクターを記録するには、キャラクター選択画面に移動してください
+RerollTitle	キャラクター変更
+SalvageAllAbout	%num1% 個のアイテムを分解しようとしています:
+SalvageAllAboutOne	%num1% 個のアイテムを分解しようとしています:
+SalvageAllBlue	青以下のアイテムをすべて分解
+SalvageAllCancel	キャンセル
+SalvageAllGold	金以下のアイテムをすべて分解
+SalvageAllOk	OK
+SalvageAllPurple	紫以下のアイテムをすべて分解
+SalvageAllRunning	アイテムを分解中...
+SalvageAllSelectAll	すべて選択
+SalvageAllSure	よろしいですか?
+SalvageAllTitle	すべて分解しますか?
+SalvageAllUntick	チェックを外したアイテムは分解しません
+SalvageAllWiki	Wiki
+SalvageCount	%num1%個のアイテムを分解
+SavedFileHeld	{} を読み込めません。Eden はこのファイルをそのまま残し、保存もしません。
+ShareBuildNamesNote	ヒーロービルドの名前には、キャラクター名が含まれることがあります。
+ShareCancel	キャンセル
+ShareClose	閉じる
+ShareFileHeroBuilds	ヒーロービルド
+ShareFileHotkeys	ホットキー
+ShareFileMarkers	マップのマーカー
+ShareFileTeamBuilds	チームビルド
+ShareImportBadFile	ファイルは読み込まれませんでした: 一部が Eden 自身の設定として読めません。
+ShareImportBadValue	ファイルは読み込まれませんでした: Eden が受け付けない値があります。
+ShareImportButton	インポート
+ShareImportFilesNote	インポートしたファイル (ビルド、マーカー、ホットキー、レイアウト、キー割り当て) は次回 Eden 起動時に有効になります。
+ShareImportNewer	ファイルは読み込まれませんでした: より新しい Eden で書かれています。
+ShareImportNotSettings	ファイルは読み込まれませんでした: Eden の設定ファイルではありません。
+ShareImportNote	インポートするものを選んでください。「インポート」を押すまで何も変わりません。
+ShareImportRefused	%num1% 個の項目はここでは許可されず、除外されました。
+ShareImportShownNote	保護されたオプション (送信、操作、名前を隠す) は最初未チェックです。続きを読んでください:
+ShareImportTitle	設定のインポート
+ShareImportTooLarge	ファイルは読み込まれませんでした: 大きすぎます。
+ShareImportTooMuch	ファイルは読み込まれませんでした: このウィンドウで全部表示できる以上の文字があります (%num1% 行)。
+ShareNote	パスワード、キー、メールアドレス、プレイヤー名のリスト、フォルダーのパスは常に除外されます。
+SharePartBinds	キー割り当て
+SharePartBuilds	ビルド
+SharePartLayout	ウィンドウのレイアウト
+SharePartLists	リスト (エイリアス、フィルター、ホットキー)
+SharePartMarkers	マップのマーカー
+SharePartOptions	オプション
+ShareSave	保存...
+ShareShownBySize	長すぎるためここには表示されません (%num1% バイト)。そのまま取り込まれます。
+ShareShownNote	これらには誰かが入力した文字が含まれます。ファイルを共有する前に読んでください:
+ShareTitle	設定のエクスポート
+ShareUndoAsk	最後のインポート前の設定に戻しますか? それ以降の変更は失われます。オプションとリストはすぐに、ビルド、マーカー、ホットキー、レイアウト、キー割り当ては次回起動時に戻ります。
+ShareUndoNone	元に戻すインポートはありません。
+ShareUndoYes	元に戻す
+ShareValueOff	オフ
+ShareValueOn	オン
+SkillStatsTitle	パーティ統計
+SkillsExported	スキルを %str1% に書き出しました
+SkillsExportedIncomplete	スキルを %str1% に書き出しました (%num2% 個中 %num1% 個は解読が不完全)
+SkillsNoTable	スキル表がありません: Gw.exe が見つかりませんでした (ログを参照)
+SliderResetConfirm	もう一度クリックすると %str1% に戻します
+SliderResetTip	%str1% に戻す
+SortInventory	インベントリを整理
+TargetInfoAgent	エージェント %num1%
+TargetInfoAgentId	エージェント ID: %num1%
+TargetInfoAllegiance	所属:
+TargetInfoAlly	味方
+TargetInfoArmorRatings	防具レーティング:
+TargetInfoEnemy	敵
+TargetInfoEquipment	装備
+TargetInfoItemDye	染料:
+TargetInfoItemFile	モデルファイル:
+TargetInfoItemFlags	フラグ:
+TargetInfoItemLookedUp	照会した値、未送信
+TargetInfoItemMaterial	素材:
+TargetInfoItemModel	モデル:
+TargetInfoItemNoData	アイテムデータ未送信
+TargetInfoItemNoLine	単独の行なし
+TargetInfoItemNoWords	修正値未送信
+TargetInfoItemNotSent	未送信
+TargetInfoItemNumber	アイテム番号:
+TargetInfoItemTable	PvPアイテム表:
+TargetInfoItemType	種類:
+TargetInfoItemUnnamed	名前未送信
+TargetInfoItemValue	価値:
+TargetInfoItemsDropped	ドロップしたアイテム:
+TargetInfoLevel	レベル: %num1%
+TargetInfoMinion	ミニオン
+TargetInfoModelId	モデル ID: %num1%
+TargetInfoNeutral	中立
+TargetInfoNone	ターゲット情報なし
+TargetInfoNotes	メモ:
+TargetInfoNpc	NPC/ミニペット
+TargetInfoPending	ターゲット情報を取得中...
+TargetInfoProfession	ジョブ:
+TargetInfoSkillsOffered	習得できるスキル:
+TargetInfoSkillsUsed	使用するスキル:
+TargetInfoSpiritPet	精霊/ペット
+TargetInfoViewMore	Guild Wars wiki で詳しく見る
+TextSize16	16 px
+TextSize18	18 px
+TextSize20	20 px
+TextSize24	24 px
+TextSize40	40 px
+TextSize48	48 px
+TextSizeNotDrawn	表示しない
+TimerDepletion	消耗: %num1%
+TimerDoaWave	ウェーブ %num1%: %num2%
+TimerExhaustion	疲弊: %num1%
+TimerFireJet	火炎の噴射: %num1%
+TimerFireSpout	火炎の噴出: %num1%
+TimerFireTrap	火炎の罠: %num1%
+TimerIceJet	氷の噴射: %num1%
+TimerIceSpout	氷の噴出: %num1%
+TimerPoisonJet	毒の噴射: %num1%
+TimerPoisonSpout	毒の噴出: %num1%
+TimerPoisonTrap	毒の罠: %num1%
+TimerPrint	時間: %str1%
+TimerResetting	次のロード画面でタイマーをリセットします。
+TimerScorpion	スコーピオン: %num1%
+TimerUrgozClosed	閉 - %num1%
+TimerUrgozOpen	開 - %num1%
+ToastAllianceChat	同盟チャット
+ToastEveryoneBody	パーティー全員の準備ができました！
+ToastGuildChat	ギルドチャット
+ToastInviteBody	パーティーに招待されました！
+ToastLastBody	パーティーで準備ができていないのはあなただけです
+ToastPartyInvite	パーティー招待
+ToastPartyReady	パーティー準備完了
+ToastResurrected	蘇生されました
+ToastResurrectedBody	蘇生されました！
+ToastTeamChat	チームチャット
+ToastTestBody	Eden の通知はこのように表示されます。
+ToastTestFailed	通知に失敗しました:
+ToastTestNoBackend	このシステムには Eden が使えるデスクトップ通知がありません。
+ToastTestNoNotifySend	通知サービスがありません: notify-send がインストールされていません。
+ToastTestNoWindow	通知を送るゲームウィンドウがありません。
+ToastTestSent	テスト通知を送りました。
+ToastTestTitle	テスト通知
+TomeSecondaryPrompt	サブジョブを変更すると、スキルと特性が変わります。\n続けますか？
+ToolboxCogTip	%str1% の設定を開く
+ToolboxShotTip	'%str1%' の PNG スクリーンショットを保存
+TradeAgeDay	%num1%日前
+TradeAgeDays	%num1%日前
+TradeAgeHour	%num1%時間前
+TradeAgeHours	%num1%時間前
+TradeAgeMinute	%num1%分前
+TradeAgeMinutes	%num1%分前
+TradeAgeMonth	%num1%か月前
+TradeAgeMonths	%num1%か月前
+TradeAgeNow	たった今
+TradeAgeSecond	%num1%秒前
+TradeAgeSeconds	%num1%秒前
+TradeAgeWeek	%num1%週間前
+TradeAgeWeeks	%num1%週間前
+TradeAgeYear	%num1%年前
+TradeAgeYears	%num1%年前
+TradeFavorHours	%num1%時間%num2%分
+TradeFavorMinutes	%num1%分%num2%秒
+TradeFavorNone	恩恵なし
+TradeFavorTip	アメリカサーバーの恩恵（%str1% の情報）
+TradeSeekParty	パーティー募集
+TradeWindowSearch	検索
+TradeWindowTitle	取引
+TransactAskBuy	購入する数量を入力:
+TransactAskSell	売却する数量を入力:
+TransactBuying	アイテムを購入中...
+TransactCancel	キャンセル
+TransactComplete	取引が完了しました
+TransactContinue	続ける
+TransactGoldTimeout	ゴールドの待機がタイムアウトしました
+TransactQuoteFailed	アイテムの見積りを取得できませんでした
+TransactQuoteHelp	まとめて売買したいですか? 「見積り」をクリックするときに Ctrl を押すと数量を選べます。
+TransactQuoteOther	別のアイテムの見積りを受け取りました
+TransactQuoteTimeout	見積りの待機がタイムアウトしました
+TransactRejected	商人が取引を拒否しました
+TransactSelling	アイテムを売却中...
+TransactTimeout	取引の待機がタイムアウトしました
+TransactTitle	取引数量
+TravelCurrentDistrict	現在の区域
+TravelNoArgument	[エラー] 引数を指定してください
+TravelNoFavourite	[エラー] お気に入りを認識できませんでした
+TravelNoOutpost	[エラー] 前哨地 '{}' を認識できませんでした
+TravelRefusedHere	[エラー] すでにその前哨地にいます
+TravelRefusedLocked	[エラー] このキャラクターは {} を解放していません
+TravelRefusedLockedMap	[エラー] このキャラクターはそのマップを解放していません
+TravelRefusedNear	[エラー] {} の近くに解放済みの前哨地が見つかりませんでした
+TravelSearchHint	移動先...
+TravelTitle	移動
+Ts3AuthFailed	Teamspeak 3 に接続できませんでした。認証に失敗したか、応答が空です
+Ts3ConnectFailed	Teamspeak 3 に接続できませんでした。接続に失敗しました - Teamspeak 3 は ClientQuery アドオンを有効にして実行中ですか?
+Ts3Connected	Teamspeak 3 に接続しました
+Ts3ConnectedButton	接続済み
+Ts3Connecting	接続中
+Ts3Disconnected	切断
+Ts3InviteFailed	Teamspeak の招待リンクを取得できませんでした (%num1%)
+Ts3NoApiKey	API キーがありません。Teamspeak > Tools > Options > Addons > ClientQuery > Settings にあります
+Ts3NoServer	Teamspeak 3 はサーバーに接続していません
+Ts3NotConnected	Eden は Teamspeak 3 に接続していません
+Ts3NotConnectedServer	未接続
+Ts5ConnectFailed	Teamspeak 5 の WebSocket に接続できませんでした。Teamspeak 5 が実行中で、'Remote Apps' 機能が有効か確認してください
+Ts5Connected	Teamspeak 5 に接続しました
+Ts5NoServer	Teamspeak 5 はサーバーに接続していません
+Ts5NotConnected	Eden は Teamspeak 5 に接続していません
+TwitchAuthInvalid	Twitch 認証の応答の項目が無効か不足しています
+TwitchAuthParse	Twitch 認証の応答を解析できませんでした
+TwitchConnectedTo	%str2% として %str1% に接続しました
+TwitchExpired	Twitch の認証が期限切れです。自動更新を有効にするには、設定で新しい OAuth トークンを取得してください。
+TwitchInvalidNick	Twitch に接続できませんでした - ユーザー名が無効です
+TwitchJoined	%str1% がチャンネルに参加しました。
+TwitchLeft	%str1% がチャンネルを抜けました。
+TwitchRefreshFailed	Twitch の認証を更新できませんでした。再接続するか、認証が期限切れまたは取り消された場合は設定で新しい OAuth トークンを取得してください。
+TwitchRenewRejected	Twitch が更新した OAuth トークンを拒否しました。設定で新しい OAuth トークンを取得してください。
+TwitchSaveFailed	Twitch の認証を設定に保存できませんでした。
+TwitchSendFailed	メッセージを送信できませんでした
+TwitchTokenUpdated	Twitch の OAuth トークンを更新しました
+VanquishButtonOff	殲滅オーバーレイは非表示です。クリックで表示。
+VanquishButtonOn	殲滅オーバーレイは表示中です。クリックで非表示。
+VanquishHeader	ヴァンクィッシュ済み
+VanquishLabelAlive	%num1%
+VanquishLabelAliveRemaining	%num1% / 残り %num3%
+VanquishLabelRemaining	残り %num3%
+VanquishLabelStale	%num1% (+%num2%?)
+VanquishLabelStaleRemaining	%num1% (+%num2%?) / 残り %num3%
+WeatherEditorActive	表示中
+WeatherEditorAddClimate	気候を追加
+WeatherEditorAddCondition	天候を追加
+WeatherEditorCentreCamera	カメラを中心に
+WeatherEditorCloudBase	雲の層の下端 (頭上)
+WeatherEditorCloudCover	雲量
+WeatherEditorCloudDensity	雲の密度 (%)
+WeatherEditorCloudRadius	雲の半径
+WeatherEditorCloudSize	雲のかたまりの大きさ
+WeatherEditorCloudSpeed	雲の流れる速さ
+WeatherEditorCloudTint	雲の色合い
+WeatherEditorCloudTop	雲の層の上端 (頭上)
+WeatherEditorCondition	天候
+WeatherEditorDecalAuto	自動
+WeatherEditorDecalChance	床のデカールの確率 (%)
+WeatherEditorDecalNone	なし
+WeatherEditorDecalSettle	積もる
+WeatherEditorDecalSplash	しぶき
+WeatherEditorDensity	密度 (%)
+WeatherEditorDrift	流れ (空欄: 自動)
+WeatherEditorDropSize	粒の大きさ
+WeatherEditorDuplicate	複製
+WeatherEditorEnabled	有効
+WeatherEditorFallSpeed	落下速度
+WeatherEditorFloorDecal	床のデカール
+WeatherEditorForce	この気候に固定
+WeatherEditorHeight	高さ
+WeatherEditorName	名前
+WeatherEditorOvercast	曇り (%)
+WeatherEditorOvercastTint	曇りの色合い
+WeatherEditorRain	雨
+WeatherEditorRange	範囲
+WeatherEditorRemove	天候を削除
+WeatherEditorRemoveClimate	気候を削除
+WeatherEditorRemoveEntry	削除
+WeatherEditorReset	既定に戻す
+WeatherEditorSnow	雪
+WeatherEditorSound3d	サウンドを 3D で再生
+WeatherEditorSoundMax	サウンド間隔の最大 (秒)
+WeatherEditorSoundMin	サウンド間隔の最小 (秒)
+WeatherEditorSounds	サウンド (16 進のファイル ID)
+WeatherEditorTint	色合い
+WeatherEditorTitle	天候
+WeatherEditorType	種類
+WeatherEditorWindCamera	カメラ基準の風
+WeatherEditorWindTilt	風の傾き (度)
+WebsiteFooter	提供: %str1%
+WorldMapCalculating	経路を計算中...
+WorldMapEliteCore	基本
+WorldMapEliteFactions	戦乱の章
+WorldMapEliteHideCaptured	取得済みのエリートスキルを隠す
+WorldMapEliteNightfall	審判の章
+WorldMapEliteProphecies	予言の章
+WorldMapPanel	ワールドマップ
+WorldMapPanelAllQuests	すべてのクエストのマーカーを表示
+WorldMapPanelCartographer	地図製作
+WorldMapPanelHardMode	ハードモード
+WorldMapPanelHighlightLocked	ロックされたエリアを強調
+WorldMapPanelPlaybooks	Playbooks を表示
+WorldMapPanelProfColours	スキルアイコンをジョブで色分け
+WorldMapPanelQuestColours	クエストマーカーの色を重ねる
+WorldMapPanelQuestPath	クエストの経路を表示
+WorldMapPanelShowAll	すべてのエリアを表示
+WorldMapPanelToolboxLines	ツールボックスのミニマップの線を表示

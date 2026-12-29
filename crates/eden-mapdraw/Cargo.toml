@@ -1,0 +1,34 @@
+[package]
+name = "eden-mapdraw"
+description = "Game data to the renderer: materials, textures, particles, the camera's maths."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = ["eden-base/test-support", "dep:eden-assets", "eden-render/test-support", "eden-ui/test-support"]
+
+[dependencies]
+eden-base = { workspace = true }
+eden-client = { workspace = true }
+eden-math = { workspace = true }
+eden-platform = { workspace = true }
+eden-render = { workspace = true }
+eden-ui = { workspace = true }
+egui = { workspace = true }
+tracing = { workspace = true }
+eden-assets = { workspace = true, optional = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-assets = { workspace = true }
+eden-compress = { workspace = true }
+eden-container = { workspace = true }
+eden-core = { workspace = true }
+eden-render = { workspace = true, features = ["test-support"] }
+eden-ui = { workspace = true, features = ["test-support"] }

@@ -1,0 +1,20 @@
+[package]
+name = "eden-audio"
+description = "Eden's sound engine: sound scripts, streams and their mixing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+tracing = { workspace = true }
+eden-core = { workspace = true }
+eden-assets = { workspace = true }
+eden-math = { workspace = true }
+rodio = { workspace = true }
+rtrb = { workspace = true }

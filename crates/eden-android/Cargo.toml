@@ -1,0 +1,19 @@
+[package]
+name = "eden-android"
+description = "The Android shared library that runs the Eden program."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "eden_android"
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+eden-cli = { workspace = true }
+eden-platform = { workspace = true }

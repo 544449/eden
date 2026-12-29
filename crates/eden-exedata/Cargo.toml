@@ -1,0 +1,18 @@
+[package]
+name = "eden-exedata"
+description = "Locates and reads the constant tables compiled into the client executable."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = []
+
+[dependencies]
+thiserror = { workspace = true }
+object = { workspace = true }

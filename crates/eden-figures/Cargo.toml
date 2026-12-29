@@ -1,0 +1,30 @@
+[package]
+name = "eden-figures"
+description = "3D figures inside windows, and the login screen's backdrop."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = ["eden-base/test-support", "eden-mapdraw/test-support", "eden-render/test-support", "eden-ui/test-support"]
+
+[dependencies]
+eden-base = { workspace = true }
+eden-mapdraw = { workspace = true }
+eden-client = { workspace = true }
+eden-render = { workspace = true }
+eden-ui = { workspace = true }
+egui = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+eden-base = { workspace = true, features = ["test-support"] }
+eden-mapdraw = { workspace = true, features = ["test-support"] }
+eden-render = { workspace = true, features = ["test-support"] }
+eden-store = { workspace = true }
+eden-ui = { workspace = true, features = ["test-support"] }

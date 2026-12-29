@@ -1,0 +1,198 @@
+[workspace]
+
+[package]
+name = "eden-assets-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.eden-assets]
+path = ".."
+
+[[bin]]
+name = "fuzz_target_1"
+path = "fuzz_targets/fuzz_target_1.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "atex"
+path = "fuzz_targets/atex.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_bloat"
+path = "fuzz_targets/map_bloat.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_path"
+path = "fuzz_targets/map_path.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_terrain"
+path = "fuzz_targets/map_terrain.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_props"
+path = "fuzz_targets/map_props.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "amat"
+path = "fuzz_targets/amat.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_sky"
+path = "fuzz_targets/map_sky.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_zones"
+path = "fuzz_targets/map_zones.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_metadata"
+path = "fuzz_targets/map_metadata.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_placement"
+path = "fuzz_targets/map_placement.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_visibility"
+path = "fuzz_targets/map_visibility.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_water_shore"
+path = "fuzz_targets/map_water_shore.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "model_geoset"
+path = "fuzz_targets/model_geoset.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "model_textures"
+path = "fuzz_targets/model_textures.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "animation_bb9"
+path = "fuzz_targets/animation_bb9.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sound_script"
+path = "fuzz_targets/sound_script.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "map_terrain_textures"
+path = "fuzz_targets/map_terrain_textures.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dds"
+path = "fuzz_targets/dds.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "forms"
+path = "fuzz_targets/forms.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dx9s"
+path = "fuzz_targets/dx9s.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "particle_clouds"
+path = "fuzz_targets/particle_clouds.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "constant_tracks"
+path = "fuzz_targets/constant_tracks.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "texmod_pack"
+path = "fuzz_targets/texmod_pack.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "texmod_def"
+path = "fuzz_targets/texmod_def.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "texmod_image"
+path = "fuzz_targets/texmod_image.rs"
+test = false
+doc = false
+bench = false
