@@ -440,14 +440,14 @@ fn a_release_after_the_cursor_left_reaches_egui() {
 }
 
 /// A camera turn puts the cursor back where it was pressed, also when the next
-/// press comes before the cursor was reported there again. **Fails if** the
-/// window's middle, where the hidden cursor is held, counts as its place: fast
-/// right clicks then left the cursor in the middle of the screen.
+/// press comes before the cursor was reported there again. **Fails if** a
+/// report from the turn counts as its place: fast right clicks then left the
+/// cursor there. Where the window system holds the cursor is not covered.
 #[test]
 fn a_fast_second_camera_press_keeps_the_cursors_place() {
-    use winit::dpi::{PhysicalPosition, PhysicalSize};
+    use winit::dpi::PhysicalPosition;
     use winit::event::DeviceId;
-    let (pressed, middle) = ([200.0, 150.0], [640.0, 400.0]);
+    let (pressed, elsewhere) = ([200.0, 150.0], [640.0, 400.0]);
     let place = |[x, y]: [f64; 2]| Some(PhysicalPosition::new(x, y));
     let moved = |trail: &mut PointerTrail, [x, y]: [f64; 2]| {
         let event = WindowEvent::CursorMoved {
@@ -458,24 +458,15 @@ fn a_fast_second_camera_press_keeps_the_cursors_place() {
     };
     let mut trail = PointerTrail::default();
     moved(&mut trail, pressed);
-    // The middle is reported during the turn, or only after its end.
-    for late in [false, true] {
+    for _ in 0..2 {
         let at = trail.last.expect("a place");
-        trail.hold(at, PhysicalSize::new(1281, 800));
-        if !late {
-            moved(&mut trail, middle);
-        }
+        trail.hold(at);
+        moved(&mut trail, elsewhere);
         trail.let_go();
-        if late {
-            moved(&mut trail, middle);
-        }
-        assert_eq!(trail.last, place(pressed), "late {late}");
+        assert_eq!(trail.last, place(pressed));
     }
-    // Once it is reported elsewhere the middle is a place as any other.
-    moved(&mut trail, [210.0, 150.0]);
-    assert_eq!(trail.last, place([210.0, 150.0]));
-    moved(&mut trail, middle);
-    assert_eq!(trail.last, place(middle));
+    moved(&mut trail, elsewhere);
+    assert_eq!(trail.last, place(elsewhere), "free again");
 }
 
 /// A camera press captures on the press itself, no frame later; a second button

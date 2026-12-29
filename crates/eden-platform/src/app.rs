@@ -505,11 +505,12 @@ impl<H: SurfaceHandler> SurfaceApp<'static, H> {
 impl<H> SurfaceApp<'_, H> {
     /// Applies [`crate::FrameOutput::capture_pointer`].
     ///
-    /// `Confined` first: Windows implements it and not `Locked`, macOS the
-    /// reverse. Either keeps the hidden cursor from leaving the window; the
-    /// look itself is driven by raw motion, which neither mode stops. A grab
-    /// the platform refuses is not fatal — the gesture then stops at the
-    /// screen edge, which is how it behaved before.
+    /// The cursor is hidden first and then held where it is, so it is never
+    /// seen anywhere else. `Locked` first: on Windows winit pulls a hidden
+    /// `Confined` cursor to the window's middle. X11 has only `Confined`.
+    /// The look itself is driven by raw motion, which neither mode stops. A
+    /// grab the platform refuses is not fatal: the gesture then stops at the
+    /// screen edge.
     fn set_capture(&mut self, window: &Arc<WindowTarget>, wants: bool) {
         use winit::window::CursorGrabMode;
         let winit = window.winit();
@@ -528,16 +529,21 @@ impl<H> SurfaceApp<'_, H> {
                             )
                         })
                 });
+                winit.set_cursor_visible(false);
+                // It may have moved on since that report; Wayland moves only a
+                // locked cursor, and needs no move.
+                if let Err(error) = winit.set_cursor_position(at) {
+                    tracing::debug!(%error, "pointer capture: the cursor was not put back");
+                }
                 if let Err(error) = winit
-                    .set_cursor_grab(CursorGrabMode::Confined)
-                    .or_else(|_| winit.set_cursor_grab(CursorGrabMode::Locked))
+                    .set_cursor_grab(CursorGrabMode::Locked)
+                    .or_else(|_| winit.set_cursor_grab(CursorGrabMode::Confined))
                 {
                     tracing::debug!(%error, "pointer capture: no cursor grab on this platform");
                 }
-                winit.set_cursor_visible(false);
                 self.captured_at = Some(at);
                 let window_size = winit.inner_size();
-                self.trail.hold(at, window_size);
+                self.trail.hold(at);
                 let span = self.raw_filter.begin_over(
                     winit.available_monitors().map(|m| {
                         (
@@ -1460,11 +1466,8 @@ impl InputRoutes {
 /// is wrapped in a `CursorMoved` to the last position winit reported and a
 /// `CursorLeft` after it.
 ///
-/// It is also where a capture puts the cursor back. winit holds a hidden,
-/// confined cursor in the window's middle and reports it there, even after the
-/// capture ended when the report was still on its way. Those reports are not
-/// where the player left the cursor: a press soon after a release would put it
-/// back in the middle.
+/// It is also where a capture puts the cursor back. What is reported while a
+/// capture holds the hidden cursor is not where the player left it.
 #[derive(Default)]
 struct PointerTrail {
     /// The last `CursorMoved` position, physical pixels.
@@ -1473,20 +1476,13 @@ struct PointerTrail {
     gone: bool,
     /// A capture holds the cursor.
     held: bool,
-    /// The window's middle, from a capture's begin to the first report from
-    /// elsewhere after its end.
-    middle: Option<winit::dpi::PhysicalPosition<f64>>,
 }
 
 impl PointerTrail {
-    /// A capture begins with the cursor `at`, in a window of `size`.
-    fn hold(&mut self, at: winit::dpi::PhysicalPosition<f64>, size: winit::dpi::PhysicalSize<u32>) {
+    /// A capture begins with the cursor `at`.
+    const fn hold(&mut self, at: winit::dpi::PhysicalPosition<f64>) {
         self.last = Some(at);
         self.held = true;
-        self.middle = Some(winit::dpi::PhysicalPosition::new(
-            f64::from(size.width) * 0.5,
-            f64::from(size.height) * 0.5,
-        ));
     }
 
     /// The capture ended; the cursor is back where it began.
@@ -1494,23 +1490,11 @@ impl PointerTrail {
         self.held = false;
     }
 
-    /// Whether a report of `position` is the capture's own.
-    fn parked(&mut self, position: winit::dpi::PhysicalPosition<f64>) -> bool {
-        // winit halves whole pixels of the screen: a pixel either way.
-        let there = self.middle.is_some_and(|middle| {
-            (position.x - middle.x).abs() <= 1.0 && (position.y - middle.y).abs() <= 1.0
-        });
-        if !self.held && !there {
-            self.middle = None;
-        }
-        self.held || there
-    }
-
     /// The events `egui-winit` needs before and after `event`.
     fn around(&mut self, event: &WindowEvent) -> Option<(WindowEvent, WindowEvent)> {
         match *event {
             WindowEvent::CursorMoved { position, .. } => {
-                if !self.parked(position) {
+                if !self.held {
                     self.last = Some(position);
                 }
                 self.gone = false;

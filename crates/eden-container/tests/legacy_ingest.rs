@@ -45,6 +45,8 @@ struct SynthFile {
     compression: u16,
     /// Point the directory at an MFT slot that holds no entry.
     dangling: bool,
+    /// The one stream the file has.
+    stream: u8,
 }
 
 impl SynthFile {
@@ -54,6 +56,7 @@ impl SynthFile {
             payload: payload.to_vec(),
             compression: 0,
             dangling: false,
+            stream: 0,
         }
     }
 
@@ -78,6 +81,7 @@ impl SynthFile {
             payload,
             compression: 8,
             dangling: false,
+            stream: 0,
         }
     }
 
@@ -92,6 +96,7 @@ impl SynthFile {
             payload,
             compression: 8,
             dangling: false,
+            stream: 0,
         }
     }
 
@@ -102,6 +107,7 @@ impl SynthFile {
             payload: Vec::new(),
             compression: 0,
             dangling: true,
+            stream: 0,
         }
     }
 }
@@ -191,7 +197,7 @@ fn write_synthetic_archive(path: &Path, files: &[SynthFile]) {
             u32::try_from(f.payload.len()).expect("small"),
             f.compression,
             FLAG_ENTRY_USED | FLAG_FIRST_STREAM,
-            0,
+            f.stream,
             0,
             crc32(&f.payload),
         );
@@ -263,6 +269,71 @@ fn a_synthetic_archive_round_trips_into_the_container_under_its_file_ids() {
         reopened.read(AssetId::from_raw(5678)).expect("read 5678"),
         b"the compressed branch".to_vec()
     );
+}
+
+/// Every core packs, one writer appends: the records stand in the archive's
+/// order, whatever the batch and whoever is ready first. **Fails if** they are
+/// appended as they get ready, or one is lost between two batches.
+#[test]
+fn the_records_stand_in_the_archives_order_whatever_the_batch() {
+    let dir = TempDir::new("ingest-order");
+    let dat = dir.path().join("Gw.dat");
+    // The first take longest to pack.
+    let payload = |id: u32| -> Vec<u8> {
+        let len = 1000_u32.saturating_sub(id.saturating_mul(60));
+        (0..len).map(|i| ((i >> 3) ^ id).to_le_bytes()[0]).collect()
+    };
+    let ids: Vec<u32> = (1..=16).collect();
+    let files: Vec<SynthFile> = ids
+        .iter()
+        .map(|&id| SynthFile::stored(id, &payload(id)))
+        .collect();
+    write_synthetic_archive(&dat, &files);
+
+    for batch_bytes in [1, 1500, u64::MAX] {
+        let root = dir.path().join(format!("batch-{batch_bytes}"));
+        Container::create(&root, container_options()).expect("create container");
+        let container = Container::open(&root).expect("open");
+        let options = IngestOptions {
+            batch_bytes,
+            ..IngestOptions::default()
+        };
+        let report = ingest_legacy_archive(&container, &dat, options).expect("ingest runs");
+        assert_eq!((report.ingested, report.failed), (16, 0), "{batch_bytes}");
+        let bytes: usize = ids.iter().map(|&id| payload(id).len()).sum();
+        assert_eq!(report.plain_bytes, bytes as u64, "{batch_bytes}");
+        let at: Vec<_> = ids
+            .iter()
+            .map(|&id| {
+                let id = AssetId::from_raw(u64::from(id));
+                let entry = container.index_entry(id).expect("held");
+                (entry.segment, entry.offset)
+            })
+            .collect();
+        assert!(at.is_sorted(), "{batch_bytes}: {at:?}");
+        for &id in &ids {
+            let held = container.read(AssetId::from_raw(u64::from(id)));
+            assert_eq!(held.expect("read"), payload(id), "{batch_bytes}: {id}");
+        }
+    }
+}
+
+/// The client's own file 2 has a stream 2 and no stream 0. **Fails if** it
+/// counts as a file that would not read: the source is then never deleted,
+/// although the player asked for it.
+#[test]
+fn a_file_with_only_a_stream_2_is_ported() {
+    let dir = TempDir::new("ingest-stream-2");
+    let dat = dir.path().join("Gw.dat");
+    let mut file = SynthFile::stored(2, b"the client's own");
+    file.stream = 2;
+    write_synthetic_archive(&dat, &[file, SynthFile::stored(3, b"another")]);
+    let container = Container::open(&fresh_container(&dir)).expect("open");
+    let report =
+        ingest_legacy_archive(&container, &dat, IngestOptions::default()).expect("ingest runs");
+    assert_eq!(report.failed, 0, "{:?}", report.failure_samples);
+    let held = container.read(AssetId::from_raw(2)).expect("read 2");
+    assert_eq!(held, b"the client's own");
 }
 
 #[test]

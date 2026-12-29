@@ -110,6 +110,50 @@ pub struct ContainerWriter {
     torn_log_append: Option<usize>,
 }
 
+/// One asset packed for the segment: all of a [`ContainerWriter::put`] that
+/// needs no writer. Packing is most of an ingest's time, so an ingest packs on
+/// every core and appends in order.
+#[derive(Debug)]
+pub struct PackedRecord {
+    header: RecordHeader,
+    stored: Vec<u8>,
+}
+
+impl PackedRecord {
+    /// Packs `plain` under `id`.
+    ///
+    /// **Choosing the codec is the container's decision and nobody else's**
+    /// — LZ4 is tried and the smaller result kept, so an
+    /// incompressible payload lands as `Codec::None`.
+    ///
+    /// # Errors
+    ///
+    /// [`FormatError::DeclaredSizeExceedsLimit`] if `plain` is at or above the
+    /// container's own ceiling. That ceiling is deliberately a different
+    /// constant from the protocol's; see [`MAX_STORED_BYTES`].
+    pub fn new(id: AssetId, plain: &[u8]) -> Result<Self, ContainerError> {
+        let plain_len = u64::try_from(plain.len()).unwrap_or(u64::MAX);
+        if plain_len >= MAX_STORED_BYTES {
+            return Err(FormatError::DeclaredSizeExceedsLimit {
+                declared: plain_len,
+                limit: MAX_STORED_BYTES,
+            }
+            .into());
+        }
+        let (codec, stored) = encode(plain);
+        let header = RecordHeader {
+            id,
+            codec,
+            flags: 0,
+            stored_len: u32::try_from(stored.len()).unwrap_or(u32::MAX),
+            plain_len: u32::try_from(plain.len()).unwrap_or(u32::MAX),
+            stored_hash: hash64(&stored),
+            content_digest: digest128(plain),
+        };
+        Ok(Self { header, stored })
+    }
+}
+
 impl Container {
     /// Takes the writer.
     ///
@@ -265,8 +309,8 @@ impl ContainerWriter {
     /// Durably records `plain` under `id`, superseding any previous payload.
     ///
     /// Appends and commits in one step. Bulk work should use [`Self::put`]
-    /// followed by a single [`Self::commit`], or [`Self::put_batch`]: per-entry
-    /// committing during a 150k-asset ingest is commit-bound.
+    /// followed by a single [`Self::commit`]: per-entry committing during a
+    /// 150k-asset ingest is commit-bound.
     ///
     /// # Errors
     ///
@@ -282,47 +326,30 @@ impl ContainerWriter {
     /// [`Self::commit`]: nothing references them, so a crash here leaves
     /// garbage that the design truncates.
     ///
-    /// **Choosing the codec is the container's decision and nobody else's**
-    /// — LZ4 is tried and the smaller result kept, so an
-    /// incompressible payload lands as `Codec::None`.
+    /// # Errors
+    ///
+    /// As [`PackedRecord::new`] and [`Self::append`].
+    pub fn put(&mut self, id: AssetId, plain: &[u8]) -> Result<(), ContainerError> {
+        self.append(&PackedRecord::new(id, plain)?)
+    }
+
+    /// [`Self::put`] for an asset that is packed already.
     ///
     /// # Errors
     ///
-    /// - [`FormatError::DeclaredSizeExceedsLimit`] if `plain` or its stored
-    ///   form is at or above the container's own ceiling. That ceiling is
-    ///   deliberately a different constant from the protocol's; see
-    ///   [`MAX_STORED_BYTES`].
+    /// - [`FormatError::DeclaredSizeExceedsLimit`] if the stored form is at or
+    ///   above [`MAX_STORED_BYTES`].
     /// - [`ContainerError::Io`] for an append failure.
-    pub fn put(&mut self, id: AssetId, plain: &[u8]) -> Result<(), ContainerError> {
-        let plain_len = u64::try_from(plain.len()).unwrap_or(u64::MAX);
-        if plain_len >= MAX_STORED_BYTES {
-            return Err(FormatError::DeclaredSizeExceedsLimit {
-                declared: plain_len,
-                limit: MAX_STORED_BYTES,
-            }
-            .into());
-        }
-
-        let (codec, stored) = encode(plain);
-        let stored_len = u32::try_from(stored.len()).unwrap_or(u32::MAX);
-        let span = record_span(stored_len)?;
+    pub fn append(&mut self, record: &PackedRecord) -> Result<(), ContainerError> {
+        let PackedRecord { header, stored } = record;
+        let span = record_span(header.stored_len)?;
 
         self.roll_segment_if_needed(span)?;
-
-        let header = RecordHeader {
-            id,
-            codec,
-            flags: 0,
-            stored_len,
-            plain_len: u32::try_from(plain.len()).unwrap_or(u32::MAX),
-            stored_hash: hash64(&stored),
-            content_digest: digest128(plain),
-        };
 
         let at = self.write_pos;
         let mut buf = Vec::with_capacity(usize::try_from(span).unwrap_or(0));
         buf.extend_from_slice(&header.to_bytes());
-        buf.extend_from_slice(&stored);
+        buf.extend_from_slice(stored);
         let pad = span.saturating_sub(u64::try_from(buf.len()).unwrap_or(u64::MAX));
         buf.resize(
             buf.len().saturating_add(usize::try_from(pad).unwrap_or(0)),
@@ -346,33 +373,15 @@ impl ContainerWriter {
         self.segment_records = self.segment_records.saturating_add(1);
         self.record_count = self.record_count.saturating_add(1);
         self.pending.push(IndexEntry {
-            id,
+            id: header.id,
             segment: self.segment_id,
             offset: at,
-            stored_len,
+            stored_len: header.stored_len,
             plain_len: header.plain_len,
-            codec,
+            codec: header.codec,
             tombstone: false,
         });
         Ok(())
-    }
-
-    /// Appends many assets, then commits once.
-    ///
-    /// The durability boundary is the point: the caller is choosing how much
-    /// work a crash may lose.
-    ///
-    /// # Errors
-    ///
-    /// As [`Self::put`] and [`Self::commit`].
-    pub fn put_batch(
-        &mut self,
-        entries: impl IntoIterator<Item = (AssetId, Vec<u8>)>,
-    ) -> Result<(), ContainerError> {
-        for (id, bytes) in entries {
-            self.put(id, &bytes)?;
-        }
-        self.commit(CommitOp::Ingest)
     }
 
     /// Marks `id` superseded. The bytes stay until compaction reclaims them.

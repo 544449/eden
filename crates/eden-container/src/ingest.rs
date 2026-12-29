@@ -5,9 +5,14 @@
 //!
 //! ```text
 //! legacy::LegacyArchive::directory_records()
-//!     -> read_raw(head stream) -> eden_compress::decompress_into
-//!     -> ContainerWriter::put_batch(AssetId::from_raw(file_id), plain)
+//!     -> read_raw(head stream)                              one thread
+//!     -> eden_compress::decompress_into -> PackedRecord     every core
+//!     -> ContainerWriter::append, in the order read         one thread
 //! ```
+//!
+//! Packing is about nine tenths of the work ([`crate::format::codec::encode`]),
+//! and a file's bytes do not depend on another's: the container is the same,
+//! byte for byte, as one thread would write it.
 //!
 //! The two halves it joins carry their own notes — [`crate::legacy`] for the
 //! archive layout, `eden-compress` for the codec.
@@ -65,12 +70,14 @@
 //! | the raw stream, allocated by [`LegacyArchive::read_raw`] | refused before the read unless `entry.size < `[`MAX_STORED_BYTES`], so **at most 66,060,287 B** |
 //! | the decoded payload | sized from the extent's trailing `u32`, refused unless it is `< `[`MAX_STORED_BYTES`], so **at most 66,060,287 B** |
 //!
-//! — about **126 MiB live at once**, and never more, because the previous
-//! record's buffers are dropped before the next is read. On top of that:
-//! the pending batch, bounded by [`IngestOptions::batch_bytes`] plus one
-//! record's overshoot (default 32 MiB + 63 MiB); the walk plan, 16 bytes per
-//! live directory record (≈2.7 MiB for retail's 171,257); and the failure
-//! sample, [`IngestOptions::max_failure_samples`] short strings.
+//! A batch holds its raw streams until each is packed, then its packed
+//! records, and neither is longer than the payload: at most
+//! [`IngestOptions::batch_bytes`] and one record's overshoot (64 MiB and
+//! 63 MiB by default). Beside it each core holds one decoded payload and its
+//! packed form, all of them out of that same batch. Then there are the walk
+//! plan, 16 bytes per live directory record (≈2.7 MiB for retail's 171,257),
+//! and the failure sample, [`IngestOptions::max_failure_samples`] short
+//! strings.
 //!
 //! Two allocations here are **not** tightened by this module and are stated
 //! rather than glossed: [`LegacyArchive::open`] sizes the MFT buffer and the
@@ -96,22 +103,22 @@
 //!
 //! # Idempotent and resumable
 //!
-//! Every batch commits ([`ContainerWriter::put_batch`]), so an interrupted run
+//! Every batch commits ([`ContainerWriter::commit`]), so an interrupted run
 //! keeps everything up to its last commit; the partial tail is truncated at the
 //! next open. A re-run re-reads and re-decodes the archive — that part is not
 //! skippable, since byte-identity is the skip test — but writes nothing it
 //! already holds intact; a damaged record is written again. Running it twice
 //! over an unchanged archive therefore reports `ingested: 0` the second time.
 
-use crate::container::Container;
+use crate::container::{CommitOp, Container};
 use crate::error::ContainerError;
 use crate::format::record::MAX_STORED_BYTES;
 use crate::legacy::{Compression, LegacyArchive, LegacyError, RawStream, split_plain_size_trailer};
-use crate::writer::ContainerWriter;
+use crate::writer::{ContainerWriter, PackedRecord};
 use eden_core::{AssetId, SourceKey};
 use std::fs::File;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 
 /// What to do about a file id the container already binds.
 ///
@@ -150,7 +157,7 @@ impl Default for IngestOptions {
     fn default() -> Self {
         Self {
             collision: CollisionPolicy::Supersede,
-            batch_bytes: 32 * 1024 * 1024,
+            batch_bytes: 64 * 1024 * 1024,
             progress_every: 10_000,
             max_failure_samples: 32,
         }
@@ -309,7 +316,7 @@ pub fn ingest_legacy_archive_watched(
     );
 
     let mut writer = container.open_writer()?;
-    let mut batch: Vec<(AssetId, Vec<u8>)> = Vec::new();
+    let mut batch: Vec<Read> = Vec::new();
     let mut batch_bytes: u64 = 0;
     let mut seen: u64 = 0;
 
@@ -337,38 +344,17 @@ pub fn ingest_legacy_archive_watched(
             continue;
         }
 
-        let plain = match decode_record(&mut archive, &step) {
-            Ok(plain) => plain,
-            Err(reason) => {
-                record_failure(
-                    &mut report,
-                    options.max_failure_samples,
-                    step.file_id,
-                    &reason,
-                );
-                continue;
-            }
-        };
-
-        if already_identical(container, id, &plain) {
-            report.already_held = report.already_held.saturating_add(1);
-            continue;
-        }
-
-        batch_bytes = batch_bytes.saturating_add(u64::try_from(plain.len()).unwrap_or(u64::MAX));
-        report.plain_bytes = report
-            .plain_bytes
-            .saturating_add(u64::try_from(plain.len()).unwrap_or(u64::MAX));
-        report.ingested = report.ingested.saturating_add(1);
-        batch.push((id, plain));
+        let raw = read_record(&mut archive, &step);
+        batch_bytes = batch_bytes.saturating_add(raw.as_ref().map_or(0, plain_len));
+        batch.push((step.file_id, raw));
 
         if batch_bytes >= options.batch_bytes {
-            flush(&mut writer, &mut batch)?;
+            flush(&mut writer, container, &mut batch, &mut report, &options)?;
             batch_bytes = 0;
         }
     }
 
-    flush(&mut writer, &mut batch)?;
+    flush(&mut writer, container, &mut batch, &mut report, &options)?;
     writer.close()?;
     if !report.cancelled {
         watch.progress(report.directory_records, report.directory_records);
@@ -414,19 +400,27 @@ fn walk_plan<R: std::io::Read + std::io::Seek>(archive: &LegacyArchive<R>) -> Ve
         .directory_records()
         .map(|record| {
             let entry = archive.entry(record.mft_index);
-            let stream = entry.map_or(0, |e| stored_stream(e.stream_index));
+            let head = entry.map_or(0, |e| e.stream_index);
+            let find = |stream| {
+                archive
+                    .walk_chain(record.mft_index, stream, record.file_id)
+                    .ok()
+                    .and_then(|at| archive.entry(at))
+                    .map(|e| (stream, e.size))
+            };
             // The size of the entry `read_raw` reads: a model's head is its
-            // stream 2, but stream 0 is the one read.
-            let read = archive
-                .walk_chain(record.mft_index, stream, record.file_id)
-                .ok()
-                .and_then(|at| archive.entry(at));
+            // stream 2, but stream 0 is the one read. The client's own file 2
+            // has a stream 2 and no stream 0: its head.
+            let stored = stored_stream(head);
+            let (stream, size) = find(stored)
+                .or_else(|| find(u16::from(head)))
+                .unwrap_or((stored, 0));
             Step {
                 offset: entry.map_or(u64::MAX, |e| e.offset),
                 file_id: record.file_id,
                 mft_index: record.mft_index,
                 stream,
-                size: read.map_or(0, |e| e.size),
+                size,
             }
         })
         .collect();
@@ -444,8 +438,8 @@ const MODEL_BLOAT_STREAM: u8 = 2;
 /// as a download stores a model (`eden_client::setup::download::ServiceForm`):
 /// a model's UI impostor chunks (`0x0FA3` / `0x0FAA`) live only there, and
 /// the model readers expand it. Every other head is kept (a map's stream 1, a
-/// texture's replaced stream 0). Assumed: a stream-2 head is always a model's
-/// (or a skeleton's) bloat.
+/// texture's replaced stream 0). Assumed: a stream-2 head with a stream 0
+/// behind it is always a model's (or a skeleton's) bloat.
 fn stored_stream(head: u8) -> u16 {
     if head == MODEL_BLOAT_STREAM {
         0
@@ -454,15 +448,15 @@ fn stored_stream(head: u8) -> u16 {
     }
 }
 
-/// Reads and decodes one record's head stream into its plaintext.
+/// Reads one record's head stream.
 ///
 /// The `Err` is a human-readable reason, not a domain error: every one of them
 /// is counted rather than propagated, and the report keeps a bounded sample of
 /// the strings for diagnosis.
-fn decode_record<R: std::io::Read + std::io::Seek>(
+fn read_record<R: std::io::Read + std::io::Seek>(
     archive: &mut LegacyArchive<R>,
     step: &Step,
-) -> Result<Vec<u8>, Failure> {
+) -> Result<RawStream, Failure> {
     if archive.entry(step.mft_index).is_none() {
         return Err(Failure::head_entry(format!(
             "directory names MFT slot {} which holds no entry",
@@ -480,13 +474,23 @@ fn decode_record<R: std::io::Read + std::io::Seek>(
         )));
     }
 
-    let raw = archive
+    archive
         .read_raw(SourceKey::Archive {
             file_id: step.file_id,
             stream: step.stream,
         })
-        .map_err(|e| Failure::read(e.to_string()))?;
-    plaintext(raw)
+        .map_err(|e| Failure::read(e.to_string()))
+}
+
+/// The length `raw` says it decodes to; [`plaintext`] refuses one at or above
+/// [`MAX_STORED_BYTES`].
+fn plain_len(raw: &RawStream) -> u64 {
+    match raw.compression {
+        Compression::Stored => u64::try_from(raw.bytes.len()).unwrap_or(u64::MAX),
+        Compression::Compressed => split_plain_size_trailer(&raw.bytes)
+            .map_or(0, |(_, declared)| u64::from(declared))
+            .min(MAX_STORED_BYTES),
+    }
 }
 
 /// Turns a raw stream into its decoded payload.
@@ -537,17 +541,89 @@ fn already_identical(container: &Container, id: AssetId, plain: &[u8]) -> bool {
     container.read(id).is_ok_and(|stored| stored == plain)
 }
 
-/// Commits one batch, and checkpoints the index log if it has grown past the
-/// threshold. Without the checkpoint a 171k-asset run leaves a delta log
-/// longer than the index.
+/// A record as read: its file id and raw stream.
+type Read = (u32, Result<RawStream, Failure>);
+
+/// What a record turned into.
+enum Packed {
+    /// The container holds it already.
+    Held,
+    New {
+        plain_len: u64,
+        record: PackedRecord,
+    },
+    Failed(Failure),
+}
+
+/// Decodes and packs one record.
+fn pack(container: &Container, (file_id, raw): Read) -> Result<Packed, ContainerError> {
+    let plain = match raw.and_then(plaintext) {
+        Ok(plain) => plain,
+        Err(failure) => return Ok(Packed::Failed(failure)),
+    };
+    let id = AssetId::from_raw(u64::from(file_id));
+    if already_identical(container, id, &plain) {
+        return Ok(Packed::Held);
+    }
+    Ok(Packed::New {
+        plain_len: u64::try_from(plain.len()).unwrap_or(u64::MAX),
+        record: PackedRecord::new(id, &plain)?,
+    })
+}
+
+/// [`pack`] on every core; the results in the batch's order.
+fn pack_all(container: &Container, batch: Vec<Read>) -> Result<Vec<(u32, Packed)>, ContainerError> {
+    let threads = std::thread::available_parallelism()
+        .map_or(1, std::num::NonZero::get)
+        .min(batch.len());
+    let queue = Mutex::new(batch.into_iter().enumerate());
+    let take = || queue.lock().unwrap_or_else(PoisonError::into_inner).next();
+    let work = || {
+        std::iter::from_fn(take)
+            .map(|(at, read)| (at, read.0, pack(container, read)))
+            .collect::<Vec<_>>()
+    };
+    let mut done = std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads).map(|_| scope.spawn(work)).collect();
+        workers
+            .into_iter()
+            .flat_map(|worker| {
+                worker
+                    .join()
+                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
+            })
+            .collect::<Vec<_>>()
+    });
+    done.sort_unstable_by_key(|&(at, ..)| at);
+    done.into_iter()
+        .map(|(_, file_id, packed)| Ok((file_id, packed?)))
+        .collect()
+}
+
+/// Packs, writes and commits one batch, and checkpoints the index log if it
+/// has grown past the threshold. Without the checkpoint a 171k-asset run
+/// leaves a delta log longer than the index.
 fn flush(
     writer: &mut ContainerWriter,
-    batch: &mut Vec<(AssetId, Vec<u8>)>,
+    container: &Container,
+    batch: &mut Vec<Read>,
+    report: &mut IngestReport,
+    options: &IngestOptions,
 ) -> Result<(), ContainerError> {
-    if batch.is_empty() {
-        return Ok(());
+    for (file_id, packed) in pack_all(container, std::mem::take(batch))? {
+        match packed {
+            Packed::Held => report.already_held = report.already_held.saturating_add(1),
+            Packed::New { plain_len, record } => {
+                writer.append(&record)?;
+                report.ingested = report.ingested.saturating_add(1);
+                report.plain_bytes = report.plain_bytes.saturating_add(plain_len);
+            }
+            Packed::Failed(failure) => {
+                record_failure(report, options.max_failure_samples, file_id, &failure);
+            }
+        }
     }
-    writer.put_batch(batch.drain(..))?;
+    writer.commit(CommitOp::Ingest)?;
     if writer.should_checkpoint() {
         writer.checkpoint()?;
     }

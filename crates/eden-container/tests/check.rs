@@ -21,8 +21,10 @@ fn filled(dir: &TempDir) {
     Container::create(dir.path(), options).expect("create");
     let container = Container::open(dir.path()).expect("open");
     let mut writer = container.open_writer().expect("writer");
-    let records = (0..RECORDS).map(|id| (AssetId::from_raw(id), pseudorandom(id, 4096)));
-    writer.put_batch(records).expect("put");
+    for id in 0..RECORDS {
+        let bytes = pseudorandom(id, 4096);
+        writer.put(AssetId::from_raw(id), &bytes).expect("put");
+    }
     writer.close().expect("close");
 }
 
