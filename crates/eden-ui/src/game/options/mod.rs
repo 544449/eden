@@ -195,6 +195,9 @@ pub const TEXT_ROW: Unit = 20.0;
 pub const CHECK_ROW: Unit = 22.0;
 /// A drop list or slider row.
 pub const CONTROL_ROW: Unit = 30.0;
+/// A colour row: a text line's height. Colour rows stand one under the other
+/// with no gap, since a page holds up to 18 of them.
+pub const COLOUR_ROW: Unit = 20.0;
 /// A button row.
 pub const BUTTON_ROW: Unit = 32.0;
 /// A button's width.

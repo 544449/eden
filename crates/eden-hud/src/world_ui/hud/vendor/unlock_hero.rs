@@ -267,10 +267,10 @@ mod tests {
     use eden_feeds::inventory_feed::InventoryHost;
 
     /// The card requests the selected hero's model files (the monster
-    /// composite): no selection, no doll; a selected hero with model words asks
+    /// composite): the list's first, selected as it comes, with model words asks
     /// [`CARD_DOLL`] for its composite (skeleton and piece); a hero without
-    /// them none; another scene nothing. Fails on the wrong record words, or a
-    /// doll for an unselected or model-less hero.
+    /// them none; another scene nothing. Fails on the wrong record words, a
+    /// list that comes with nothing selected, or a doll for a model-less hero.
     #[test]
     fn the_card_requests_the_selected_heros_model() {
         use eden_client::agent_model::AgentKind;
@@ -284,9 +284,8 @@ mod tests {
             c,
             flag: 0,
         };
+        assert!(host.dolls().is_empty(), "no list yet");
         assert!(host.on_list(&[entry(4, 0x3f4b, 0x3_bd21), entry(5, 0, 0)]));
-        assert!(host.dolls().is_empty(), "no selection");
-        host.select_for_shot(4);
         assert_eq!(host.dolls(), [(CARD_DOLL, 0)]);
         assert_eq!(
             host.doll_kind(CARD_DOLL),

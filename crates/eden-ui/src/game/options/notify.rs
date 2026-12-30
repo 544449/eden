@@ -271,6 +271,7 @@ impl OptionsWindow {
             | Action::TwitchGetToken
             | Action::ShareExport
             | Action::ShareImport
+            | Action::ShareImportToolbox
             | Action::ShareUndo
             | Action::ToastTest => self.pressed.push(action),
             Action::SoundDefaults => {

@@ -81,6 +81,9 @@ impl InventoryHost {
         };
         let storage = StorageWindow::open_in(tree, window, place, &view, unclaimed);
         self.storage = Some(storage);
+        if !unclaimed {
+            self.show_kept_pane(tree);
+        }
     }
 
     /// Closes the Inventory dialog; on the mobile interface the storage in

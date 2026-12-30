@@ -1,12 +1,14 @@
 //! The skill summary's professions: which are in the error tags, and in
-//! which dialog.
+//! which dialog; the files Manage's two tabs act on.
 
 use eden_client::skill::{SkillData, SkillFlags, SkillId, SkillRecord};
 use eden_client::template::SkillTemplate;
+use eden_client::template::apply::STORE_DIRS;
 use eden_client::ui_strings::{StringKey, StringService};
-use eden_ui::game::templates::TYPE_SKILL;
+use eden_ui::game::templates::{Entry, TYPE_EQUIPMENT, TYPE_SKILL, text};
 use eden_ui::game::{
-    FaceHeights, GameInput, Rect, ScaleInputs, Tree, UiScale, UiScaleLevel, test_support,
+    FaceHeights, GameInput, Notify, Rect, ScaleInputs, TextSource, Tree, UiScale, UiScaleLevel,
+    test_support,
 };
 
 use super::{Character, Own, TemplatesHost, skill_summary};
@@ -177,6 +179,104 @@ fn only_load_and_the_agents_own_code_are_judged() {
     assert_eq!(judged(MANAGE, Own::Agent(None)), None);
 }
 
+/// Sends `notify` to the open dialog, which takes it.
+fn send(host: &mut TemplatesHost, tree: &mut Tree, notify: Notify) {
+    let who = who(WARRIOR, &[]);
+    let said = host.notify(tree, notify, &data(), who, &|_| None);
+    assert_eq!(said, Ok(None), "{notify:?}");
+}
+
+/// Presses the button labelled `label`.
+fn press(host: &mut TemplatesHost, tree: &mut Tree, label: u32) {
+    let button = eden_ui::game::inspect::snapshot(tree)
+        .rows
+        .iter()
+        .find(|r| r.text == TextSource::Authored(label))
+        .map(|r| r.id)
+        .expect("the button");
+    send(host, tree, Notify::Activated(button));
+}
+
+/// Presses `template_type`'s tab.
+fn turn(host: &mut TemplatesHost, tree: &mut Tree, template_type: u32) {
+    let tab = host.dialog.as_ref().and_then(|d| d.tab(template_type));
+    send(host, tree, Notify::CheckedOn(tab.expect("the tab")));
+}
+
+/// Manage's Delete and folders act on the tab shown, whichever type the
+/// dialog was opened for, and each tab comes back with its own folder and
+/// chosen template; a rename open over it goes with its tab. All names are
+/// invented. **Fails if** an action still reads the type at the open (the
+/// other type's file of the same name is deleted), or the tabs share a
+/// folder.
+#[test]
+fn manage_acts_on_the_shown_tabs_files() {
+    let root = std::env::temp_dir().join(format!("eden-template-tabs-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let [skills, equipment] = STORE_DIRS.map(|dir| root.join(dir));
+    for dir in [&skills, &equipment] {
+        std::fs::create_dir_all(dir.join("Sub")).expect("the folders");
+        for file in ["Same.txt", "Sub/Same.txt"] {
+            std::fs::write(dir.join(file), b"invented").expect("a file");
+        }
+    }
+    let there = || {
+        [&skills, &equipment]
+            .map(|dir| ["Same.txt", "Sub/Same.txt"].map(|file| dir.join(file).is_file()))
+    };
+    let entry = |name: &str, directory| Entry {
+        name: name.encode_utf16().collect(),
+        directory,
+    };
+    let same = entry("Same", false);
+    let choose = |host: &mut TemplatesHost, tree: &mut Tree, e: &Entry| {
+        let d = host.dialog.as_mut().expect("open");
+        d.choose(tree, e);
+        assert_eq!(d.chosen(), Some(e));
+    };
+    let chosen = |host: &TemplatesHost| host.dialog.as_ref().and_then(|d| d.chosen().cloned());
+
+    let mut tree = tree();
+    let mut host = TemplatesHost {
+        root: Some(root.clone()),
+        ..TemplatesHost::default()
+    };
+    let who = who(WARRIOR, &[]);
+    let own = Own::Agent(None);
+    host.open(&mut tree, MANAGE, TYPE_SKILL, who, own, None);
+    assert_eq!(host.directory().as_ref(), Some(&skills));
+    choose(&mut host, &mut tree, &entry("Sub", true));
+    press(&mut host, &mut tree, text::OPEN);
+    assert_eq!(host.directory(), Some(skills.join("Sub")));
+    choose(&mut host, &mut tree, &same);
+    press(&mut host, &mut tree, text::RENAME);
+    assert!(host.rename.is_some());
+
+    turn(&mut host, &mut tree, TYPE_EQUIPMENT);
+    assert!(host.rename.is_none(), "the rename was the other tab's");
+    assert_eq!(host.directory().as_ref(), Some(&equipment));
+    assert_eq!(chosen(&host), None);
+    choose(&mut host, &mut tree, &same);
+    press(&mut host, &mut tree, text::DELETE);
+    assert_eq!(there(), [[true, true], [false, true]]);
+
+    turn(&mut host, &mut tree, TYPE_SKILL);
+    assert_eq!(host.directory(), Some(skills.join("Sub")));
+    assert_eq!(chosen(&host).as_ref(), Some(&same));
+    press(&mut host, &mut tree, text::DELETE);
+    assert_eq!(there(), [[true, false], [false, true]]);
+
+    // Opened for equipment, turned to skills: the same the other way.
+    host.open(&mut tree, MANAGE, TYPE_EQUIPMENT, who, own, None);
+    assert_eq!(host.directory().as_ref(), Some(&equipment));
+    turn(&mut host, &mut tree, TYPE_SKILL);
+    assert_eq!(host.directory().as_ref(), Some(&skills), "the top folder");
+    choose(&mut host, &mut tree, &same);
+    press(&mut host, &mut tree, text::DELETE);
+    assert_eq!(there(), [[false, false], [false, true]]);
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 /// A Code dialog opened on a hero loads for the player, so a Warrior's code
 /// is judged by the player's own professions, not by the Monk hero's.
 /// **Fails if** the hero's go along: Load is grey for it, and active for a
@@ -184,7 +284,6 @@ fn only_load_and_the_agents_own_code_are_judged() {
 #[test]
 fn a_heros_code_dialog_judges_for_the_player() {
     use eden_ui::game::inspect::{self, Enabled};
-    use eden_ui::game::{TextSource, templates::text};
 
     let mut tree = tree();
     let mut host = crate::skills_feed::SkillsHost {

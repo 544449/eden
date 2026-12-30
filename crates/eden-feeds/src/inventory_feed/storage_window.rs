@@ -1,8 +1,8 @@
 //! The storage window.
 
-use eden_client::inventory::{BagSlot, InventoryUpdate, ItemOrder, MATERIALS_SLOT};
+use eden_client::inventory::{BagSlot, InventoryUpdate, ItemOrder, MATERIALS_SLOT, STORAGE_FIRST};
 use eden_ui::game::Tree;
-use eden_ui::game::inventory::storage::{StorageView, StorageWindow};
+use eden_ui::game::inventory::storage::{MATERIALS_TAB, StorageView, StorageWindow};
 
 use super::{InventoryHost, mobile};
 
@@ -92,6 +92,45 @@ impl InventoryHost {
         }
     }
 
+    /// The storage window just opened goes to the kept page; it stays on its
+    /// first one when the kept page is locked or not there.
+    pub(super) fn show_kept_pane(&mut self, tree: &mut Tree) {
+        let kept = usize::try_from(self.storage_page).ok();
+        let pane = if kept == Some(MATERIALS_TAB) {
+            Some(MATERIALS_SLOT)
+        } else {
+            let kept = u8::try_from(self.storage_page).ok();
+            kept.and_then(|p| p.checked_add(STORAGE_FIRST))
+        };
+        if let (Some(pane), Some(s)) = (pane, self.storage.as_mut()) {
+            s.open_pane(tree, pane);
+            self.refresh_storage(tree);
+        }
+    }
+
+    /// The player chose the page now shown: it opens next time.
+    pub(super) fn keep_storage_pane(&mut self) {
+        let page = match self.open_storage_pane() {
+            Some(MATERIALS_SLOT) => u32::try_from(MATERIALS_TAB).ok(),
+            Some(pane) => pane.checked_sub(STORAGE_FIRST).map(u32::from),
+            None => None,
+        };
+        if let Some(page) = page {
+            self.storage_page = page;
+            self.storage_page_write = Some(page);
+        }
+    }
+
+    /// Each frame, `pref` (the kept page in the Options model): the host's
+    /// owed write first, else the model's value is adopted.
+    pub const fn sync_storage_pane(&mut self, pref: u32) -> Option<u32> {
+        let write = self.storage_page_write.take();
+        if write.is_none() {
+            self.storage_page = pref;
+        }
+        write
+    }
+
     /// See [`Self::take_clicks`].
     pub fn open_storage_pane(&self) -> Option<u8> {
         let storage = self.storage.as_ref().filter(|_| self.storage_shown());
@@ -156,6 +195,7 @@ impl InventoryHost {
         });
         self.store.take_storage_open();
         self.storage = Some(StorageWindow::open(tree, &self.storage_view()));
+        self.show_kept_pane(tree);
         true
     }
 }

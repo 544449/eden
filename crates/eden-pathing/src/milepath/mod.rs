@@ -13,6 +13,7 @@
 //! | one-shot query: `AStar::Search`, `ComputeVisibleEdges`, `BuildPath` | [`query`] |
 //! | goal tree: the re-plan fast path (Eden's own) | [`tree`] |
 //! | teleporters: `MapSpecificData`, `GenerateTeleportGraph` | [`teleports`] |
+//! | a goal on unreachable ground, moved: `SnapToReachable` | `reach`, `service::unreachable` |
 //! | planner service: the `milepath-planner` thread (Eden's own) | [`service`] |
 //! | multi-map router: `BuildPortalGraph`, `LazySP`, `BuildCrossMapRoute` | [`route`] |
 //! | bench harness (`#[cfg(test)]`, retail `#[ignore]`) | `bench` |
@@ -49,6 +50,7 @@
 
 pub mod points;
 pub mod query;
+mod reach;
 pub mod route;
 pub mod service;
 pub mod teleports;

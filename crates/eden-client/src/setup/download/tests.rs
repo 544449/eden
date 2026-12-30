@@ -890,6 +890,71 @@ fn the_byte_meter_counts_the_containers_bytes_on_its_tick() {
     );
 }
 
+/// The speed is the container's growth over the last [`super::SPEED_OVER`]: none before a
+/// second is measured, 0 once nothing arrives, and a new survey starts it over. The
+/// download screen shows it after the count.
+/// Catches an average over the whole run (a stall never reads 0), and a resumed
+/// container's held bytes counted as downloaded.
+#[test]
+fn the_byte_meter_tells_the_recent_speed() {
+    use super::{ByteMeter, SPEED_OVER};
+    use crate::image::{FillStatus, Phase};
+    let dir = TempDir::new("speed");
+    let pack = dir.path().join("pack");
+    let grow = |len: usize| std::fs::write(&pack, vec![0u8; len]).expect("a file");
+    let status = |total| {
+        DownloadUpdate::Status(FillStatus {
+            phase: Phase::Downloading,
+            done: 0,
+            total,
+            held: 0,
+        })
+    };
+    let speeds = |events: Vec<Event>| -> Vec<u64> {
+        events
+            .into_iter()
+            .filter_map(|e| match e {
+                Event::Speed(speed) => Some(speed),
+                _ => None,
+            })
+            .collect()
+    };
+    let second = Duration::from_secs(1);
+    let mut meter = ByteMeter::new(dir.path());
+    let t0 = Instant::now();
+    grow(50_000);
+    assert_eq!(speeds(meter.events(&[status(Some(7))], t0)), []);
+    grow(51_000);
+    assert_eq!(speeds(meter.events(&[], t0 + second / 2)), [], "too soon");
+    grow(53_000);
+    assert_eq!(speeds(meter.events(&[], t0 + second)), [3_000]);
+    grow(54_000);
+    assert_eq!(speeds(meter.events(&[], t0 + second * 2)), [2_000]);
+    let stalled = t0 + second * 2 + SPEED_OVER;
+    assert_eq!(speeds(meter.events(&[], stalled)), [0], "a stall");
+    assert_eq!(speeds(meter.events(&[status(None)], stalled + second)), []);
+    assert_eq!(
+        speeds(meter.events(&[status(Some(7))], stalled + second * 2)),
+        [],
+        "a new survey"
+    );
+
+    let (m, _) = home_without_data().step(Event::Press(Button::Download));
+    let (m, _) = m.step(Event::Press(Button::Download));
+    let (m, _) = m.step(Event::Progress {
+        done: 2_600_000_000,
+        total: 4_100_000_000,
+    });
+    let count = |m: &Machine| m.screen().expect("shown").lines.pop().expect("a line").text;
+    assert_eq!(count(&m), "2.6 GB of 4.1 GB (63 %)", "no speed yet");
+    let (m, _) = m.step(Event::Speed(3_300_000));
+    assert_eq!(count(&m), "2.6 GB of 4.1 GB (63 %), 3.3 MB/s");
+    let (m, _) = m.step(Event::Press(Button::Cancel));
+    let (m, _) = m.step(Event::Press(Button::Download));
+    let (m, _) = m.step(Event::Progress { done: 1, total: 2 });
+    assert_eq!(count(&m), "1 B of 2 B (50 %)", "Resume measures anew");
+}
+
 fn repair(service: &Arc<Service>, damaged: &[u64]) -> Vec<DownloadUpdate> {
     let service = Arc::clone(service);
     let open: super::OpenChain = Box::new(move || {

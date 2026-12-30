@@ -2,11 +2,16 @@
 //! store's own items, and the pointer put on a row for its item tip.
 
 use eden_client::inventory::naming::{self, ItemTables};
+use eden_client::player_stats::STATS;
+use eden_client::skill::{SkillFlags, SkillId};
+use eden_client::skillbar::data::SkillRows;
 use eden_client::ui_strings::StringService;
+use eden_client::vendor::learn_skill as rules;
 use eden_client::vendor::trader;
 use eden_client::vendor::{self, ServiceUpdate, service};
 use eden_ui::game::Tree;
 
+use super::learn_skill::TrainerInputs;
 use super::{VendorHost, unlock_hero, unlock_item};
 
 impl VendorHost {
@@ -19,6 +24,7 @@ impl VendorHost {
         }
         // The Priest's unlock page and the faction page (their own windows).
         self.unlock.close_shot(tree);
+        self.learn.close_shot(tree);
         self.faction.close_shot(tree);
         self.dirty = true;
     }
@@ -179,6 +185,62 @@ impl crate::world_ui::WorldUi {
                 .unlock
                 .show_items_for_shot(unlock_item::PRIEST_FIRST_ITEM + 2);
         }
+        self.priest_items_shot = true;
+    }
+
+    /// The skill trainer's page shot: an **invented** Warrior/Ritualist, a
+    /// third of the skills known, a third unlocked on the account. The first
+    /// row, a known skill, is chosen and the cost is covered; with `short` one
+    /// neither known nor unlocked is, and both the gold and the skill point
+    /// are missing.
+    pub fn open_trainer_shot(&mut self, short: bool) {
+        /// The most rows of the shot.
+        const ROWS: usize = 60;
+        /// The Warrior and the Ritualist.
+        const PROFESSIONS: (u8, u8) = (1, 8);
+        /// The skill points spent before.
+        const SPENT: i32 = 5;
+        let table = self.skill_host.data();
+        let skills: Vec<u32> = table.as_ref().map_or_else(Vec::new, |t| {
+            (1..u32::try_from(t.len()).unwrap_or(0))
+                .filter(|&id| {
+                    t.row(SkillId(id)).is_some_and(|r| {
+                        (r.profession == PROFESSIONS.0 || r.profession == PROFESSIONS.1)
+                            && r.name != 0
+                            && r.flags & SkillFlags::PVP_ALIASED == 0
+                    })
+                })
+                .take(ROWS)
+                .collect()
+        });
+        let known = skills.iter().step_by(3).map(|&s| SkillId(s)).collect();
+        let words = skills
+            .iter()
+            .zip([0, rules::UNLOCKED_BIT, 0].into_iter().cycle())
+            .map(|(s, unlocked)| s | unlocked)
+            .collect();
+        let points = i32::from(!short);
+        let mut stats = [0; STATS];
+        for (at, value) in [
+            (rules::POINTS_STAT, points),
+            (rules::TOTAL_POINTS_STAT, points.saturating_add(SPENT)),
+        ] {
+            if let Some(stat) = stats.get_mut(at) {
+                *stat = value;
+            }
+        }
+        self.hud.vendor.learn.open_shot(
+            words,
+            TrainerInputs {
+                table,
+                known,
+                stats: Some(stats),
+                professions: Some(PROFESSIONS),
+                ..TrainerInputs::default()
+            },
+            if short { 10 } else { 5_000 },
+            skills.get(2).copied().filter(|_| short),
+        );
         self.priest_items_shot = true;
     }
 

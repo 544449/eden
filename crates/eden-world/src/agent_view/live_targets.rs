@@ -44,6 +44,10 @@ impl Live {
         Some(TagView {
             camera,
             viewpoint: self.own_position(),
+            viewpoint_plane: self
+                .player_id()
+                .and_then(|id| self.planes.get(&id).copied())
+                .unwrap_or(0),
             own: self.player_id(),
             agents,
             table: self.table.clone(),

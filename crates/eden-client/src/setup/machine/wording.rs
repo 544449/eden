@@ -158,12 +158,13 @@ pub(super) fn port_count_line(done: u64, total: u64) -> String {
     format!("Copied {} %.", share(done, total, 100))
 }
 
-/// The download screen's count beside the bar, in bytes.
-pub(super) fn download_count_line(done: u64, total: u64) -> String {
+/// The download screen's count beside the bar, in bytes, and its speed once known.
+pub(super) fn download_count_line(done: u64, total: u64, speed: Option<u64>) -> String {
     let percent = share(done, total, 100);
     let done = done.min(total);
+    let speed = speed.map_or_default(|s| format!(", {}/s", human_bytes(s)));
     format!(
-        "{} of {} ({percent} %)",
+        "{} of {} ({percent} %){speed}",
         human_bytes(done),
         human_bytes(total)
     )

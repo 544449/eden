@@ -256,9 +256,14 @@ const SWATCH_DRAWN: Unit = 28.0 / 32.0;
 /// edit height), so the two are one height and centred alike.
 #[must_use]
 pub fn field_swatch_cell(row: Rect) -> Rect {
+    swatch_beside(row, crate::game::toolbox::edit_beside_button(row, row))
+}
+
+/// The swatch cell at the left of `row` whose drawn frame is as high as that of
+/// the hex edit at `edit`.
+fn swatch_beside(row: Rect, edit: Rect) -> Rect {
     use crate::game::screens::char_create::body::SWATCH_IDLE_SCALE;
-    use crate::game::toolbox::{EDIT_CLEAR, edit_beside_button};
-    let edit = edit_beside_button(row, row);
+    use crate::game::toolbox::EDIT_CLEAR;
     let top = edit.y + EDIT_CLEAR[0];
     let drawn = (edit.h - EDIT_CLEAR[0] - EDIT_CLEAR[1]).max(0.0);
     let side = (drawn / (SWATCH_IDLE_SCALE * SWATCH_DRAWN)).min(row.w);
@@ -276,6 +281,8 @@ pub struct ColourButton {
     hex: Option<(FrameId, HexFormat)>,
     /// The swatch alone, no hex beside it (`ImGuiColorEditFlags_NoInputs`).
     bare: bool,
+    /// The hex edit fills the field's height ([`add_low_field`]).
+    low: bool,
 }
 
 impl ColourButton {
@@ -287,6 +294,7 @@ impl ColourButton {
             state: ButtonState::default(),
             hex: None,
             bare: false,
+            low: false,
         }
     }
 
@@ -323,7 +331,9 @@ impl Control for ColourButton {
     fn draw(&self, view: &FrameView<'_>, out: &mut DrawList, res: &mut Resources) {
         let r = view.rect;
         let unit = view.scale.px_per_unit.max(f32::EPSILON);
-        let sw = if self.hex.is_some() {
+        let sw = if self.low {
+            swatch_beside(r, r)
+        } else if self.hex.is_some() {
             field_swatch_cell(r)
         } else {
             // The client's swatch, the row's height square.
@@ -790,6 +800,27 @@ pub fn add_field(
     );
     if let Some(b) = tree.control_mut::<ColourButton>(id) {
         b.hex = Some((e, format));
+    }
+    id
+}
+
+/// [`add_field`] for a row lower than a button: the hex edit fills the field's
+/// height.
+pub fn add_low_field(tree: &mut Tree, parent: FrameId, value: Argb, format: HexFormat) -> FrameId {
+    use crate::game::layout::{FramePosition, frame_flags as f};
+    let id = add_field(tree, parent, Rect::default(), value, format);
+    let left = crate::game::form::Form::at(tree.scale()).row_h + crate::game::form::ROW_GAP;
+    let edit = tree.control_mut::<ColourButton>(id).and_then(|b| {
+        b.low = true;
+        b.hex
+    });
+    if let Some((e, _)) = edit {
+        let at = FramePosition::from_rect(
+            Rect::new(left, 0.0, 1.0, 1.0),
+            [left + 1.0, 1.0],
+            f::LEFT | f::RIGHT | f::TOP | f::BOTTOM,
+        );
+        tree.set_position(e, at);
     }
     id
 }

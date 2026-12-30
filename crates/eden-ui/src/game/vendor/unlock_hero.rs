@@ -7,15 +7,16 @@
 //! - [`page_layout`]: the help at the top, the balance, Exit then Unlock at the bottom right,
 //!   the footer over them, the list in the rest.
 //! - a row: the label, the status (right), the selection (behind).
-//! - the card: the model 64 wide on the left, the name and the profession on top, the
+//! - the card: the model 96 wide on the left, the name and the profession on top, the
 //!   description in the rest; under the list while a hero is selected.
 //!
 //! The card's model is drawn as scene [`CARD_DOLL`] on the posse
-//! doll path (the host's subject: the hero's composite); the client's name is
-//! style 8, the profession style 7 (Eden's profession keeps the default style).
+//! doll path (the host's subject: the hero's composite); the name is style 8,
+//! the profession style 7.
 //!
 //! Eden's divergences: the doll's camera is the posse framing; the card's height
-//! is its texts'; the row height is the merchant row's 28 (assumed).
+//! is its texts' and the model no taller (the client's model stands 64 taller
+//! than the card); the row height is the merchant row's 28 (assumed).
 
 use eden_client::ui_strings::StringKey;
 use eden_client::vendor::unlock_hero::text;
@@ -35,13 +36,13 @@ use super::unlock_skill::BUTTON_W;
 use super::{GOLD_LABEL, ROW_H, RowFrame, add, button, label};
 
 /// The model's width on the card.
-pub const MODEL_W: Unit = 64.0;
+pub const MODEL_W: Unit = 96.0;
 /// The card's model scene, drawn through the posse doll path.
 pub const CARD_DOLL: ViewportId = ViewportId(0x2400);
 /// The card's doll's frame style.
 const DOLL_STYLE: u32 = 0x4000;
-/// The gap over the footer (assumed: half a text line, as the item page's cost).
-const FOOTER_GAP: Unit = 5.0;
+/// The gap between the footer and the buttons, in text lines.
+const FOOTER_GAP_LINES: Unit = 0.5;
 /// The gap between the list and the card (half a text line).
 const CARD_GAP_LINES: Unit = 0.5;
 /// The row label's left inset.
@@ -51,8 +52,10 @@ const SELECTION_INSETS: [Unit; 4] = [0.0, 1.0, 0.0, 1.0];
 /// A row's name colour, and the selected row's.
 const NAME_COLOUR: [u8; 4] = [0xf0, 0xf0, 0xf0, 0xff];
 const SELECTED_NAME_COLOUR: [u8; 4] = GOLD_LABEL;
-/// The card's name style (assumed: the header style).
+/// The card's name style.
 const NAME_STYLE: u32 = 8;
+/// The card's profession style.
+const PROFESSION_STYLE: u32 = 7;
 
 /// One row as the list shows it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -136,14 +139,15 @@ pub fn page_layout(
 ) -> HeroPageRects {
     let mut top = body.y;
     let help = Rect::new(body.x, top, body.w, help_h);
-    top += help_h;
+    // A text line stays free over and under the balance.
+    top += help_h + line;
     let balance = Rect::new(body.x, top, body.w, line);
-    top += line;
+    top += line * 2.0;
     let mut bottom = body.y + body.h - button_h;
     let unlock = Rect::new(body.x + body.w - BUTTON_W * 2.0, bottom, BUTTON_W, button_h);
-    bottom -= FOOTER_GAP + line;
+    bottom -= line * FOOTER_GAP_LINES + line;
     let footer = Rect::new(body.x, bottom, body.w, line);
-    bottom -= line * CARD_GAP_LINES;
+    bottom -= line;
     let card = card_h.map(|h| {
         let h = h.min((bottom - top).max(0.0));
         bottom -= h;
@@ -260,7 +264,7 @@ impl UnlockHeroFrames {
         );
         let centre = LayoutFlags::H_CENTRE | LayoutFlags::NO_WRAP | LayoutFlags::V_CENTRE;
         let name = styled(tree, frame, NAME_STYLE, centre);
-        let profession = styled(tree, frame, u32::MAX, centre);
+        let profession = styled(tree, frame, PROFESSION_STYLE, centre);
         let description = styled(tree, frame, u32::MAX, 0);
         let footer = label(
             tree,
@@ -456,7 +460,9 @@ impl UnlockHeroFrames {
         let name_h = super::super::screens::char_select::text_height(NAME_STYLE, &scale);
         let button_h = super::super::widgets::button::native_height(&scale);
         let desc_h = self.desc_h.unwrap_or(line);
-        let card_h = self.card_shown.then_some(name_h + line + desc_h);
+        let profession_h =
+            super::super::screens::char_select::text_height(PROFESSION_STYLE, &scale);
+        let card_h = self.card_shown.then_some(name_h + profession_h + desc_h);
         let local = Rect::new(0.0, 0.0, body.w, body.h);
         let r = page_layout(local, self.help_h.unwrap_or(line), line, button_h, card_h);
         tree.set_rect(self.help, r.help);
@@ -497,8 +503,11 @@ impl UnlockHeroFrames {
             tree.set_rect(c.model, Rect::new(0.0, 0.0, MODEL_W.min(rect.w), rect.h));
             let text_w = (rect.w - MODEL_W).max(0.0);
             tree.set_rect(c.name, Rect::new(MODEL_W, 0.0, text_w, name_h));
-            tree.set_rect(c.profession, Rect::new(MODEL_W, name_h, text_w, line));
-            let top = name_h + line;
+            tree.set_rect(
+                c.profession,
+                Rect::new(MODEL_W, name_h, text_w, profession_h),
+            );
+            let top = name_h + profession_h;
             tree.set_rect(
                 c.description,
                 Rect::new(MODEL_W, top, text_w, (rect.h - top).max(0.0)),
@@ -627,20 +636,21 @@ mod tests {
         assert_eq!(colours, [Some([0xf0, 0xf0, 0xf0, 0xff]), Some(GOLD_LABEL)]);
     }
 
-    /// The page: help, the balance; Unlock left of Exit at the bottom,
-    /// the footer over them; the card under the list with a selection; the
-    /// list in the rest.
+    /// The page: help, the balance with a free line over and under it; Unlock
+    /// left of Exit at the bottom, the footer half a line over them and a line
+    /// under the rest; the card under the list with a selection; the list in
+    /// the rest. **Fails if** the balance touches the help or the list.
     #[test]
     fn the_hero_page_stacks_both_ways() {
         let body = Rect::new(0.0, 0.0, 600.0, 500.0);
         let r = page_layout(body, 30.0, 14.0, 24.0, None);
-        assert_eq!(r.balance, Rect::new(0.0, 30.0, 600.0, 14.0));
+        assert_eq!(r.balance, Rect::new(0.0, 44.0, 600.0, 14.0));
         assert_eq!(r.unlock, Rect::new(400.0, 476.0, BUTTON_W, 24.0));
-        assert_eq!(r.footer, Rect::new(0.0, 457.0, 600.0, 14.0));
+        assert_eq!(r.footer, Rect::new(0.0, 455.0, 600.0, 14.0));
         assert_eq!(r.card, None);
-        assert_eq!(r.list, Rect::new(0.0, 44.0, 600.0, 450.0 - 44.0));
+        assert_eq!(r.list, Rect::new(0.0, 72.0, 600.0, 441.0 - 72.0));
         let c = page_layout(body, 30.0, 14.0, 24.0, Some(100.0));
-        assert_eq!(c.card, Some(Rect::new(0.0, 350.0, 600.0, 100.0)));
-        assert_eq!(c.list.y + c.list.h, 343.0);
+        assert_eq!(c.card, Some(Rect::new(0.0, 341.0, 600.0, 100.0)));
+        assert_eq!(c.list.y + c.list.h, 334.0);
     }
 }

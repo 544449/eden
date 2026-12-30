@@ -336,6 +336,32 @@ fn a_footstep_still_fires_after_a_day_and_a_half() {
     assert!((7..=9).contains(&frame), "{frame}");
 }
 
+/// A walk stopped and started again every few frames, as when bumping into
+/// someone, leaves no steps of the walks it broke off; one due before the
+/// change still falls. **Fails if** a replaced animation keeps its queue.
+#[test]
+fn a_replaced_animation_drops_the_steps_it_had_left() {
+    const FRAME: f32 = 1.0 / 128.0;
+    let bytes = fixture();
+    let skeleton = Skeleton::parse(&bytes).expect("fixture parses");
+    let set = AnimationSet::resolve(&skeleton, DEFAULT_WIELD, &tables());
+    let mut anim = AgentAnimator::new(0);
+    let mut fired = Vec::new();
+    for _ in 0..20 {
+        for speed in [288.0, 0.0] {
+            anim.update(&set, &skeleton, posture(speed), FRAME);
+            fired.extend_from_slice(anim.footsteps());
+            anim.pending.push((anim.now + 0.1, 1));
+        }
+    }
+    assert_eq!(anim.pending.len(), 1, "the last animation's own");
+    assert_eq!(fired.len(), 0);
+    anim.pending.push((anim.now, 0));
+    anim.update(&set, &skeleton, posture(288.0), FRAME);
+    assert_eq!(anim.footsteps(), [0]);
+    assert_eq!(anim.pending, []);
+}
+
 /// Walk (state 17) lives in another animation file: the idle sequence plays
 /// instead, and the substitution is counted.
 #[test]

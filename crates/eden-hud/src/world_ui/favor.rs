@@ -169,6 +169,7 @@ impl super::WorldUi {
                 // The settings share's export picker (`eden_feeds::share_host`).
                 Action::ShareExport => self.share.press(),
                 Action::ShareImport => self.share.press_import(),
+                Action::ShareImportToolbox => self.share.press_toolbox(),
                 Action::ShareUndo => self.share.press_undo(),
                 // Eden's test notification (the shell sends it).
                 Action::ToastTest => self.toast_test = true,

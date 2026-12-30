@@ -31,6 +31,7 @@ use crate::options::OptionsHost;
 
 mod import;
 mod profile;
+mod toolbox;
 
 pub use import::{BACKUP_DIR, PENDING_DIR, apply_pending_at_start, file_slot, wait_for_start};
 pub use profile::profile_names;
@@ -90,6 +91,8 @@ pub struct ShareHost {
     apply: Option<ImportChoice>,
     /// The import window closes.
     close_import: bool,
+    /// "Import from GWToolbox..." and its first-start question ([`toolbox`]).
+    toolbox: toolbox::ToolboxImport,
     /// "Undo last import" pressed.
     undo_asked: bool,
     /// The undo question, while up.
@@ -157,7 +160,7 @@ impl ShareHost {
 
     /// The picker's notifies; `true` when it took one.
     pub fn notify(&mut self, notify: Notify) -> bool {
-        if self.undo_notify(notify) || self.profile_notify(notify) {
+        if self.undo_notify(notify) || self.profile_notify(notify) || self.toolbox_notify(notify) {
             return true;
         }
         if let Some(w) = self.import.as_mut() {
@@ -191,6 +194,7 @@ impl ShareHost {
     pub fn frame(&mut self, tree: &mut Tree, options: &mut OptionsHost) {
         self.import_frame(tree, options);
         self.profile_frame(tree, options);
+        self.toolbox_frame(tree, options);
         if let Some(sel) = self.save.take() {
             self.write(&sel);
             self.close = true;
@@ -272,6 +276,7 @@ impl ShareHost {
         if let Some(w) = self.import.take() {
             w.close(tree);
         }
+        self.close_toolbox_ask(tree);
     }
 }
 

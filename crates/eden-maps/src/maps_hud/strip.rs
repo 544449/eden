@@ -7,7 +7,8 @@
 //! the pixel shader).
 //!
 //! Cut along the terrain's triangles, so that it does not sink into uneven
-//! ground between its corners.
+//! ground between its corners. Level across unless it is wide
+//! ([`drape_strip`]; GWToolbox gives each edge its own ground's height).
 //!
 //! Source: GWToolbox++ `GameWorldRenderer.cpp` (`Prepare`, `Draw`),
 //! `game_world_renderer_dotted_ps.hlsl`.
@@ -89,18 +90,78 @@ pub(super) fn faded(colour: [u8; 4], f: f32) -> [u8; 4] {
 }
 
 /// `colour` with its alpha times `f` (0..=1).
-fn faded_alpha(colour: [u8; 4], f: f32) -> [u8; 4] {
+pub(super) fn faded_alpha(colour: [u8; 4], f: f32) -> [u8; 4] {
     let [red, green, blue, _] = colour;
     let [.., alpha] = faded(colour, f);
     [red, green, blue, alpha]
 }
 
+/// The lifted centre line over one segment of the path.
+struct CentreHeights<'a> {
+    from: [f32; 2],
+    along: [f32; 2],
+    line: &'a [[f32; 3]],
+}
+
+impl<'a> CentreHeights<'a> {
+    /// The part of the centre line `ahead` over the segment `a..b`, which is taken off it (its
+    /// last point begins the next one).
+    fn cut(ahead: &mut &'a [[f32; 3]], a: [f32; 2], b: [f32; 2]) -> Self {
+        let bits = b.map(f32::to_bits);
+        let end = ahead
+            .iter()
+            .skip(1)
+            .position(|p| [p[0].to_bits(), p[1].to_bits()] == bits)
+            .map_or(ahead.len(), |i| i.saturating_add(1));
+        let line = ahead.get(..=end).unwrap_or(ahead);
+        *ahead = ahead.get(end..).unwrap_or_default();
+        Self {
+            from: a,
+            along: [b[0] - a[0], b[1] - a[1]],
+            line,
+        }
+    }
+
+    /// The centre's height beside `p`, and how far `p` is from it.
+    fn at(&self, p: [f32; 2]) -> (f32, f32) {
+        let [dx, dy] = self.along;
+        let length = dx.hypot(dy).max(f32::MIN_POSITIVE);
+        let reach = |q: [f32; 2]| {
+            (dx / length).mul_add(q[0] - self.from[0], dy / length * (q[1] - self.from[1]))
+        };
+        let along = reach(p);
+        // The joints reach past the segment's ends.
+        let past = (along - along.clamp(0.0, length)).abs();
+        let aside = (dx / length)
+            .mul_add(p[1] - self.from[1], -(dy / length * (p[0] - self.from[0])))
+            .hypot(past);
+        let mut height = self.line.first().map_or(0.0, |q| q[2]);
+        for pair in self.line.windows(2) {
+            let &[q, r] = pair else {
+                continue;
+            };
+            let (start, end) = (reach([q[0], q[1]]), reach([r[0], r[1]]));
+            if along <= start {
+                break;
+            }
+            let share = ((along - start) / (end - start).max(f32::MIN_POSITIVE)).min(1.0);
+            height = (r[2] - q[2]).mul_add(share, q[2]);
+        }
+        (height, aside)
+    }
+}
+
 /// The line `points` (each on its plane in `planes`, the terrain's when
 /// missing) as a strip `width` wide (`Prepare`'s thick outline), its heights
 /// from `seed`, else the first point's own plane: the centre in steps along
-/// each edge, the strip round it cut along the terrain's triangles, each
-/// corner on the walkable surface nearest the height before it, `lift` above
-/// it.
+/// each edge, the strip round it cut along the terrain's triangles, `lift`
+/// above the ground.
+///
+/// Across, a strip no wider than twice the lift is level at its centre's
+/// height. A wider one follows the ground, each corner on the walkable surface
+/// nearest the centre's height and no steeper than 45 degrees from it.
+/// Otherwise, on steep ground or with one edge off the walkable area (no
+/// height there), the strip would stand on its side and look thicker.
 pub(super) fn drape_strip(
     (points, planes): (&[[f32; 2]], &[u32]),
     width: f32,
@@ -130,9 +191,16 @@ pub(super) fn drape_strip(
     let cells = length * width / (drape::CELL * drape::CELL);
     let lattice: Option<Lattice> = lattice.filter(|_| cells <= drape::MAX_FILL_CELLS);
     let plane = planes.first().copied().unwrap_or(0);
+    // Inside the lift a strip clears any slope it is on lying level.
+    let level = width * 0.5 <= lift;
     let mut corners = Vec::new();
-    let mut prev = centre.first().map(|p| p[2] + lift);
+    let mut hops = path.windows(2);
+    let mut ahead = centre.as_slice();
     for segment in segments {
+        let Some(&[a, b]) = hops.next() else {
+            break;
+        };
+        let ground = CentreHeights::cut(&mut ahead, a, b);
         let tris = match lattice {
             Some(lattice) => drape::clip_to_lattice(&segment, lattice),
             None => segment.to_vec(),
@@ -141,10 +209,15 @@ pub(super) fn drape_strip(
         let mut known: HashMap<[u32; 2], f32> = HashMap::new();
         for p in tris.into_iter().flatten() {
             let height = *known.entry(p.map(f32::to_bits)).or_insert_with(|| {
-                prev = alt(MapPoint::new(p[0], p[1], plane), prev).or(prev);
-                prev.unwrap_or(0.0)
+                let (lifted, aside) = ground.at(p);
+                if level {
+                    return lifted;
+                }
+                let middle = lifted + lift;
+                let own = alt(MapPoint::new(p[0], p[1], plane), Some(middle)).unwrap_or(middle);
+                own.clamp(middle - aside, middle + aside) - lift
             });
-            corners.push([p[0], p[1], height - lift]);
+            corners.push([p[0], p[1], height]);
         }
     }
     // No height known anywhere: nothing to lie on.

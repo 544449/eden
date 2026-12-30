@@ -125,6 +125,29 @@ fn opened() -> VendorSession {
     s
 }
 
+/// A list sent before the session's begin still reaches its page; a list taken
+/// for another page does not reach the next merchant's. **Fails if** the begin
+/// empties the gathered list, or [`VendorSession::take_gathered`] leaves it.
+#[test]
+fn a_gathered_list_goes_to_one_page_only() {
+    let buy = |s: &mut VendorSession| {
+        s.apply(ServiceUpdate::Inventory {
+            service: service::BUY,
+            factor: 1.0,
+        });
+        s.pages().last().map(|p| p.items.clone())
+    };
+    let mut s = VendorSession::default();
+    s.gather(&[7, 8]);
+    s.apply(ServiceUpdate::Begin { agent: 9 });
+    assert_eq!(buy(&mut s), Some(vec![7, 8]));
+    s.gather(&[1, 2]);
+    assert_eq!(s.take_gathered(), [1, 2]);
+    s.apply(ServiceUpdate::Begin { agent: 9 });
+    s.apply(ServiceUpdate::Items(vec![101]));
+    assert_eq!(buy(&mut s), Some(vec![101]));
+}
+
 #[test]
 fn pages_follow_the_service_messages() {
     let s = opened();
@@ -282,6 +305,32 @@ fn a_trader_error_shows_the_box_and_cancels_the_quote() {
         None,
         "idle: ignored"
     );
+}
+
+/// A merchant sends its stock (`202`), then `195` for the Sell page: two pages,
+/// so the window shows its tabs. **Fails if** the `195` is dropped.
+#[test]
+fn a_merchant_that_also_buys_has_two_pages() {
+    let mut s = VendorSession::default();
+    s.apply(ServiceUpdate::Begin { agent: 9 });
+    s.apply(ServiceUpdate::Items(vec![101]));
+    s.apply(ServiceUpdate::Inventory {
+        service: service::BUY,
+        factor: 1.0,
+    });
+    assert_eq!(
+        s.apply(ServiceUpdate::Basic {
+            service: service::SELL,
+            value: 0
+        }),
+        Some(VendorEvent::Page {
+            index: 1,
+            new: false
+        })
+    );
+    let services: Vec<u8> = s.pages().iter().map(|p| p.service).collect();
+    assert_eq!(services, [service::BUY, service::SELL]);
+    assert_eq!(s.pages()[0].items, [101], "the stock stays the Buy page's");
 }
 
 /// `195` for service 4 opens the Customize page at its flat price

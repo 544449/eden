@@ -234,6 +234,19 @@ impl TitleBook {
         true
     }
 
+    /// `90`: the player's row is emptied, its displayed tier with it. The
+    /// server names no tier for a player without one, so the next player of
+    /// this number has none until its own `244`.
+    pub fn blank_player(&mut self, player: u16) {
+        self.selected.remove(&player);
+    }
+
+    /// A new instance: no player of the last one keeps a displayed tier. The
+    /// tiers and the player's own titles stay.
+    pub fn new_instance(&mut self) {
+        self.selected.clear();
+    }
+
     /// `player`'s displayed tier (0: none or unknown).
     #[must_use]
     pub fn selected(&self, player: u16) -> u32 {
@@ -680,6 +693,21 @@ mod tests {
             "another player's"
         );
         assert!(book.row(8, Some(3), 0, None).is_none());
+    }
+
+    /// A player number is used again after its player left (`90`) and in the
+    /// next instance; its new player shows no title of the old one's. **Fails
+    /// if** either keeps the tier.
+    #[test]
+    fn a_player_number_used_again_starts_without_a_title() {
+        let mut book = TitleBook::default();
+        for player in [3, 4] {
+            book.apply(TitleUpdate::TierSelected { player, tier: 7 });
+        }
+        book.blank_player(3);
+        assert_eq!((book.selected(3), book.selected(4)), (0, 7));
+        book.new_instance();
+        assert_eq!(book.selected(4), 0);
     }
 
     /// The greater-than rule: a title at its top tier against one that is not

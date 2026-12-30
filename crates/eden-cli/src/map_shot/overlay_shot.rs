@@ -11,6 +11,9 @@
 //! (the prefs'); with `EDEN_SHOT_PLAYBOOK` set, that playbook's drawings alone
 //! instead. Any value but `0` turns it on. Each fed piece is reported (`overlay
 //! shot: ...`), so a shot with nothing on the ground says why.
+//!
+//! `EDEN_SHOT_QUEST_LINE=x,y,z;x,y;...` draws the quest line on the ground from a
+//! player standing at the first point, as the window does ([`shot_quest_line`]).
 
 use eden_client::danger_rings::DangerEffect;
 use eden_client::drop_filter::Rarity;
@@ -26,6 +29,74 @@ use crate::maps_hud::{danger_rings, ground_shapes, loot_beacons, skill_rings};
 
 /// The switch (module docs).
 pub(crate) const SHOT_OVERLAYS_ENV: &str = "EDEN_SHOT_OVERLAYS";
+
+/// The quest line's switch (module docs).
+const SHOT_QUEST_LINE_ENV: &str = "EDEN_SHOT_QUEST_LINE";
+
+/// The player and the line's points of [`SHOT_QUEST_LINE_ENV`]'s `text`.
+fn parse_quest_line(text: &str) -> Option<([f32; 3], Vec<[f32; 2]>)> {
+    let mut points = text.split(';').map(|point| {
+        point
+            .split(',')
+            .map(|n| n.trim().parse::<f32>().ok())
+            .collect::<Option<Vec<f32>>>()
+    });
+    let &[x, y, z] = points.next()??.as_slice() else {
+        return None;
+    };
+    let mut line = vec![[x, y]];
+    for point in points {
+        let &[x, y] = point?.as_slice() else {
+            return None;
+        };
+        line.push([x, y]);
+    }
+    (line.len() > 1).then_some(([x, y, z], line))
+}
+
+/// Feeds the quest line of [`SHOT_QUEST_LINE_ENV`] (module docs) at its default
+/// look, hidden behind what stands before it, on `map`'s walkable surfaces.
+pub(crate) fn shot_quest_line(
+    content: &crate::map_load::content::MapContent,
+    map: impl FnOnce() -> Option<eden_pathing::PathMap>,
+    view: &LineView,
+) {
+    use eden_client::maps::overlay::{OverlayPrim, Polyline, Space};
+    let Some(text) = eden_render::switches::var(SHOT_QUEST_LINE_ENV) else {
+        return;
+    };
+    let (Some((me, points)), Some(pick)) = (
+        parse_quest_line(&text),
+        crate::agent_view::api::map_pick(Some(content)),
+    ) else {
+        crate::report(&format_args!(
+            "{SHOT_QUEST_LINE_ENV}: not x,y,z;x,y;... or the shot has no agent view"
+        ));
+        return;
+    };
+    let map = map();
+    let prefs = eden_client::options::QuestPathPrefs {
+        enabled: true,
+        terrain: true,
+        ..eden_client::options::OptionsPrefs::new().quest_path()
+    };
+    let line = [OverlayPrim::Polyline(Polyline {
+        planes: vec![0; points.len()],
+        points,
+        space: Space::Game,
+        width: prefs.width(),
+        rgba: prefs.line_colour,
+    })];
+    let mut ribbon = crate::maps_hud::ribbon::QuestRibbon::default();
+    let ground = (Some(pick), map.as_ref());
+    let vertices = ribbon.frame(prefs, &line, ground, Some(me), Some(view));
+    crate::report(&format_args!(
+        "{SHOT_QUEST_LINE_ENV}: {} vertices, navmesh {}",
+        vertices.len(),
+        map.is_some()
+    ));
+    crate::agent_view::selection::set_quest_ribbon(Some(content), vertices, true);
+}
 
 /// The colour a marker without alpha takes in the shot: the prefs' custom
 /// marker colour.

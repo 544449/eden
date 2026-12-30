@@ -477,8 +477,9 @@ pub fn apply(op: BlitOp, src: [u8; 4], dst: [u8; 4]) -> [u8; 4] {
     }
     if !op.preserves_dest_alpha() {
         out[3] = if op.blends() {
-            // Source-over on the alpha channel: `a + d * (1 - a)`.
-            alpha.saturating_add(scale(dst[3], 255_u8.saturating_sub(alpha)))
+            // The larger of the two, not a sum: a cape's trim keeps its own
+            // gloss over a glossy background.
+            alpha.max(dst[3])
         } else {
             alpha
         };
@@ -492,11 +493,6 @@ fn over(s: u8, d: u8, a: u8) -> u8 {
         .saturating_mul(u32::from(a))
         .saturating_add(u32::from(d).saturating_mul(u32::from(255_u8.saturating_sub(a))));
     div255(sum)
-}
-
-/// `v * a / 255`, rounded to nearest.
-fn scale(v: u8, a: u8) -> u8 {
-    div255(u32::from(v).saturating_mul(u32::from(a)))
 }
 
 /// `n / 255` rounded to nearest, for `n <= 255 * 255`.

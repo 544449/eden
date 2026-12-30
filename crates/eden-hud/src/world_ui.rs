@@ -552,6 +552,7 @@ impl WorldUi {
     /// (`eden_client::observer::ObserverMode`).
     pub fn set_instance_observer(&mut self, mission: u32, observer: u8) {
         self.hud.set_instance_observer(mission, observer);
+        self.titles.new_instance();
     }
 
     /// `409 MapData`'s seventh field: the Skills window's shared-elites rule
@@ -1147,6 +1148,15 @@ impl Content for WorldUi {
         {
             self.options.set_pref(bag_pref, raw);
         }
+        // The storage window's last page (value preference 20).
+        let page_pref =
+            eden_client::options::PrefId::Value(eden_client::options::value::STORAGE_BAG_PAGE);
+        if let Some(raw) = self
+            .inventory_host
+            .sync_storage_pane(self.options.pref(page_pref))
+        {
+            self.options.set_pref(page_pref, raw);
+        }
         if std::mem::take(&mut self.chest_requested) {
             let opened = self.inventory_host.toggle_storage(tree);
             tracing::info!(opened, "/chest: the storage window toggled");
@@ -1318,6 +1328,7 @@ impl Content for WorldUi {
         let hovered = self.skill_host.hovered_tip(tree, no_tips).or_else(|| {
             let row = self.hud.skill_capture.hovered_skill(tree);
             row.or_else(|| self.hud.skill_tome.hovered_skill(tree))
+                .or_else(|| self.hud.vendor.hovered_trainer_skill(tree))
                 .map(|(skill, frame)| {
                     (
                         eden_client::skillbar::SkillId(skill.0),

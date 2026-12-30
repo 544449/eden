@@ -8,6 +8,7 @@
 //! to neither while a modal frame is up (the logout dialog).
 
 use eden_client::chat::ChatTab;
+use eden_client::chat::channel::tab_enabled;
 
 use super::super::widgets::edit_box::EditBox;
 use super::super::{KeyEvent, Tree, UiKey};
@@ -273,8 +274,11 @@ impl ChatWindow {
     }
 
     /// A message starts on `tab`: quick if closed, the tab selected, the input emptied and focused.
-    /// (The reply key goes through [`Self::start_whisper`].)
+    /// (The reply key goes through [`Self::start_whisper`].) Nothing on a shut tab.
     fn start_tab(&mut self, tree: &mut Tree, tab: ChatTab) {
+        if !tab_enabled(tab, self.gate) {
+            return;
+        }
         self.open_quick(tree);
         self.select_tab(tree, tab);
         self.with_edit(tree, EditBox::clear);
@@ -284,8 +288,8 @@ impl ChatWindow {
     /// A whisper starts to `name`: the whisper tab (quick if closed), the message edit emptied; a
     /// non-empty `name` fills the name edit and the message edit takes the focus. With no name: the
     /// message edit if the name edit holds one, else the most recent whisperer fills the name edit
-    /// and the message edit takes the focus, else the name edit does. **Not reproduced**: the test
-    /// that the whisper tab is enabled. Public for the friends window's whisper.
+    /// and the message edit takes the focus, else the name edit does. The whisper tab is never
+    /// shut. Public for the friends window's whisper.
     pub fn start_whisper(&mut self, tree: &mut Tree, name: &[u16]) {
         // GWToolbox's Twitch `StartWhisperCallback` (`TwitchModule.cpp`
         // 308-319): a `nick @ Twitch` sender is whispered as `Twitch`.

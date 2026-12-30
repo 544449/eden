@@ -237,8 +237,8 @@ const TITLE_STYLE: u32 = 8;
 pub(crate) const HEADER_GAP: Unit = 2.0;
 /// A list group's entries are indented this far from the left.
 pub(crate) const GROUP_INDENT: Unit = 10.0;
-/// The status text's colour (assumed: a light grey under the white names).
-const STATUS_COLOUR: [u8; 4] = [0xc8, 0xc8, 0xc8, 0xff];
+/// The status text's colour, "(Known)" grey beside the white names.
+const STATUS_COLOUR: [u8; 4] = [0xa0, 0xa0, 0xa0, 0xff];
 /// A list row's height (list mode).
 pub const ENTRY_H: Unit = 26.0;
 /// A small icon's side.
@@ -515,6 +515,9 @@ pub struct SkillEntry {
     status: Option<TextSlot>,
 }
 
+/// A name and the tag after it.
+const NAME_TAG: u32 = 0x7afd;
+
 impl SkillEntry {
     /// An entry for `skill` in `mode`, not selected.
     #[must_use]
@@ -538,6 +541,17 @@ impl SkillEntry {
     pub fn set_status(&mut self, status: Option<StringKey>) {
         if self.status.as_ref().map(TextSlot::key) != status {
             self.status = status.map(TextSlot::new);
+        }
+    }
+
+    /// A tag after the name ("(Unlocked)"), or none.
+    pub fn set_name_tag(&mut self, tag: Option<u32>) {
+        let name = self.skill.row.name;
+        let key = tag
+            .and_then(|t| StringKey::nested(NAME_TAG, &[name, t]))
+            .unwrap_or(StringKey::Id(name));
+        if self.name.key() != key {
+            self.name = TextSlot::new(key);
         }
     }
 
@@ -608,8 +622,8 @@ impl SkillEntry {
         );
         self.skill.draw_icon(icon, out, res, view.scale);
         // The stat columns, right to left, each 35 wide; or the
-        // status text there, right-aligned in two columns (placement and colour
-        // assumed).
+        // status text there, in the name's style, right-aligned in two columns
+        // (placement assumed).
         let stats = if self.status.is_some() {
             Vec::new()
         } else {
@@ -632,7 +646,7 @@ impl SkillEntry {
                     col.w,
                     (col.h - STAT_TEXT_TOP).max(0.0),
                 ),
-                STAT_STYLE,
+                NAME_STYLE,
                 effect::SHADOW,
                 STATUS_COLOUR,
                 LayoutFlags::RIGHT | LayoutFlags::V_CENTRE,

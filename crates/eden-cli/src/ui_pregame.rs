@@ -1089,6 +1089,9 @@ impl Content for PregameContent {
         if pressed.contains(&Action::ShareImport) {
             self.share.press_import();
         }
+        if pressed.contains(&Action::ShareImportToolbox) {
+            self.share.press_toolbox();
+        }
         if pressed.contains(&Action::ShareUndo) {
             self.share.press_undo();
         }
@@ -1180,6 +1183,13 @@ impl Content for PregameContent {
         self.loading.frame(tree, res);
         self.options.frame(tree, res);
         // The settings share's picker (the button read at `take_previews`).
+        if self
+            .ui
+            .login()
+            .is_some_and(|login| tree.shown(login.dialog))
+        {
+            self.share.offer_toolbox(tree);
+        }
         self.share.frame(tree, &mut self.options);
         // "Hide account name" on the login's account, live.
         if let Some(login) = self.ui.login().copied() {

@@ -171,6 +171,8 @@ struct Job {
     /// The last [`Event::Progress`]'s units, for the count line.
     done: u64,
     total: u64,
+    /// The last [`Event::Speed`], for the count line.
+    speed: Option<u64>,
 }
 
 /// Where the problem screen came from, which decides its fixes.
@@ -253,12 +255,14 @@ impl Machine {
             detected,
         } = startup;
         let configured = profile.is_some();
+        // A profile saved without an archive keeps "None" on the game-files screen.
+        let without_archive = profile.as_ref().is_some_and(|p| p.game_dat.is_none());
         let profile = profile
             .unwrap_or_else(|| ProfileFacts::defaults(SetupKind::Install, &defaults.install_root));
         let import_ticks = earlier_eden
             .as_ref()
             .map_or_default(|e| e.files.iter().map(|f| f.ticked).collect());
-        let selected = (!detected.is_empty()).then_some(0);
+        let selected = (!detected.is_empty() && !without_archive).then_some(0);
         let skip_tick = profile.skip_launcher.is_some();
         let mut machine = Self {
             phase: Phase::Shown(ScreenId::Welcome),
@@ -515,6 +519,11 @@ impl Machine {
                     job.progress = progress_of(done, total);
                     job.done = done;
                     job.total = total;
+                }
+            }
+            Event::Speed(speed) => {
+                if let Some(job) = self.job.as_mut() {
+                    job.speed = Some(speed);
                 }
             }
             Event::JobDone => self.job_done(id, true, out),

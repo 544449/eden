@@ -203,7 +203,7 @@ fn clamp(v: f32, lo: f32, hi: f32) -> f32 {
 
 /// Where along segment `a1 → a2` the point nearest `p` lies, `0..=1`; `0`
 /// for a zero-length segment.
-fn segment_param(a1: [f32; 2], a2: [f32; 2], p: [f32; 2]) -> f32 {
+pub(super) fn segment_param(a1: [f32; 2], a2: [f32; 2], p: [f32; 2]) -> f32 {
     let (ba, pa) = (sub(a2, a1), sub(p, a1));
     let len2 = dot(ba, ba);
     if len2 > 0.0 {
@@ -223,7 +223,7 @@ fn distance_from_line(a1: [f32; 2], a2: [f32; 2], p: [f32; 2]) -> f32 {
 }
 
 /// A trapezoid's four edges in GWToolbox's order: top, right, bottom, left.
-fn edges_of(t: &eden_assets::map::Trapezoid) -> [([f32; 2], [f32; 2]); 4] {
+pub(super) fn edges_of(t: &eden_assets::map::Trapezoid) -> [([f32; 2], [f32; 2]); 4] {
     let tl = [t.x_top_left, t.y_top];
     let tr = [t.x_top_right, t.y_top];
     let br = [t.x_bottom_right, t.y_bottom];

@@ -276,6 +276,65 @@ fn the_chat_state_is_saved_and_the_next_window_opens_in_it() {
     assert_eq!(none.window().unwrap().state(), ChatState::Open);
 }
 
+/// The tab the player chose opens next time; a tab shut meanwhile gives way
+/// without being forgotten, also when the guild is known only after the
+/// opening. A whisper tab comes back only with its kept name.
+/// **Fails if** the next window opens on All, a fallback is saved, or the
+/// whisper tab opens to nobody.
+#[test]
+fn the_chosen_tab_opens_next_time() {
+    use eden_client::chat::ChatTab;
+
+    use super::tab_pref;
+
+    let dir = std::env::temp_dir().join(format!("eden-chat-tab-{}", std::process::id()));
+    let store = dir.join("prefs.toml");
+    let forms = UiForms::parse(CHAT_FORMS.as_bytes()).unwrap();
+    let mut service = StringService::unavailable();
+    let mut strings = Strings::default();
+    let mut pump = |host: &mut ChatHost, t: &mut Tree| {
+        let mut sinks = Sinks {
+            service: &mut service,
+            strings: &mut strings,
+        };
+        host.pump(t, &mut sinks);
+        host.window().unwrap().tab()
+    };
+    let open = |t: &mut Tree| {
+        let mut host = ChatHost::with_store(Some(store.clone()));
+        host.open(t, &forms);
+        host
+    };
+    let mut t = tree();
+    let mut host = open(&mut t);
+    assert_eq!(pump(&mut host, &mut t), ChatTab::All, "nothing kept");
+    // The second tab in display order.
+    let guild = host.window().unwrap().tabs.1[1];
+    host.on_notify(&mut t, Notify::CheckedOn(guild));
+    assert_eq!(tab_pref::load(&store), Some(ChatTab::Guild));
+
+    let mut t = tree();
+    let mut host = open(&mut t);
+    assert_eq!(pump(&mut host, &mut t), ChatTab::Guild);
+    host.set_guildless(true);
+    assert_eq!(pump(&mut host, &mut t), ChatTab::All, "shut");
+    assert_eq!(tab_pref::load(&store), Some(ChatTab::Guild), "still kept");
+    host.set_guildless(false);
+    assert_eq!(pump(&mut host, &mut t), ChatTab::Guild, "a guild after all");
+
+    // An invented name.
+    let name: Vec<u16> = "Ann Whisperer".encode_utf16().collect();
+    host.start_whisper(&mut t, &name);
+    assert_eq!(tab_pref::load(&store), Some(ChatTab::Whisper));
+    let kept = host.keep(&mut t);
+    let mut t = tree();
+    let mut host = open(&mut t);
+    assert_eq!(pump(&mut host, &mut t), ChatTab::All, "to nobody");
+    host.restore(&mut t, kept);
+    assert_eq!(pump(&mut host, &mut t), ChatTab::Whisper);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The chat frame's send composition on a sent line: the tab's designator, a `/`
 /// line's selection, a local command and a nameless whisper sending nothing,
 /// and a whisper typed with its own `"Name,` going out verbatim.

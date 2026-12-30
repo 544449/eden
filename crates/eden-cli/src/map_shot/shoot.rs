@@ -204,6 +204,8 @@ pub(crate) fn shoot_map(
     // `EDEN_SHOT_OVERLAYS`, the rings and beacons around the focus.
     let view = crate::maps_hud::ribbon::shot_view(orbit.eye(), orbit.focus(), fov_y, extent[1]);
     super::overlay_shot::shot_feed(&content, &view, orbit.focus());
+    let path_map = || loader.path_map(file_id).ok();
+    super::overlay_shot::shot_quest_line(&content, path_map, &view);
     aim_map(&content, &orbit, &viewport, &mut clock, &mut shot);
     let finish = clock.day.finish(&clock.weather.applied());
     eden_render::WorldFrame::set_day_finish(&mut shot, finish);

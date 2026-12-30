@@ -454,7 +454,7 @@ fn the_planner_routes_over_its_loaded_maps() {
     ];
     let batch: Vec<Envelope> = batch.into_iter().map(env).collect();
     assert!(core.serve(batch, &mut out));
-    let Answer::Route(RouteOutcome::Found { legs, cost }) = &out[0].answer else {
+    let Answer::Route(RouteOutcome::Found { legs, cost, .. }) = &out[0].answer else {
         panic!("no route: {:?}", out[0]);
     };
     assert_eq!(legs.iter().map(|l| l.map.0).collect::<Vec<_>>(), vec![1, 2]);

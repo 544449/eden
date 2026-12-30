@@ -76,6 +76,26 @@ fn the_detail_places_the_description() {
     assert!(!tree.visible(desc));
 }
 
+/// The detail's name stands right of its picture, up to the quantity.
+/// **Fails if** the name starts at the detail's left edge, over the picture.
+#[test]
+fn the_details_name_is_beside_its_picture() {
+    let forms = PLAIN.forms();
+    for (kind, active) in [(PageKind::Buy, 0), (PageKind::Sell, 1)] {
+        let mut tree = tree();
+        let mut v = view(kind);
+        v.active = active;
+        let w = VendorWindow::open(&mut tree, Some(forms), &v);
+        let rect = |id| tree.rect(id).expect("placed");
+        let (icon, name) = (rect(w.page.detail_icon), rect(w.page.detail_name));
+        assert!(name.x >= icon.right(), "{kind:?}: {name:?} over {icon:?}");
+        assert!(
+            name.right() <= rect(w.page.quantity).x,
+            "{kind:?}: {name:?}"
+        );
+    }
+}
+
 /// The quantity edit is the quantity frame's `Edit` (`[VnQuantity]`) inside
 /// the detail's `QuantityEdit`, on the buy and the sell side: lower than the
 /// frame and centred down it, between the label and the spinner. Fails with the

@@ -265,6 +265,12 @@ pub(super) const PRIEST_ITEMS_PAGE: &str = "hud_priest_items";
 /// The Priest's Unlock Hero page over an **invented** hero list
 /// (heroes 1 … 10, three unlocked), Tahlkora (3) selected.
 pub(super) const PRIEST_HEROES_PAGE: &str = "hud_priest_heroes";
+/// The skill trainer's page for an **invented** character that can pay, a
+/// known skill selected.
+pub(super) const TRAINER_PAGE: &str = "hud_skill_trainer";
+/// The same with an unknown skill selected, short of the gold and the skill
+/// point.
+pub(super) const TRAINER_SHORT_PAGE: &str = "hud_skill_trainer_short";
 /// The chat log with **invented** lines on four channels, for
 /// GWToolbox's chat colours (set them through `EDEN_PREFS`).
 pub(super) const CHAT_COLOURS_PAGE: &str = "qol_chat_colours";
@@ -404,6 +410,8 @@ const SHOT_PAGE_PARTS: &[&[&str]] = &[
         shot_pages::DAILY_NICHOLAS_PAGE,
         shot_pages::SHARE_EXPORT_PAGE,
         shot_pages::SHARE_IMPORT_PAGE,
+        shot_pages::SHARE_TOOLBOX_PAGE,
+        shot_pages::SHARE_TOOLBOX_IMPORT_PAGE,
         // Its Zaishen Mission's menu; the Armory's piece menu.
         shot_pages::DAILY_MENU_PAGE,
         shot_pages::ARMORY_MENU_PAGE,
@@ -614,6 +622,8 @@ const SHOT_PAGE_PARTS: &[&[&str]] = &[
         ITEM_TIP_PAGES[4].0,
         PRIEST_ITEMS_PAGE,
         PRIEST_HEROES_PAGE,
+        TRAINER_PAGE,
+        TRAINER_SHORT_PAGE,
         CHAT_COLOURS_PAGE,
         CHAT_COLOURS_SET_PAGE,
         // GWToolbox's Completion and Audio Settings.

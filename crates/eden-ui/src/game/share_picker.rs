@@ -7,7 +7,8 @@
 //!   Its parts, the guarded options it would change (named by Eden's own
 //!   labels, with the value now and the file's, unticked), every list and
 //!   file it holds in full (aliases and hotkeys unticked). Nothing applies
-//!   before Import. A refused file shows why, with Close only.
+//!   before Import. A refused file shows why, with Close only. The user's
+//!   own `GWToolbox` settings stand by name and count, not in full.
 //!
 //! Text from a file is drawn as plain text, never as markup. Layout: the
 //! notes on top, the part boxes in two columns, then the items in a scrolled
@@ -121,10 +122,15 @@ pub struct ImportView {
     pub guarded: Vec<GuardedRow>,
     /// Its lists and files, in full.
     pub shown: Vec<ShownItem>,
+    /// Lists and files that stand by their name and how many entries they
+    /// hold (`None`: no number), instead of in full.
+    pub counted: Vec<(ItemKey, Option<usize>)>,
     /// How many entries were refused (not allowed or unknown).
     pub refused: usize,
     /// It holds settings files (they take effect at the next start).
     pub files: bool,
+    /// The user's own settings: every box starts ticked, and the note says so.
+    pub own: bool,
 }
 
 /// One box in the pane.
@@ -133,6 +139,8 @@ struct Item {
     title: LabelText,
     /// Beside the title (a guarded row's old and new value).
     side: Option<(LabelText, LabelText)>,
+    /// Beside the title: how many entries it holds.
+    count: Option<usize>,
     /// Under the title, in full.
     text: Option<String>,
     ticked: bool,
@@ -222,24 +230,27 @@ fn rows_of(text: &str) -> Vec<String> {
     out
 }
 
+/// A list's or file's name in the pane.
+fn item_title(key: ItemKey) -> LabelText {
+    match key {
+        ItemKey::List(id) => LabelText::eden(id.spec().title),
+        ItemKey::File(f) => LabelText::eden(file_text(f)),
+        ItemKey::Part(p) => LabelText::eden(part_text(p)),
+        ItemKey::Guarded(id) => super::options::pref_label(id).unwrap_or_else(|| plain("?")),
+    }
+}
+
 /// A shown list or file as a pane item.
 fn shown_item(item: &ShownItem, ticked: impl Fn(ItemKey) -> bool) -> Item {
-    let (key, title, text) = match item {
-        ShownItem::List(id, rows) => (
-            ItemKey::List(*id),
-            LabelText::eden(id.spec().title),
-            rows.join("\n"),
-        ),
-        ShownItem::File(f, text) => (
-            ItemKey::File(*f),
-            LabelText::eden(file_text(*f)),
-            text.clone(),
-        ),
+    let (key, text) = match item {
+        ShownItem::List(id, rows) => (ItemKey::List(*id), rows.join("\n")),
+        ShownItem::File(f, text) => (ItemKey::File(*f), text.clone()),
     };
     Item {
         key,
-        title,
+        title: item_title(key),
         side: None,
+        count: None,
         text: Some(text),
         ticked: ticked(key),
     }
@@ -364,6 +375,8 @@ fn build(
         // A guarded row: a long option label wraps onto a second line.
         let (title_w, row_h) = if item.side.is_some() {
             (box_w * 0.7, line * 2.0)
+        } else if item.count.is_some() {
+            (box_w * 0.7, line)
         } else {
             (box_w, line)
         };
@@ -386,6 +399,10 @@ fn build(
                 Rect::new(title_w + w, py, w, row_h),
             );
             add_label(tree, pane, new, Rect::new(title_w + w * 2.0, py, w, row_h));
+        }
+        if let Some(count) = item.count {
+            let rect = Rect::new(title_w, py, box_w - title_w, row_h);
+            add_label(tree, pane, plain(&count.to_string()), rect);
         }
         py += row_h;
         for r in item.text.as_deref().map_or_else(Vec::new, rows_of) {
@@ -581,24 +598,38 @@ impl ShareImport {
                 key: ItemKey::Guarded(g.id),
                 title: g.label.clone(),
                 side: Some((g.old.clone(), g.new.clone())),
+                count: None,
                 text: None,
                 ticked: choice.guarded_on.contains(&g.id),
             })
             .collect();
-        items.extend(view.shown.iter().map(|i| {
-            shown_item(i, |key| match key {
-                ItemKey::List(id) => !choice.lists_off.contains(&id),
-                ItemKey::File(f) => !choice.files_off.contains(&f),
-                ItemKey::Part(_) | ItemKey::Guarded(_) => true,
-            })
+        let ticked = |key| match key {
+            ItemKey::List(id) => !choice.lists_off.contains(&id),
+            ItemKey::File(f) => !choice.files_off.contains(&f),
+            ItemKey::Part(_) | ItemKey::Guarded(_) => true,
+        };
+        items.extend(view.shown.iter().map(|i| shown_item(i, ticked)));
+        items.extend(view.counted.iter().map(|&(key, count)| Item {
+            key,
+            title: item_title(key),
+            side: None,
+            count,
+            text: None,
+            ticked: ticked(key),
         }));
+        // The user's own settings start ticked, guarded ones too.
+        let read = if view.own {
+            EdenText::ShareImportOwnNote
+        } else {
+            EdenText::ShareImportShownNote
+        };
         let built = build(
             tree,
             EdenText::ShareImportTitle,
             "ShareImport",
             notes,
             &parts,
-            Some(EdenText::ShareImportShownNote),
+            Some(read),
             items,
             Some(EdenText::ShareImportButton),
             EdenText::ShareCancel,

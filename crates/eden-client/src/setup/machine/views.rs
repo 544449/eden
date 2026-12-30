@@ -205,6 +205,14 @@ impl Machine {
                 enabled: true,
             });
         }
+        if !self.detected.is_empty() {
+            s.choices.push(ChoiceRow {
+                choice: Choice::NoInstall,
+                label: "None: download the game data".to_owned(),
+                selected: self.selected.is_none(),
+                enabled: true,
+            });
+        }
         self.back_if_any(&mut s);
         s.button(Button::Browse, "Browse...", true);
         s.default_button(Button::Next, "Next", true);
@@ -329,8 +337,9 @@ impl Machine {
         if let Some(job) = self.job {
             // Before the total, the bar at its start and no count.
             if job.total > 0 {
-                s.lines
-                    .push(Line::plain(download_count_line(job.done, job.total)));
+                s.lines.push(Line::plain(download_count_line(
+                    job.done, job.total, job.speed,
+                )));
             }
             s.progress = Some(job.progress);
             s.button(Button::Cancel, "Pause", true);

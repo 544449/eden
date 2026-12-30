@@ -51,7 +51,7 @@ pub(in crate::milepath) fn pt(x: f32, y: f32, plane: u32) -> MapPoint {
 
 /// Adds a portal on `cell`'s left (or right) edge whose run is `run` in
 /// `neighbour_plane`.
-fn add_portal(
+pub(in crate::milepath) fn add_portal(
     p: &mut Plane,
     cell: usize,
     right: bool,

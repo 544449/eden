@@ -13,7 +13,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use eden_client::maps::compass::GamePos;
 use eden_client::maps::overlay::OverlayPrim;
 use eden_client::options::QuestPathPrefs;
 use eden_client::quest_path::{CUSTOM_MARKER, QuestGoal, QuestPaths};
@@ -170,8 +169,8 @@ enum MarkerTurn {
 pub struct QuestInputs<'a> {
     /// The session's mission id.
     pub mission: Option<u32>,
-    /// The controlled agent.
-    pub player: Option<GamePos>,
+    /// The controlled agent, on the plane it stands on.
+    pub player: Option<MapPoint>,
     /// Each quest's marker, by id (the log's order).
     pub points: &'a BTreeMap<u32, [f32; 2]>,
     /// Each quest's `mapTo`.
@@ -357,8 +356,7 @@ impl QuestRoute {
         // The marker sorts last, as GWToolbox's custom quest id is above every real one.
         goals.extend(q.marker);
         let active = active_goal(&mut self.marker, &q);
-        // `TagView` has no plane; the planner locates the point (plane 0, the terrain).
-        let player = q.player.map(|p| MapPoint::new(p.x, p.y, 0));
+        let player = q.player;
         self.paths
             .tick(now_ms, player, MapId(mission), &goals, active, planner);
         self.routing = self.paths.routing(now_ms);

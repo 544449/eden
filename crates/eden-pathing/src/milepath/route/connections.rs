@@ -4,8 +4,8 @@
 //! **Data.** The default set is `portal_connections.json` beside this file,
 //! GWToolbox's (MIT),
 //! `GWToolboxdll/Windows/Pathfinding/portal_connections.json` at `origin/dev`
-//! `9f86760fe`, copied unchanged: GWToolbox-authored map ids, positions and
-//! types, 408 rows. It is a **user-editable** default: [`Connections::load`]
+//! `a0c349cc6`, copied unchanged: GWToolbox-authored map ids, positions and
+//! types, 441 rows. It is a **user-editable** default: [`Connections::load`]
 //! reads a user's copy in the same format, and the planner takes it through
 //! `Request::SetConnections`. Map ids are GWCA's `MapID`s; the world-map
 //! positions are kept for drawing only.

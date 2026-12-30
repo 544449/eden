@@ -75,6 +75,7 @@ impl InventoryHost {
             if let Some(s) = self.storage.as_mut() {
                 s.open_pane(tree, to.pane);
             }
+            self.keep_storage_pane();
             self.refresh_storage(tree);
         }
     }

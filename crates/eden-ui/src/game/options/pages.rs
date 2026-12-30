@@ -87,6 +87,9 @@ pub enum Action {
     /// Eden's "Import settings..." (**OURS**): a file picked, read, shown
     /// (`crate::game::share_picker::ShareImport`, `take_pressed`).
     ShareImport,
+    /// Eden's "Import from GWToolbox..." (**OURS**): `GWToolbox`'s own settings
+    /// read, shown in the same window (`take_pressed`).
+    ShareImportToolbox,
     /// Eden's "Undo last import" (**OURS**): asks, then puts the stores back
     /// from the import's backup (`take_pressed`).
     ShareUndo,

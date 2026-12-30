@@ -37,7 +37,8 @@
 //! `Route` runs the cross-map router ([`super::route`]) on this thread: its walks
 //! are [`find`] on the loaded graphs (the current map with its blocked
 //! planes, the cached ones with none), and a map with no loaded graph is
-//! "route unavailable"
+//! "route unavailable". A goal on ground that cannot be reached is moved
+//! ([`unreachable`]).
 //!
 //! **Allocation.** Per request: none in steady state, beyond the answered
 //! route's points. Per map: the graph and its map, at most
@@ -57,10 +58,17 @@ use crate::{BlockedPlanes, MapPoint, PathMap};
 
 use super::MileError;
 use super::query::{End, MileOutcome, Scratch, find};
-use super::route::{Connections, Meshes, RouteQuery, RouteStats, Walk, find_route};
+use super::reach::on_own_plane;
+use super::route::{
+    Connections, Meshes, RouteQuery, RouteStats, Walk, find_route, find_route_around,
+};
 use super::teleports::teleports_for;
 use super::tree::GoalTree;
 use super::visgraph::{BuildLimits, MileGraph};
+
+mod unreachable;
+
+use unreachable::Reach;
 
 /// Earlier maps whose graphs stay built.
 pub const MAX_CACHED_MAPS: usize = 12;
@@ -181,6 +189,9 @@ pub enum RouteOutcome {
         legs: Vec<Leg>,
         /// The total cost.
         cost: f32,
+        /// The goal is on ground nobody can reach: the route ends here instead, the closest
+        /// point that can be.
+        moved: Option<MapPoint>,
     },
     /// No portal chain connects the maps, or the router is not there.
     NoRoute,
@@ -296,6 +307,8 @@ pub struct ServiceStats {
     pub batches: u64,
     /// Cross-map routes served.
     pub routes: u64,
+    /// Floods for a goal without a route.
+    pub floods: u64,
 }
 
 /// One built map.
@@ -322,7 +335,10 @@ struct Cached {
 #[derive(Debug, Default)]
 struct PathState {
     goal: Option<MapPoint>,
+    /// To the goal, or to where `reach` moved it.
     tree: Option<GoalTree>,
+    /// What is known of a goal that had no route.
+    reach: Option<Reach>,
 }
 
 /// The planner thread's state and batch logic, synchronous so tests can drive
@@ -354,6 +370,15 @@ pub struct PlannerCore {
     /// Graph builds started, shared with the [`MilePlanner`] that runs this
     /// core, so a caller can see a build running without a sleep.
     builds_started: Arc<AtomicU64>,
+}
+
+/// How a route is searched.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Search {
+    /// [`find_route`].
+    Plain,
+    /// [`find_route_around`].
+    Around,
 }
 
 /// What [`PlannerCore::serve`] decided for one request of a batch.
@@ -457,11 +482,15 @@ impl PlannerCore {
                     self.blocked = planes;
                     self.blocked_version = version;
                     self.drop_trees();
+                    for reach in self.paths.values_mut().filter_map(|s| s.reach.as_mut()) {
+                        reach.gates_changed();
+                    }
                 }
                 Request::SetGoal { path, goal } => {
                     let state = self.paths.entry(path).or_default();
                     state.goal = goal;
                     state.tree = None;
+                    state.reach = None;
                 }
                 Request::Replan { path, seq, from } => {
                     let answer = Answer::Path(self.replan(path, from));
@@ -473,10 +502,13 @@ impl PlannerCore {
                     from,
                     to,
                 } => {
-                    let answer = Answer::Route(self.route(from, to, &e.cancel));
+                    let answer = Answer::Route(self.route(path, from, to, &e.cancel));
                     out.push(Response { path, seq, answer });
                 }
-                Request::SetConnections { connections } => self.connections = connections,
+                Request::SetConnections { connections } => {
+                    self.connections = connections;
+                    self.drop_reaches();
+                }
                 Request::Cancel { path } => {
                     self.paths.remove(&path);
                 }
@@ -492,10 +524,17 @@ impl PlannerCore {
         }
     }
 
+    fn drop_reaches(&mut self) {
+        for state in self.paths.values_mut() {
+            state.reach = None;
+        }
+    }
+
     /// Makes `file_id` current: the current map moves to the LRU, a cached
     /// graph is reused, else the graph is built (cancellable).
     fn load(&mut self, map_id: MapId, file_id: u32, map: Arc<PathMap>, cancel: &AtomicBool) {
         self.drop_trees();
+        self.drop_reaches();
         // The map id → file id table is built from loads only.
         self.map_files.insert(map_id, file_id);
         if let Some(cur) = self.current.as_mut()
@@ -571,6 +610,16 @@ impl PlannerCore {
         let Some(goal) = state.goal else {
             return MileOutcome::OffMesh(End::Goal);
         };
+        let from = on_own_plane(&cur.map, from);
+        let asked = RouteGoal {
+            map: cur.map_id,
+            at: Some(goal),
+        };
+        let goal = state
+            .reach
+            .as_ref()
+            .and_then(|r| r.moved(asked, &cur.map, from))
+            .unwrap_or(goal);
         for _ in 0..2 {
             let tree = if let Some(t) = state.tree.take() {
                 t
@@ -594,16 +643,16 @@ impl PlannerCore {
         MileOutcome::Cancelled
     }
 
-    /// One `Route`: the cross-map router over the loaded graphs.
+    /// One search of the cross-map router over the loaded graphs.
     /// `cancel` is the request's: a newer map or a shutdown sets it, and the
     /// builds of maps not loaded this session stop on it.
-    fn route(
+    fn route_once(
         &mut self,
         from: (MapId, MapPoint),
         to: RouteGoal,
+        search: Search,
         cancel: &AtomicBool,
     ) -> RouteOutcome {
-        self.stats.routes = self.stats.routes.saturating_add(1);
         let connections = Arc::clone(&self.connections);
         let q = RouteQuery {
             src: from.0,
@@ -613,7 +662,10 @@ impl PlannerCore {
         };
         let mut meshes = PlannerMeshes { core: self, cancel };
         let mut stats = RouteStats::default();
-        let mut found = find_route(&connections, &mut meshes, &q, &mut stats);
+        let mut found = match search {
+            Search::Plain => find_route(&connections, &mut meshes, &q, &mut stats),
+            Search::Around => find_route_around(&connections, &mut meshes, &q),
+        };
         if cancel.load(Ordering::Relaxed) {
             // Its unloaded maps were not built: a route found now would take
             // them as straight legs.
@@ -679,6 +731,26 @@ impl PlannerCore {
         true
     }
 
+    /// `map`'s graph and navmesh, read and built once when not loaded this session, and whether
+    /// it is the current one.
+    fn mesh(
+        &mut self,
+        map: MapId,
+        cancel: &AtomicBool,
+    ) -> Option<(Arc<MileGraph>, Arc<PathMap>, bool)> {
+        let file = *self.map_files.get(&map)?;
+        if !self.holds(file)
+            && (cancel.load(Ordering::Relaxed) || !self.fetch_map(file, map, cancel))
+        {
+            return None;
+        }
+        if let Some(cur) = self.current.as_ref().filter(|c| c.file_id == file) {
+            return Some((Arc::clone(cur.graph.as_ref()?), Arc::clone(&cur.map), true));
+        }
+        let c = self.cache.iter().find(|c| c.file_id == file)?;
+        Some((Arc::clone(&c.graph), Arc::clone(&c.map), false))
+    }
+
     /// Whether navmesh file `file` is loaded: the current map's or cached.
     fn holds(&self, file: u32) -> bool {
         self.current.as_ref().is_some_and(|c| c.file_id == file)
@@ -728,27 +800,12 @@ impl Meshes for PlannerMeshes<'_> {
     }
 
     fn walk(&mut self, map: MapId, from: MapPoint, to: MapPoint) -> Walk {
-        let Some(&file) = self.core.map_files.get(&map) else {
+        let Some((graph, path_map, current)) = self.core.mesh(map, self.cancel) else {
             return Walk::Unavailable;
         };
-        // A map not loaded this session is read and built once.
-        if !self.core.holds(file)
-            && (self.cancel.load(Ordering::Relaxed) || !self.core.fetch_map(file, map, self.cancel))
-        {
-            return Walk::Unavailable;
-        }
         let core = &mut *self.core;
         let none = BlockedPlanes::default();
-        let (graph, path_map, blocked) = match core.current.as_ref() {
-            Some(cur) if cur.file_id == file => match cur.graph.as_ref() {
-                Some(g) => (Arc::clone(g), Arc::clone(&cur.map), &core.blocked),
-                None => return Walk::Unavailable,
-            },
-            _ => match core.cache.iter().find(|c| c.file_id == file) {
-                Some(c) => (Arc::clone(&c.graph), Arc::clone(&c.map), &none),
-                None => return Walk::Unavailable,
-            },
-        };
+        let blocked = if current { &core.blocked } else { &none };
         if path_map.trapezoid_count() == 0 {
             return Walk::NoData;
         }

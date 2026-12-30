@@ -17,6 +17,7 @@
 use std::collections::VecDeque;
 use std::path::PathBuf;
 
+use eden_client::chat::channel::TabGate;
 use eden_client::chat::compose::{self, Outgoing};
 use eden_client::chat::sent::{RecentWhispers, SentLog};
 use eden_client::chat::{ChatModel, ChatTab, ChatUnits, Incoming, KeptLine, Sender, WireSink};
@@ -349,11 +350,16 @@ impl std::fmt::Debug for QueuedWhisper {
 pub struct ChatHost {
     model: ChatModel,
     window: Option<ChatWindow>,
+    /// What shuts tabs ([`Self::set_observing`], [`Self::set_guildless`]).
+    gate: TabGate,
+    /// The tab the window opened for, until the player uses the chat: the
+    /// guild and the whisper target may arrive after the window opens.
+    opening_tab: Option<ChatTab>,
     inbox: VecDeque<Queued>,
     /// Messages the inbox dropped at [`MAX_INBOX`].
     overflowed: u64,
-    /// Where the window's `ChatState` pref lives ([`prefs`]); `None` keeps
-    /// nothing.
+    /// Where the window's `ChatState` and `ChatTab` prefs live ([`prefs`]);
+    /// `None` keeps nothing.
     store: Option<PathBuf>,
     /// Lines Enter sent, for [`ChatHost::take_sent`].
     sent: Vec<SentLine>,
@@ -417,6 +423,8 @@ pub struct KeptChat {
     sent: SentLog,
     whispers: RecentWhispers,
     draft: Vec<u16>,
+    /// The whisper target.
+    whisper_name: Vec<u16>,
     queued: Vec<Incoming>,
 }
 
@@ -427,6 +435,7 @@ impl std::fmt::Debug for KeptChat {
             .field("sent", &self.sent)
             .field("whispers", &self.whispers)
             .field("draft", &self.draft.len())
+            .field("whisper_name", &self.whisper_name.len())
             .field("queued", &self.queued.len())
             .finish()
     }
@@ -442,7 +451,8 @@ impl ChatHost {
     }
 
     /// Opens the window (once) when the forms file has its forms, in the
-    /// saved open/closed state (open without one).
+    /// saved open/closed state (open without one) and on the saved tab (All
+    /// without one).
     pub fn open(&mut self, tree: &mut Tree, forms: &UiForms) {
         if self.window.is_none() {
             self.window = ChatWindow::open(tree, forms).ok();
@@ -450,7 +460,37 @@ impl ChatHost {
             if let (Some(window), Some(state)) = (self.window.as_mut(), saved) {
                 window.set_state(tree, state);
             }
+            self.opening_tab = self.store.as_deref().and_then(tab_pref::load);
+            self.follow_gate(tree);
         }
+    }
+
+    /// The window's tabs follow what shuts them; a chat not used yet goes to
+    /// the tab it opened for.
+    fn follow_gate(&mut self, tree: &mut Tree) {
+        let Some(window) = self.window.as_mut() else {
+            return;
+        };
+        window.set_gate(tree, self.gate);
+        if let Some(tab) = self.opening_tab {
+            window.restore_tab(tree, tab);
+        }
+    }
+
+    /// Runs the player's `action` on the window and keeps the tab it chose. A
+    /// tab the window left because it was shut is not kept.
+    fn choosing<R>(&mut self, action: impl FnOnce(&mut ChatWindow) -> R) -> Option<R> {
+        let window = self.window.as_mut()?;
+        let before = window.tab();
+        let out = action(window);
+        let tab = window.tab();
+        if tab != before {
+            self.opening_tab = None;
+            if let Some(store) = self.store.as_deref() {
+                tab_pref::save(store, tab);
+            }
+        }
+        Some(out)
     }
 
     /// Queues the link's feed for the next [`ChatHost::pump`]: messages and
@@ -576,9 +616,16 @@ impl ChatHost {
     }
 
     /// The session's observer flag into the model, before [`Self::pump`]
-    /// (`97` on chat channel 11 uses `0x66c` while observing).
+    /// (`97` on chat channel 11 uses `0x66c` while observing) and the tabs.
     pub fn set_observing(&mut self, observing: bool) {
         self.model.set_observing(observing);
+        self.gate.observing = observing;
+    }
+
+    /// Whether the server said the character has no guild, for the tabs, before
+    /// [`Self::pump`]; `false` while that is not known.
+    pub const fn set_guildless(&mut self, guildless: bool) {
+        self.gate.guildless = guildless;
     }
 
     /// Queues one message already copied off the link.
@@ -646,6 +693,7 @@ impl ChatHost {
     /// row fills the model's table (`StoC 89`) for the messages after it.
     pub fn pump(&mut self, tree: &mut Tree, sinks: &mut Sinks<'_>) {
         self.qol_clear_on_hide(tree);
+        self.follow_gate(tree);
         let restored = std::mem::take(&mut self.restored);
         if !restored.is_empty() {
             self.model.restore(&restored, sinks);
@@ -725,10 +773,14 @@ impl ChatHost {
 
     /// The keep for the next world: the rows, the sent log, the fragment.
     pub fn keep(&self, tree: &mut Tree) -> KeptChat {
-        let (sent, whispers, draft) = self
-            .window
-            .as_ref()
-            .map_or_default(|w| (w.sent_log().clone(), w.whispers().clone(), w.draft(tree)));
+        let (sent, whispers, draft, whisper_name) = self.window.as_ref().map_or_default(|w| {
+            (
+                w.sent_log().clone(),
+                w.whispers().clone(),
+                w.draft(tree),
+                w.whisper_name(tree),
+            )
+        });
         // Not a player's: this world's table names its sender. It names the
         // players in a system line too, so those are put in here.
         let queued = self.inbox.iter().filter_map(|q| match q {
@@ -746,27 +798,21 @@ impl ChatHost {
             sent,
             whispers,
             draft,
+            whisper_name,
             queued: queued.collect(),
         }
     }
 
     /// Starts a whisper to `name` (the friends window's whisper).
     pub fn start_whisper(&mut self, tree: &mut Tree, name: &[u16]) {
-        if let Some(window) = self.window.as_mut() {
-            window.start_whisper(tree, name);
-        }
+        self.choosing(|window| window.start_whisper(tree, name));
     }
 
     /// `/chat <tab>` (GWToolbox's `OnChatUI_Callback`): as the tab's Shift key
     /// does; the state change is saved as a key's is.
     pub fn start_tab(&mut self, tree: &mut Tree, tab: ChatTab) {
-        let Some(window) = self.window.as_mut() else {
-            return;
-        };
-        if let (Some(ChatEvent::State(state)), Some(store)) = (
-            window.on_key(tree, keys::ChatKey::Tab(tab)),
-            self.store.as_deref(),
-        ) {
+        let event = self.choosing(|window| window.on_key(tree, keys::ChatKey::Tab(tab)));
+        if let (Some(Some(ChatEvent::State(state))), Some(store)) = (event, self.store.as_deref()) {
             prefs::save(store, state);
         }
     }
@@ -782,7 +828,9 @@ impl ChatHost {
             window.set_sent_log(kept.sent);
             window.set_whispers(kept.whispers);
             window.set_draft(tree, &kept.draft);
+            window.set_whisper_name(tree, &kept.whisper_name);
         }
+        self.follow_gate(tree);
     }
 
     /// A key, before the tree: the message edit's own keys
@@ -791,24 +839,27 @@ impl ChatHost {
     /// Nothing while a modal frame is up (the logout dialog's Enter and Escape
     /// win). `true` when the chat used it.
     pub fn key(&mut self, tree: &mut Tree, ev: &KeyEvent, action: Option<u16>) -> bool {
-        let Some(window) = self.window.as_mut() else {
-            return false;
-        };
-        if tree.modal().is_some() {
+        if self.window.is_none() || tree.modal().is_some() {
             return false;
         }
-        let event = if let Some(edit) = window.edit_key(tree, ev) {
-            self.sent.extend(window.take_sent());
+        let edit = self.choosing(|window| {
+            let edit = window.edit_key(tree, ev);
+            (edit, window.take_sent())
+        });
+        let (edit, sent) = edit.unwrap_or_default();
+        self.sent.extend(sent);
+        let event = if let Some(edit) = edit {
             edit
         } else if tree.key_focus().is_some() || !ev.pressed || ev.repeat {
             return false;
         } else if let Some(key) =
             ChatWindow::registered(ev).or_else(|| action.and_then(keys::action_key))
         {
-            window.on_key(tree, key)
+            self.choosing(|window| window.on_key(tree, key)).flatten()
         } else {
             return false;
         };
+        self.opening_tab = None;
         if let (Some(ChatEvent::State(state)), Some(store)) = (event, self.store.as_deref()) {
             prefs::save(store, state);
         }
@@ -854,13 +905,13 @@ impl ChatHost {
     /// A filter box: the model's filter follows the box. The state button:
     /// the new state is saved.
     pub fn on_notify(&mut self, tree: &mut Tree, notify: Notify) {
-        let Some(window) = self.window.as_mut() else {
-            return;
-        };
-        match window.on_notify(tree, notify) {
+        let event = self.choosing(|window| window.on_notify(tree, notify));
+        match event.flatten() {
             Some(ChatEvent::Filter { comm, filtered }) => {
                 self.model.set_filtered(comm, filtered);
-                window.sync(tree, &self.model);
+                if let Some(window) = &self.window {
+                    window.sync(tree, &self.model);
+                }
             }
             Some(ChatEvent::State(state)) => {
                 if let Some(store) = self.store.as_deref() {
@@ -1045,6 +1096,7 @@ impl ChatHost {
 pub mod disk;
 pub use eden_base::prefs;
 pub mod qol_filter;
+mod tab_pref;
 
 #[cfg(test)]
 mod tests;

@@ -3,7 +3,7 @@ use super::*;
 fn inputs<'a>(
     points: &'a BTreeMap<u32, [f32; 2]>,
     maps: &'a BTreeMap<u32, u32>,
-    player: GamePos,
+    player: MapPoint,
 ) -> QuestInputs<'a> {
     QuestInputs {
         mission: Some(7),
@@ -26,7 +26,7 @@ static NO_PROPS: BTreeMap<u16, u32> = BTreeMap::new();
 fn a_fresh_profile_has_no_planner_and_on_draws_the_route() {
     let points = BTreeMap::from([(101, [1000.0, 0.0])]);
     let maps = BTreeMap::from([(101, 7)]);
-    let me = GamePos { x: 0.0, y: 0.0 };
+    let me = MapPoint::new(0.0, 0.0, 0);
     let fresh = eden_client::options::OptionsPrefs::new().quest_path();
     let mut r = QuestRoute::stand_in();
     for t in [0, 40, 80] {
@@ -40,7 +40,7 @@ fn a_fresh_profile_has_no_planner_and_on_draws_the_route() {
     };
     r.frame(on, 100, inputs(&points, &maps, me));
     assert!(r.planning());
-    r.frame(on, 140, inputs(&points, &maps, GamePos { x: 2.0, y: 3.0 }));
+    r.frame(on, 140, inputs(&points, &maps, MapPoint::new(2.0, 3.0, 0)));
     let [OverlayPrim::Polyline(l)] = &r.prims[..] else {
         panic!("one line: {:?}", r.prims);
     };
@@ -72,7 +72,7 @@ fn line_ends(r: &QuestRoute) -> Vec<[f32; 2]> {
 fn the_marker_is_the_active_goal_until_another_quest_is_chosen() {
     let points = BTreeMap::from([(101, [1000.0, 0.0]), (102, [0.0, 1000.0])]);
     let maps = BTreeMap::from([(101, 7), (102, 7)]);
-    let me = GamePos { x: 0.0, y: 0.0 };
+    let me = MapPoint::new(0.0, 0.0, 0);
     let marker = Some(QuestGoal {
         quest: CUSTOM_MARKER,
         marker: Some(MapPoint::new(-500.0, -500.0, 0)),
@@ -119,7 +119,7 @@ fn the_marker_is_the_active_goal_until_another_quest_is_chosen() {
 fn a_cross_map_route_raises_routing() {
     let points = BTreeMap::from([(101, [f32::INFINITY; 2])]);
     let maps = BTreeMap::from([(101, 9)]);
-    let me = GamePos { x: 0.0, y: 0.0 };
+    let me = MapPoint::new(0.0, 0.0, 0);
     let mut r = QuestRoute::stand_in();
     r.frame(on(), 0, inputs(&points, &maps, me));
     assert!(r.routing, "the Route was sent this frame");
@@ -199,7 +199,7 @@ fn log(r: &mut QuestRoute) -> Vec<&'static str> {
 fn the_map_is_fed_once_per_map_before_the_goal() {
     let points = BTreeMap::from([(101, [1000.0, 0.0])]);
     let maps = BTreeMap::from([(101, 7)]);
-    let me = GamePos { x: 0.0, y: 0.0 };
+    let me = MapPoint::new(0.0, 0.0, 0);
     let mut r = QuestRoute::stand_in();
     r.frame(on(), 0, inputs(&points, &maps, me));
     assert_eq!(log(&mut r), vec!["goal"], "no navmesh: no MapLoaded");

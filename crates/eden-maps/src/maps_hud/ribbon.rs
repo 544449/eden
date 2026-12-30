@@ -20,6 +20,9 @@
 //! pixels is the camera-facing line, that many pixels wide (GWToolbox draws it 1 unit wide on
 //! the ground).
 //!
+//! It fades in over the first steps from the player ([`near_share`]; GWToolbox's starts at full
+//! strength under the character).
+//!
 //! Untextured: the stage mapper's white, modulated by the vertex colour.
 //!
 //! Eden-original wiring; the drape's rules are `eden_client::quest_path::drape`'s
@@ -36,8 +39,20 @@ use eden_client::quest_path::drape::{self, Drape, Lattice, LineStyle, LineView};
 use eden_pathing::{MapPoint, PathMap};
 use eden_render::scene::particles::ParticleVertex;
 
-use super::strip::{Strip, drape_strip, rgba_bytes};
+use super::strip::{Strip, drape_strip, faded_alpha, rgba_bytes};
 use eden_base::world_types::TagView;
+
+/// Nothing of the line shows this near the player (game units, on the ground).
+const NEAR_CLEAR: f32 = 15.0;
+/// The whole of it shows from here on.
+const NEAR_WHOLE: f32 = 90.0;
+
+/// How much of the line shows at `p` with the player at `me`: none at their feet, all of it
+/// [`NEAR_WHOLE`] away.
+fn near_share(p: [f32; 3], me: [f32; 3]) -> f32 {
+    let distance = (p[0] - me[0]).hypot(p[1] - me[1]);
+    ((distance - NEAR_CLEAR) / (NEAR_WHOLE - NEAR_CLEAR)).clamp(0.0, 1.0)
+}
 
 /// The draped lines and this frame's vertices.
 #[derive(Debug, Default)]
@@ -63,8 +78,12 @@ pub(super) fn lattice(pick: &MapPick) -> Option<Lattice> {
     Some(Lattice { min_x, max_y })
 }
 
+/// How far off the walkable area a point still takes its height (game units).
+const EDGE: f32 = 4.0;
+
 /// `NavMesh::DrapeHeightAt` over Eden's navmesh and pick: the surface nearest `prev` among the
-/// planes of `map` whose trapezoid holds the point (`find_trapezoid`); without a navmesh, the
+/// planes of `map` whose trapezoid holds the point (`find_trapezoid`), or, just off the walkable
+/// area, at a point beside it ([`EDGE`]: a route runs along its edges); without a navmesh, the
 /// point's own plane.
 pub(super) fn surface(
     map: Option<&PathMap>,
@@ -77,9 +96,20 @@ pub(super) fn surface(
         return alt(p);
     };
     let count = u32::try_from(map.chunk().planes.len()).unwrap_or(u32::MAX);
-    let planes = (0..count)
-        .filter(|&plane| eden_pathing::locate::find_trapezoid(map, p.x, p.y, plane).is_some());
-    drape::drape_height_at(p, prev, planes, &mut alt)
+    let mut nearest = |q: MapPoint| {
+        let holds =
+            |&plane: &u32| eden_pathing::locate::find_trapezoid(map, q.x, q.y, plane).is_some();
+        drape::drape_height_at(q, prev, (0..count).filter(holds), &mut alt)
+    };
+    let here = nearest(p);
+    let Some(last) = prev.filter(|_| here.is_none()) else {
+        return here;
+    };
+    // At the point beside, not here: a bridge's or stairs' floor ends at its edge too.
+    [(EDGE, 0.0), (-EDGE, 0.0), (0.0, EDGE), (0.0, -EDGE)]
+        .into_iter()
+        .filter_map(|(dx, dy)| nearest(MapPoint::new(p.x + dx, p.y + dy, p.plane)))
+        .min_by(|a, b| (a - last).abs().total_cmp(&(b - last).abs()))
 }
 
 /// GWToolbox's `TerrainDrape::SurfaceZ`, the highest surface at the point
@@ -99,22 +129,41 @@ pub(super) fn highest(map: Option<&PathMap>, pick: &MapPick, p: MapPoint) -> Opt
 }
 
 impl QuestRibbon {
-    /// One frame: drapes each visible current-map line of `prims` on `pick` and `map` (`seed`:
-    /// the player's height) and returns the line's vertices for `view`. Off, or without a pick:
-    /// nothing is built and the drapes are dropped; without a view nothing is drawn.
+    /// One frame: drapes each visible current-map line of `prims` on `pick` and `map` and
+    /// returns the line's vertices for `view`, faded in from the player at `me`, whose height
+    /// it starts from. Off, or without a pick: nothing is built and the drapes are dropped;
+    /// without a view nothing is drawn.
     pub fn frame(
+        &mut self,
+        prefs: QuestPathPrefs,
+        prims: &[OverlayPrim],
+        ground: (Option<&MapPick>, Option<&PathMap>),
+        me: Option<[f32; 3]>,
+        view: Option<&LineView>,
+    ) -> &[ParticleVertex] {
+        self.build(prefs, prims, ground, me.map(|[_, _, z]| z), view);
+        if let Some(me) = me {
+            for v in &mut self.vertices {
+                v.colour = faded_alpha(v.colour, near_share(v.position, me));
+            }
+        }
+        &self.vertices
+    }
+
+    /// [`Self::frame`]'s vertices at full strength near the player, `seed` their height.
+    fn build(
         &mut self,
         prefs: QuestPathPrefs,
         prims: &[OverlayPrim],
         (pick, map): (Option<&MapPick>, Option<&PathMap>),
         seed: Option<f32>,
         view: Option<&LineView>,
-    ) -> &[ParticleVertex] {
+    ) {
         let Some(pick) = pick.filter(|_| prefs.enabled && prefs.terrain) else {
             self.drapes.clear();
             self.hops.clear();
             self.vertices.clear();
-            return &self.vertices;
+            return;
         };
         let lines: Vec<&Polyline> = prims
             .iter()
@@ -132,7 +181,7 @@ impl QuestRibbon {
                     strip.push(&mut self.vertices, colour, (view, &style));
                 }
             }
-            return &self.vertices;
+            return;
         }
         self.hops.clear();
         self.drapes.resize_with(lines.len(), Drape::default);
@@ -149,7 +198,7 @@ impl QuestRibbon {
         }
         self.vertices.clear();
         let Some(view) = view else {
-            return &self.vertices;
+            return;
         };
         let style = line_style(prefs);
         for drape in &self.drapes {
@@ -174,7 +223,6 @@ impl QuestRibbon {
                     }),
             );
         }
-        &self.vertices
     }
 
     /// Each hop of `lines` as a strip on the ground, one already built kept.
@@ -270,7 +318,7 @@ impl super::MapsHud {
             self.prefs.quest_path,
             &self.quest_route.prims,
             (pick, self.quest_route.navmesh_map()),
-            seed,
+            view.and_then(|v| v.viewpoint),
             line.as_ref(),
         );
         // The hovered skill's rings, with the line.
@@ -423,10 +471,7 @@ pub fn plan(file_id: u32, map: PathMap, from: [f32; 2], goal: [f32; 2]) -> (Vec<
         map: std::sync::Arc::new(map),
         tags: BTreeMap::new(),
     }));
-    let player = eden_client::maps::compass::GamePos {
-        x: from[0],
-        y: from[1],
-    };
+    let player = MapPoint::new(from[0], from[1], 0);
     for t in 0..FRAMES {
         let now = t.saturating_mul(FRAME_MS);
         route.frame(
@@ -645,7 +690,13 @@ mod tests {
                 width_pixels: false,
                 ..on()
             };
-            ribbon.frame(prefs, &line, (Some(&pick), None), Some(seed), None);
+            ribbon.frame(
+                prefs,
+                &line,
+                (Some(&pick), None),
+                Some([0.0, 0.0, seed]),
+                None,
+            );
             let hops = ribbon.hops.iter();
             hops.map(|(_, strip)| strip.corners.as_ptr()).collect()
         };
@@ -660,5 +711,86 @@ mod tests {
         assert_eq!(wider.len(), 2);
         let mut widths = ribbon.hops.iter().map(|(_, strip)| strip.width.to_bits());
         assert!(widths.all(|width| width == 9.0_f32.to_bits()));
+    }
+
+    /// A floor rising and falling 300 units every 96, across a line along x.
+    fn ribbed_pick() -> MapPick {
+        let rect = [0.0, 0.0, 3072.0, 3072.0];
+        let heights = (0..33 * 33_u32)
+            .map(|i| {
+                if i.div_euclid(33) & 1 == 0 {
+                    -100.0
+                } else {
+                    -400.0
+                }
+            })
+            .collect();
+        MapPick::new(rect).with_terrain(heights, 33, 33, rect, false)
+    }
+
+    /// On a floor steep across the line, a narrow line lies level: both its edges at the centre's
+    /// height, so it looks as thick as on the flat. A wide one leans at most 45 degrees.
+    /// **Fails if** each edge takes the height of the ground under it.
+    #[test]
+    fn a_steep_floor_does_not_stand_the_line_on_its_side() {
+        let pick = ribbed_pick();
+        let ends = [[100.0, 150.0], [1100.0, 150.0]];
+        let rise = |width: f32| {
+            let strip = drape_strip((&ends, &[0, 0]), width, (None, 2.0, 10), (&pick, None));
+            assert_ne!(strip.corners.len(), 0);
+            let z = strip.corners.iter().map(|p| p[2]);
+            z.clone().fold(f32::MIN, f32::max) - z.fold(f32::MAX, f32::min)
+        };
+        assert!(rise(1.0) < 1e-2, "{}", rise(1.0));
+        assert!((rise(40.0) - 40.0).abs() < 0.1, "{}", rise(40.0));
+    }
+
+    /// A route a hair off the walkable area still lies on the slope beside it. **Fails if** it
+    /// keeps the last height it knew, level over the falling ground.
+    #[test]
+    fn a_line_just_off_the_walkable_edge_follows_the_ground() {
+        use eden_pathing::testing::{map, plane, rect};
+        let area = [0.0, 0.0, 3072.0, 3072.0];
+        let heights = (0..33 * 33_u16).map(|i| -100.0 - 20.0 * f32::from(i.rem_euclid(33)));
+        let pick = MapPick::new(area).with_terrain(heights.collect(), 33, 33, area, false);
+        let walkable = map(vec![plane(&[rect(0.0, 3000.0, 0.0, 100.0)], &[])]);
+        let at = |x: f32, y: f32| {
+            let p = MapPoint::new(x, y, 0);
+            surface(Some(&walkable), &pick, p, Some(-100.0))
+        };
+        let on = at(1000.0, 50.0).expect("walkable");
+        assert!(on < -300.0, "{on}");
+        assert_eq!(at(1000.0, 102.0), Some(on));
+        assert_eq!(at(1000.0, 110.0), None);
+    }
+
+    /// The line is invisible at the player's feet and whole a few steps on, either width.
+    /// **Fails if** it starts at full strength under the character.
+    #[test]
+    fn the_line_fades_in_from_the_player() {
+        let pick = flat_pick();
+        let mut ribbon = QuestRibbon::default();
+        let me = [100.0, 100.0, -100.0];
+        let view = shot_view([600.0, 100.0, -1100.0], [600.0, 100.0, -100.0], 1.0, 800);
+        for pixels in [false, true] {
+            let prefs = QuestPathPrefs {
+                dotted: false,
+                width_bits: 8.0_f32.to_bits(),
+                width_pixels: pixels,
+                ..on()
+            };
+            let active = route(ACTIVE_RGBA);
+            let v = ribbon.frame(prefs, &active, (Some(&pick), None), Some(me), Some(&view));
+            let alpha = |from: f32, to: f32| -> Vec<u8> {
+                v.iter()
+                    .filter(|v| (from..=to).contains(&(v.position[0] - me[0])))
+                    .map(|v| v.colour[3])
+                    .collect()
+            };
+            let (feet, near, far) = (alpha(-1.0, 14.0), alpha(20.0, 85.0), alpha(95.0, 900.0));
+            assert!(!feet.is_empty() && feet.iter().all(|&a| a == 0), "{feet:?}");
+            assert!(!near.is_empty() && near.iter().all(|a| (1..0xFF).contains(a)));
+            assert!(!far.is_empty() && far.iter().all(|&a| a == 0xFF));
+        }
     }
 }

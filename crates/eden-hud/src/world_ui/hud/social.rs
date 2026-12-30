@@ -11,6 +11,9 @@ impl WorldUi {
     pub fn pump_guild(&mut self, world: &eden_session::session_world::SessionWorld) {
         let controlled = self.party_host.controlled();
         self.hud.guild.pump(world, controlled);
+        // The chat's guild tabs; open until the first guild message.
+        let guildless = world.with_guild(|g| g.generation() != 0 && !g.has_guild());
+        self.chat.set_guildless(guildless.unwrap_or(false));
         // The Observer Parties' guild columns.
         self.qol_observer_guilds(world);
         // The Tournament window's title, the NPC's name.

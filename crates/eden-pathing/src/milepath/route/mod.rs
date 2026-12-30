@@ -50,12 +50,12 @@ use std::collections::BTreeSet;
 
 pub use connections::{Connection, ConnectionType, Connections, ConnectionsError, Endpoint};
 pub use graph::{CROSSING_COST, DEDUPE};
-pub use lazysp::{MAX_LAZYSP_ITERS, UNREACHABLE_PENALTY};
+pub use lazysp::{MAX_AROUND_ITERS, MAX_LAZYSP_ITERS, UNREACHABLE_PENALTY};
 
 use crate::MapPoint;
 
 use self::graph::{Ends, Kind, PortalGraph};
-use self::lazysp::lazysp;
+use self::lazysp::{Unwalkable, lazysp};
 use super::query::MileRoute;
 use super::service::{Leg, MapId, RouteOutcome};
 
@@ -135,12 +135,22 @@ pub enum NoRoute {
     Retries,
 }
 
+impl From<lazysp::NoPath> for NoRoute {
+    fn from(e: lazysp::NoPath) -> Self {
+        match e {
+            lazysp::NoPath::Disconnected => Self::Disconnected,
+            lazysp::NoPath::IterCap => Self::IterCap,
+        }
+    }
+}
+
 impl From<Result<MapRoute, NoRoute>> for RouteOutcome {
     fn from(r: Result<MapRoute, NoRoute>) -> Self {
         match r {
             Ok(m) => Self::Found {
                 legs: m.legs,
                 cost: m.cost,
+                moved: None,
             },
             Err(_) => Self::NoRoute,
         }
@@ -198,18 +208,15 @@ pub(super) fn find_route_capped(
 ) -> Result<MapRoute, NoRoute> {
     let ends = Ends {
         src: q.src,
-        start: Some([q.start.x, q.start.y]),
+        start: Some(q.start),
         dst: q.dst,
-        goal: q.goal.map(|g| [g.x, g.y]),
+        goal: q.goal,
     };
     let mut blacklist: BTreeSet<(MapId, MapId)> = BTreeSet::new();
     for _ in 0..=MAX_RETRIES {
         stats.attempts = stats.attempts.saturating_add(1);
         let mut g = PortalGraph::build(conns, meshes, ends, &blacklist);
-        let (path, iters) = lazysp(&mut g, meshes, max_iters).map_err(|e| match e {
-            lazysp::NoPath::Disconnected => NoRoute::Disconnected,
-            lazysp::NoPath::IterCap => NoRoute::IterCap,
-        })?;
+        let (path, iters) = lazysp(&mut g, meshes, max_iters, Unwalkable::Dearer)?;
         stats.refinements = stats
             .refinements
             .saturating_add(u32::try_from(iters).unwrap_or(u32::MAX));
@@ -243,6 +250,29 @@ pub(super) fn find_route_capped(
         }
     }
     Err(NoRoute::Retries)
+}
+
+/// [`find_route`] over the walks that have a route only, so a goal walled off from the start is
+/// still reached by way of other maps however near it is (Eden's own). One search of at most
+/// [`MAX_AROUND_ITERS`] walks.
+///
+/// # Errors
+///
+/// [`NoRoute`] (see its variants).
+pub fn find_route_around(
+    conns: &Connections,
+    meshes: &mut dyn Meshes,
+    q: &RouteQuery,
+) -> Result<MapRoute, NoRoute> {
+    let ends = Ends {
+        src: q.src,
+        start: Some(q.start),
+        dst: q.dst,
+        goal: q.goal,
+    };
+    let mut g = PortalGraph::build(conns, meshes, ends, &BTreeSet::new());
+    let (path, _) = lazysp(&mut g, meshes, MAX_AROUND_ITERS, Unwalkable::Closed)?;
+    legs(&g, &path, meshes, q).map_err(|LegFailed(_)| NoRoute::Retries)
 }
 
 /// Each leg's map, in order: the source, then each crossing's target.
@@ -306,8 +336,7 @@ fn legs(
         cost += e.weight();
         match e.kind {
             Kind::Intra => {
-                let from = MapPoint::new(a.pos[0], a.pos[1], 0);
-                let to = MapPoint::new(b.pos[0], b.pos[1], 0);
+                let (from, to) = (a.point(), b.point());
                 // The walk `LazySP` already made for this edge, if any.
                 let walk = match g.walks.get(&(u, ei)) {
                     Some(walk) => walk.clone(),

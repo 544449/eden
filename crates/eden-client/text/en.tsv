@@ -1353,6 +1353,7 @@ HintShadowTransmit	Eden's own: glass, leaves and other see-through objects cast 
 HintShadows	Dynamic: Eden's own shadow maps. Pre-computed: the client's baked shadows. Off: no shadows.
 HintShareExport	Writes the settings you pick to one file you can give to someone. Nothing is sent.
 HintShareImport	Reads a settings file. You see every change first; nothing changes until you press Import.
+HintShareToolbox	Reads your GWToolbox settings. You see every change first; GWToolbox's own files stay as they are.
 HintShareUndo	Puts back the settings as they were before the last import.
 HintShoreFoam	Draws foam where water meets the shore.
 HintShortThreshold	Number of milliseconds of effect uptime left, until the short color is used.
@@ -2804,6 +2805,7 @@ OptionsShadowsDynamic	Dynamic
 OptionsShadowsOff	Off
 OptionsShareExport	Export settings...
 OptionsShareImport	Import settings...
+OptionsShareToolbox	Import from GWToolbox...
 OptionsShareUndo	Undo last import
 OptionsShoreFoam	Shore foam
 OptionsShortThreshold	Short duration colour under (up to 180 s):
@@ -3477,6 +3479,7 @@ ShareImportFilesNote	Imported files (builds, markers, hotkeys, layout, key binds
 ShareImportNewer	The file was not read: a newer Eden wrote it.
 ShareImportNotSettings	The file was not read: it is not an Eden settings file.
 ShareImportNote	Pick what to import. Nothing changes until you press Import.
+ShareImportOwnNote	Your own settings, all ticked. Untick what you do not want:
 ShareImportRefused	%num1% entries were not allowed here and are left out.
 ShareImportShownNote	Guarded options (they send, act or hide names) start unticked. Read the rest:
 ShareImportTitle	Import settings
@@ -3493,6 +3496,10 @@ ShareSave	Save...
 ShareShownBySize	Not shown here, too long (%num1% bytes); it comes in as it is.
 ShareShownNote	These hold text someone typed. Read them before you share the file:
 ShareTitle	Export settings
+ShareToolboxAsk	Eden found GWToolbox settings on this computer. Import them? You see every change first, and GWToolbox's own files stay as they are. You can also do this later in the Options.
+ShareToolboxLater	Not now
+ShareToolboxNone	There are no GWToolbox settings in this folder.
+ShareToolboxNothing	There is nothing to import: Eden already has these settings.
 ShareUndoAsk	Put back the settings as they were before the last import? Changes made since then are lost. Options and lists come back now; builds, markers, hotkeys, layout and key binds at the next start.
 ShareUndoNone	There is no import to undo.
 ShareUndoYes	Undo

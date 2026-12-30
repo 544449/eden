@@ -66,18 +66,16 @@ fn the_five_ops_are_their_three_flag_bits() {
     assert_eq!(apply(BlitOp::COPY, src, dst), src);
     // 4 — alpha only; RGB untouched.
     assert_eq!(apply(BlitOp::COPY_ALPHA, src, dst), [10, 20, 30, 128]);
-    // 1 — blend RGB, and alpha source-over.
+    // 1 — blend RGB, and the larger alpha.
     let blended = apply(BlitOp::ALPHA_BLEND, src, dst);
     assert_eq!(&blended[0..3], &[105, 60, 40]);
-    assert_eq!(
-        blended[3],
-        128 + u8::try_from((240u32 * 127 + 127) / 255).unwrap()
-    );
+    assert_eq!(blended[3], 240, "the larger alpha, not a sum");
+    assert_eq!(apply(BlitOp::ALPHA_BLEND, dst, src)[3], 240);
     // 3 — blend RGB, keep destination alpha.
     let keep = apply(BlitOp::BLEND_RGB_KEEP_DEST_ALPHA, src, dst);
     assert_eq!(&keep[0..3], &blended[0..3], "same RGB as op 1");
     assert_eq!(keep[3], 240, "destination alpha survives");
-    // 5 — keep destination RGB, alpha source-over.
+    // 5 — keep destination RGB, the larger alpha.
     let alpha_only = apply(BlitOp::BLEND_ALPHA, src, dst);
     assert_eq!(&alpha_only[0..3], &[10, 20, 30]);
     assert_eq!(alpha_only[3], blended[3]);

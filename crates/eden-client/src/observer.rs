@@ -16,6 +16,8 @@
 //!
 //! Source: GWCA names, as labels only.
 
+use eden_text::TERM_FINAL;
+
 use crate::guild_window::{Arg, coded};
 use crate::maps::world_map::district::{District, LANGUAGE_ANY, TERRITORY_CURRENT};
 use crate::tabard::TeamTabard;
@@ -230,8 +232,13 @@ pub struct CardTeam {
 pub fn card_teams(game: &ObserveGame) -> Option<[CardTeam; 2]> {
     let team = |i: usize| -> Option<CardTeam> {
         let colour = game.colours.get(i).copied().unwrap_or(0);
+        let mut name = game.teams.get(i)?.clone();
+        // A name off the wire has no final terminator.
+        if name.last() != Some(&TERM_FINAL) {
+            name.push(TERM_FINAL);
+        }
         Some(CardTeam {
-            name: game.teams.get(i)?.clone(),
+            name,
             colour: team_text_colour(colour).unwrap_or(CARD_TEXT_COLOUR),
         })
     };
@@ -536,6 +543,22 @@ mod tests {
         assert_eq!((two.name, two.colour), (red.clone(), CARD_TEXT_COLOUR));
         g.teams.push(red);
         assert_eq!(card_teams(&g), None);
+    }
+
+    /// A team name as the server sends it, with no terminator, reads as a text
+    /// of its own on the card. **Fails if** the card takes it unterminated: the
+    /// list shows the name, the card nothing.
+    #[test]
+    fn a_name_off_the_wire_reads_on_the_card() {
+        use crate::guild_window::seal;
+        let name = vec![0x108, 0x107, 0x41, 0x1];
+        assert!(seal(name.clone()).is_none(), "unterminated");
+        let mut g = game(0, 0);
+        g.teams = vec![name.clone(), name];
+        g.colours = vec![1, 2];
+        for team in card_teams(&g).expect("two teams") {
+            assert!(seal(team.name).is_some());
+        }
     }
 
     /// The card's time: `0x33d` around `0x663 {n, unit}` of the minutes · 60.

@@ -142,6 +142,9 @@ pub mod value {
     /// `InventoryBag` (LOCAL, 0..=5): the Inventory dialog's docked bag slot plus 1, 0 = none (the
     /// saved attached bag; written when a bag is docked).
     pub const INVENTORY_BAG: u8 = 9;
+    /// `StorageBagPage` (LOCAL, 0..=14): the storage window's last page; 0 to 13 the panes, 14
+    /// material storage.
+    pub const STORAGE_BAG_PAGE: u8 = 0x14;
     /// `FullscreenGamma`, the slider's 0.=1000 mapped.
     pub const FULLSCREEN_GAMMA: u8 = 8;
     /// `SoundQuality`, 0..=4.

@@ -1,5 +1,8 @@
 //! The Priest of Balthazar's skill unlock page (service 16) in the merchant
-//! window. The rules are `eden_client::vendor::unlock_skill`'s.
+//! window. The rules are `eden_client::vendor::unlock_skill`'s. The skill
+//! trainer's page (service 10) is the same list in the same window with its own
+//! parts around it ([`UnlockSkillWindow::open_trainer`], [`trainer_layout`]);
+//! its rules are `eden_client::vendor::learn_skill`'s.
 //!
 //! - [`UnlockSkillWindow::open`]: Buy `0x436`, Exit `0x3c7`, the skill list, the balance and
 //!   the cost (hidden), the help `0x437` (multi-line), the profession buttons.
@@ -28,6 +31,7 @@
 
 use eden_client::ui_forms::UiForms;
 use eden_client::ui_strings::StringKey;
+use eden_client::vendor::learn_skill::{Training, text as trainer_text};
 use eden_client::vendor::unlock_skill::text;
 
 use super::super::dlg_msg::MsgBox;
@@ -50,6 +54,7 @@ use super::super::widgets::scroll_view::ScrollView;
 use super::super::widgets::tab::Tab;
 use super::super::widgets::tooltip::TipSlots;
 use super::super::{FrameId, Notify, Rect, TextSource, Tree, UiSound, Unit};
+use super::training_cost::CostLine;
 use super::unlock_hero::{UnlockHeroFrames, UnlockHeroNotify, UnlockHeroView};
 use super::unlock_item::{UnlockItemFrames, UnlockItemNotify, UnlockItemView};
 use super::{
@@ -65,6 +70,11 @@ const GAP: Unit = 4.0;
 const BUTTONS_GAP: Unit = 12.0;
 /// The gap over the cost.
 const COST_GAP: Unit = 5.0;
+/// The skill trainer's buttons' least height, its cost line's, and the gap
+/// between the list and that line.
+const TRAINER_BUTTON_H: Unit = 32.0;
+const TRAINER_COST_H: Unit = 14.0;
+const TRAINER_COST_GAP: Unit = 2.0;
 /// The gap above the list's title.
 const TITLE_TOP: Unit = 4.0;
 /// The title's text style.
@@ -250,6 +260,30 @@ pub fn page_layout(
     }
 }
 
+/// The skill trainer's layout in `body`: Goodbye then Buy at the bottom right
+/// (at least [`TRAINER_BUTTON_H`] tall), the cost line on them, the list in the
+/// rest; no help, balance or profession buttons.
+#[must_use]
+pub fn trainer_layout(body: Rect, line: Unit, button_h: Unit) -> PageRects {
+    let button_h = button_h.max(TRAINER_BUTTON_H);
+    let line = line.max(TRAINER_COST_H);
+    let bottom = body.y + body.h - button_h;
+    let exit = Rect::new(body.x + body.w - BUTTON_W, bottom, BUTTON_W, button_h);
+    let buy = Rect::new(exit.x - BUTTON_W, bottom, BUTTON_W, button_h);
+    let cost = Rect::new(body.x, bottom - line, body.w, line);
+    let list_h = (cost.y - TRAINER_COST_GAP - body.y).max(0.0);
+    let none = Rect::new(body.x, body.y, 0.0, 0.0);
+    PageRects {
+        help: none,
+        balance: none,
+        professions: Vec::new(),
+        list: Rect::new(body.x, body.y, body.w, list_h),
+        cost,
+        buy,
+        exit,
+    }
+}
+
 /// The cost's width beside Buy and Exit.
 fn cost_beside_w(body_w: Unit) -> Unit {
     (body_w - 2.0 * BUTTON_W - GAP).max(0.0)
@@ -284,6 +318,8 @@ pub struct UnlockSkillWindow {
     /// The list's skill card (under the list).
     card: FrameId,
     cost: FrameId,
+    /// The skill trainer's cost line; `None`: the Priest's page.
+    training: Option<FrameId>,
     buy: FrameId,
     exit: FrameId,
     help_h: Option<Unit>,
@@ -306,11 +342,43 @@ pub struct UnlockSkillWindow {
 impl UnlockSkillWindow {
     /// Opens the window at the merchant window's place.
     #[must_use]
+    pub fn open(tree: &mut Tree, forms: Option<&UiForms>, view: &UnlockSkillView) -> Self {
+        Self::open_as(tree, forms, view, None)
+    }
+
+    /// Opens it as the skill trainer's: the list, the cost line, Buy and
+    /// Goodbye alone. A row whose status is "(Unlocked)" keeps its stats.
+    #[must_use]
+    pub fn open_trainer(
+        tree: &mut Tree,
+        forms: Option<&UiForms>,
+        view: &UnlockSkillView,
+        cost: Training,
+    ) -> Self {
+        Self::open_as(tree, forms, view, Some(cost))
+    }
+
+    /// The trainer's window: [`Self::update`] with the cost line.
+    pub fn update_trainer(&mut self, tree: &mut Tree, view: &UnlockSkillView, cost: Training) {
+        if let Some(l) = self
+            .training
+            .and_then(|id| tree.control_mut::<CostLine>(id))
+        {
+            l.set(cost);
+        }
+        self.update(tree, view);
+    }
+
     #[allow(
         clippy::too_many_lines,
         reason = "the unlock-skill frame's create: one frame tree built child by child"
     )]
-    pub fn open(tree: &mut Tree, forms: Option<&UiForms>, view: &UnlockSkillView) -> Self {
+    fn open_as(
+        tree: &mut Tree,
+        forms: Option<&UiForms>,
+        view: &UnlockSkillView,
+        cost_line: Option<Training>,
+    ) -> Self {
         let window = open_vendor_frame(tree, view.title, (DEFAULT_RECT, MIN_SIZE));
         let help = label(tree, window, StringKey::Id(text::HELP), 0);
         let balance = label(
@@ -373,7 +441,17 @@ impl UnlockSkillWindow {
             StringKey::Id(text::BLANK),
             LayoutFlags::RIGHT | LayoutFlags::V_CENTRE,
         );
-        let buy = button(tree, window, text::BUY);
+        let training = cost_line.map(|c| {
+            let id = add(tree, window, Box::new(CostLine::new(c)));
+            tree.set_mouse_enabled(id, false);
+            id
+        });
+        let caption = if training.is_some() {
+            trainer_text::BUY
+        } else {
+            text::BUY
+        };
+        let buy = button(tree, window, caption);
         let exit = button(tree, window, super::text::EXIT);
         let sounds = add(tree, window, Box::new(SoundSink::default()));
         tree.set_mouse_enabled(sounds, false);
@@ -400,6 +478,7 @@ impl UnlockSkillWindow {
             rows: Vec::new(),
             card,
             cost,
+            training,
             buy,
             exit,
             help_h: None,
@@ -421,9 +500,15 @@ impl UnlockSkillWindow {
         self.item.update(tree, view.item.as_ref());
         self.hero.update(tree, view.hero.as_ref());
         let skill = view.item.is_none() && view.hero.is_none();
+        // The Priest's own parts.
+        let priest = skill && self.training.is_none();
+        for id in [self.help, self.balance]
+            .into_iter()
+            .chain(self.professions.iter().map(|&(_, id)| id))
+        {
+            tree.set_visible(id, priest);
+        }
         let skill_frames = [
-            self.help,
-            self.balance,
             self.title,
             self.sort,
             self.view_button,
@@ -432,10 +517,7 @@ impl UnlockSkillWindow {
             self.card,
             self.buy,
         ];
-        for id in skill_frames
-            .into_iter()
-            .chain(self.professions.iter().map(|&(_, id)| id))
-        {
+        for id in skill_frames {
             tree.set_visible(id, skill);
         }
         if let Some(l) = tree.control_mut::<Label>(self.balance) {
@@ -520,16 +602,23 @@ impl UnlockSkillWindow {
             .rows
             .iter()
             .filter(|(_, i)| matches!(i, ListItem::Row(_)));
+        // The trainer's "(Unlocked)" skills can be bought: their stats stay.
+        let tag = eden_client::vendor::unlock_skill::card_tag(
+            eden_client::vendor::learn_skill::FLAG_UNLOCKED,
+        );
+        let unlocked = tag.map(StringKey::Id);
         for (&(id, _), v) in entries.zip(rows) {
             if let Some(e) = tree.control_mut::<SkillEntry>(id) {
                 e.set_selected(v.selected);
-                e.set_status(v.status);
+                let stats = self.training.is_some() && v.status.is_some() && v.status == unlocked;
+                e.set_status(v.status.filter(|_| !stats));
+                e.set_name_tag(tag.filter(|_| stats));
             }
         }
         if let Some(c) = tree.control_mut::<SkillCard>(self.card) {
             c.set(view.card);
         }
-        tree.set_visible(self.cost, skill && view.cost.is_some());
+        tree.set_visible(self.cost, priest && view.cost.is_some());
         if self.cost_key != view.cost.map(|c| c.text) {
             self.cost_key = view.cost.map(|c| c.text);
             // The label draws the old text until the new one lands: the old
@@ -678,14 +767,18 @@ impl UnlockSkillWindow {
         let body = self.page(body);
         self.item.layout(tree, body);
         self.hero.layout(tree, body);
-        let mut r = page_layout(
-            body,
-            self.help_h.unwrap_or(line),
-            line,
-            self.professions.len(),
-            PROFESSION_BUTTON,
-            button_h,
-        );
+        let mut r = if self.training.is_some() {
+            trainer_layout(body, line, button_h)
+        } else {
+            page_layout(
+                body,
+                self.help_h.unwrap_or(line),
+                line,
+                self.professions.len(),
+                PROFESSION_BUTTON,
+                button_h,
+            )
+        };
         // A cost too long for one line wraps beside the buttons
         // (its line and the buttons' row, left of Buy); more lines than that
         // take the rest from the list.
@@ -706,6 +799,9 @@ impl UnlockSkillWindow {
             tree.set_rect(id, *rect);
         }
         tree.set_rect(self.cost, r.cost);
+        if let Some(id) = self.training {
+            tree.set_rect(id, r.cost);
+        }
         tree.set_rect(self.buy, r.buy);
         tree.set_rect(self.exit, r.exit);
         // The list's top:
@@ -806,6 +902,16 @@ impl UnlockSkillWindow {
     #[must_use]
     pub const fn buy_button(&self) -> FrameId {
         self.buy
+    }
+
+    /// The hovered entry's skill and frame, for the skill tip.
+    #[must_use]
+    pub fn hovered_skill(&self, tree: &Tree) -> Option<(eden_client::skill::SkillId, FrameId)> {
+        let hovered = tree.hovered()?;
+        self.rows.iter().find_map(|&(id, item)| match item {
+            ListItem::Row(skill) if id == hovered => Some((eden_client::skill::SkillId(skill), id)),
+            ListItem::Row(_) | ListItem::Group(_) => None,
+        })
     }
 
     /// The item page's frames.

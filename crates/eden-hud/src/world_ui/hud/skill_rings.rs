@@ -29,6 +29,7 @@ impl WorldUi {
             })
             .or_else(|| row(self.hud.skill_capture.hovered_skill(tree)))
             .or_else(|| row(self.hud.skill_tome.hovered_skill(tree)))
+            .or_else(|| row(self.hud.vendor.hovered_trainer_skill(tree)))
             .or_else(|| self.hud.dev_tools.skill_list_tip().map(|(s, _)| s.0))?;
         eden_feeds::skill_feed::exe_table()?
             .get(eden_client::skill::SkillId(id))

@@ -194,7 +194,9 @@ impl RenderDevice {
                     // (`crate::water::depth`), switched on while Eden runs:
                     // core-optional, asked, never assumed.
                     dual_src_blend: physical_device.supported_features().dual_src_blend,
-                    ..bindless
+                    ..bindless.union(&crate::capability::offered(
+                        physical_device.supported_features(),
+                    ))
                 },
                 ..Default::default()
             },

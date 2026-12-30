@@ -304,6 +304,95 @@ fn filters_and_tabs_turn_into_events() {
     assert_eq!(w.on_notify(&mut t, Notify::Activated(alliance)), None);
 }
 
+/// The window's selected tab, and which tabs are enabled, in display order.
+fn tabs_now(t: &Tree, w: &ChatWindow) -> (ChatTab, [bool; 6]) {
+    (w.tab(), w.tabs.1.map(|id| t.is_enabled(id)))
+}
+
+/// Without a guild and while observing the shut tabs grey out, a selected one
+/// gives way, and no key starts a message on one; the guild back opens them.
+/// **Fails if** a tab stays open, the selection stays on a shut tab, a key
+/// opens the chat on one, or the message goes out on it.
+#[test]
+fn shut_tabs_grey_out_and_take_no_message() {
+    use keys::ChatKey;
+    let mut t = tree();
+    let mut w = ChatWindow::open(&mut t, &forms()).unwrap();
+    assert_eq!(tabs_now(&t, &w), (ChatTab::All, [true; 6]));
+    w.on_key(&mut t, ChatKey::Tab(ChatTab::Guild));
+    let gate = |observing, guildless| TabGate {
+        observing,
+        guildless,
+    };
+    // All, Guild, Party, Trade, Alliance, Whisper.
+    w.set_gate(&mut t, gate(false, true));
+    let guildless = [true, false, true, true, false, true];
+    assert_eq!(tabs_now(&t, &w), (ChatTab::All, guildless));
+    w.set_state(&mut t, ChatState::Closed);
+    assert_eq!(w.on_key(&mut t, ChatKey::Tab(ChatTab::Guild)), None);
+    assert_eq!((w.state(), w.tab()), (ChatState::Closed, ChatTab::All));
+
+    w.set_gate(&mut t, gate(true, true));
+    let both = [false, false, true, false, false, true];
+    assert_eq!(tabs_now(&t, &w), (ChatTab::Party, both));
+    w.on_key(&mut t, ChatKey::Tab(ChatTab::Trade));
+    assert_eq!(w.tab(), ChatTab::Party);
+
+    w.set_gate(&mut t, TabGate::default());
+    assert_eq!(tabs_now(&t, &w), (ChatTab::Party, [true; 6]));
+    w.on_key(&mut t, ChatKey::Tab(ChatTab::Guild));
+    assert_eq!(w.tab(), ChatTab::Guild);
+}
+
+/// A click on a shut tab chooses nothing. **Fails if** the tab is only drawn
+/// grey.
+#[test]
+fn a_click_on_a_shut_tab_does_nothing() {
+    use crate::game::test_support::click;
+    let mut t = tree();
+    let mut w = ChatWindow::open(&mut t, &forms()).unwrap();
+    let guild = w.tabs.1[1];
+    let r = t.scale().to_device(t.abs_rect(guild).unwrap());
+    let at = [r.x + r.w * 0.5, r.y + r.h * 0.5];
+    for (guildless, want) in [(true, ChatTab::All), (false, ChatTab::Guild)] {
+        w.set_gate(
+            &mut t,
+            TabGate {
+                observing: false,
+                guildless,
+            },
+        );
+        for n in click(&mut t, at) {
+            w.on_notify(&mut t, n);
+        }
+        assert_eq!(w.tab(), want);
+    }
+}
+
+/// The kept tab is selected again: a whisper only with a name, a shut tab not
+/// at all. **Fails if** the whisper tab opens to nobody.
+#[test]
+fn a_kept_tab_is_selected_again() {
+    let mut t = tree();
+    let mut w = ChatWindow::open(&mut t, &forms()).unwrap();
+    w.restore_tab(&mut t, ChatTab::Trade);
+    assert_eq!(w.tab(), ChatTab::Trade);
+    w.restore_tab(&mut t, ChatTab::Whisper);
+    assert_eq!(w.tab(), ChatTab::All, "to nobody");
+    let name: Vec<u16> = "Ann Whisperer".encode_utf16().collect();
+    w.set_whisper_name(&mut t, &name);
+    w.restore_tab(&mut t, ChatTab::Whisper);
+    assert_eq!(w.tab(), ChatTab::Whisper);
+    assert!(t.visible(w.name));
+    let guildless = TabGate {
+        observing: false,
+        guildless: true,
+    };
+    w.set_gate(&mut t, guildless);
+    w.restore_tab(&mut t, ChatTab::Alliance);
+    assert_eq!(w.tab(), ChatTab::All);
+}
+
 #[test]
 fn sync_shows_the_models_unfiltered_rows_and_its_filter_state() {
     let mut t = tree();

@@ -950,7 +950,12 @@ pub fn feature_of(s: &Setting) -> Option<Feature> {
     // Eden's settings share: files of the settings, with the backup.
     if matches!(
         s.target,
-        Target::Action(Action::ShareExport | Action::ShareImport | Action::ShareUndo)
+        Target::Action(
+            Action::ShareExport
+                | Action::ShareImport
+                | Action::ShareImportToolbox
+                | Action::ShareUndo
+        )
     ) {
         return Some(Feature::Backup);
     }

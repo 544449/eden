@@ -1353,6 +1353,7 @@ HintShadowTransmit	Eden 獨有: 玻璃、樹葉等透光物體會投下帶顏色
 HintShadows	動態: Eden 自己的陰影貼圖。預先計算: 用戶端烘焙的陰影。關閉: 無陰影。
 HintShareExport	將你選擇的設定寫入一個可以給別人的檔案。不會傳送任何內容。
 HintShareImport	讀取設定檔。你會先看到每一項變更；按下「匯入」之前不會有任何改變。
+HintShareToolbox	讀取你的 GWToolbox 設定。你會先看到每一項變更；GWToolbox 自己的檔案保持不變。
 HintShareUndo	將設定還原到上次匯入之前的樣子。
 HintShoreFoam	在水與岸相接處繪製泡沫。
 HintShortThreshold	效果剩餘時間低於此毫秒數時使用短顏色。
@@ -2792,6 +2793,7 @@ OptionsShadowsDynamic	動態
 OptionsShadowsOff	關閉
 OptionsShareExport	匯出設定...
 OptionsShareImport	匯入設定...
+OptionsShareToolbox	從 GWToolbox 匯入...
 OptionsShareUndo	復原上次匯入
 OptionsShoreFoam	岸邊泡沫
 OptionsShortThreshold	短持續時間顏色低於（最多 180 秒）：
@@ -3465,6 +3467,7 @@ ShareImportFilesNote	匯入的檔案（配置、標記、快捷鍵、配置版�
 ShareImportNewer	未讀取該檔案: 它由較新版本的 Eden 寫入。
 ShareImportNotSettings	未讀取該檔案: 它不是 Eden 的設定檔。
 ShareImportNote	選擇要匯入的內容。按下「匯入」之前不會有任何改變。
+ShareImportOwnNote	這是你自己的設定，已全部勾選。請取消勾選不需要的項目:
 ShareImportRefused	有 %num1% 個項目在此不被允許，已排除。
 ShareImportShownNote	受保護的選項（會傳送、執行動作或隱藏名稱）初始不勾選。請閱讀其餘內容:
 ShareImportTitle	匯入設定
@@ -3481,6 +3484,10 @@ ShareSave	儲存...
 ShareShownBySize	太長未在此顯示（%num1% 位元組）；將依原樣匯入。
 ShareShownNote	這些包含他人輸入的文字。分享檔案前請先閱讀:
 ShareTitle	匯出設定
+ShareToolboxAsk	Eden 在這台電腦上找到了 GWToolbox 的設定。要匯入嗎？你會先看到每一項變更，GWToolbox 自己的檔案保持不變。以後也可以在選項中匯入。
+ShareToolboxLater	以後再說
+ShareToolboxNone	此資料夾中沒有 GWToolbox 的設定。
+ShareToolboxNothing	沒有可匯入的內容: Eden 已經有這些設定。
 ShareUndoAsk	將設定還原到上次匯入之前？此後的變更將遺失。選項和清單立即還原；配置、標記、快捷鍵、視窗配置和按鍵綁定在下次啟動時還原。
 ShareUndoNone	沒有可復原的匯入。
 ShareUndoYes	復原

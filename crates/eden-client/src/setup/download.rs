@@ -30,6 +30,7 @@
 //! `service-stream0`, or `mixed` over a ported container
 //! (`eden_store::DataOrigin`); [`recorded_origin`] reads it back for the home screen.
 
+use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, TryRecvError};
@@ -1351,6 +1352,12 @@ pub fn space_problem(container: &Path, free: Option<u64>) -> Option<Problem> {
 /// How often [`ByteMeter`] measures the container while a download runs.
 pub const METER_EVERY: Duration = Duration::from_millis(500);
 
+/// The download speed is the average over this long.
+pub const SPEED_OVER: Duration = Duration::from_secs(5);
+
+/// The shortest time a speed is told from.
+const SPEED_FROM: Duration = Duration::from_secs(1);
+
 /// The download's progress in bytes: the container's size on disk against a full
 /// container's ([`FULL_IMAGE_BYTES`]). The dependency table names ids only, no sizes, so
 /// the whole is that one measurement; a count of files held the percent near 0 through
@@ -1362,6 +1369,8 @@ pub struct ByteMeter {
     counting: bool,
     /// When the container was last measured.
     measured: Option<Instant>,
+    /// The measurements of the last [`SPEED_OVER`], oldest first.
+    recent: VecDeque<(Instant, u64)>,
 }
 
 impl ByteMeter {
@@ -1372,12 +1381,35 @@ impl ByteMeter {
             container: container.to_path_buf(),
             counting: false,
             measured: None,
+            recent: VecDeque::new(),
         }
+    }
+
+    /// Bytes per second the container grew by over the last [`SPEED_OVER`], `held` at `now`
+    /// included; `None` before [`SPEED_FROM`] has been measured.
+    fn speed(&mut self, now: Instant, held: u64) -> Option<u64> {
+        self.recent.push_back((now, held));
+        while self
+            .recent
+            .front()
+            .is_some_and(|(t, _)| now.saturating_duration_since(*t) > SPEED_OVER)
+        {
+            self.recent.pop_front();
+        }
+        let (since, before) = *self.recent.front()?;
+        let span = now.saturating_duration_since(since);
+        if span < SPEED_FROM {
+            return None;
+        }
+        let grown = u128::from(held.saturating_sub(before));
+        let rate = grown.saturating_mul(1000).checked_div(span.as_millis())?;
+        u64::try_from(rate).ok()
     }
 
     /// The machine's events for one poll's `updates` at `now`: the survey as
     /// `Progress { done: 0, total: 0 }`; once the total is known, the container's bytes at
-    /// most every [`METER_EVERY`] (polls between send nothing); the outcome last.
+    /// most every [`METER_EVERY`] (polls between send nothing), with the speed once there is
+    /// one; the outcome last.
     pub fn events(&mut self, updates: &[DownloadUpdate], now: Instant) -> Vec<Event> {
         let mut out = Vec::new();
         let mut outcome = None;
@@ -1386,6 +1418,7 @@ impl ByteMeter {
                 DownloadUpdate::Status(s) if s.total.is_some() => self.counting = true,
                 DownloadUpdate::Status(_) => {
                     self.counting = false;
+                    self.recent.clear();
                     out.push(Event::Progress { done: 0, total: 0 });
                 }
                 DownloadUpdate::Finished(_) => outcome = update.event(),
@@ -1396,7 +1429,9 @@ impl ByteMeter {
             .is_none_or(|t| now.saturating_duration_since(t) >= METER_EVERY);
         if self.counting && outcome.is_none() && due {
             self.measured = Some(now);
-            out.push(bytes_event(held_bytes(&self.container)));
+            let held = held_bytes(&self.container);
+            out.push(bytes_event(held));
+            out.extend(self.speed(now, held).map(Event::Speed));
         }
         out.extend(outcome);
         out

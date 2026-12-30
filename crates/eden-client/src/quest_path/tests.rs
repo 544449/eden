@@ -325,6 +325,7 @@ fn a_same_map_failure_latches_a_cross_map_route() {
                 rect: None,
             }],
             cost: 0.0,
+            moved: None,
         }),
     );
     r.tick(40, at(0.0, 0.0));
@@ -483,6 +484,7 @@ fn a_route_keeps_this_maps_leg_and_the_others_apart() {
         Answer::Route(RouteOutcome::Found {
             legs: vec![leg(HERE, 0.0), leg(THERE, 500.0)],
             cost: 0.0,
+            moved: None,
         }),
     );
     r.tick(40, at(0.0, 0.0));
@@ -645,4 +647,250 @@ fn routing_is_a_cross_map_route_in_flight() {
     r.answer(Q1, 1, Answer::Route(RouteOutcome::NoRoute));
     r.tick(40, at(0.0, 0.0));
     assert!(!r.paths.routing(41), "answered");
+}
+
+/// A route to a moved goal on this map: the re-plans stay on this map, the goal stays the
+/// marker's. On another map the next request is a route again.
+///
+/// Fails when the failed first path stays latched: a cross-map route on every re-plan.
+#[test]
+fn a_moved_goal_goes_back_to_same_map_replans() {
+    let moved_route = |map| {
+        Answer::Route(RouteOutcome::Found {
+            legs: vec![Leg {
+                map,
+                points: vec![at(0.0, 0.0), at(800.0, 0.0)],
+                rect: None,
+            }],
+            cost: 800.0,
+            moved: Some(at(800.0, 0.0)),
+        })
+    };
+    let mut r = Rig::one();
+    r.tick(0, at(0.0, 0.0));
+    r.answer(Q1, 1, Answer::Path(MileOutcome::Unreachable));
+    r.tick(10, at(0.0, 0.0));
+    r.answer(Q1, 2, moved_route(HERE));
+    r.tick(40, at(0.0, 0.0));
+    assert_eq!(r.path(Q1).route_here(), &[at(0.0, 0.0), at(800.0, 0.0)]);
+    assert_eq!(r.path(Q1).goal(), Some(Target::Here(at(1000.0, 0.0))));
+    let sent = r.tick(80, at(10.0, 0.0));
+    assert_eq!(replans(&sent), vec![(PathId(Q1), 3)]);
+    assert!(set_goals(&sent).is_empty() && routes(&sent).is_empty());
+
+    let away = QuestGoal {
+        quest: CUSTOM_MARKER,
+        marker: Some(at(1000.0, 0.0)),
+        map_to: Some(THERE),
+    };
+    let mut r = Rig::new(vec![away], Some(CUSTOM_MARKER));
+    r.tick(0, at(0.0, 0.0));
+    r.answer(CUSTOM_MARKER, 1, moved_route(THERE));
+    r.tick(40, at(0.0, 0.0));
+    assert_eq!(routes(&r.tick(80, at(10.0, 0.0))).len(), 1);
+}
+
+/// The real planner's path to `goal` for a player at `player`, once it is there.
+fn planned(
+    paths: &mut QuestPaths,
+    planner: &mut eden_pathing::milepath::MilePlanner,
+    step: (&mut u64, MapPoint, QuestGoal),
+) -> QuestPath {
+    planned_on(HERE, paths, planner, step)
+}
+
+fn planned_on(
+    here: MapId,
+    paths: &mut QuestPaths,
+    planner: &mut eden_pathing::milepath::MilePlanner,
+    (now, player, goal): (&mut u64, MapPoint, QuestGoal),
+) -> QuestPath {
+    let waited = std::time::Instant::now();
+    loop {
+        // The controller's clock stands still while the thread works.
+        if paths.paths().all(|p| p.calculating.is_none()) {
+            *now = now.saturating_add(40);
+        }
+        paths.tick(*now, Some(player), here, &[goal], Some(goal.quest), planner);
+        if let Some(p) = paths.paths().next()
+            && p.route_here()
+                .first()
+                .is_some_and(|&p| dist2(p, player) < 1e-6)
+        {
+            return p.clone();
+        }
+        assert!(waited.elapsed().as_secs() < 30, "no path from {player:?}");
+        std::thread::sleep(std::time::Duration::from_millis(1));
+    }
+}
+
+/// The session's map and, overlapping it on the world map, another one, both 9600 units wide.
+fn overlapping() -> (
+    Vec<crate::maps::world_map::ZoneMapData>,
+    crate::maps::marker::Here,
+) {
+    use crate::maps::transform::{Rect4f, Rect4u};
+    let zone = |x0, x1| crate::maps::world_map::ZoneMapData {
+        rect_a: Rect4u {
+            x0,
+            y0: 100,
+            x1,
+            y1: 200,
+        },
+        ..Default::default()
+    };
+    // The other map has the lower id, so only the session's turn picks HERE.
+    let mut zones = vec![crate::maps::world_map::ZoneMapData::default(); 8];
+    zones[5] = zone(120, 220);
+    zones[7] = zone(100, 200);
+    let query = Rect4f {
+        x0: 0.0,
+        y0: 0.0,
+        x1: 9600.0,
+        y1: 9600.0,
+    };
+    let here = crate::maps::marker::Here {
+        mission: HERE.0,
+        mission_map: 0,
+        query,
+    };
+    (zones, here)
+}
+
+/// A marker on an island of this map, through the controller and the real planner. Its world
+/// point is also on another map's open ground: the path stays on this map and ends at the closest
+/// point, and walking on re-plans it with one flood and one route in all.
+///
+/// Fails without the fix (no path), and when the overlapping map is picked for the marker.
+#[test]
+fn a_marker_on_an_island_keeps_its_path_while_walking() {
+    use crate::maps::marker::CustomMarker;
+    use crate::maps::transform::WorldMapPos;
+    use eden_pathing::milepath::{MilePlanner, PlannerConfig};
+    use eden_pathing::testing::{map, plane, rect};
+    let mut planner = MilePlanner::spawn(PlannerConfig::default()).expect("the thread");
+    let main = rect(0.0, 3000.0, 0.0, 9600.0);
+    let island = map(vec![plane(&[main, rect(4000.0, 5000.0, 0.0, 9600.0)], &[])]);
+    planner.send(Request::MapLoaded {
+        map_id: HERE,
+        file_id: 1,
+        map: std::sync::Arc::new(island),
+    });
+    let (zones, here) = overlapping();
+    let marker = CustomMarker {
+        world: 0,
+        at: WorldMapPos {
+            x: 146.875,
+            y: 150.0,
+        },
+    };
+    let rect_of = |_: u32| Some(here.query);
+    let goal = marker.goal(&zones, Some(here), &rect_of).expect("a goal");
+    assert_eq!(goal.map_to, Some(HERE));
+    assert_eq!(goal.marker, Some(at(4500.0, 4800.0)));
+    let elsewhere = marker.goal(&zones, None, &rect_of).expect("a goal");
+    assert_eq!(elsewhere.map_to, Some(MapId(5)), "the maps overlap there");
+    let mut paths = QuestPaths::default();
+    let mut now = 0;
+    for x in [100.0, 110.0, 120.0, 130.0] {
+        let path = planned(&mut paths, &mut planner, (&mut now, at(x, 4800.0), goal));
+        assert_eq!(path.route_here().last(), Some(&at(2995.0, 4800.0)));
+        assert_eq!(path.goal(), Some(Target::Here(at(4500.0, 4800.0))));
+        assert_eq!(path.legs_away(), []);
+    }
+    let stats = planner.shutdown().expect("no panic");
+    assert_eq!((stats.floods, stats.routes), (1, 1));
+}
+
+/// Retail: two markers placed from The Marketplace (303). On the world map (3005.34, 1501.32) is
+/// an island of the Marketplace and open ground of Xaquang Skyway (31): the path stays on the
+/// Marketplace. (3104, 1088) is an island of Bukdek Byway (240): the route ends there, beside the
+/// corner closest to it.
+#[test]
+#[ignore = "requires the real Gw.dat (+ Gw.exe beside it)"]
+fn retail_markers_on_islands_from_the_marketplace() {
+    use crate::maps::marker::{CustomMarker, Here, zone_at};
+    use crate::maps::transform::{Rect4f, WorldMapPos};
+    use eden_container::legacy::LegacyArchive;
+    use eden_pathing::milepath::service::{PathSource, default_map_files};
+    use eden_pathing::milepath::{MilePlanner, PlannerConfig};
+    let Some(dat) = crate::retail_dat::game_dat() else {
+        return;
+    };
+    let exe = dat.with_file_name("Gw.exe");
+    let zones = crate::maps::world_map::tables::MapTables::open(&exe)
+        .expect("map tables")
+        .zones;
+    let archive = std::sync::Mutex::new(LegacyArchive::open_path(&dat).expect("archive"));
+    let load = move |file: u32| {
+        let bytes = archive.lock().ok()?.read_plain(file).ok()?;
+        let map = eden_pathing::navmesh::path_map_from_container(&bytes).ok()?;
+        let r = map.rect()?;
+        Some((map, [r.min_x, r.min_y, r.max_x, r.max_y]))
+    };
+    let files = default_map_files();
+    let rect = |r: [f32; 4]| Rect4f {
+        x0: r[0],
+        y0: r[1],
+        x1: r[2],
+        y1: r[3],
+    };
+    let rects: BTreeMap<u32, Rect4f> = [303, 240, 31]
+        .into_iter()
+        .map(|m| (m, rect(load(files[&MapId(m)]).expect("a map").1)))
+        .collect();
+    let session = MapId(303);
+    let (mesh, _) = load(files[&session]).expect("the Marketplace");
+    let source = PathSource(std::sync::Arc::new(load));
+    for (mission_map, world, map, game, end) in [
+        (
+            0,
+            [3005.34, 1501.32],
+            303,
+            [21249.0, -5887.0],
+            [19861.0, -5887.0],
+        ),
+        (0, [3104.0, 1088.0], 240, [0.0, 0.0], [-231.6, 76.9]),
+    ] {
+        let here = Here {
+            mission: session.0,
+            mission_map,
+            query: rects[&303],
+        };
+        let marker = CustomMarker {
+            world: zones[303].world,
+            at: WorldMapPos {
+                x: world[0],
+                y: world[1],
+            },
+        };
+        let goal = marker
+            .goal(&zones, Some(here), &|m| rects.get(&m).copied())
+            .expect("a goal");
+        let picks: Vec<Option<u32>> = [None, Some(31), Some(240), Some(303)]
+            .map(|p| zone_at(&zones, marker.world, marker.at, p))
+            .to_vec();
+        println!("{world:?}: {goal:?}; the pick from none, 31, 240, 303: {picks:?}");
+        assert_eq!(goal.map_to, Some(MapId(map)));
+        let p = goal.marker.expect("a point");
+        assert!((p.x - game[0]).hypot(p.y - game[1]) < 2.0, "{p:?}");
+        let mut planner = MilePlanner::spawn_with(PlannerConfig::default(), Some(source.clone()))
+            .expect("the thread");
+        planner.send(Request::MapLoaded {
+            map_id: session,
+            file_id: files[&session],
+            map: std::sync::Arc::new(mesh.clone()),
+        });
+        let mut paths = QuestPaths::default();
+        let from = at(17384.0, 5240.0);
+        let path = planned_on(session, &mut paths, &mut planner, (&mut 0, from, goal));
+        let last = path
+            .legs_away()
+            .last()
+            .map_or(path.route_here(), |l| &l.points);
+        let last = last.last().expect("an end");
+        println!("  ends at {last:?}, {} other legs", path.legs_away().len());
+        assert_eq!(path.legs_away().is_empty(), map == 303);
+        assert!((last.x - end[0]).hypot(last.y - end[1]) < 1.0, "{last:?}");
+    }
 }

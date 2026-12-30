@@ -115,7 +115,7 @@ fn quest_routing(mission: u32, player: GamePos) -> bool {
         0,
         crate::maps_hud::quest_route::QuestInputs {
             mission: Some(mission),
-            player: Some(player),
+            player: Some(eden_pathing::MapPoint::new(player.x, player.y, 0)),
             points: &points,
             maps: &maps,
             active: Some(101),
@@ -151,7 +151,7 @@ pub(super) fn quest_prims(
             t,
             crate::maps_hud::quest_route::QuestInputs {
                 mission: Some(mission),
-                player: Some(player),
+                player: Some(eden_pathing::MapPoint::new(player.x, player.y, 0)),
                 points: &points,
                 maps: &maps,
                 active: Some(101),

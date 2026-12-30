@@ -57,8 +57,6 @@ pub const UNKNOWN_GATE_HALF_WIDTH: f32 = 400.0;
 pub const GATE_MODELS: [u32; 8] = [
     0x4e6b2, 0x3c5ac, 0xa825, 0xe723, 0x858b, 0x28da0, 0x1c533, 0x5e77a,
 ];
-/// A portal the walk does not cross (`portal.flags & 0x04`).
-const NO_PATHING: u8 = 0x04;
 /// The map flag: not on the world map.
 const FLAG_HIDDEN: u32 = 0x20;
 /// The largest mask side the cache accepts.
@@ -194,60 +192,11 @@ fn flood(
     path: &PathMap,
     seeds: &[TrapId],
     gates: &[Gate],
-    honour_no_pathing: bool,
     blocked: &BlockedPlanes,
 ) -> HashSet<TrapId> {
-    let mut comp: HashSet<TrapId> = HashSet::new();
-    let mut queue: Vec<TrapId> = Vec::new();
-    for &s in seeds {
-        if comp.insert(s) {
-            queue.push(s);
-        }
-    }
-    let mut head = 0;
-    while let Some(&id) = queue.get(head) {
-        head += 1;
-        let Some((plane, trap)) = path.trapezoid(id) else {
-            continue;
-        };
-        let from = centre(trap);
-        let mut next: Vec<TrapId> = trap
-            .above()
-            .into_iter()
-            .chain(trap.below())
-            .flatten()
-            .filter_map(|n| path.trap_id(plane, n))
-            .collect();
-        for portal in [trap.left_portal(), trap.right_portal()]
-            .into_iter()
-            .flatten()
-        {
-            let Some((p, Some(pair))) = path.portal(plane, portal) else {
-                continue;
-            };
-            if honour_no_pathing && p.flags & NO_PATHING != 0 {
-                continue;
-            }
-            if blocked.contains(u32::from(p.neighbour_plane)) {
-                continue;
-            }
-            next.extend(path.portal_trapezoids(pair));
-        }
-        for n in next {
-            if comp.contains(&n) {
-                continue;
-            }
-            let Some((_, t)) = path.trapezoid(n) else {
-                continue;
-            };
-            if crosses(gates, from, centre(t)) {
-                continue;
-            }
-            comp.insert(n);
-            queue.push(n);
-        }
-    }
-    comp
+    eden_pathing::flood::flood(path, seeds, &[], blocked, |a, b| {
+        !crosses(gates, centre(a), centre(b))
+    })
 }
 
 /// The gates that still block a walk starting at `at`: those `at` stands
@@ -272,7 +221,7 @@ pub fn gates_outside(gates: &[Gate], at: [f32; 2]) -> Vec<Gate> {
 /// blocking (the live walk the overlay's stand squares read).
 #[must_use]
 pub fn reachable(path: &PathMap, seeds: &[TrapId], gates: &[Gate]) -> HashSet<TrapId> {
-    flood(path, seeds, gates, true, &BlockedPlanes::default())
+    flood(path, seeds, gates, &BlockedPlanes::default())
 }
 
 /// [`reachable`] with the live closed planes: a portal into a plane in
@@ -284,7 +233,7 @@ pub fn reachable_open(
     gates: &[Gate],
     blocked: &BlockedPlanes,
 ) -> HashSet<TrapId> {
-    flood(path, seeds, gates, true, blocked)
+    flood(path, seeds, gates, blocked)
 }
 
 /// The asset chain a caller without `eden_store` holds
@@ -320,7 +269,7 @@ fn largest_component(path: &PathMap, gates: &[Gate]) -> HashSet<TrapId> {
         if seen.contains(&id) {
             continue;
         }
-        let comp = flood(path, &[id], gates, true, &BlockedPlanes::default());
+        let comp = flood(path, &[id], gates, &BlockedPlanes::default());
         seen.extend(comp.iter().copied());
         if comp.len() > best.len() {
             best = comp;
@@ -363,18 +312,12 @@ pub fn playable(path: &PathMap, gates: &[Gate]) -> Playable {
             .filter(|&(j, _)| j != i)
             .map(|(_, g)| *g)
             .collect();
-        standing.extend(flood(
-            path,
-            &seeds,
-            &others,
-            true,
-            &BlockedPlanes::default(),
-        ));
+        standing.extend(flood(path, &seeds, &others, &BlockedPlanes::default()));
     }
     standing.extend(largest_component(path, gates));
     let mut seeds: Vec<TrapId> = standing.iter().copied().collect();
     seeds.sort_unstable();
-    let open = flood(path, &seeds, &[], true, &BlockedPlanes::default());
+    let open = flood(path, &seeds, &[], &BlockedPlanes::default());
     Playable {
         gated: standing,
         open,

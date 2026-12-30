@@ -75,6 +75,8 @@ pub mod guild_faction;
 pub mod guild_register;
 pub mod guild_service;
 pub mod guild_tabard;
+// The skill trainer (service 10).
+pub mod learn_skill;
 pub mod trader;
 pub mod unlock_hero;
 pub mod unlock_item;
@@ -294,7 +296,7 @@ pub enum ServiceUpdate {
     /// `132 ItemList`: stock ids for the next page.
     Items(Vec<u32>),
     /// `195 ServiceBasic(service, value)`: the Customize page, `value` its flat
-    /// price.
+    /// price, or a merchant's Sell page after its stock.
     Basic {
         /// The transaction id.
         service: u8,
@@ -702,6 +704,20 @@ impl VendorSession {
         &self.pages
     }
 
+    /// `132 ItemList` and `224 SkillList`: `ids` join the one list the next
+    /// page takes. A session's begin leaves it alone.
+    pub fn gather(&mut self, ids: &[u32]) {
+        let room = MAX_STOCK.saturating_sub(self.gathering.len());
+        self.gathering.extend(ids.iter().take(room));
+    }
+
+    /// The gathered list, which then starts empty: the skill trainer's page
+    /// takes it, and the finalizes that end a list for another page (`133`,
+    /// `225`) drop it.
+    pub fn take_gathered(&mut self) -> Vec<u32> {
+        std::mem::take(&mut self.gathering)
+    }
+
     /// One message.
     #[allow(clippy::too_many_lines, reason = "one arm per service message")]
     pub fn apply(&mut self, update: ServiceUpdate) -> Option<VendorEvent> {
@@ -712,8 +728,7 @@ impl VendorSession {
                 None
             }
             ServiceUpdate::Items(ids) => {
-                let room = MAX_STOCK.saturating_sub(self.gathering.len());
-                self.gathering.extend(ids.into_iter().take(room));
+                self.gather(&ids);
                 None
             }
             ServiceUpdate::Inventory { service, factor } => {
@@ -762,9 +777,11 @@ impl VendorSession {
                     new,
                 })
             }
-            // Eden keeps a `195` page only for Customize (the others' pages
-            // are not drawn).
-            ServiceUpdate::Basic { service, value } if service == service::CUSTOMIZE => {
+            // Eden keeps a `195` page only for Customize and Sell (the others'
+            // pages are not drawn).
+            ServiceUpdate::Basic { service, value }
+                if matches!(service, service::CUSTOMIZE | service::SELL) =>
+            {
                 let new = std::mem::take(&mut self.is_new);
                 if new {
                     self.pages.clear();

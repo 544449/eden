@@ -287,6 +287,7 @@ fn a_double_clicked_chat_name_selects_that_player() {
             far: 48_000.0,
         },
         viewpoint: None,
+        viewpoint_plane: 0,
         own: Some(1),
         agents: vec![agent(1, true), agent(BO, true)],
         table: Vec::new(),

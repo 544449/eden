@@ -68,7 +68,7 @@ fn is_whole_path(value: &str) -> bool {
 
 /// The `[prefs]` keys outside the Options model that a backup holds: the chat
 /// window's state and the hero panels' places by slot and by hero number.
-const BACKUP_KEYS: [&str; 3] = ["ChatState", "HeroPanelSlot", "HeroPanelHero"];
+const BACKUP_KEYS: [&str; 4] = ["ChatState", "ChatTab", "HeroPanelSlot", "HeroPanelHero"];
 
 /// Whether a prefs line is a character's (`@<key> ...`) whose key is not the
 /// one-way digest Eden writes (`crate::options::save::character_key`), so it

@@ -40,6 +40,7 @@ fn tag_view(own: Option<u32>, agents: Vec<super::TagAgent>) -> super::TagView {
     super::TagView {
         camera: tag_camera(),
         viewpoint: None,
+        viewpoint_plane: 0,
         own,
         agents,
         table: Vec::new(),
@@ -541,6 +542,32 @@ fn the_chat_window_is_built_and_fed() {
     let button = dialog(ui).character_select.expect("in the world");
     ui.on_notify(&mut tree, &mut res, Notify::Activated(button));
     assert_eq!(ui.take_requests(), [WorldRequest::CharacterSelect]);
+}
+
+/// The session's guild table opens and shuts the chat's guild tab. **Fails
+/// if** the tab is shut before any guild message, or stays open after the one
+/// that says there is no guild.
+#[test]
+fn the_chats_guild_tab_follows_the_session() {
+    use eden_client::ui_strings::StringService;
+    use eden_feeds::chat_feed::ChatFeedItem;
+    use eden_session::session_world::SessionWorld;
+
+    let mut res = res();
+    let mut tree = tree(&res);
+    let mut content = chat_world(&mut tree, &mut res);
+    let ui = world_ui(&mut content);
+    let mut service = StringService::unavailable();
+    let world = SessionWorld::default();
+    // The second tab in display order.
+    let guild = ui.chat.window().expect("open").tabs.1[1];
+    for open in [true, false] {
+        ui.pump_guild(&world);
+        let none: Vec<ChatFeedItem> = Vec::new();
+        ui.pump_chat(none, &mut tree, &mut res, &mut service);
+        assert_eq!(tree.is_enabled(guild), open);
+        world.apply_guild(&[eden_link::game::GuildMisc::AssignNone]);
+    }
 }
 
 /// Through the world's content: Enter (the binds' `0x88`) focuses the
@@ -1173,6 +1200,7 @@ fn the_interaction_list_measures_from_the_viewpoint_in_3d() {
 
     let view = super::TagView {
         viewpoint: Some([10.0, 0.0, 0.0]),
+        viewpoint_plane: 0,
         ..tag_view(
             Some(1),
             vec![

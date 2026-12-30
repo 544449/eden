@@ -8,7 +8,9 @@
 //! - **`Filters`**: six check boxes, the i-th filtering [`FILTER_ROWS`]`[i]`'s channel, each a
 //!   sixth of the row; checked = shown.
 //! - **`Log`**: [`ChatLogView`], the model's shown rows.
-//! - **`Tabs`**: six page tabs in [`TAB_ROWS`] order; a click selects the send channel.
+//! - **`Tabs`**: six page tabs in [`TAB_ROWS`] order; a click selects the send channel. Observing
+//!   and having no guild shut some ([`ChatWindow::set_gate`]): greyed, and no key starts a
+//!   message there.
 //! - **`EditMessage`**: an edit box capped at `0x79` units. Enter hands
 //!   its line to the caller ([`ChatWindow::take_sent`]), who composes and
 //!   sends it (`CtoS 100`).
@@ -23,10 +25,11 @@
 //!
 //! The window's place is saved ([`PREF_WINDOW`]). Not built: the layer change of states 3/4.
 
-use eden_client::chat::channel::{FILTER_ROWS, TAB_ROWS};
+use eden_client::chat::channel::{FILTER_ROWS, TAB_ROWS, TabGate, available_tab};
 use eden_client::chat::sent::{RecentWhispers, SentLog};
 use eden_client::chat::{ChatModel, ChatTab, CommType};
 use eden_client::ui_forms::{UiForm, UiForms};
+use eden_client::ui_strings::StringKey;
 
 use super::forms::{self, NoSuchForm, SafeZone};
 use super::layout::{FramePosition, frame_flags};
@@ -203,6 +206,8 @@ pub struct ChatWindow {
     tab_widths: Option<[Unit; 6]>,
     /// The selected tab.
     tab: ChatTab,
+    /// What shuts tabs now.
+    gate: TabGate,
     /// The window's state.
     state: ChatState,
     /// The line Enter sent, until [`Self::take_sent`].
@@ -403,6 +408,7 @@ impl ChatWindow {
             placements: (message_only, name_and_message),
             tab_widths: None,
             tab: first,
+            gate: TabGate::default(),
             state: ChatState::default(),
             sent: None,
             sent_log: SentLog::default(),
@@ -589,6 +595,53 @@ impl ChatWindow {
     /// The selected send tab.
     pub fn tab(&self) -> ChatTab {
         self.tab
+    }
+
+    /// The tabs `gate` shuts grey out, the labels that differ while observing
+    /// follow it, and a selected tab now shut gives way to an open one.
+    pub fn set_gate(&mut self, tree: &mut Tree, gate: TabGate) {
+        if self.gate == gate {
+            return;
+        }
+        self.gate = gate;
+        for (row, &page) in TAB_ROWS.iter().zip(self.tabs.1.iter()) {
+            tree.set_enabled(page, row.enabled(gate));
+            if let Some(t) = tree.control_mut::<Tab>(page) {
+                t.set_label_key(StringKey::Id(row.caption(gate.observing)));
+            }
+        }
+        for (row, &id) in FILTER_ROWS.iter().zip(self.filters.1.iter()) {
+            if let Some(cb) = tree.control_mut::<CheckBox>(id) {
+                cb.set_client_label(StringKey::Id(row.caption(gate.observing)));
+            }
+        }
+        let tab = available_tab(self.tab, gate);
+        if tab != self.tab {
+            self.select_tab(tree, tab);
+        }
+    }
+
+    /// Selects the kept `tab`: All in place of a whisper to nobody, and an
+    /// open tab in place of a shut one.
+    pub fn restore_tab(&mut self, tree: &mut Tree, tab: ChatTab) {
+        let nobody = tab == ChatTab::Whisper && self.name_units(tree).is_empty();
+        let wanted = if nobody { ChatTab::All } else { tab };
+        let tab = available_tab(wanted, self.gate);
+        if tab != self.tab {
+            self.select_tab(tree, tab);
+        }
+    }
+
+    /// The whisper target typed in `EditName` (a keep across worlds).
+    pub fn whisper_name(&self, tree: &mut Tree) -> Vec<u16> {
+        self.name_units(tree)
+    }
+
+    /// A kept whisper target.
+    pub fn set_whisper_name(&self, tree: &mut Tree, units: &[u16]) {
+        if let Some(e) = tree.control_mut::<EditBox>(self.name) {
+            e.set_text(units);
+        }
     }
 
     /// The line Enter sent since the last call, for the caller to compose

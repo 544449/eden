@@ -101,6 +101,7 @@ fn a_hits_contact_dead_reads_the_health_after_the_hit() {
     let view = crate::world_ui::TagView {
         camera: tag_camera(),
         viewpoint: None,
+        viewpoint_plane: 0,
         own: None,
         agents: vec![tag_agent(FOE, [0.0, 500.0, -102.0])],
         table: Vec::new(),

@@ -180,6 +180,12 @@ impl ChatTab {
         Self::ALL.get(usize::from(value)).copied()
     }
 
+    /// The tab's number, as the `ChatTab` preference keeps it.
+    #[must_use]
+    pub const fn index(self) -> u8 {
+        self as u8
+    }
+
     /// The tab-to-channel map.
     pub const fn comm(self) -> CommType {
         match self {
@@ -295,8 +301,54 @@ pub struct TabRow {
 pub mod tab_flags {
     /// `1`: disabled while observing.
     pub const NOT_OBSERVING: u32 = 1;
-    /// `2`: disabled while not in a guild (Assumed).
+    /// `2`: disabled once the server said the character has no guild.
     pub const NEEDS_GUILD: u32 = 2;
+}
+
+/// What shuts tabs. The default shuts none: until the server says that the
+/// character has no guild, the guild tabs stay open.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TabGate {
+    /// The player observes a game.
+    pub observing: bool,
+    /// The server said the character has no guild.
+    pub guildless: bool,
+}
+
+impl TabRow {
+    /// Whether the tab can be chosen under `gate`; a shut one stays visible,
+    /// greyed.
+    #[must_use]
+    pub const fn enabled(&self, gate: TabGate) -> bool {
+        let observing = gate.observing && self.flags & tab_flags::NOT_OBSERVING != 0;
+        let guildless = gate.guildless && self.flags & tab_flags::NEEDS_GUILD != 0;
+        !observing && !guildless
+    }
+
+    /// The label's string id now.
+    #[must_use]
+    pub const fn caption(&self, observing: bool) -> u32 {
+        match self.observer_label {
+            Some(label) if observing => label,
+            _ => self.label,
+        }
+    }
+}
+
+/// Whether `tab` can be chosen under `gate`.
+#[must_use]
+pub fn tab_enabled(tab: ChatTab, gate: TabGate) -> bool {
+    TAB_ROWS.iter().any(|r| r.tab == tab && r.enabled(gate))
+}
+
+/// `wanted` when it can be chosen, else the first tab by number that can. The
+/// party's tab is never shut.
+#[must_use]
+pub fn available_tab(wanted: ChatTab, gate: TabGate) -> ChatTab {
+    std::iter::once(wanted)
+        .chain(ChatTab::ALL)
+        .find(|&tab| tab_enabled(tab, gate))
+        .unwrap_or(ChatTab::Party)
 }
 
 /// The six pages in display order.
@@ -329,6 +381,18 @@ pub struct FilterRow {
     pub label: u32,
     /// The label while observing.
     pub observer_label: u32,
+}
+
+impl FilterRow {
+    /// The label's string id now.
+    #[must_use]
+    pub const fn caption(&self, observing: bool) -> u32 {
+        if observing {
+            self.observer_label
+        } else {
+            self.label
+        }
+    }
 }
 
 /// The six checkboxes, left to right. Only Group's label differs while

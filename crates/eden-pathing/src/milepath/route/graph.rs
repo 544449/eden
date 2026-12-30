@@ -21,6 +21,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use crate::MapPoint;
+
 use super::super::service::MapId;
 use super::Meshes;
 use super::connections::{ConnectionType, Connections};
@@ -51,7 +53,15 @@ pub(super) enum Kind {
 pub(super) struct Node {
     pub(super) map: MapId,
     pub(super) pos: [f32; 2],
+    /// The plane its walks start or end on: 0 for a portal, whose plane is not known.
+    pub(super) plane: u32,
     pub(super) mesh: u64,
+}
+
+impl Node {
+    pub(super) const fn point(&self) -> MapPoint {
+        MapPoint::new(self.pos[0], self.pos[1], self.plane)
+    }
 }
 
 /// One directed edge (`PGEdge`).
@@ -95,9 +105,9 @@ pub(super) struct PortalGraph {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Ends {
     pub(super) src: MapId,
-    pub(super) start: Option<[f32; 2]>,
+    pub(super) start: Option<MapPoint>,
     pub(super) dst: MapId,
-    pub(super) goal: Option<[f32; 2]>,
+    pub(super) goal: Option<MapPoint>,
 }
 
 /// `std::lround(v / Q)` as a hashable key (`+ 0.0` folds `-0` into `0`).
@@ -134,6 +144,7 @@ impl PortalGraph {
         self.nodes.push(Node {
             map,
             pos,
+            plane: 0,
             mesh: mesh_key(meshes, map),
         });
         self.adj.push(Vec::new());
@@ -200,14 +211,20 @@ impl PortalGraph {
             &mut index,
             meshes,
             ends.src,
-            ends.start.unwrap_or([0.0, 0.0]),
+            ends.start.map_or([0.0, 0.0], |p| [p.x, p.y]),
         );
         g.goal = g.add_node(
             &mut index,
             meshes,
             ends.dst,
-            ends.goal.unwrap_or([0.0, 0.0]),
+            ends.goal.map_or([0.0, 0.0], |p| [p.x, p.y]),
         );
+        // A portal at the same spot is one node with the end: it takes the end's plane.
+        for (i, end) in [(g.goal, ends.goal), (g.start, ends.start)] {
+            if let (Some(node), Some(p)) = (g.nodes.get_mut(i), end.filter(|p| p.plane != 0)) {
+                node.plane = p.plane;
+            }
+        }
         let mut by_mesh: BTreeMap<u64, Vec<usize>> = BTreeMap::new();
         for (i, n) in g.nodes.iter().enumerate() {
             by_mesh.entry(n.mesh).or_default().push(i);

@@ -1235,6 +1235,7 @@ pub const fn action_hint(action: Action) -> Option<T> {
         Action::TwitchGetToken => Some(T::HintTwitchGetToken),
         Action::ShareExport => Some(T::HintShareExport),
         Action::ShareImport => Some(T::HintShareImport),
+        Action::ShareImportToolbox => Some(T::HintShareToolbox),
         Action::ShareUndo => Some(T::HintShareUndo),
         Action::ToastTest => Some(T::HintToastTest),
         Action::SoundDefaults | Action::WindowDefaults | Action::UndoChanges | Action::Pending => {

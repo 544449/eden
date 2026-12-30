@@ -325,6 +325,62 @@ fn missing_game_files_route_to_download_and_acquire_exe() {
     assert_eq!(id(&m), Some(ScreenId::AccountFolders));
 }
 
+fn none_row(m: &Machine) -> Option<ChoiceRow> {
+    screen(m)
+        .choices
+        .into_iter()
+        .find(|c| c.choice == Choice::NoInstall)
+}
+
+/// "None" under a detected install sets up without it: no archive and no game
+/// executable is taken, and the data-source screen goes on to the download.
+///
+/// Fails when the choice leaves the install selected: its archive is written and
+/// the port screen shows.
+#[test]
+fn none_under_a_detected_install_downloads_the_game_data() {
+    let m = to_game_files(
+        no_container(vec![install(Some(CEILING), true)]),
+        Button::Install,
+    );
+    assert!(!none_row(&m).expect("the row").selected, "an install leads");
+    let (m, _) = m.step(Event::Choose(Choice::NoInstall));
+    let selected: Vec<Choice> = screen(&m)
+        .choices
+        .iter()
+        .filter(|c| c.selected)
+        .map(|c| c.choice)
+        .collect();
+    assert_eq!(selected, [Choice::NoInstall]);
+    let (m, out) = press(m, Button::Next);
+    assert_eq!(out, [Request::WriteSetting(Setting::GameDat(None))]);
+    assert_eq!(m.profile().source, DataSource::Container);
+    let (m, _) = press(m, Button::Next);
+    assert_eq!(id(&m), Some(ScreenId::DownloadData));
+    let (m, _) = press(m, Button::Download);
+    let (m, _) = m.step(Event::JobDone);
+    assert_eq!(id(&m), Some(ScreenId::AcquireExe));
+
+    let m = to_game_files(no_container(Vec::new()), Button::Install);
+    assert_eq!(none_row(&m), None, "nothing detected, nothing to decline");
+}
+
+/// A profile saved without an archive opens Settings → "Game files..." on "None",
+/// so Next does not take the detected install.
+///
+/// Fails when the start always selects the first install.
+#[test]
+fn a_profile_without_an_archive_keeps_none_selected() {
+    let mut profile = configured(Some(CEILING));
+    profile.game_dat = None;
+    let (m, _) = Machine::start(returning(profile));
+    let (m, _) = press(m, Button::Settings);
+    let (m, _) = press(m, Button::GameFiles);
+    assert!(none_row(&m).expect("the row").selected);
+    let (_, out) = press(m, Button::Next);
+    assert_eq!(out, [Request::WriteSetting(Setting::GameDat(None))]);
+}
+
 fn earlier(name: &str, ticked: bool) -> EarlierFile {
     EarlierFile {
         name: name.to_owned(),
@@ -570,10 +626,12 @@ fn all_events() -> Vec<Event> {
         Event::Toggle(Check::DeleteSource),
         Event::Toggle(Check::SkipLauncher),
         Event::Choose(Choice::Install(0)),
+        Event::Choose(Choice::NoInstall),
         Event::Choose(Choice::Source(DataSource::Container)),
         Event::Choose(Choice::Source(DataSource::GameDat)),
         Event::Choose(Choice::Source(DataSource::ContainerThenGameDat)),
         Event::Progress { done: 1, total: 2 },
+        Event::Speed(1),
         Event::JobDone,
         Event::CheckDone(CheckedFiles {
             checked: 2,
@@ -1425,7 +1483,7 @@ fn back_walks_the_first_run_and_keeps_every_choice() {
     let chosen: Vec<bool> = screen(&m).choices.iter().map(|c| c.selected).collect();
     assert_eq!(
         chosen,
-        [false, true],
+        [false, true, false],
         "the game-files screen's pick is kept"
     );
     let (m, _) = press(m, Button::Back);

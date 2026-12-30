@@ -10,10 +10,10 @@ use super::super::widgets::window_frame::client_border;
 use super::super::{FrameId, Rect, Tree, Unit};
 use super::pages::{EDEN_TAB, Row};
 use super::{
-    BUTTON_ROW, BUTTON_WIDTH, Built, CHECK_ROW, CONTROL_MAX_WIDTH, CONTROL_ROW, FEATURE_GAP,
-    FEATURE_LIST_W, LABEL_GAP, LABEL_WIDTH, MODULE_BOX, MODULE_COLUMN, NUMBER_WIDTH, OptionsWindow,
-    PAGE_INSET, ROW_GAP, SEARCH_H, TAB_HEIGHT, TAB_STRIP_X, TEXT_ROW, WINDOW_STYLE, setting_help,
-    values,
+    BUTTON_ROW, BUTTON_WIDTH, Built, CHECK_ROW, COLOUR_ROW, CONTROL_MAX_WIDTH, CONTROL_ROW,
+    FEATURE_GAP, FEATURE_LIST_W, LABEL_GAP, LABEL_WIDTH, MODULE_BOX, MODULE_COLUMN, NUMBER_WIDTH,
+    OptionsWindow, PAGE_INSET, ROW_GAP, SEARCH_H, TAB_HEIGHT, TAB_STRIP_X, TEXT_ROW, WINDOW_STYLE,
+    setting_help, values,
 };
 
 impl OptionsWindow {
@@ -307,7 +307,11 @@ pub(super) fn layout_page<'a>(
             | Row::Colour { .. }
             | Row::Quality
             | Row::Gamma => {
-                let h = CONTROL_ROW.max(text_h);
+                let control_h = match built.row {
+                    Row::Colour { .. } => COLOUR_ROW,
+                    _ => CONTROL_ROW,
+                };
+                let h = control_h.max(text_h);
                 if let Some(id) = built.label {
                     set_rect(tree, id, Rect::new(0.0, y, LABEL_WIDTH, h));
                 }
@@ -319,7 +323,7 @@ pub(super) fn layout_page<'a>(
                     (None, _) => control_w,
                 };
                 if let Some(id) = built.control {
-                    set_rect(tree, id, Rect::new(control_x, y, w, CONTROL_ROW));
+                    set_rect(tree, id, Rect::new(control_x, y, w, control_h));
                 }
                 if let Some(id) = built.value {
                     let x = control_x + w + values::VALUE_GAP;
@@ -395,7 +399,9 @@ pub(super) fn layout_page<'a>(
                 continue;
             }
         };
-        y += h + ROW_GAP;
+        let colour = |b: &Built| matches!(b.row, Row::Colour { .. });
+        let together = colour(built) && rows.peek().is_some_and(|(next, _)| colour(next));
+        y += if together { h } else { h + ROW_GAP };
     }
     y
 }

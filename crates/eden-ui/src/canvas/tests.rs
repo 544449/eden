@@ -494,9 +494,10 @@ fn sample_screens() -> Vec<(&'static str, Screen)> {
                     p(B::Download),
                     p(B::Download),
                     Event::Progress {
-                        done: 74_712,
-                        total: 171_250,
+                        done: 2_600_000_000,
+                        total: 4_181_866_018,
                     },
+                    Event::Speed(3_300_000),
                 ],
             )),
         ),
@@ -1662,7 +1663,7 @@ fn the_file_screens_fit_with_their_extra_lines() {
         .insert(0, line(r"No Gw.dat at C:\Games\Guild Wars."));
     for (s, rows, buttons) in [
         (&source, 3, [Button::Back, Button::Next]),
-        (&game_files, 2, [Button::Browse, Button::Next]),
+        (&game_files, 3, [Button::Browse, Button::Next]),
     ] {
         for dpi in [96, 144] {
             let (_, hits) = super::launcher::draw_screen_with_hits(s, None, &mut p, dpi);

@@ -11,17 +11,17 @@
 
 use super::*;
 
-/// The embedded file parses: its 408 rows, then one reverse for each two-way
+/// The embedded file parses: its 441 rows, then one reverse for each two-way
 /// row without an exact reverse; one-way rows get none.
 #[test]
 fn the_default_set_parses_with_its_reverses() {
     let file = DEFAULT_JSON.matches("\"from_map\"").count();
-    assert_eq!(file, 408);
+    assert_eq!(file, 441);
     let c = Connections::default_set();
     let rows = c.rows();
     assert!(rows.len() > file);
     let one_way = rows[..file].iter().filter(|r| r.one_way).count();
-    assert_eq!(one_way, 22);
+    assert_eq!(one_way, 55);
     assert!(rows[file..].iter().all(|r| !r.one_way));
     for r in rows.iter().filter(|r| !r.one_way) {
         assert!(

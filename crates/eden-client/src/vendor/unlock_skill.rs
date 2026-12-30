@@ -120,7 +120,7 @@ pub const SOUND_SUCCESS: u32 = super::SOUND_BUY_SUCCESS;
 /// The interact response's skill-unlock bit.
 const RESPONSE: u32 = 0x1000_0000;
 /// `224`'s kind that gathers into list B.
-const KIND_B: u8 = 2;
+pub const KIND_B: u8 = 2;
 
 /// The cost text's colour while affordable (`0xffffeab8`) …
 pub const COLOUR_AFFORDABLE: [u8; 4] = [0xff, 0xea, 0xb8, 0xff];
@@ -156,6 +156,11 @@ impl SkillListGather {
         // Eden's bound on a flood.
         let room = usize::from(u16::MAX).saturating_sub(list.len());
         list.extend(skills.iter().take(room));
+    }
+
+    /// Another page took list A: it starts empty. List B stays.
+    pub fn drop_a(&mut self) {
+        self.a.clear();
     }
 
     /// `225`: both lists, gathered no more.
@@ -530,8 +535,8 @@ impl UnlockSkillPage {
         self.selected
     }
 
-    /// The lists of transaction 16 replace the rows (assumed: the selection
-    /// goes with them).
+    /// The lists of transaction 16 replace the rows; the first one added is
+    /// selected.
     pub fn on_list(&mut self, list: &SkillList, rows: &dyn SkillRows) {
         if list.transaction != SERVICE {
             return;
@@ -546,6 +551,7 @@ impl UnlockSkillPage {
                 flags,
             });
         }
+        self.selected = self.entries.first().map(|e| e.skill);
     }
 
     /// A row's click selects it.
@@ -793,6 +799,7 @@ mod tests {
 
     /// A rows `UNLOCKED`, B 0; another transaction is ignored; an owned row
     /// has no cost; an elite costs 3000 (type 3), else 1000 (type 2).
+    /// **Fails if** a new list leaves nothing selected.
     #[test]
     fn the_list_and_the_selection_cost() {
         let mut p = UnlockSkillPage::new(Some(3));
@@ -830,7 +837,7 @@ mod tests {
                 },
             ]
         );
-        p.select(40);
+        assert_eq!(p.selected(), Some(40), "the first row added");
         assert_eq!(p.selection(&Rows), None, "owned");
         p.select(30);
         assert_eq!(

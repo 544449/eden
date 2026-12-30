@@ -228,7 +228,7 @@ impl UnlockHeroPage {
     }
 
     /// `120 HeroList`: each record listed (one row per hero), flagged ones
-    /// unlocked.
+    /// unlocked; the first row added is selected.
     pub fn on_list(&mut self, records: impl IntoIterator<Item = (HeroEntry, bool)>) {
         for (entry, unlocked) in records {
             if unlocked {
@@ -238,6 +238,9 @@ impl UnlockHeroPage {
                 Some(h) => *h = entry,
                 None => self.heroes.push(entry),
             }
+        }
+        if self.selected.is_none() {
+            self.selected = self.heroes.first().map(|h| h.hero);
         }
     }
 
@@ -327,7 +330,9 @@ mod tests {
     /// A flagged record is unlocked ("(Unlocked)", grey, the
     /// footer "already unlocked"); a locked one shows its cost, red over the
     /// balance. Unlock waits for a locked, affordable selection, sends
-    /// `0x0e000000 | hero`, and the success unlocks it.
+    /// `0x0e000000 | hero`, and the success unlocks it. The first row is
+    /// selected at once, unlocked or not. **Fails if** the list opens with
+    /// none selected.
     #[test]
     fn heroes_list_unlock_state_and_unlock_on_the_balance() {
         let mut p = UnlockHeroPage::default();
@@ -344,7 +349,7 @@ mod tests {
             (text::NUMBER, Some(3000), colour::SHORT)
         );
         assert_eq!(footer(3, true, 0), Some(Footer::Already { name: 0x8db2 }));
-        p.select(3);
+        assert_eq!(p.selected(), Some(3), "the first row");
         assert!(!p.unlock_enabled(1_000_000), "already unlocked");
         p.select(1);
         assert!(!p.unlock_enabled(2_999));

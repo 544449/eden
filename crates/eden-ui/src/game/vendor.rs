@@ -51,6 +51,8 @@ pub mod skill_tome;
 mod resize_tests;
 pub mod skill_capture;
 mod skill_list;
+// The skill trainer's cost line (its page is the unlock window's).
+mod training_cost;
 
 use eden_client::ui_art::ItemDye;
 use eden_client::ui_forms::UiForms;
@@ -1868,7 +1870,7 @@ impl PageFrames {
         // `TxtName 50,0,36,48 ltr` grows with the width up to the edit.
         if let (Some(q), Some(n)) = (tree.rect(self.quantity), tree.rect(self.detail_name)) {
             let w = (q.x - n.x - 4.0).max(n.w);
-            tree.set_rect(self.detail_name, Rect::new(0.0, 0.0, w, n.h));
+            tree.set_rect(self.detail_name, Rect::new(n.x, n.y, w, n.h));
         }
         if let Some(q) = form_rect(forms, dform, "QuantityEdit", dsize, [0.0; 2], root) {
             self.place_quantity(tree, forms, q);

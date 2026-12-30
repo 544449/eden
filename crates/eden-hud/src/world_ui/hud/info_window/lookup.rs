@@ -258,7 +258,13 @@ impl crate::world_ui::WorldUi {
             .hovered_tip(tree, false)
             .map(|(s, _, _)| s.0)
             .or_else(|| self.hud.skill_capture.hovered_skill(tree).map(|(s, _)| s.0))
-            .or_else(|| self.hud.skill_tome.hovered_skill(tree).map(|(s, _)| s.0));
+            .or_else(|| self.hud.skill_tome.hovered_skill(tree).map(|(s, _)| s.0))
+            .or_else(|| {
+                self.hud
+                    .vendor
+                    .hovered_trainer_skill(tree)
+                    .map(|(s, _)| s.0)
+            });
         if let Some(s) = hovered {
             self.hud.info_window.last_skill = s;
         }

@@ -245,6 +245,7 @@ impl Machine {
             progress: 0,
             done: 0,
             total: 0,
+            speed: None,
         });
     }
 
@@ -289,6 +290,7 @@ impl Machine {
     pub(super) fn choose(&mut self, choice: Choice) {
         match choice {
             Choice::Install(i) => self.selected = Some(i),
+            Choice::NoInstall => self.selected = None,
             Choice::Source(source) => self.profile.source = source,
         }
     }

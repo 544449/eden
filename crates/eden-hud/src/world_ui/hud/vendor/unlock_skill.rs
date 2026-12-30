@@ -1,6 +1,7 @@
 //! The Priest of Balthazar's skill unlock page
 //! (`eden_client::vendor::unlock_skill`, `eden_ui::game::vendor::unlock_skill`):
-//! `195 ServiceBasic {16}` opens it; `224` / `225` from the skill feed fill
+//! the first `195 ServiceBasic {14 | 15 | 16}` opens the window on its page,
+//! the later ones add tabs; `224` / `225` from the skill feed fill
 //! it (`WorldUi::pump_skills`); Buy and a profession click send `CtoS 59
 //! InteractResponse` (**real sends**, one tracing line each, as the
 //! merchant's); `204` / `198` for service 16 answer a Buy.
@@ -18,7 +19,7 @@ use eden_client::inventory::naming::ItemTables;
 use eden_client::skill::SkillData;
 use eden_client::skillbar::SkillId;
 use eden_client::skillbar::data::SkillRows;
-use eden_client::skills_window::grouping::GroupName;
+use eden_client::skills_window::grouping::{GroupName, Grouping};
 use eden_client::ui_forms::UiForms;
 use eden_client::ui_strings::StringKey;
 use eden_client::ui_strings::StringService;
@@ -55,9 +56,120 @@ enum Reveal {
     Hero(u16),
 }
 
+/// The composed headings of the groups whose names are no plain string id
+/// (energy, recharge, …), by their units.
+pub(super) type HeadingWires = std::collections::BTreeMap<Vec<u16>, StringKey>;
+
+/// `skill` as a list row or the card shows it.
+pub(super) fn skill_view(data: Option<&SkillData>, skill: u32) -> SkillView {
+    let rows: &dyn SkillRows = data.map_or(&NoRows, |r| r);
+    SkillView {
+        skill: SkillId(skill),
+        row: rows.row(SkillId(skill)).unwrap_or_default(),
+        energy: data
+            .and_then(|d| d.energy_cost(SkillId(skill)))
+            .unwrap_or(0),
+        icon: rows.icon_file(SkillId(skill), false, false),
+        locked: false,
+    }
+}
+
+/// The skill card of the selection: its tag by the entry's flags, its
+/// description the skill's range form.
+pub(super) fn card_view(
+    data: Option<&SkillData>,
+    entries: &[us::Entry],
+    selected: Option<u32>,
+) -> Option<CardView> {
+    let skill = selected?;
+    let flags = entries
+        .iter()
+        .find(|e| e.skill == skill)
+        .map_or(0, |e| e.flags);
+    Some(CardView {
+        skill: skill_view(data, skill),
+        tag: us::card_tag(flags).map(StringKey::Id),
+        description: StringKey::Description(eden_client::skill::DescriptionKey {
+            skill: eden_client::skill::SkillId(skill),
+            kind: eden_client::skill::DescriptionKind::Range,
+            ctx: eden_client::skill::DescribeContext::default(),
+        }),
+    })
+}
+
+/// The heading of group `g` of `len` rows ("Air Magic (8 Skills)").
+pub(super) fn group_heading(g: &Grouping, len: usize, wires: &HeadingWires) -> StringKey {
+    let count = u32::try_from(len).unwrap_or(u32::MAX);
+    let name = g.name.id();
+    let heading = match g.name {
+        GroupName::Id(_) => StringKey::nested_numbered(
+            eden_client::skills_window::text::GROUP_HEADING,
+            &[name],
+            count,
+        ),
+        _ => g
+            .name
+            .heading_units(eden_client::skills_window::text::GROUP_HEADING, count)
+            .and_then(|u| wires.get(&u).copied()),
+    };
+    heading.unwrap_or(StringKey::Id(name))
+}
+
+/// Composes `g`'s heading into `wires` when [`group_heading`] cannot name it
+/// by id (the Skills window's `compose_groups`).
+pub(super) fn compose_heading(
+    g: &Grouping,
+    len: usize,
+    wires: &mut HeadingWires,
+    service: &mut StringService,
+) {
+    if matches!(g.name, GroupName::Id(_)) {
+        return;
+    }
+    let count = u32::try_from(len).unwrap_or(u32::MAX);
+    let Some(units) = g
+        .name
+        .heading_units(eden_client::skills_window::text::GROUP_HEADING, count)
+    else {
+        return;
+    };
+    if wires.contains_key(&units) {
+        return;
+    }
+    if let Some(wire) = eden_client::guild_window::seal(units.clone()) {
+        let key = StringKey::Wire(service.submit_wire(wire));
+        wires.insert(units, key);
+    }
+}
+
+/// A dropped page's heading handles, to release.
+pub(super) fn take_wires(wires: &mut HeadingWires) -> Vec<WireHandle> {
+    std::mem::take(wires)
+        .into_values()
+        .filter_map(|k| match k {
+            StringKey::Wire(h) => Some(h),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The Priest's dialog.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+enum Dialog {
+    /// No window.
+    #[default]
+    Closed,
+    /// Its window shows; a service offered now adds a tab.
+    Open,
+    /// `196` began another dialog: the window stays until that one's first
+    /// page replaces it.
+    Ended,
+}
+
 /// The page, its window and the skill lists gathering.
 #[derive(Debug, Default)]
 pub(super) struct UnlockSkillHost {
+    dialog: Dialog,
     page: Option<UnlockSkillPage>,
     window: Option<UnlockSkillWindow>,
     gather: SkillListGather,
@@ -102,7 +214,7 @@ pub(super) struct UnlockSkillHost {
     view_mode: eden_ui::game::skills_window::ViewMode,
     /// The composed headings of groups whose names are not a
     /// plain string id (energy, recharge, …), by their units.
-    group_wires: std::collections::BTreeMap<Vec<u16>, StringKey>,
+    group_wires: HeadingWires,
     /// [`Self::group_wires`]' handles of a dropped page, released
     /// at the next frame that has the string service.
     stale_wires: Vec<WireHandle>,
@@ -125,21 +237,30 @@ impl UnlockSkillHost {
         self.page = Some(page);
         self.bought = None;
         self.pending_error = None;
+        self.dialog = Dialog::Open;
+        if !self.has_page(self.active) {
+            self.active = us::SERVICE;
+        }
         self.dirty = true;
     }
 
-    /// `196 ServiceBegin`: a new dialog, no tabs yet.
+    /// `196 ServiceBegin`: the next service offered opens a new dialog.
     pub(super) fn begin_offers(&mut self) {
-        self.offers.clear();
-        self.item.reset();
-        self.hero.reset();
-        self.active = 0;
-        self.dirty = true;
+        if self.dialog == Dialog::Open {
+            self.dialog = Dialog::Ended;
+        }
     }
 
-    /// `195 ServiceBasic {14 | 15 | 16}`: the service's tab
-    /// (one page per service message).
-    pub(super) fn offer(&mut self, service: u8) {
+    /// `195 ServiceBasic {14 | 15 | 16}`: the service's tab (one page per
+    /// service message). The dialog's first opens the window and is the page
+    /// shown (`true`); a later one only adds its tab.
+    pub(super) fn offer(&mut self, service: u8) -> bool {
+        let first = self.dialog != Dialog::Open;
+        if first {
+            self.drop_page();
+            self.dialog = Dialog::Open;
+            self.active = service;
+        }
         if !self.offers.contains(&service) {
             self.offers.push(service);
         }
@@ -150,6 +271,12 @@ impl UnlockSkillHost {
             self.hero.offer();
         }
         self.dirty = true;
+        first
+    }
+
+    /// Another page took the list the skills gather in.
+    pub(super) fn drop_gathered(&mut self) {
+        self.gather.drop_a();
     }
 
     /// `132 ItemList` for the item page.
@@ -270,7 +397,7 @@ impl UnlockSkillHost {
     /// Whether `service`'s page is built.
     fn has_page(&self, service: u8) -> bool {
         match service {
-            us::SERVICE => true,
+            us::SERVICE => self.page.is_some(),
             eden_client::vendor::unlock_item::SERVICE => self.item.has_page(),
             eden_client::vendor::unlock_hero::SERVICE => self.hero.has_page(),
             _ => false,
@@ -305,10 +432,19 @@ impl UnlockSkillHost {
         self.dirty = true;
     }
 
-    /// Whether the page is up (tests).
+    /// Whether the dialog is up (tests).
     #[cfg(test)]
-    pub(super) const fn is_open(&self) -> bool {
-        self.page.is_some()
+    pub(super) fn is_open(&self) -> bool {
+        self.dialog != Dialog::Closed
+    }
+
+    /// The skill page's list (tests).
+    #[cfg(test)]
+    pub(super) fn skills(&self) -> Vec<u32> {
+        self.page
+            .iter()
+            .flat_map(|p| p.entries().iter().map(|e| e.skill))
+            .collect()
     }
 
     /// The account unlock's remaining uses for `unlock` (tests).
@@ -317,17 +453,16 @@ impl UnlockSkillHost {
         self.features.uses(unlock)
     }
 
-    /// The page goes (a merchant session, world input, a new instance).
+    /// The dialog's pages go (Exit, a merchant session, world input, a new
+    /// instance).
     pub(super) fn drop_page(&mut self) {
+        self.dialog = Dialog::Closed;
         self.page = None;
-        self.stale_wires.extend(
-            std::mem::take(&mut self.group_wires)
-                .into_values()
-                .filter_map(|k| match k {
-                    StringKey::Wire(h) => Some(h),
-                    _ => None,
-                }),
-        );
+        self.offers.clear();
+        self.bought = None;
+        self.reveal = None;
+        self.pending_error = None;
+        self.stale_wires.extend(take_wires(&mut self.group_wires));
         self.item.reset();
         self.hero.reset();
         self.active = 0;
@@ -482,20 +617,6 @@ impl UnlockSkillHost {
         hero: Option<UnlockHeroView>,
     ) -> UnlockSkillView {
         let rows = self.rows();
-        let skill_view = |skill: u32| {
-            let row = rows.row(SkillId(skill)).unwrap_or_default();
-            SkillView {
-                skill: SkillId(skill),
-                row,
-                energy: self
-                    .rows
-                    .as_ref()
-                    .and_then(|d| d.energy_cost(SkillId(skill)))
-                    .unwrap_or(0),
-                icon: rows.icon_file(SkillId(skill), false, false),
-                locked: false,
-            }
-        };
         let uses = |u| self.features.uses(u);
         let cost = page.selection(rows).map(|s| {
             let (free, affordable) = us::can_afford(s.cost_type, s.cost, self.balance, uses);
@@ -528,53 +649,21 @@ impl UnlockSkillHost {
             // By the sort method.
             groups: us::skill_groups(page.entries(), self.rows.as_ref(), self.sort_method)
                 .into_iter()
-                .map(|(g, entries)| {
-                    let count = u32::try_from(entries.len()).unwrap_or(u32::MAX);
-                    let name = g.name.id();
-                    let heading = match g.name {
-                        GroupName::Id(_) => StringKey::nested_numbered(
-                            eden_client::skills_window::text::GROUP_HEADING,
-                            &[name],
-                            count,
-                        ),
-                        _ => g
-                            .name
-                            .heading_units(eden_client::skills_window::text::GROUP_HEADING, count)
-                            .and_then(|u| self.group_wires.get(&u).copied()),
-                    };
-                    GroupRows {
-                        key: g.code,
-                        heading: heading.unwrap_or(StringKey::Id(name)),
-                        open: !self.closed_groups.contains(&(self.sort_method, g.code)),
-                        rows: entries
-                            .into_iter()
-                            .map(|e| RowView {
-                                skill: skill_view(e.skill),
-                                selected: page.selected() == Some(e.skill),
-                                status: us::row_status(e.flags).map(StringKey::Id),
-                            })
-                            .collect(),
-                    }
+                .map(|(g, entries)| GroupRows {
+                    key: g.code,
+                    heading: group_heading(&g, entries.len(), &self.group_wires),
+                    open: !self.closed_groups.contains(&(self.sort_method, g.code)),
+                    rows: entries
+                        .into_iter()
+                        .map(|e| RowView {
+                            skill: skill_view(self.rows.as_ref(), e.skill),
+                            selected: page.selected() == Some(e.skill),
+                            status: us::row_status(e.flags).map(StringKey::Id),
+                        })
+                        .collect(),
                 })
                 .collect(),
-            // The skill card shows the selection (its tag by
-            // the entry's flags, its description the skill's range form).
-            card: page.selected().map(|skill| {
-                let flags = page
-                    .entries()
-                    .iter()
-                    .find(|e| e.skill == skill)
-                    .map_or(0, |e| e.flags);
-                CardView {
-                    skill: skill_view(skill),
-                    tag: us::card_tag(flags).map(StringKey::Id),
-                    description: StringKey::Description(eden_client::skill::DescriptionKey {
-                        skill: eden_client::skill::SkillId(skill),
-                        kind: eden_client::skill::DescriptionKind::Range,
-                        ctx: eden_client::skill::DescribeContext::default(),
-                    }),
-                }
-            }),
+            card: card_view(self.rows.as_ref(), page.entries(), page.selected()),
             cost,
             buy_enabled: page.buy_enabled(rows, self.balance, uses),
             tabs: self
@@ -621,23 +710,7 @@ impl UnlockSkillHost {
             return;
         };
         for (g, entries) in us::skill_groups(page.entries(), self.rows.as_ref(), self.sort_method) {
-            if matches!(g.name, GroupName::Id(_)) {
-                continue;
-            }
-            let count = u32::try_from(entries.len()).unwrap_or(u32::MAX);
-            let Some(units) = g
-                .name
-                .heading_units(eden_client::skills_window::text::GROUP_HEADING, count)
-            else {
-                continue;
-            };
-            if self.group_wires.contains_key(&units) {
-                continue;
-            }
-            if let Some(wire) = eden_client::guild_window::seal(units.clone()) {
-                let key = StringKey::Wire(service.submit_wire(wire));
-                self.group_wires.insert(units, key);
-            }
+            compose_heading(&g, entries.len(), &mut self.group_wires, service);
         }
     }
 
@@ -655,7 +728,7 @@ impl UnlockSkillHost {
         if let Some(i) = items.as_mut() {
             self.release_stale(i.service);
         }
-        if self.page.is_none() {
+        if self.dialog == Dialog::Closed {
             if let Some(w) = self.window.take() {
                 w.close(tree);
             }
@@ -695,10 +768,9 @@ impl UnlockSkillHost {
         if let Some(e) = error.or_else(|| self.hero.take_error()) {
             self.pending_error = Some(e);
         }
-        let Some(page) = self.page.as_ref() else {
-            return;
-        };
-        let view = self.view(page, title, item, hero);
+        // An NPC may offer heroes or items alone.
+        let none = UnlockSkillPage::default();
+        let view = self.view(self.page.as_ref().unwrap_or(&none), title, item, hero);
         match self.window.as_mut() {
             Some(w) => w.update(tree, &view),
             None => self.window = Some(UnlockSkillWindow::open(tree, forms, &view)),
@@ -802,7 +874,7 @@ impl UnlockSkillHost {
             }
             // Exit notifies the host; nothing is sent.
             UnlockSkillNotify::Exit => {
-                self.page = None;
+                self.drop_page();
                 if let Some(w) = self.window.take() {
                     w.close(tree);
                 }

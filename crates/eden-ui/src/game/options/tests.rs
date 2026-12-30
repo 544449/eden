@@ -1359,6 +1359,52 @@ fn a_colour_row_field_writes_the_pref() {
     w.close(&mut t);
 }
 
+/// Colour rows stand [`COLOUR_ROW`] apart, and each hex field is a text line
+/// high inside its row. **Fails if** the rows take a button's height again, or
+/// a field in a low row shrinks under its text.
+#[test]
+fn colour_rows_are_a_text_line_apart() {
+    use crate::game::widgets::colour_pick::ColourButton;
+    use eden_client::options::EdenPref;
+    let mut t = tree();
+    let mut w = open_tab(&mut t, &OptionsPrefs::new(), pages::EDEN_TAB);
+    // Only the page shown is laid out.
+    let token = PrefId::Eden(EdenPref::ChatTokenCinName);
+    let page = w
+        .rows
+        .iter()
+        .find(|b| matches!(b.row, Row::Colour { pref, .. } if pref == token))
+        .map(|b| b.page)
+        .expect("a colour row");
+    w.goto_page(page);
+    w.show(&mut t);
+    let field = |pref| {
+        w.rows
+            .iter()
+            .find(|b| matches!(b.row, Row::Colour { pref: p, .. } if p == PrefId::Eden(pref)))
+            .and_then(|b| b.control)
+            .expect("a colour row")
+    };
+    let first = field(EdenPref::ChatTokenCinName);
+    let second = field(EdenPref::ChatTokenItemCommon);
+    let y = |id| t.rect(id).expect("laid").y;
+    assert!((y(second) - y(first) - COLOUR_ROW).abs() < 1e-3);
+    let (edit, _) = t
+        .control_mut::<ColourButton>(second)
+        .and_then(|b| b.hex())
+        .expect("its edit");
+    let (row, edit) = (
+        t.abs_rect(second).expect("laid"),
+        t.abs_rect(edit).expect("laid"),
+    );
+    assert!(edit.h >= 18.0, "{edit:?}");
+    assert!(
+        edit.y >= row.y && edit.bottom() <= row.bottom() + 1e-3,
+        "{edit:?} in {row:?}"
+    );
+    w.close(&mut t);
+}
+
 /// A decimal row (GWToolbox's `InputFloat`, the NPC speech bubble range)
 /// shows its float with three decimals and a typed decimal writes the
 /// float's bits, clamped to `0..=max`; text that is no number writes

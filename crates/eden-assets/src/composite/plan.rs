@@ -91,7 +91,7 @@ impl BlitOp {
     /// `4` — copy source alpha into destination alpha, destination RGB
     /// untouched. How a mask image is folded into the working texture.
     pub const COPY_ALPHA: Self = Self(4);
-    /// `5` — blend source alpha into destination alpha, destination RGB
+    /// `5` — the larger of the source and destination alpha, destination RGB
     /// untouched.
     pub const BLEND_ALPHA: Self = Self(5);
 

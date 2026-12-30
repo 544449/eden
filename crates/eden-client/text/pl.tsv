@@ -1353,6 +1353,7 @@ HintShadowTransmit	Własne ustawienie Edenu: szkło, liście i inne prześwituj�
 HintShadows	Dynamiczne: własne mapy cieni Eden. Wstępnie obliczone: wbudowane cienie klienta. Wyłączone: brak cieni.
 HintShareExport	Zapisuje wybrane ustawienia do jednego pliku, który możesz komuś dać. Nic nie jest wysyłane.
 HintShareImport	Wczytuje plik ustawień. Najpierw widzisz każdą zmianę; nic się nie zmienia, dopóki nie naciśniesz Importuj.
+HintShareToolbox	Wczytuje twoje ustawienia GWToolbox. Najpierw widzisz każdą zmianę; pliki GWToolbox pozostają bez zmian.
 HintShareUndo	Przywraca ustawienia sprzed ostatniego importu.
 HintShoreFoam	Rysuje pianę tam, gdzie woda styka się z brzegiem.
 HintShortThreshold	Pozostały czas działania efektu w milisekundach, od którego używany jest kolor krótki.
@@ -2792,6 +2793,7 @@ OptionsShadowsDynamic	Dynamiczne
 OptionsShadowsOff	Wyłączone
 OptionsShareExport	Eksportuj ustawienia...
 OptionsShareImport	Importuj ustawienia...
+OptionsShareToolbox	Importuj z GWToolbox...
 OptionsShareUndo	Cofnij ostatni import
 OptionsShoreFoam	Piana przy brzegu
 OptionsShortThreshold	Kolor krótkiego czasu poniżej (do 180 s):
@@ -3465,6 +3467,7 @@ ShareImportFilesNote	Importowane pliki (buildy, znaczniki, skróty, układ, klaw
 ShareImportNewer	Nie wczytano pliku: zapisał go nowszy Eden.
 ShareImportNotSettings	Nie wczytano pliku: to nie jest plik ustawień Edena.
 ShareImportNote	Wybierz, co zaimportować. Nic się nie zmieni, dopóki nie naciśniesz Importuj.
+ShareImportOwnNote	Twoje własne ustawienia, wszystkie zaznaczone. Odznacz to, czego nie chcesz:
 ShareImportRefused	Wpisy niedozwolone tutaj i pominięte: %num1%.
 ShareImportShownNote	Chronione opcje (wysyłają, działają, ukrywają imiona) są odznaczone. Czytaj dalej:
 ShareImportTitle	Importuj ustawienia
@@ -3481,6 +3484,10 @@ ShareSave	Zapisz...
 ShareShownBySize	Nie pokazano tutaj, za długie (%num1% bajtów); zostanie wczytane bez zmian.
 ShareShownNote	Zawierają tekst wpisany przez kogoś. Przeczytaj je przed udostępnieniem pliku:
 ShareTitle	Eksportuj ustawienia
+ShareToolboxAsk	Eden znalazł na tym komputerze ustawienia GWToolbox. Zaimportować je? Najpierw widzisz każdą zmianę, a pliki GWToolbox pozostają bez zmian. Możesz to zrobić też później w opcjach.
+ShareToolboxLater	Nie teraz
+ShareToolboxNone	W tym folderze nie ma ustawień GWToolbox.
+ShareToolboxNothing	Nie ma czego importować: Eden ma już te ustawienia.
 ShareUndoAsk	Przywrócić ustawienia sprzed ostatniego importu? Zmiany wprowadzone od tego czasu przepadną. Opcje i listy wrócą od razu; buildy, znaczniki, skróty, układ i klawisze przy następnym uruchomieniu.
 ShareUndoNone	Nie ma importu do cofnięcia.
 ShareUndoYes	Cofnij

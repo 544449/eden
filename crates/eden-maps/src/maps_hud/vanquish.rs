@@ -556,6 +556,7 @@ mod tests {
                 far: 48_000.0,
             },
             viewpoint: Some([1000.0, 1000.0, 0.0]),
+            viewpoint_plane: 0,
             own: None,
             agents: Vec::new(),
             table: Vec::new(),

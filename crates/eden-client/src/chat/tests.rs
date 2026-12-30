@@ -16,7 +16,9 @@ use std::time::{Duration, Instant};
 
 use eden_text::{CodedString, Param, Piece};
 
-use super::channel::{CHAT_TABS, COMM_TYPES, FILTER_ROWS, TAB_ROWS, colour, designator};
+use super::channel::{
+    CHAT_TABS, COMM_TYPES, FILTER_ROWS, TAB_ROWS, TabGate, available_tab, colour, designator,
+};
 use super::line::{self, compose, template};
 use super::*;
 use crate::ui_art::RunContent;
@@ -189,6 +191,39 @@ fn the_group_filter_label_depends_on_observing() {
         .filter(|r| r.observer_label.is_some())
         .count();
     assert_eq!(observer_tabs, 1);
+    let party = TAB_ROWS
+        .iter()
+        .find(|r| r.tab == ChatTab::Party)
+        .expect("a Party tab");
+    assert_eq!((party.caption(false), party.caption(true)), (0x2d5, 0x2d4));
+    assert_eq!((group.caption(false), group.caption(true)), (0x2d0, 0x2cf));
+}
+
+/// Observing shuts All and Trade, no guild shuts Guild and Alliance, and a
+/// shut tab gives way to the first open one by number. **Fails if** a tab is
+/// shut while the guild is not known yet, or the wrong ones are.
+#[test]
+fn observing_and_no_guild_shut_their_tabs() {
+    let gate = |observing, guildless| TabGate {
+        observing,
+        guildless,
+    };
+    let shut = |g: TabGate| -> Vec<ChatTab> {
+        let rows = TAB_ROWS.iter().filter(|r| !r.enabled(g));
+        rows.map(|r| r.tab).collect()
+    };
+    assert!(
+        shut(TabGate::default()).is_empty(),
+        "nothing known: all open"
+    );
+    assert_eq!(shut(gate(true, false)), [ChatTab::All, ChatTab::Trade]);
+    assert_eq!(shut(gate(false, true)), [ChatTab::Guild, ChatTab::Alliance]);
+    let from = |tab, observing, guildless| available_tab(tab, gate(observing, guildless));
+    assert_eq!(from(ChatTab::Guild, false, false), ChatTab::Guild);
+    assert_eq!(from(ChatTab::Guild, false, true), ChatTab::All);
+    assert_eq!(from(ChatTab::All, true, false), ChatTab::Alliance);
+    assert_eq!(from(ChatTab::Trade, true, true), ChatTab::Party);
+    assert_eq!(from(ChatTab::Whisper, true, true), ChatTab::Whisper);
 }
 
 // --- composition ----------------------------------------------

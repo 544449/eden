@@ -19,7 +19,11 @@
 //!   colour), professions, attributes, the eight icons, the error. An equipment template's preview: [`equip`].
 //! - Manage: [`text::CLOSE`], [`text::DELETE`] (disabled), Open (hidden), the
 //!   folder action, [`text::RENAME`] (enabled while a template is chosen;
-//!   [`rename`]), the list.
+//!   [`rename`]), the list. It has two pages, Skills and Equipment
+//!   ([`text::TABS`]), and opens on the type it was called for; the parts above
+//!   sit inside the page's panel, under the tabs. A page keeps its folder and
+//!   its chosen row while the other is shown (the host's). The title and the
+//!   size are the same for both. The other dialogs have no tabs.
 //! - The Load layout: cancel then load (or open when load is hidden) at the
 //!   bottom right (at least [`BUTTON_MIN_W`]), the folder action bottom-left,
 //!   the bottom trimmed by the row + 1, the summary along the bottom, 3, the
@@ -27,7 +31,8 @@
 //!
 //! Eden's divergences, recorded: the Save and Manage layouts follow the
 //! Load one (assumed); Save's label is `LABEL_W` wide (assumed: the client
-//! measures it, as Code's); the list has no double-click (which would Load) and no
+//! measures it, as Code's); Manage's two pages share one set of parts, filled
+//! again on a tab's click, and it has a summary; the list has no double-click (which would Load) and no
 //! directory icons; the window is not resizable; [`text::FOLDER_ACTION`] is the
 //! client's label with Eden's stand-in behaviour (refresh).
 
@@ -47,7 +52,11 @@ use super::widgets::button::{self, Button, ButtonSkin};
 use super::widgets::drop_list::SELECTION;
 use super::widgets::edit_box::{self, EditBox};
 use super::widgets::label::Label;
+use super::widgets::page_item::{
+    PAGE_ITEM_BORDER, PageClient, PageItem, page_item_client, page_tab_layer,
+};
 use super::widgets::scroll_view::ScrollView;
+use super::widgets::tab::{Tab, tab_cells};
 use super::widgets::window_frame::{Window, client_border, style};
 use super::{
     Blend, Control, DrawList, FrameEvent, FrameId, FrameSpec, FrameView, Notify, Rect, Resources,
@@ -85,6 +94,8 @@ pub mod text {
     pub const TITLE_SAVE: [u32; 2] = [0xc563, 0xc562];
     /// Manage's title (row 51).
     pub const TITLE_MANAGE: u32 = 0xd3bb;
+    /// Manage's tabs: skills, equipment.
+    pub const TABS: [u32; 2] = [0xd3be, 0xd3bd];
     /// The Inventory `SaveLoad` button's tip.
     pub const STORAGE_TIP: u32 = 0xd3e5;
 }
@@ -93,6 +104,13 @@ pub mod text {
 pub const TYPE_SKILL: u32 = 0;
 /// Template type 1.
 pub const TYPE_EQUIPMENT: u32 = 1;
+/// The types of Manage's pages, in [`text::TABS`]' order.
+const PAGE_TYPES: [u32; 2] = [TYPE_SKILL, TYPE_EQUIPMENT];
+/// The tab strip: where it starts and its height.
+const TAB_STRIP_X: Unit = 8.0;
+const TAB_HEIGHT: Unit = 26.0;
+/// The page's panel reaches this far up into the tab strip.
+const PAGE_OVERLAP: Unit = 2.0;
 /// The name hint's colour (`0xffffeab8`).
 const HINT: [u8; 4] = [0xff, 0xea, 0xb8, 0xff];
 /// A bottom-row button's least width.
@@ -212,6 +230,9 @@ pub enum TemplatesNotify {
     Delete,
     /// Rename (Manage): the host opens [`rename::RenameDialog`].
     Rename,
+    /// The other tab was pressed (Manage): [`TemplatesDialog::template_type`]
+    /// is already its type, the rows are still the old page's.
+    Page,
     /// A row was chosen.
     Chosen(usize),
     /// The code or the name was edited.
@@ -246,13 +267,123 @@ impl Role {
     }
 }
 
+/// Manage's tabs over the one panel its pages share.
+#[derive(Debug)]
+struct Pages {
+    /// The strip and the panel.
+    frame: FrameId,
+    /// One per [`PAGE_TYPES`] entry.
+    tabs: Vec<FrameId>,
+    /// The tabs' own widths; empty until their labels land.
+    widths: Vec<Unit>,
+    item: FrameId,
+    /// Inside the panel's border: the dialog's parts.
+    body: FrameId,
+}
+
+impl Pages {
+    /// The tabs and the panel in `window`, `template_type`'s tab chosen.
+    fn add(tree: &mut Tree, window: FrameId, template_type: u32) -> Self {
+        let zero = Rect::default();
+        let frame = tree.add(window, FrameSpec::new(zero, Box::new(PageClient)));
+        tree.set_mouse_enabled(frame, false);
+        let tabs = text::TABS
+            .iter()
+            .map(|&id| {
+                let tab = Tab::new(LabelText::client(id), TextSource::Authored(id), false);
+                tree.add(frame, FrameSpec::new(zero, Box::new(tab)))
+            })
+            .collect();
+        let item = tree.add(frame, FrameSpec::new(zero, Box::new(PageItem)));
+        tree.set_mouse_enabled(item, false);
+        let body = tree.add(item, FrameSpec::new(zero, Box::new(PageClient)));
+        tree.set_mouse_enabled(body, false);
+        let out = Self {
+            frame,
+            tabs,
+            widths: Vec::new(),
+            item,
+            body,
+        };
+        out.choose(tree, template_type);
+        out
+    }
+
+    /// The type of the tab `f`.
+    fn type_of(&self, f: FrameId) -> Option<u32> {
+        let i = self.tabs.iter().position(|&t| t == f)?;
+        PAGE_TYPES.get(i).copied()
+    }
+
+    /// Checks `template_type`'s tab alone.
+    fn choose(&self, tree: &mut Tree, template_type: u32) {
+        for (&t, page) in self.tabs.iter().zip(PAGE_TYPES) {
+            let active = page == template_type;
+            if let Some(tab) = tree.control_mut::<Tab>(t) {
+                tab.set_checked(active);
+            }
+            tree.set_layer(t, page_tab_layer(active));
+        }
+    }
+
+    /// Places the strip and the panel in `area`; the size inside the panel.
+    fn layout(&self, tree: &mut Tree, area: Rect) -> [Unit; 2] {
+        tree.set_rect(self.frame, area);
+        let strip = Rect::new(
+            TAB_STRIP_X,
+            0.0,
+            (area.w - TAB_STRIP_X).max(0.0),
+            TAB_HEIGHT.min(area.h),
+        );
+        let cells = tab_cells(strip, self.tabs.len(), Some(&self.widths));
+        for (&t, cell) in self.tabs.iter().zip(cells) {
+            tree.set_rect(t, cell);
+        }
+        let y = TAB_HEIGHT - PAGE_OVERLAP;
+        let item = Rect::new(0.0, y, area.w, (area.h - y).max(0.0));
+        tree.set_rect(self.item, item);
+        let body = page_item_client(item.w, item.h);
+        tree.set_rect(self.body, body);
+        [body.w, body.h]
+    }
+
+    /// Measures the tabs once all their labels are there; whether a width
+    /// changed.
+    fn measure(&mut self, tree: &mut Tree, res: &mut Resources) -> bool {
+        let scale = *tree.scale();
+        let widths: Option<Vec<Unit>> = self
+            .tabs
+            .iter()
+            .map(|&t| {
+                let tab = tree.control_mut::<Tab>(t)?;
+                tab.native_width(res, &scale, t)
+            })
+            .collect();
+        let Some(widths) = widths.filter(|w| *w != self.widths) else {
+            return false;
+        };
+        self.widths = widths;
+        true
+    }
+
+    /// The least width holding the tabs, and a bottom row `row` wide in the
+    /// panel.
+    fn least_width(&self, row: Unit) -> Unit {
+        let [left, _, right, _] = PAGE_ITEM_BORDER;
+        let strip = TAB_STRIP_X + self.widths.iter().sum::<Unit>();
+        strip.max(row + left + right)
+    }
+}
+
 /// An open template dialog.
 #[derive(Debug)]
 pub struct TemplatesDialog {
     /// Which one.
     pub dialog: Dialog,
-    /// The template type.
+    /// The template type: in Manage the shown tab's.
     pub template_type: u32,
+    /// Manage's tabs.
+    pages: Option<Pages>,
     /// The agent it is for (0: Code / Save over given data).
     pub agent: u32,
     window: FrameId,
@@ -327,6 +458,8 @@ impl TemplatesDialog {
         let (key, flags) = pref_window(dialog, template_type);
         tree.anchor_window(window, key, flags);
         let zero = Rect::default();
+        let pages = (dialog == Dialog::Manage).then(|| Pages::add(tree, window, template_type));
+        let parent = pages.as_ref().map_or(window, |p| p.body);
         let add_button = |tree: &mut Tree, role: Role| {
             let id = role.label();
             let b = Button::new(
@@ -335,7 +468,7 @@ impl TemplatesDialog {
                 ButtonSkin::Standard,
             )
             .with_min_width(BUTTON_MIN_W);
-            tree.add(window, FrameSpec::new(zero, Box::new(b)))
+            tree.add(parent, FrameSpec::new(zero, Box::new(b)))
         };
         // Code's row is placed Cancel, Save, Load, then Send to chat.
         let (right_roles, left_role, list, edits): (&[Role], Option<Role>, bool, (bool, bool)) =
@@ -378,15 +511,15 @@ impl TemplatesDialog {
         }
         let left_button = left_role.map(|r| add_button(tree, r));
         let (list_box, list) = if list {
-            let b = tree.add(window, FrameSpec::new(zero, Box::new(BorderBox)));
+            let b = tree.add(parent, FrameSpec::new(zero, Box::new(BorderBox)));
             tree.set_mouse_enabled(b, false);
-            let l = tree.add(window, FrameSpec::new(zero, Box::new(ScrollView::new(0.0))));
+            let l = tree.add(parent, FrameSpec::new(zero, Box::new(ScrollView::new(0.0))));
             (Some(b), Some(l))
         } else {
             (None, None)
         };
         let summary = tree.add(
-            window,
+            parent,
             FrameSpec::new(
                 zero,
                 Box::new(Summary {
@@ -437,6 +570,7 @@ impl TemplatesDialog {
         let out = Self {
             dialog,
             template_type,
+            pages,
             agent,
             window,
             buttons,
@@ -477,7 +611,8 @@ impl TemplatesDialog {
     }
 
     /// Places the children: Code's form ([`Self::layout_code`]), else the Load
-    /// layout: the bottom row, then the summary, then the edits, then the list.
+    /// layout: the bottom row, then the summary, then the edits, then the list;
+    /// Manage's inside the panel under its tabs.
     fn layout(&self, tree: &mut Tree) {
         self.laid.note(tree, self.window);
         if self.dialog == Dialog::Code {
@@ -492,6 +627,10 @@ impl TemplatesDialog {
         let [w, h] = tree.rect(self.window).map_or(design, |r| {
             [(r.w - left - right).max(0.0), (r.h - top - bottom).max(0.0)]
         });
+        let ([left, top], [w, h]) = match &self.pages {
+            Some(p) => ([0.0; 2], p.layout(tree, Rect::new(left, top, w, h))),
+            None => ([left, top], [w, h]),
+        };
         let button_h = button::native_height(tree.scale());
         let mut right = w;
         let row_y = h - button_h;
@@ -671,6 +810,41 @@ impl TemplatesDialog {
     pub fn choose_first_template(&mut self, tree: &mut Tree) {
         self.chosen = self.entries.iter().position(|e| !e.directory);
         self.refresh_buttons(tree);
+    }
+
+    /// Chooses `entry`, as a press on its row would; nothing when it is not
+    /// listed.
+    pub fn choose(&mut self, tree: &mut Tree, entry: &Entry) {
+        self.chosen = self.entries.iter().position(|e| e == entry);
+        self.refresh_buttons(tree);
+    }
+
+    /// How far the list is scrolled.
+    pub fn list_pos(&self, tree: &mut Tree) -> i32 {
+        self.list
+            .and_then(|l| tree.control_mut::<ScrollView>(l))
+            .map_or(0, |v| v.pos())
+    }
+
+    /// Scrolls the list to `pos`, as far as its rows go.
+    pub fn set_list_pos(&self, tree: &mut Tree, pos: i32) {
+        if let Some(l) = self.list
+            && let Some(rect) = tree.rect(l)
+            && let Some(v) = tree.control_mut::<ScrollView>(l)
+        {
+            v.fit(rect);
+            v.set_pos(pos);
+        }
+    }
+
+    /// Manage's tab for `template_type`.
+    #[cfg(any(test, feature = "test-support"))]
+    pub fn tab(&self, template_type: u32) -> Option<FrameId> {
+        let tabs = &self.pages.as_ref()?.tabs;
+        tabs.iter()
+            .zip(PAGE_TYPES)
+            .find(|&(_, t)| t == template_type)
+            .map(|(&f, _)| f)
     }
 
     /// The chosen entry.
@@ -914,7 +1088,12 @@ impl TemplatesDialog {
             self.label_ws = label_ws;
         } else {
             let [left, _, right, _] = client_border(self.window_style);
-            let least = self.row_width() + left + right;
+            let row = self.row_width();
+            let inner = self.pages.as_mut().map_or(row, |p| {
+                changed |= p.measure(tree, res);
+                p.least_width(row)
+            });
+            let least = inner + left + right;
             // A window narrower than its row grows to it, its left edge kept.
             if let Some(r) = tree.rect(self.window)
                 && r.w < least
@@ -1030,8 +1209,33 @@ impl TemplatesDialog {
         self.layout(tree);
     }
 
+    /// Manage's page `template_type`: its tab checked and an empty summary of
+    /// its type. The host lists its directory.
+    fn show_page(&mut self, tree: &mut Tree, template_type: u32) {
+        self.template_type = template_type;
+        if let Some(p) = &self.pages {
+            p.choose(tree, template_type);
+        }
+        if let Some(s) = tree.control_mut::<Summary>(self.summary) {
+            *s = Summary {
+                skill: template_type == TYPE_SKILL,
+                ..Summary::default()
+            };
+        }
+        self.layout(tree);
+    }
+
     /// A notify for the dialog.
     pub fn notify(&mut self, tree: &mut Tree, notify: Notify) -> TemplatesNotify {
+        if let Notify::CheckedOn(f) | Notify::Activated(f) = notify
+            && let Some(page) = self.pages.as_ref().and_then(|p| p.type_of(f))
+        {
+            if page == self.template_type {
+                return TemplatesNotify::Consumed;
+            }
+            self.show_page(tree, page);
+            return TemplatesNotify::Page;
+        }
         match notify {
             Notify::CloseClicked(f) | Notify::EscapeClosed(f) if f == self.window => {
                 return TemplatesNotify::Closed;
@@ -1665,6 +1869,62 @@ mod summary_width_tests {
             .to_device(Rect::new(cell.x + 5.0, cell.y + 5.0, 0.0, 0.0));
         let _ = tree.input(GameInput::PointerMoved([p.x, p.y]));
         assert_eq!(d.hovered_piece(&mut tree), Some((1, 1, cell)));
+    }
+
+    /// Manage alone has the two tabs, on the type it was opened for; its parts
+    /// stay in the panel under them, and a click on the other tab changes the
+    /// type, not the window. **Fails if** the tabs are missing, a part keeps
+    /// its place under the strip, or a click leaves the old type.
+    #[test]
+    fn manage_has_a_tab_for_each_type() {
+        let mut tree = test_support::tree([1600, 900]);
+        let mut res = test_support::resources();
+        for t in PAGE_TYPES {
+            for dialog in [Dialog::Code, Dialog::Load, Dialog::Save] {
+                let d = TemplatesDialog::open(&mut tree, dialog, t, 0);
+                assert_eq!(d.tab(t), None, "{dialog:?}");
+                d.close(&mut tree);
+            }
+            let mut d = TemplatesDialog::open(&mut tree, Dialog::Manage, t, 0);
+            d.fit_buttons(&mut tree, &mut res);
+            let other = if t == TYPE_SKILL {
+                TYPE_EQUIPMENT
+            } else {
+                TYPE_SKILL
+            };
+            let [on, off] = [t, other].map(|t| d.tab(t).expect("a tab"));
+            let checked = |tree: &mut Tree, f| tree.control_mut::<Tab>(f).map(|t| t.checked());
+            assert_eq!(checked(&mut tree, on), Some(true));
+            assert_eq!(checked(&mut tree, off), Some(false));
+            let strip = tree.abs_rect(on).expect("the tab").bottom();
+            let window = tree.abs_rect(d.window).expect("the window");
+            let parts = d.buttons.iter().map(|b| b.1);
+            for f in parts.chain(d.left).chain(d.list_box).chain([d.summary]) {
+                if !tree.visible(f) {
+                    continue;
+                }
+                let r = tree.abs_rect(f).expect("a part");
+                assert!(r.y >= strip, "{r:?} under {strip}");
+                assert!(r.x >= window.x, "{r:?} in {window:?}");
+                assert!(r.right() <= window.right() + 0.01, "{r:?} in {window:?}");
+                assert!(r.bottom() <= window.bottom() + 0.01, "{r:?} in {window:?}");
+            }
+            let r = tree.abs_rect(off).expect("the other tab");
+            let mid = Rect::new(r.x + r.w * 0.5, r.y + r.h * 0.5, 0.0, 0.0);
+            let p = tree.scale().to_device(mid);
+            let said: Vec<TemplatesNotify> = test_support::click(&mut tree, [p.x, p.y])
+                .into_iter()
+                .map(|n| d.notify(&mut tree, n))
+                .collect();
+            assert!(said.contains(&TemplatesNotify::Page), "{said:?}");
+            assert_eq!(d.template_type, other);
+            assert_eq!(checked(&mut tree, on), Some(false));
+            assert_eq!(checked(&mut tree, off), Some(true));
+            assert_eq!(tree.abs_rect(d.window), Some(window));
+            let again = d.notify(&mut tree, Notify::Activated(off));
+            assert_eq!(again, TemplatesNotify::Consumed, "the shown tab");
+            d.close(&mut tree);
+        }
     }
 
     /// The pointer finds each of the bar's eight icons where it is drawn, and

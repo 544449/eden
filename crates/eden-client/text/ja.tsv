@@ -1353,6 +1353,7 @@ HintShadowTransmit	Eden 独自: ガラス、葉など透ける物体が色付き
 HintShadows	ダイナミック: Eden 独自のシャドウマップ。事前計算: クライアントの焼き込み影。オフ: 影なし。
 HintShareExport	選んだ設定を、ほかの人に渡せる 1 つのファイルに書き出します。何も送信されません。
 HintShareImport	設定ファイルを読み込みます。すべての変更を先に確認でき、「インポート」を押すまで何も変わりません。
+HintShareToolbox	GWToolbox の設定を読み込みます。すべての変更を先に確認でき、GWToolbox のファイルはそのまま残ります。
 HintShareUndo	最後のインポート前の設定に戻します。
 HintShoreFoam	水と岸が接する場所に泡を描画します。
 HintShortThreshold	短の色を使い始める効果の残り時間 (ミリ秒)。
@@ -2792,6 +2793,7 @@ OptionsShadowsDynamic	動的
 OptionsShadowsOff	オフ
 OptionsShareExport	設定をエクスポート...
 OptionsShareImport	設定をインポート...
+OptionsShareToolbox	GWToolbox からインポート...
 OptionsShareUndo	最後のインポートを元に戻す
 OptionsShoreFoam	岸辺の泡
 OptionsShortThreshold	短い持続時間の色（180 秒まで）:
@@ -3465,6 +3467,7 @@ ShareImportFilesNote	インポートしたファイル (ビルド、マーカー
 ShareImportNewer	ファイルは読み込まれませんでした: より新しい Eden で書かれています。
 ShareImportNotSettings	ファイルは読み込まれませんでした: Eden の設定ファイルではありません。
 ShareImportNote	インポートするものを選んでください。「インポート」を押すまで何も変わりません。
+ShareImportOwnNote	自分の設定なので、すべてチェック済みです。不要なものはチェックを外してください:
 ShareImportRefused	%num1% 個の項目はここでは許可されず、除外されました。
 ShareImportShownNote	保護されたオプション (送信、操作、名前を隠す) は最初未チェックです。続きを読んでください:
 ShareImportTitle	設定のインポート
@@ -3481,6 +3484,10 @@ ShareSave	保存...
 ShareShownBySize	長すぎるためここには表示されません (%num1% バイト)。そのまま取り込まれます。
 ShareShownNote	これらには誰かが入力した文字が含まれます。ファイルを共有する前に読んでください:
 ShareTitle	設定のエクスポート
+ShareToolboxAsk	このコンピューターに GWToolbox の設定が見つかりました。インポートしますか? すべての変更を先に確認でき、GWToolbox のファイルはそのまま残ります。後でオプションからも行えます。
+ShareToolboxLater	今はしない
+ShareToolboxNone	このフォルダーに GWToolbox の設定はありません。
+ShareToolboxNothing	インポートするものはありません: Eden には既にこれらの設定があります。
 ShareUndoAsk	最後のインポート前の設定に戻しますか? それ以降の変更は失われます。オプションとリストはすぐに、ビルド、マーカー、ホットキー、レイアウト、キー割り当ては次回起動時に戻ります。
 ShareUndoNone	元に戻すインポートはありません。
 ShareUndoYes	元に戻す

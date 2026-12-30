@@ -180,6 +180,8 @@ pub const SPECS: &[PrefSpec] = &[
     v(value::FLOATER_SCALE, "FloaterScale", 50, 0, 100),
     // The docked bag, kept across sessions.
     v(value::INVENTORY_BAG, "InventoryBag", 0, 0, 5),
+    // The storage window's last page, kept across sessions.
+    v(value::STORAGE_BAG_PAGE, "StorageBagPage", 0, 0, 14),
     v(value::SEALED_SEED, "SealedSeed", 0, 0, u32::MAX),
     v(value::CAMERA_FOV, "CameraFov", 75, 50, 100),
     v(value::CAMERA_ROTATION_SPEED, "CameraRotationSpeed", 100, 25, 175),

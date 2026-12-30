@@ -274,7 +274,10 @@ impl MapsHud {
             now_ms,
             quest_route::QuestInputs {
                 mission: self.shown_mission(),
-                player: agent,
+                player: view.and_then(|v| {
+                    let [x, y, _] = v.viewpoint?;
+                    Some(eden_pathing::MapPoint::new(x, y, v.viewpoint_plane))
+                }),
                 points: &self.quest_points,
                 maps: &self.quest_maps,
                 active: self.active_quest,

@@ -1353,6 +1353,7 @@ HintShadowTransmit	Propia de Eden: el cristal, las hojas y otros objetos transl�
 HintShadows	Dinámicas: los mapas de sombras de Eden. Precalculadas: las sombras integradas del cliente. Desactivado: sin sombras.
 HintShareExport	Escribe los ajustes que elijas en un archivo que puedes dar a alguien. No se envía nada.
 HintShareImport	Lee un archivo de configuración. Primero ves cada cambio; nada cambia hasta que pulsas Importar.
+HintShareToolbox	Lee tu configuración de GWToolbox. Primero ves cada cambio; los archivos de GWToolbox quedan como están.
 HintShareUndo	Devuelve la configuración a como estaba antes de la última importación.
 HintShoreFoam	Dibuja espuma donde el agua se encuentra con la orilla.
 HintShortThreshold	Milisegundos de efecto restantes a partir de los cuales se usa el color corto.
@@ -2792,6 +2793,7 @@ OptionsShadowsDynamic	Dinámicas
 OptionsShadowsOff	Desactivadas
 OptionsShareExport	Exportar configuración...
 OptionsShareImport	Importar configuración...
+OptionsShareToolbox	Importar de GWToolbox...
 OptionsShareUndo	Deshacer la última importación
 OptionsShoreFoam	Espuma de la orilla
 OptionsShortThreshold	Color de duración corta por debajo de (hasta 180 s):
@@ -3465,6 +3467,7 @@ ShareImportFilesNote	Los archivos importados (builds, marcadores, atajos, dispos
 ShareImportNewer	No se leyó el archivo: lo escribió un Eden más reciente.
 ShareImportNotSettings	No se leyó el archivo: no es un archivo de configuración de Eden.
 ShareImportNote	Elige qué importar. Nada cambia hasta que pulses Importar.
+ShareImportOwnNote	Tu propia configuración, todo marcado. Desmarca lo que no quieras:
 ShareImportRefused	%num1% entradas no están permitidas aquí y se omiten.
 ShareImportShownNote	Opciones protegidas (envían, actúan u ocultan nombres): desmarcadas. Lee el resto:
 ShareImportTitle	Importar configuración
@@ -3481,6 +3484,10 @@ ShareSave	Guardar...
 ShareShownBySize	No se muestra aquí, es demasiado largo (%num1% bytes); se importa tal cual.
 ShareShownNote	Esto contiene texto que alguien escribió. Léelo antes de compartir el archivo:
 ShareTitle	Exportar configuración
+ShareToolboxAsk	Eden encontró una configuración de GWToolbox en este equipo. ¿Importarla? Primero ves cada cambio, y los archivos de GWToolbox quedan como están. También puedes hacerlo más tarde en las opciones.
+ShareToolboxLater	Ahora no
+ShareToolboxNone	No hay configuración de GWToolbox en esta carpeta.
+ShareToolboxNothing	No hay nada que importar: Eden ya tiene esta configuración.
 ShareUndoAsk	¿Restaurar la configuración de antes de la última importación? Se pierden los cambios hechos desde entonces. Opciones y listas vuelven ya; builds, marcadores, atajos, disposición y teclas en el próximo arranque.
 ShareUndoNone	No hay ninguna importación que deshacer.
 ShareUndoYes	Deshacer

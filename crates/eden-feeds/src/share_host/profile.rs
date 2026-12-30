@@ -35,7 +35,7 @@ use eden_ui::game::strings::TextSlot;
 use eden_ui::game::text::LabelText;
 use eden_ui::game::{Notify, TextSource, Tree};
 
-use super::import::{Refusal, read_capped, read_plan};
+use super::import::{Refusal, Whose, read_capped, read_plan};
 use super::{ShareHost, file_path, read_files};
 use crate::options::OptionsHost;
 
@@ -269,7 +269,7 @@ impl ShareHost {
             }
             plan => {
                 self.profile_loading = plan.is_ok();
-                self.show_plan_ticked(tree, plan, true);
+                self.show_plan_ticked(tree, plan, Whose::Profile);
             }
         }
     }

@@ -161,6 +161,36 @@ impl PortabilityCapability {
     }
 }
 
+/// The portability features among `supported`, to enable at device creation: on a
+/// portability-subset device one that is offered but not enabled may not be used (the
+/// shadow map's comparison sampler needs `mutableComparisonSamplers`). Empty on a fully
+/// conformant device, which reports none of them and needs none.
+pub(crate) fn offered(supported: &DeviceFeatures) -> DeviceFeatures {
+    portability_set().intersection(supported)
+}
+
+/// The fifteen features of [`PortabilityCapability::ALL`].
+const fn portability_set() -> DeviceFeatures {
+    DeviceFeatures {
+        constant_alpha_color_blend_factors: true,
+        events: true,
+        image_view_format_reinterpretation: true,
+        image_view_format_swizzle: true,
+        image_view2_d_on3_d_image: true,
+        multisample_array_image: true,
+        mutable_comparison_samplers: true,
+        point_polygons: true,
+        sampler_mip_lod_bias: true,
+        separate_stencil_mask_ref: true,
+        shader_sample_rate_interpolation_functions: true,
+        tessellation_isolines: true,
+        tessellation_point_mode: true,
+        triangle_fans: true,
+        vertex_attribute_access_beyond_stride: true,
+        ..DeviceFeatures::empty()
+    }
+}
+
 impl fmt::Display for PortabilityCapability {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.vulkan_name())
@@ -282,7 +312,9 @@ impl CapabilityProfile {
 
 #[cfg(test)]
 mod tests {
-    use super::{CapabilityProfile, PortabilityCapability};
+    use super::{
+        CapabilityProfile, DeviceFeatures, PortabilityCapability, offered, portability_set,
+    };
 
     #[test]
     fn all_lists_every_capability_exactly_once() {
@@ -304,6 +336,33 @@ mod tests {
             );
         }
         assert!(floor.is_portability_subset());
+    }
+
+    /// Every portability feature a device offers is enabled, and nothing else.
+    /// Catches a capability [`CapabilityProfile::probe`] reports usable while the device
+    /// was made without it (a Mac's shadow map then fails at map load).
+    #[test]
+    fn every_offered_portability_feature_is_enabled() {
+        let every = offered(&DeviceFeatures {
+            geometry_shader: true,
+            ..portability_set()
+        });
+        for capability in PortabilityCapability::ALL {
+            assert!(capability.read(&every), "{capability} is not enabled");
+        }
+        assert!(!every.geometry_shader, "a feature outside the set");
+        let one = DeviceFeatures {
+            mutable_comparison_samplers: true,
+            geometry_shader: true,
+            ..DeviceFeatures::empty()
+        };
+        assert_eq!(
+            offered(&one),
+            DeviceFeatures {
+                mutable_comparison_samplers: true,
+                ..DeviceFeatures::empty()
+            }
+        );
     }
 
     #[test]

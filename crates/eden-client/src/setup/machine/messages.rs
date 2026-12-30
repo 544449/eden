@@ -246,6 +246,8 @@ pub enum Check {
 pub enum Choice {
     /// The game-files screen: the n-th detected install.
     Install(usize),
+    /// The game-files screen: none of the detected installs.
+    NoInstall,
     /// The data-source screen: a source.
     Source(DataSource),
 }
@@ -290,6 +292,8 @@ pub enum Event {
         /// Units in all.
         total: u64,
     },
+    /// The running download's speed, in bytes per second.
+    Speed(u64),
     /// The running job finished.
     JobDone,
     /// The port finished, but the source archive the delete box asked to

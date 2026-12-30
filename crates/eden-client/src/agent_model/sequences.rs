@@ -860,8 +860,6 @@ pub const FLINCH_CRITICAL: (f32, f32, f32, f32) = (0.4, 0.1, 0.3, 0.8);
 /// Model triggers 2 and 6: the sequence events the animation update schedules
 /// trigger 10 (the footstep trigger) on, with payloads 0 and 1.
 const FOOTSTEP_EVENTS: [(u8, u8); 2] = [(2, 0), (6, 1)];
-/// Agent flag `0x80`: an install drops the queued footsteps first.
-pub const AGENT_FLAG_DROP_FOOTSTEPS: u32 = 0x80;
 
 /// The animator's clock, seconds (about 9 h), at which the next frame starts
 /// it again from zero: its f32 step there is 3.9 ms, so a 500 fps frame still
@@ -1413,13 +1411,11 @@ impl AgentAnimator {
         &self.fired
     }
 
-    /// The animation update's footstep half: drop the queue under
-    /// [`AGENT_FLAG_DROP_FOOTSTEPS`], then queue trigger 10 at each footstep
-    /// event of `sequence`, `at` seconds being the install.
+    /// The animation update's footstep half, `at` seconds being the install:
+    /// the replaced animation's footsteps not due by then never fall, then
+    /// trigger 10 is queued at each footstep event of `sequence`.
     fn schedule_footsteps(&mut self, skeleton: &Skeleton<'_>, sequence: Option<u32>, at: f32) {
-        if self.flags & AGENT_FLAG_DROP_FOOTSTEPS != 0 {
-            self.pending.clear();
-        }
+        self.pending.retain(|&(due, _)| due <= at);
         let Some(sequence) = sequence else {
             return;
         };

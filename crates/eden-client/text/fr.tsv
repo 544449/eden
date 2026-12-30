@@ -1353,6 +1353,7 @@ HintShadowTransmit	Propre à Eden : le verre, les feuilles et les autres objets 
 HintShadows	Dynamique : les cartes d'ombres d'Eden. Précalculées : les ombres intégrées du client. Désactivé : aucune ombre.
 HintShareExport	Écrit les paramètres choisis dans un fichier à donner à quelqu'un. Rien n'est envoyé.
 HintShareImport	Lit un fichier de paramètres. Vous voyez d'abord chaque changement ; rien ne change avant d'appuyer sur Importer.
+HintShareToolbox	Lit vos paramètres GWToolbox. Vous voyez d'abord chaque changement ; les fichiers de GWToolbox restent tels quels.
 HintShareUndo	Remet les paramètres tels qu'ils étaient avant la dernière importation.
 HintShoreFoam	Dessine l'écume là où l'eau rencontre le rivage.
 HintShortThreshold	Millisecondes d'effet restantes à partir desquelles la couleur courte est utilisée.
@@ -2792,6 +2793,7 @@ OptionsShadowsDynamic	Dynamiques
 OptionsShadowsOff	Désactivées
 OptionsShareExport	Exporter les paramètres...
 OptionsShareImport	Importer des paramètres...
+OptionsShareToolbox	Importer depuis GWToolbox...
 OptionsShareUndo	Annuler la dernière importation
 OptionsShoreFoam	Écume du rivage
 OptionsShortThreshold	Couleur de durée courte sous (jusqu'à 180 s) :
@@ -3465,6 +3467,7 @@ ShareImportFilesNote	Les fichiers importés (builds, marqueurs, raccourcis, disp
 ShareImportNewer	Fichier non lu : il a été écrit par un Eden plus récent.
 ShareImportNotSettings	Fichier non lu : ce n'est pas un fichier de paramètres d'Eden.
 ShareImportNote	Choisissez quoi importer. Rien ne change avant d'appuyer sur Importer.
+ShareImportOwnNote	Vos propres paramètres, tous cochés. Décochez ce que vous ne voulez pas :
 ShareImportRefused	%num1% entrées ne sont pas autorisées ici et sont ignorées.
 ShareImportShownNote	Les options protégées (envoi, action, noms masqués) sont décochées. Lisez le reste :
 ShareImportTitle	Importer des paramètres
@@ -3481,6 +3484,10 @@ ShareSave	Enregistrer...
 ShareShownBySize	Non affiché ici, trop long (%num1% octets) ; importé tel quel.
 ShareShownNote	Ces éléments contiennent du texte saisi. Lisez-les avant de partager le fichier :
 ShareTitle	Exporter les paramètres
+ShareToolboxAsk	Eden a trouvé des paramètres GWToolbox sur cet ordinateur. Les importer ? Vous voyez d'abord chaque changement, et les fichiers de GWToolbox restent tels quels. C'est aussi possible plus tard dans les options.
+ShareToolboxLater	Pas maintenant
+ShareToolboxNone	Ce dossier ne contient aucun paramètre GWToolbox.
+ShareToolboxNothing	Rien à importer : Eden a déjà ces paramètres.
 ShareUndoAsk	Rétablir les paramètres d'avant la dernière importation ? Les modifications faites depuis sont perdues. Options et listes reviennent tout de suite ; builds, marqueurs, raccourcis, disposition et touches au prochain démarrage.
 ShareUndoNone	Aucune importation à annuler.
 ShareUndoYes	Annuler

@@ -1204,6 +1204,16 @@ pub const SETTINGS: &[Setting] = &[
         origin: Origin::Eden,
     },
     Setting {
+        target: Target::Action(Action::ShareImportToolbox),
+        category: Category::System,
+        group: QOL,
+        label: T::OptionsShareToolbox,
+        description: None,
+        keywords: &["import", "gwtoolbox", "toolbox", "gwtb", "settings"],
+        control: Control::Button,
+        origin: Origin::Eden,
+    },
+    Setting {
         target: Target::Action(Action::ShareUndo),
         category: Category::System,
         group: QOL,

@@ -60,6 +60,8 @@ pub struct TagView {
     /// The viewpoint position: the controlled agent's drawn
     /// position, set by its own advance; `None` without one.
     pub viewpoint: Option<[f32; 3]>,
+    /// The path plane that agent stands on (0: the terrain, else a bridge or stairs).
+    pub viewpoint_plane: u32,
     /// The offline set's local player (the session's is `409`'s, the party
     /// feed's); `None` without one.
     pub own: Option<u32>,

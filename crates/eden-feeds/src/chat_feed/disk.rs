@@ -85,6 +85,7 @@ pub fn load(path: &Path, held: &mut Held) -> Option<KeptChat> {
         // Whisper senders are third parties' names: memory only.
         whispers: eden_client::chat::sent::RecentWhispers::default(),
         draft: d.draft,
+        whisper_name: Vec::new(),
         queued: Vec::new(),
     })
 }
@@ -134,6 +135,7 @@ mod tests {
             sent: eden_client::chat::sent::SentLog::from_entries([vec![0x61]]),
             whispers: eden_client::chat::sent::RecentWhispers::default(),
             draft: vec![0x68],
+            whisper_name: Vec::new(),
             queued: Vec::new(),
         };
         save(&path, &kept, &mut Held::default());

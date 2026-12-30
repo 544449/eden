@@ -7,7 +7,8 @@
 //!   error shows why and applies nothing.
 //! - **Shown**: the import window (modal, `eden_ui::game::share_picker::
 //!   ShareImport`): guarded changes by Eden's own option labels, the lists
-//!   and files in full. Nothing applies before Import. While it is up no
+//!   and files in full (the user's own `GWToolbox` settings: by name and
+//!   count, [`counted`]). Nothing applies before Import. While it is up no
 //!   hotkey fires and no alias can be typed (`WorldUi::qol_hotkey_key`).
 //! - **Applied**: a save still waiting is written, then every store the
 //!   import can touch is copied to `<data>/share-backup/<seconds>/` (local
@@ -42,7 +43,7 @@ use eden_client::share::{self, ImportChoice, ImportError, ImportPlan, Mark, Shar
 use eden_client::ui_art::RichText;
 use eden_client::ui_strings::StringKey;
 use eden_ui::game::dlg_msg::MsgBox;
-use eden_ui::game::share_picker::{GuardedRow, ImportView, ShareImport};
+use eden_ui::game::share_picker::{GuardedRow, ImportView, ItemKey, ShareImport};
 use eden_ui::game::strings::TextSlot;
 use eden_ui::game::text::LabelText;
 use eden_ui::game::{TextSource, Tree};
@@ -699,6 +700,32 @@ pub(super) fn fit_shown(
     Ok(shown)
 }
 
+/// How many entries a settings file holds: team builds, markers (with lines
+/// and polygons), hotkeys; `None` for the files of places and key binds.
+fn file_entries(file: ShareFile, text: &str) -> Option<usize> {
+    match file {
+        ShareFile::Builds => builds::parse_builds(text).ok().map(|b| b.len()),
+        ShareFile::HeroBuilds => builds::parse_hero_builds(text).ok().map(|b| b.len()),
+        ShareFile::Markers => eden_client::maps::shapes::parse(text).ok().map(|s| {
+            [s.lines.len(), s.markers.len(), s.polygons.len()]
+                .iter()
+                .sum()
+        }),
+        ShareFile::Hotkeys => Some(eden_client::qol::hotkeys::decode(text).0.len()),
+        ShareFile::Keybinds | ShareFile::UiLayout | ShareFile::WidgetLayout => None,
+    }
+}
+
+/// `plan`'s lists and files, each with how many entries it holds.
+pub(super) fn counted(plan: &ImportPlan) -> Vec<(ItemKey, Option<usize>)> {
+    let lists = plan.lists.iter();
+    let files = plan.files.iter();
+    lists
+        .map(|(id, rows)| (ItemKey::List(*id), Some(rows.len())))
+        .chain(files.map(|(f, text)| (ItemKey::File(*f), file_entries(*f, text))))
+        .collect()
+}
+
 /// The window's view of `plan`: guarded changes named by Eden's own labels.
 fn view(plan: &ImportPlan) -> ImportView {
     let guarded = plan
@@ -726,8 +753,10 @@ fn view(plan: &ImportPlan) -> ImportView {
         parts: plan.parts().into_iter().collect(),
         guarded,
         shown,
+        counted: Vec::new(),
         refused: plan.refused,
         files: !plan.files.is_empty(),
+        own: false,
     }
 }
 
@@ -737,6 +766,17 @@ fn label(id: PrefId) -> LabelText {
     eden_ui::game::options::pref_label(id).unwrap_or_else(|| {
         LabelText::Authored(RichText::from_text(spec(id).map_or("?", |s| s.key)))
     })
+}
+
+/// Whose settings the import window shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Whose {
+    /// A file from anyone.
+    Shared,
+    /// A profile in Eden's own folder.
+    Profile,
+    /// The user's own `GWToolbox` settings.
+    Toolbox,
 }
 
 impl ShareHost {
@@ -803,30 +843,35 @@ impl ShareHost {
 
     /// The import window over `plan`, or why the file was refused.
     pub(super) fn show_plan(&mut self, tree: &mut Tree, plan: Result<ImportPlan, Refusal>) {
-        self.show_plan_ticked(tree, plan, false);
+        self.show_plan_ticked(tree, plan, Whose::Shared);
     }
 
-    /// [`Self::show_plan`]; `everything`: every box ticked (a profile of
-    /// one's own).
+    /// [`Self::show_plan`] of `whose` settings: one's own start with every
+    /// box ticked.
     pub(super) fn show_plan_ticked(
         &mut self,
         tree: &mut Tree,
         plan: Result<ImportPlan, Refusal>,
-        everything: bool,
+        whose: Whose,
     ) {
         let language = u8::try_from(tree.scale().inputs.language).unwrap_or(0);
         let language = eden_client::ui_strings::Language(language);
         let shown = plan.and_then(|plan| {
             let mut v = view(&plan);
-            v.shown = fit_shown(std::mem::take(&mut v.shown), language)?;
+            v.own = whose != Whose::Shared;
+            let items = std::mem::take(&mut v.shown);
+            match whose {
+                Whose::Shared | Whose::Profile => v.shown = fit_shown(items, language)?,
+                // Nobody else can have written them: nothing to read first.
+                Whose::Toolbox => v.counted = counted(&plan),
+            }
             Ok((plan, v))
         });
         match shown {
             Ok((plan, v)) => {
-                let choice = if everything {
-                    plan.everything_choice()
-                } else {
-                    plan.opening_choice()
+                let choice = match whose {
+                    Whose::Shared => plan.opening_choice(),
+                    Whose::Profile | Whose::Toolbox => plan.everything_choice(),
                 };
                 self.import = Some(ShareImport::open(tree, &v, choice));
                 self.plan = Some(plan);

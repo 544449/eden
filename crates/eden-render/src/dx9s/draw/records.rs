@@ -44,13 +44,27 @@ use crate::{
     mesh::{FogTarget, MeshPass},
 };
 
-/// `sampler[]`'s declared capacity (a map names a few dozen states).
+/// `sampler[]`'s ceiling (a map names a few dozen states); less on a device whose
+/// descriptor limits are lower ([`capacity_within`]).
 const SAMPLER_CAPACITY: u32 = 256;
-/// `textureCube[]`'s declared capacity (the placeholder and a map's cubes).
+/// `textureCube[]`'s ceiling (the placeholder and a map's cubes); less on a device whose
+/// descriptor limits are lower ([`capacity_within`]).
 const CUBE_CAPACITY: u32 = 256;
 /// `texture2D[]`'s ceiling; the variable count allocated is each array's.
 /// A registry past it splits over several set 2s.
 const TEXTURE_CAPACITY: u32 = 16_384;
+
+/// How many descriptors the array at `binding` declares when the device has room for
+/// `budget` more of its kind: its ceiling, or what fits. The cubes leave three quarters of
+/// the images to `texture2D[]`, which is sized after them.
+fn capacity_within(binding: u32, ceiling: u32, budget: u32) -> u32 {
+    let share = if binding == CUBES_BINDING {
+        budget.div_euclid(4)
+    } else {
+        budget
+    };
+    ceiling.min(share)
+}
 
 /// The record form's program, layout and registries.
 #[derive(Debug)]
@@ -204,15 +218,8 @@ impl Records {
             (CUBES_BINDING, CUBE_CAPACITY, false),
             (TEXTURES_BINDING, TEXTURE_CAPACITY, true),
         ] {
-            let capacity = if variable {
-                count.min(crate::descriptor_budget::array_budget(
-                    vk,
-                    &info,
-                    (set, binding),
-                ))
-            } else {
-                count
-            };
+            let budget = crate::descriptor_budget::array_budget(vk, &info, (set, binding));
+            let capacity = capacity_within(binding, count, budget);
             let array = info
                 .set_layouts
                 .get_mut(set)
@@ -722,7 +729,29 @@ fn lock<'m, T>(mutex: &'m Mutex<T>, what: &'static str) -> Result<MutexGuard<'m,
 
 #[cfg(test)]
 mod tests {
-    use super::run_end;
+    use super::{
+        CUBE_CAPACITY, CUBES_BINDING, SAMPLER_CAPACITY, SAMPLERS_BINDING, TEXTURE_CAPACITY,
+        TEXTURES_BINDING, capacity_within, run_end,
+    };
+
+    /// Every array fits a device with low descriptor limits, and a device with high ones
+    /// keeps the ceilings. Catches a fixed 256 samplers or cubes, which a Mac refuses, and
+    /// cubes that leave the textures no room.
+    #[test]
+    fn the_arrays_fit_the_devices_limits() {
+        assert_eq!(capacity_within(SAMPLERS_BINDING, SAMPLER_CAPACITY, 16), 16);
+        let cubes = capacity_within(CUBES_BINDING, CUBE_CAPACITY, 128);
+        assert_eq!(cubes, 32);
+        let textures = capacity_within(TEXTURES_BINDING, TEXTURE_CAPACITY, 128 - cubes);
+        assert_eq!(textures, 96);
+        for (binding, ceiling) in [
+            (SAMPLERS_BINDING, SAMPLER_CAPACITY),
+            (CUBES_BINDING, CUBE_CAPACITY),
+            (TEXTURES_BINDING, TEXTURE_CAPACITY),
+        ] {
+            assert_eq!(capacity_within(binding, ceiling, 1 << 20), ceiling);
+        }
+    }
 
     /// A run merges only adjacent equal keys: a key seen again after another
     /// opens a new run, and a classic draw (`None`) is in no run.

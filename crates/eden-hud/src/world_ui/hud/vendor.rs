@@ -26,6 +26,7 @@ use eden_client::vendor::guild_faction as guild_faction_rules;
 use eden_client::vendor::guild_register as guild_register_rules;
 use eden_client::vendor::guild_service as guild_service_rules;
 use eden_client::vendor::guild_tabard as guild_tabard_rules;
+use eden_client::vendor::learn_skill as learn_skill_rules;
 use eden_client::vendor::trader::{self, TraderPage, TraderState};
 use eden_client::vendor::unlock_skill as unlock_skill_rules;
 use eden_client::vendor::{self, ServiceUpdate, VendorEvent, VendorSession, service};
@@ -135,6 +136,8 @@ pub struct VendorHost {
     guild: guild_service::GuildServiceHost,
     /// The Priest of Balthazar's skill unlock page (service 16).
     unlock: unlock_skill::UnlockSkillHost,
+    /// The skill trainer's page (service 10).
+    learn: learn_skill::LearnSkillHost,
     /// The guild emblemer's tabard designer (service 9).
     tabard: guild_tabard::TabardHost,
     /// The Guild Registrar's page (service 8).
@@ -168,6 +171,7 @@ mod guild_service;
 mod guild_tabard;
 #[cfg(test)]
 mod itemtip_tests;
+mod learn_skill;
 mod shot;
 pub use shot::ItemTipShot;
 mod unlock_hero;
@@ -175,10 +179,13 @@ mod unlock_item;
 mod unlock_skill;
 
 /// The pages whose item list selects the first row added (the merchant's, the
-/// crafter's and the trader's buy list). The player-inventory pages and the
-/// collector's list open with nothing chosen.
+/// crafter's, the trader's buy list and the collector's rewards). The
+/// player-inventory pages open with nothing chosen.
 fn first_selected(kind: PageKind) -> bool {
-    matches!(kind, PageKind::Buy | PageKind::Craft | PageKind::TradeBuy)
+    matches!(
+        kind,
+        PageKind::Buy | PageKind::Craft | PageKind::TradeBuy | PageKind::Collect
+    )
 }
 
 /// One drawn row's facts, for the action.
@@ -217,6 +224,14 @@ struct Group {
 }
 
 impl VendorHost {
+    /// The trainer's row under the pointer.
+    pub fn hovered_trainer_skill(
+        &self,
+        tree: &Tree,
+    ) -> Option<(eden_client::skill::SkillId, eden_ui::game::FrameId)> {
+        self.learn.hovered_skill(tree)
+    }
+
     /// One item-feed message.
     pub fn pump(&mut self, m: &ItemMessage) {
         // `15` / `28`: the account's features and skill unlocks, the Priest of
@@ -245,8 +260,13 @@ impl VendorHost {
             self.unlock.gather_items(words);
         }
         if let CharacterMisc::ServiceBegin { .. } = c {
-            // A new dialog's tabs start empty.
+            // The next service offered is a new dialog's first tab.
             self.unlock.begin_offers();
+        }
+        // `202` / `197`: the merchant's or collector's page takes the gathered
+        // list, skills too.
+        if let CharacterMisc::ServiceInventory { .. } | CharacterMisc::ServiceCollect { .. } = c {
+            self.unlock.drop_gathered();
         }
         if let Some(update) = service_update(c) {
             self.apply(update);
@@ -267,25 +287,39 @@ impl VendorHost {
                 self.take_over(guild_service_rules::SERVICE);
                 self.guild.open(*offered, *owned);
             }
-            // The Priest of Balthazar's skill page (service 16): its own
-            // window; its list comes on the skill feed (`pump_skills`).
-            CharacterMisc::ServiceBasic {
-                transaction: unlock_skill_rules::SERVICE,
-                ..
+            // The skill trainer (service 10): its own window over the skills
+            // and items gathered so far.
+            CharacterMisc::Transaction {
+                event: TransactionEvent::ServiceLearnSkill,
+                transaction: learn_skill_rules::SERVICE,
             } => {
-                self.take_over(unlock_skill_rules::SERVICE);
-                self.unlock.open();
-                self.unlock.offer(unlock_skill_rules::SERVICE);
+                let words = self.session.take_gathered();
+                self.unlock.drop_gathered();
+                self.take_over(learn_skill_rules::SERVICE);
+                self.learn.open(words);
             }
-            // The Priest's Unlock Hero / Unlock Item services (14,
-            // 15): tabs of the skill page's dialog (the item
-            // and hero pages); not merchant pages.
+            CharacterMisc::ServiceError {
+                transaction: learn_skill_rules::SERVICE,
+                error,
+            } => {
+                self.learn.on_error(*error);
+            }
+            // The Priest of Balthazar's services (14, 15, 16: the hero, item
+            // and skill pages): tabs of one window of its own, opened by the
+            // first. The skill page's list comes on the skill feed
+            // (`pump_skills`).
             CharacterMisc::ServiceBasic {
-                transaction: unlock_skill_rules::UNLOCK_HERO | unlock_skill_rules::UNLOCK_ITEM,
+                transaction:
+                    transaction @ (unlock_skill_rules::UNLOCK_HERO
+                    | unlock_skill_rules::UNLOCK_ITEM
+                    | unlock_skill_rules::SERVICE),
                 ..
             } => {
-                if let CharacterMisc::ServiceBasic { transaction, .. } = c {
-                    self.unlock.offer(*transaction);
+                if self.unlock.offer(*transaction) {
+                    self.take_over(unlock_skill_rules::SERVICE);
+                }
+                if *transaction == unlock_skill_rules::SERVICE {
+                    self.unlock.open();
                 }
             }
             // The guild emblemer's tabard designer (service 9): its own
@@ -421,6 +455,8 @@ impl VendorHost {
                 transaction,
             } => {
                 self.unlock.finalize_items(*transaction);
+                // It ends the merchant's gathering too.
+                drop(self.session.take_gathered());
             }
             CharacterMisc::Transaction {
                 event: TransactionEvent::ServiceSuccess,
@@ -454,6 +490,9 @@ impl VendorHost {
         }
         if keep != Some(unlock_skill_rules::SERVICE) {
             self.unlock.drop_page();
+        }
+        if keep != Some(learn_skill_rules::SERVICE) {
+            self.learn.drop_page();
         }
         if keep != Some(guild_tabard_rules::SERVICE) {
             self.tabard.drop_page();
@@ -741,6 +780,7 @@ impl VendorHost {
                 tables,
             }),
         );
+        self.learn.frame(tree, forms, service, title, gold);
         self.tabard.frame(tree, forms, title, gold);
         self.register.frame(tree, forms, title, gold);
         self.acct.frame(tree, title);
@@ -1179,6 +1219,7 @@ impl VendorHost {
     pub fn on_notify(&mut self, tree: &mut Tree, n: Notify) -> bool {
         if self.guild.on_notify(tree, n)
             || self.unlock.on_notify(tree, n)
+            || self.learn.on_notify(tree, n)
             || self.tabard.on_notify(tree, n)
             || self.register.on_notify(tree, n)
             || self.acct.on_notify(tree, n)
@@ -1417,6 +1458,7 @@ impl VendorHost {
         }
         self.guild.measure(tree, res);
         self.unlock.measure(tree, res);
+        self.learn.measure(tree, res);
         self.tabard.stage(tree, res);
         self.faction.measure(tree, res);
         self.register.measure(tree, res);
@@ -1516,9 +1558,11 @@ impl VendorHost {
         }
     }
 
-    /// GWToolbox's `hide_known_skills` on the skill unlock page.
+    /// GWToolbox's `hide_known_skills` on the skill unlock page and the
+    /// trainer's.
     pub fn set_unlock_hide_known(&mut self, on: bool) {
         self.unlock.set_hide_known(on);
+        self.learn.set_hide_known(on);
     }
 
     /// GWToolbox's `disable_gold_selling_confirmation`.
@@ -1544,9 +1588,22 @@ impl VendorHost {
         self.unlock.uses(unlock)
     }
 
-    /// The skill feed's `224` / `225`, for the skill unlock page.
+    /// The skill feed's `224` / `225`, for the skill unlock page and the
+    /// trainer's, and the trainer's `220`. `224` of any kind but 2 joins the
+    /// list `132` gathers in: whichever page comes next takes it.
     pub fn pump_skills(&mut self, messages: &[eden_link::game::SkillMessage]) {
+        use eden_link::game::SkillMessage;
         self.unlock.pump_skills(messages);
+        for m in messages {
+            match m {
+                SkillMessage::List { kind, skills } if *kind != unlock_skill_rules::KIND_B => {
+                    self.session.gather(skills);
+                }
+                SkillMessage::ListFinalize { .. } => drop(self.session.take_gathered()),
+                SkillMessage::InventoryAdd { skill, .. } => self.learn.on_learned(skill.0),
+                _ => {}
+            }
+        }
     }
 
     /// The sell frame's sell after the confirm: the
@@ -1580,6 +1637,7 @@ impl VendorHost {
                 .into_iter()
                 .map(|c| ItemOrder::Transact(c.order())),
         );
+        orders.extend(self.learn.take_orders().into_iter().map(ItemOrder::Game));
         orders.extend(self.tabard.take_orders().into_iter().map(ItemOrder::Game));
         orders.extend(self.register.take_orders().into_iter().map(ItemOrder::Game));
         orders.extend(self.acct.take_orders());
@@ -1692,8 +1750,8 @@ fn service_update(c: &CharacterMisc) -> Option<ServiceUpdate> {
         },
         // The services with no page yet: their kind,
         // for the NPC → service table.
-        // `195`: the Customize page's price (the others' pages are not
-        // drawn; `VendorSession` drops them).
+        // `195`: the Customize page's price, or the Sell page (the others'
+        // pages are not drawn; `VendorSession` drops them).
         CharacterMisc::ServiceBasic { transaction, value } => {
             tracing::info!(transaction, value, "StoC 195 ServiceBasic");
             ServiceUpdate::Basic {
@@ -1804,6 +1862,19 @@ impl crate::world_ui::WorldUi {
         service: &mut StringService,
         tables: &dyn ItemTables,
     ) {
+        if self.hud.vendor.learn.wants_inputs() {
+            let table = self.skill_host.data();
+            let party = &self.party_host;
+            let inputs = learn_skill::TrainerInputs {
+                table,
+                known: self.learned_skills(),
+                stats: self.hud.player_stats(),
+                professions: party.controlled().and_then(|a| party.professions_of(a)),
+                pvp: eden_client::skills_window::lists_pvp_versions(party.mission_row()),
+                reforged: self.qol_reforged(),
+            };
+            self.hud.vendor.learn.set_inputs(inputs);
+        }
         let party = &self.party_host;
         self.hud.vendor.frame(
             tree,

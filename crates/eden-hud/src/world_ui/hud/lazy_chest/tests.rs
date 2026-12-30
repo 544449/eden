@@ -101,6 +101,7 @@ fn target_nearest_item_on_a_chest_picks_my_item_beside_it() {
             far: 48_000.0,
         },
         viewpoint: None,
+        viewpoint_plane: 0,
         own: Some(ME),
         agents: vec![tag(ME, 0.0), tag(CHEST, 100.0), tag(ITEM_AGENT, 150.0)],
         table: Vec::new(),

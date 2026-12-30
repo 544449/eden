@@ -316,6 +316,21 @@ impl WorldUi {
                 }
             }
             self.hud.pump_heroes(&messages);
+            // `90` and the titles in wire order: a number used again names its
+            // new player's tier after the `90`.
+            let mut titled = false;
+            for m in &messages {
+                match m {
+                    eden_link::game::ItemMessage::Title(title) => {
+                        self.titles.pump(title);
+                        titled = true;
+                    }
+                    eden_link::game::ItemMessage::ClassPlayerBlank { player } => {
+                        self.titles.blank_player(*player);
+                    }
+                    _ => {}
+                }
+            }
             // The floaters read the notifies before the bars apply them.
             let stats = self.party_host.stats();
             self.floats.pump(
@@ -402,13 +417,6 @@ impl WorldUi {
             self.qol_team_agents(tree);
             // An open merchant window re-reads on an inventory or gold change.
             self.hud.pump_inventory(&messages);
-            let mut titled = false;
-            for m in &stats {
-                if let eden_link::game::ItemMessage::Title(title) = m {
-                    self.titles.pump(title);
-                    titled = true;
-                }
-            }
             if titled {
                 self.skills
                     .set_title_ranks(self.titles.book().skill_ranks());

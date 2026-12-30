@@ -525,3 +525,48 @@ fn the_effects_rect_lets_presses_through_to_the_district_list_and_xp_bar() {
         );
     }
 }
+
+/// The experience bar at its default place moves by a real drag: the Interface page's
+/// handles over every listed window, a press on the bar's handle, the pointer moved.
+/// Catches another piece's handle lying over the bar's, or the bar's grips covering it.
+#[test]
+fn the_experience_bar_is_dragged_by_its_handle() {
+    use super::{GameInput, MouseButton};
+    let mut tree = Tree::new(scale([1280, 800]));
+    let _ = open_all(&mut tree);
+    let root = tree.root();
+    let targets: Vec<_> = super::options::pages::HUD_WINDOWS
+        .iter()
+        .filter_map(|hud| {
+            Some(super::place::PlaceTarget {
+                frame: tree.find_child_by_name(root, hud.name)?,
+                title: None,
+                force_edge: false,
+            })
+        })
+        .collect();
+    let mut handles = super::place::PlaceHandles::open(&mut tree, &targets);
+    let bar = frame(&tree, "LevelProgress");
+    let from = tree.abs_rect(bar).expect("placed");
+    let ppu = tree.scale().px_per_unit;
+    let px = |x: Unit, y: Unit| [x * ppu, y * ppu];
+    let [x, y] = [from.x + from.w * 0.3, from.y + from.h * 0.5];
+    let button = |pos, pressed| GameInput::Button {
+        pos,
+        button: MouseButton::Primary,
+        pressed,
+    };
+    let mut notes = tree.input(button(px(x, y), true));
+    notes.extend(tree.input(GameInput::PointerMoved(px(x + 300.0, y + 200.0))));
+    handles.sync(&mut tree);
+    notes.extend(tree.input(button(px(x + 300.0, y + 200.0), false)));
+    for n in notes {
+        let _ = handles.on_notify(&mut tree, n);
+    }
+    let now = tree.abs_rect(bar).expect("placed");
+    assert!(
+        (now.x - from.x - 300.0).abs() < 1.0 && (now.y - from.y - 200.0).abs() < 1.0,
+        "{from:?} -> {now:?}"
+    );
+    assert!(tree.placements().rows.contains_key(&hud::LEVEL_PROGRESS));
+}

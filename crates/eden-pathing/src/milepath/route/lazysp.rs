@@ -29,8 +29,20 @@ use super::{Meshes, Walk};
 /// `MAX_LAZYSP_ITERS`.
 pub const MAX_LAZYSP_ITERS: usize = 512;
 
+/// The same for a search with [`Unwalkable::Closed`], which can wander far when there is no way.
+pub const MAX_AROUND_ITERS: usize = 128;
+
 /// `portal_unreachable_penalty`.
 pub const UNREACHABLE_PENALTY: f32 = 100.0;
+
+/// What a walk with no route does to its edge.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Unwalkable {
+    /// Costs [`UNREACHABLE_PENALTY`] times the estimate (GWToolbox's).
+    Dearer,
+    /// Takes it out, and a walk on a map that is not there too.
+    Closed,
+}
 
 /// A path: `(node, edge index)` from the start to the goal.
 pub(super) type PathEdges = Vec<(usize, usize)>;
@@ -122,20 +134,23 @@ pub(super) fn route_length(points: &[MapPoint]) -> f32 {
 }
 
 /// `RefineIntraEdge`.
-fn refine(g: &mut PortalGraph, from: usize, ei: usize, meshes: &mut dyn Meshes) {
+fn refine(
+    g: &mut PortalGraph,
+    from: usize,
+    ei: usize,
+    meshes: &mut dyn Meshes,
+    unwalkable: Unwalkable,
+) {
     let Some(e) = g.adj.get(from).and_then(|l| l.get(ei)).copied() else {
         return;
     };
     let (Some(a), Some(b)) = (g.nodes.get(from).copied(), g.nodes.get(e.to).copied()) else {
         return;
     };
-    let walk = meshes.walk(
-        e.owner,
-        MapPoint::new(a.pos[0], a.pos[1], 0),
-        MapPoint::new(b.pos[0], b.pos[1], 0),
-    );
+    let walk = meshes.walk(e.owner, a.point(), b.point());
     let mut real = match &walk {
         Walk::Route(r) => route_length(&r.points),
+        Walk::Unreachable | Walk::Unavailable if unwalkable == Unwalkable::Closed => f32::INFINITY,
         Walk::Unreachable => e.est * UNREACHABLE_PENALTY,
         Walk::NoData | Walk::Unavailable => e.est,
     };
@@ -171,6 +186,7 @@ pub(super) fn lazysp(
     g: &mut PortalGraph,
     meshes: &mut dyn Meshes,
     max_iters: usize,
+    unwalkable: Unwalkable,
 ) -> Result<(PathEdges, usize), NoPath> {
     for iter in 0..max_iters {
         let path = dijkstra(g, g.start, g.goal).ok_or(NoPath::Disconnected)?;
@@ -182,7 +198,7 @@ pub(super) fn lazysp(
         });
         match first {
             None => return Ok((path, iter)),
-            Some((u, ei)) => refine(g, u, ei, meshes),
+            Some((u, ei)) => refine(g, u, ei, meshes, unwalkable),
         }
     }
     Err(NoPath::IterCap)

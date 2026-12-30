@@ -37,10 +37,17 @@ const CHARACTER_MODEL_COLOUR: [f32; 4] = [
     1.0,
 ];
 
+/// Whether `technique` takes half the light on a map that is `halved`: only one
+/// read from a shader file, whose program doubles it back. The gloss programs
+/// (`eden_client::layered_ps`: capes, hair) have a variant of their own for
+/// each kind of map and take the light whole.
+const fn takes_half_light(technique: &Dx9sTechnique, halved: bool) -> bool {
+    halved && technique.amat_file.is_some()
+}
+
 /// The flags added to a `DX9S` material's own:
 /// [`super::MF_WRAP_LIGHTING`] on a character's, and
-/// [`super::MF_HALVED_LIGHTING`] on every material of a map whose models the
-/// game does not double (`MapTerrain::halves_shader_light`).
+/// [`super::MF_HALVED_LIGHTING`] where [`takes_half_light`] says so.
 ///
 /// In the game a figure can keep the light of the map before. Eden makes the
 /// materials anew for each map.
@@ -726,7 +733,8 @@ impl Dx9sMapper {
             // (`Scene::set_dx9s`): one source for both paths.
             cull: Cull::None,
             depth: DepthRule::OPAQUE,
-            material_flags: technique.material_flags | load_flags(light.wrap, self.halved),
+            material_flags: technique.material_flags
+                | load_flags(light.wrap, takes_half_light(technique, self.halved)),
             // Not a character's: what an unlit part of one stands for is not
             // known.
             still: !light.wrap
@@ -928,7 +936,7 @@ const fn refusal_name(refusal: &MaterialRefusal) -> &'static str {
 
 #[cfg(test)]
 mod tests {
-    use super::{CHARACTER_LIGHT, MODEL_COLOUR_WHITE, PartLight, load_flags};
+    use super::{CHARACTER_LIGHT, MODEL_COLOUR_WHITE, PartLight, load_flags, takes_half_light};
 
     /// **A character's `DX9S` material takes the wrap flag and a prop's does
     /// not; a map that halves its shader light halves both**, and the flags
@@ -950,6 +958,31 @@ mod tests {
             request(CHARACTER_LIGHT, true),
             LIGHT_OD0 | LIGHT_WRAP | LIGHT_HALVE
         );
+    }
+
+    /// **A map that halves the light halves it for a shader file's program
+    /// only.** A gloss program takes it whole: a cape there was half as bright
+    /// as the armour beside it.
+    #[test]
+    fn a_gloss_program_takes_the_light_whole() {
+        let technique = |amat_file| eden_client::dx9s_material::Dx9sTechnique {
+            passes: std::sync::Arc::new([]),
+            textures: Vec::new(),
+            plates: Vec::new(),
+            post_surface: false,
+            posts: Vec::new(),
+            blits: Vec::new(),
+            env_cubes: Vec::new(),
+            material_flags: 0,
+            stage_channels: Vec::new(),
+            constants: Vec::new(),
+            amat_file,
+            anims: None,
+            uv_table: Vec::new(),
+        };
+        assert!(takes_half_light(&technique(Some(7)), true));
+        assert!(!takes_half_light(&technique(None), true));
+        assert!(!takes_half_light(&technique(Some(7)), false));
     }
 
     /// The sun the map rig hands every lit prop: non-zero in every lane so a

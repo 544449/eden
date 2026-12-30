@@ -17,7 +17,8 @@
 //!
 //! Eden's differences: Save overwrites a file of the same name without the
 //! client's overwrite prompt; the folder action re-reads the directory
-//! (assumed); a hero's equipment is not done; the Skills window's sheet takes a
+//! (assumed); Manage's rename dialog closes when its tab or folder is left;
+//! a hero's equipment is not done; the Skills window's sheet takes a
 //! Load at once, as its raise / lower do (`54`–`59` are not typed by the link).
 //!
 //! Eden-original glue; the rules are `eden_client::template`'s.
@@ -148,12 +149,28 @@ pub(crate) struct SheetChange {
     pub bar: [u32; codec::BAR],
 }
 
+/// What Manage's page that is not shown keeps.
+#[derive(Debug, Default)]
+struct HiddenPage {
+    /// Its directory below its type's root.
+    sub: Vec<String>,
+    /// Its chosen row.
+    chosen: Option<Entry>,
+    /// How far its list is scrolled.
+    pos: i32,
+}
+
 /// The open dialog and its data.
 #[derive(Debug, Default)]
 pub(crate) struct TemplatesHost {
     dialog: Option<TemplatesDialog>,
-    /// The directory below the type's root.
+    /// The directory below the type's root (in Manage the shown page's).
     sub: Vec<String>,
+    /// Manage's other page.
+    hidden: HiddenPage,
+    /// The store's root in a test, in place of the profile.
+    #[cfg(test)]
+    root: Option<PathBuf>,
     /// The Code / Save dialog's skill data.
     skill: Option<SkillTemplate>,
     /// The skill template the summary shows, its bar as shown
@@ -267,6 +284,7 @@ impl TemplatesHost {
         let d = TemplatesDialog::open(tree, dialog, template_type, agent);
         self.dialog = Some(d);
         self.sub.clear();
+        self.hidden = HiddenPage::default();
         self.skill = None;
         self.equip = None;
         self.awaiting = None;
@@ -337,14 +355,67 @@ impl TemplatesHost {
         }
     }
 
-    /// The type of the open dialog.
+    /// The type of the open dialog, in Manage the shown page's.
     fn template_type(&self) -> u32 {
         self.dialog.as_ref().map_or(TYPE_SKILL, |d| d.template_type)
     }
 
+    /// Where the store's directories are.
+    #[cfg_attr(
+        not(test),
+        allow(clippy::unused_self, reason = "a test's own root is in `self`")
+    )]
+    fn store_root(&self) -> Option<PathBuf> {
+        #[cfg(test)]
+        if self.root.is_some() {
+            return self.root.clone();
+        }
+        eden_base::profile::data_file("")
+    }
+
+    /// Manage's other tab was pressed: its page comes back with the folder,
+    /// the chosen row and the scroll it had, the left page's are kept. The
+    /// list is read again.
+    fn turn_page(
+        &mut self,
+        tree: &mut Tree,
+        data: &SkillData,
+        who: Character,
+        names: &dyn Fn(u32) -> Option<WireText>,
+    ) {
+        // The rename belongs to the page left: its file is not here.
+        self.close_rename(tree);
+        let Some(d) = self.dialog.as_ref() else {
+            return;
+        };
+        let left = HiddenPage {
+            sub: std::mem::take(&mut self.sub),
+            chosen: d.chosen().cloned(),
+            pos: d.list_pos(tree),
+        };
+        let page = std::mem::replace(&mut self.hidden, left);
+        self.sub = page.sub;
+        self.refresh(tree);
+        if let Some(d) = self.dialog.as_mut() {
+            if let Some(entry) = &page.chosen {
+                d.choose(tree, entry);
+            }
+            d.set_list_pos(tree, page.pos);
+        }
+        self.update_chosen(tree, data, who, names);
+    }
+
+    /// Closes Manage's rename dialog.
+    fn close_rename(&mut self, tree: &mut Tree) {
+        if let Some(r) = self.rename.take() {
+            r.close(tree);
+        }
+        self.pending_rename_title = None;
+    }
+
     /// The store directory shown, made when missing.
     fn directory(&self) -> Option<PathBuf> {
-        let mut dir = eden_base::profile::data_file("")?;
+        let mut dir = self.store_root()?;
         let i = usize::from(self.template_type() == TYPE_EQUIPMENT);
         for part in STORE_DIRS.get(i)?.split('/') {
             dir.push(part);
@@ -508,6 +579,10 @@ impl TemplatesHost {
                 self.close(tree);
                 Ok(None)
             }
+            TemplatesNotify::Page => {
+                self.turn_page(tree, data, who, names);
+                Ok(None)
+            }
             TemplatesNotify::Chosen(_) => {
                 self.update_chosen(tree, data, who, names);
                 Ok(None)
@@ -521,6 +596,8 @@ impl TemplatesHost {
                         self.sub.push(name);
                     }
                 }
+                // Its file is in the folder left.
+                self.close_rename(tree);
                 self.refresh(tree);
                 Ok(None)
             }
@@ -685,10 +762,7 @@ impl TemplatesHost {
                 self.lines.extend(line);
             }
         }
-        if let Some(r) = self.rename.take() {
-            r.close(tree);
-        }
-        self.pending_rename_title = None;
+        self.close_rename(tree);
         self.refresh(tree);
         Ok(())
     }
@@ -1255,10 +1329,7 @@ impl TemplatesHost {
 
     /// Closes the dialog.
     pub(crate) fn close(&mut self, tree: &mut Tree) {
-        if let Some(r) = self.rename.take() {
-            r.close(tree);
-        }
-        self.pending_rename_title = None;
+        self.close_rename(tree);
         if let Some(d) = self.dialog.take() {
             d.close(tree);
         }

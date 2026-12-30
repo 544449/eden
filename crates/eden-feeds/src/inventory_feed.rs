@@ -147,6 +147,10 @@ pub struct InventoryHost {
     /// write the host owes the Options model.
     attached_bag: u32,
     attached_bag_write: Option<u32>,
+    /// The storage page kept as last read (0–13 the panes, 14 material
+    /// storage) and a write the host owes the Options model.
+    storage_page: u32,
+    storage_page_write: Option<u32>,
     store: InventoryStore,
     window: Option<InventoryBags>,
     /// The bag slot of each page the window shows, in its order.
@@ -317,6 +321,8 @@ mod pickup_tests;
 #[cfg(test)]
 mod split_drop_tests;
 #[cfg(test)]
+mod storage_pane_tests;
+#[cfg(test)]
 mod swap_tests;
 #[cfg(test)]
 mod unequip_tests;
@@ -343,6 +349,8 @@ impl Default for InventoryHost {
         Self {
             attached_bag: 0,
             attached_bag_write: None,
+            storage_page: 0,
+            storage_page_write: None,
             store: InventoryStore::default(),
             window: None,
             pages: Vec::new(),

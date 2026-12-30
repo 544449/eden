@@ -910,6 +910,11 @@ impl StorageWindow {
         };
         if let Some(i) = self.tabs.iter().position(|(_, spec)| spec.kind == kind) {
             self.set_active(tree, i);
+            let at = self.open_tabs().position(|(tab, _)| tab == i);
+            let list = self.mobile.as_ref().and_then(|m| m.list);
+            if let Some((at, d)) = at.zip(list.and_then(|l| tree.control_mut::<DropList>(l))) {
+                d.set_selected(at);
+            }
         }
     }
 
@@ -1175,7 +1180,8 @@ mod tests {
         assert!(order(&t, tab(&w, 0)).expect("tab") < item);
     }
 
-    /// The mobile page's list names the panes that open and no locked one.
+    /// The mobile page's list names the panes that open and no locked one, and
+    /// shows a pane opened without it. **Fails if** the list stays on its row.
     #[test]
     fn the_mobile_list_names_the_open_panes() {
         let mut t = crate::game::test_support::tree([1280, 800]);
@@ -1187,10 +1193,14 @@ mod tests {
         };
         let root = t.root();
         let place = Rect::new(0.0, 0.0, 220.0, 320.0);
-        let w = StorageWindow::open_in(&mut t, root, place, &view, false);
+        let mut w = StorageWindow::open_in(&mut t, root, place, &view, false);
         let names: Vec<u32> = w.open_tabs().map(|(_, s)| tab_name(*s)).collect();
         assert_eq!(names, [0xba90, 0x1_87b7, 0x4803]);
         assert!(w.tabs.iter().all(|&(id, _)| !t.visible(id)));
+        w.open_pane(&mut t, MATERIALS_SLOT);
+        let list = w.mobile.as_ref().and_then(|m| m.list).expect("the list");
+        let list = t.control_mut::<DropList>(list).expect("the list");
+        assert_eq!(list.selected(), 2);
     }
 
     /// The buttons: at least 120 wide, the label's width plus the border

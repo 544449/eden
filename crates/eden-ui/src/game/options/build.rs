@@ -197,10 +197,9 @@ fn build_row(
         Row::Colour { name, text, .. } => {
             let label = text_frame(tree, text, u32::MAX);
             // [swatch][hex edit].
-            let id = super::super::widgets::colour_pick::add_field(
+            let id = super::super::widgets::colour_pick::add_low_field(
                 tree,
                 view,
-                Rect::default(),
                 0,
                 super::super::widgets::colour_pick::HexFormat::Css,
             );

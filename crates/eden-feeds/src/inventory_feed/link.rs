@@ -342,6 +342,7 @@ impl InventoryHost {
                     s.close(tree);
                 }
                 self.storage = Some(StorageWindow::open(tree, &self.storage_view()));
+                self.show_kept_pane(tree);
             }
         } else {
             self.refresh_storage(tree);

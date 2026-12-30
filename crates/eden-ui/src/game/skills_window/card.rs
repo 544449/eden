@@ -9,8 +9,8 @@
 //!
 //! Eden's: one control draws every part; the description is drawn in its
 //! rect, not a scrolled view; the description is the skill's range form
-//! (assumed: the unlock page's agent levels are not at hand); the name's and
-//! tag's text styles are the list row's (assumed).
+//! (assumed: the unlock page's agent levels are not at hand); the tag's text
+//! style is the list row's (assumed).
 
 use eden_client::ui_forms::{UiForm, UiForms};
 use eden_client::ui_strings::StringKey;
@@ -26,6 +26,10 @@ use super::{NAME_STYLE, SkillView, parts};
 
 /// The card's height.
 pub const CARD_H: Unit = 145.0;
+
+/// The name's text style and colour: the list title's.
+const CARD_NAME_STYLE: u32 = super::TITLE_STYLE;
+const CARD_NAME_COLOUR: [u8; 4] = [0xff, 0xea, 0xb8, 0xff];
 
 /// The form with a tag.
 const FORM_TAG: &str = "GmCtlSkList-Description-Tag";
@@ -156,7 +160,6 @@ impl Control for SkillCard {
         };
         let r = view.rect;
         let root = view.scale.screen;
-        let line = super::super::screens::char_select::text_height(NAME_STYLE, view.scale);
         if let Some(icon) = Self::child(form, "ImgIcon", r, 0.0, root) {
             card.skill.draw_icon(icon, out, res, view.scale);
         }
@@ -197,13 +200,24 @@ impl Control for SkillCard {
                 res,
             );
         }
-        for (slot, name, colour) in [
-            (self.name.as_ref(), "TxtName", [0xff; 4]),
-            (self.tag.as_ref(), "TxtTag", super::STATUS_COLOUR),
+        for (slot, name, style, colour) in [
+            (
+                self.name.as_ref(),
+                "TxtName",
+                CARD_NAME_STYLE,
+                CARD_NAME_COLOUR,
+            ),
+            (
+                self.tag.as_ref(),
+                "TxtTag",
+                NAME_STYLE,
+                super::STATUS_COLOUR,
+            ),
         ] {
             let Some((text, generation)) = slot.and_then(|s| shown(s, res.strings())) else {
                 continue;
             };
+            let line = super::super::screens::char_select::text_height(style, view.scale);
             let Some(at) = Self::child(form, name, r, line, root) else {
                 continue;
             };
@@ -216,7 +230,7 @@ impl Control for SkillCard {
                 text.rich(),
                 generation,
                 at,
-                NAME_STYLE,
+                style,
                 effect::SHADOW,
                 colour,
                 flags,

@@ -1353,6 +1353,7 @@ HintShadowTransmit	Eden's oon: gless, leefes und ooter see-a-through oobjects ce
 HintShadows	Dynemeec: Ideen's oovn shedoo meps. Pre-a-cumpooted: zee cleeent's beked shedoos. Ooff: nu shedoos.
 HintShareExport	Vreetes zee setteengs yuoo peeck tu oone-a ffeele-a yuoo cun geefe-a tu sumeune-a. Nutheeng is sent. Bork bork bork!
 HintShareImport	Reeds a setteengs ffeele-a. Yuoo see-a ifery chunge-a ffurst; nutheeng chunges oonteel yuoo press Impurt. Bork bork bork!
+HintShareToolbox	Reeds yuoor GWToolbox setteengs. Yuoo see-a ifery chunge-a ffurst; GWToolbox's oovn ffeeles stey es they ere-a. Bork bork bork!
 HintShareUndo	Poots beck zee setteengs es they vere-a beffure-a zee lest impurt.
 HintShoreFoam	Drevs fuem vhere-a vuter meets zee shure-a.
 HintShortThreshold	Noomber ooff meelleesecunds ooff iffffect oopteeme-a lefft, unteel zee shurt culur is used.
@@ -2792,6 +2793,7 @@ OptionsShadowsDynamic	Dynemeec
 OptionsShadowsOff	Ooffff
 OptionsShareExport	Ixpurt setteengs...
 OptionsShareImport	Impurt setteengs...
+OptionsShareToolbox	Impurt frum GWToolbox...
 OptionsShareUndo	Oondu lest impurt
 OptionsShoreFoam	Shure-a fuem
 OptionsShortThreshold	Shurt dooreshun culuoor under (up tu 180 s):
@@ -3465,6 +3467,7 @@ ShareImportFilesNote	Impurted ffeeles (booeelds, merkers, hutkeys, leyuoot, key 
 ShareImportNewer	Zee ffeele-a ves nut reed: a nooer Eden vrute-a it.
 ShareImportNotSettings	Zee ffeele-a ves nut reed: it is nut un Eden setteengs ffeele-a.
 ShareImportNote	Peeck vhet tu impurt. Nutheeng chunges oonteel yuoo press Impurt.
+ShareImportOwnNote	Yuoor oovn setteengs, ell teecked. Unteeck vhet yuoo du nut vunt:
 ShareImportRefused	%num1% intreees vere-a nut ellooed here-a und ere-a lefft oooot.
 ShareImportShownNote	Gooerded oopshuns (send, ect, heede-a nemes) stert oonteecked. Reed zee rest:
 ShareImportTitle	Impurt setteengs
@@ -3481,6 +3484,10 @@ ShareSave	Sefe-a...
 ShareShownBySize	Nut shoon here-a, tuu lung (%num1% bytes); it cumes in es it is.
 ShareShownNote	These-a huld text sumeune-a typed. Reed them beffure-a yuoo shere-a zee ffeele-a:
 ShareTitle	Ixpurt setteengs
+ShareToolboxAsk	Eden ffuoond GWToolbox setteengs oon thees cumpooter. Impurt zeem? Yuoo see-a ifery chunge-a ffurst, und GWToolbox's oovn ffeeles stey es they ere-a. Yuoo cun elsu du thees leter in zee Oopshuns. Bork bork bork!
+ShareToolboxLater	Nut noo
+ShareToolboxNone	Zeere-a ere-a nu GWToolbox setteengs in thees ffulder.
+ShareToolboxNothing	Zeere-a is nutheeng tu impurt: Eden elreedy hes zeese-a setteengs.
 ShareUndoAsk	Poot beck zee setteengs es they vere-a beffure-a zee lest impurt? Chunges mede-a seence-a thee ere-a lust. Oopshuns und leests cume-a beck noo; booeelds, merkers, hutkeys, leyuoot und key beends et zee next stert. Bork bork bork!
 ShareUndoNone	There-a is nu impurt tu oondu.
 ShareUndoYes	Oondu

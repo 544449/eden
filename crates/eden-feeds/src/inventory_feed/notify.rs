@@ -353,10 +353,14 @@ impl InventoryHost {
             }
         };
         // The storage window: tabs, moves within a pane, drags out of it.
+        let pane_before = self.open_storage_pane();
         let n = match self.storage.as_mut().map(|s| s.notify(tree, n)) {
             Some(StorageNotify::Pass(n)) => n,
             None => n,
             Some(StorageNotify::Consumed) => {
+                if self.open_storage_pane() != pane_before {
+                    self.keep_storage_pane();
+                }
                 self.refresh_storage(tree);
                 return None;
             }

@@ -334,6 +334,7 @@ mod tests {
                 far: 48_000.0,
             },
             viewpoint: None,
+            viewpoint_plane: 0,
             own: None,
             agents: vec![TagAgent {
                 id: 7,

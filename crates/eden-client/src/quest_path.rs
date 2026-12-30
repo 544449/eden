@@ -31,6 +31,9 @@
 //! - **`map_to`'s marker.** GWToolbox routes to the destination map's world-map label point
 //!   (`GetMapMarkerWorldPos`); Eden routes to the map itself ([`RouteGoal::at`] `None`, its
 //!   arrival portal).
+//! - **A goal on ground nobody can reach** ([`RouteOutcome::Found`]'s `moved`): the path ends
+//!   at the closest point that can be reached. The goal kept here stays the marker's own, so a
+//!   moved marker and a late answer are told as for any other goal.
 //! - The calculation id is per [`QuestPaths`] (GWToolbox's is global); a removed path's id is
 //!   never reused, so a late answer for it finds nothing.
 //!
@@ -492,7 +495,13 @@ impl QuestPath {
                 self.cross_map = true;
                 self.recalculate_world(f.from, cx);
             }
-            Answer::Route(RouteOutcome::Found { mut legs, .. }) => {
+            Answer::Route(RouteOutcome::Found {
+                mut legs, moved, ..
+            }) => {
+                // The planner keeps the moved goal: the next re-plans on this map go to it.
+                if moved.is_some() && matches!(f.goal, Target::Here(_)) {
+                    self.cross_map = false;
+                }
                 let here = if legs.first().is_some_and(|l| l.map == cx.here) {
                     legs.remove(0).points
                 } else {

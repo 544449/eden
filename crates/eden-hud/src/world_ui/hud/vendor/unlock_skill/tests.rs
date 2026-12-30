@@ -75,11 +75,54 @@ fn a_list_pumped_before_its_page_fills_it() {
     assert_eq!(entries(&host), Some(0), "an earlier frame's list");
 }
 
-/// The Priest's `196`, then `195 {14}`, `{15}`, `{16}`: the skill page opens
-/// with three tabs, Unlock Hero / Unlock Item / Unlock Skill, the skill one
-/// active; the order follows arrival, and a `14` after `16` keeps the page.
-/// Fails when `14` / `15` are left to the merchant session (no tabs; the page
-/// dropped).
+/// The dialog opens on the first service offered, whichever it is, and the
+/// later ones only add tabs; one that offers heroes or items alone has its
+/// window too. **Fails if** only `16` opens the window, or a later service
+/// takes the page shown.
+#[test]
+fn the_first_service_opens_the_window_on_its_page() {
+    use eden_client::inventory::naming::NoTables;
+    use eden_link::game::{CharacterMisc, ItemMessage};
+    let cases: [(&[u8], u8); 5] = [
+        (&[14], 14),
+        (&[15], 15),
+        (&[14, 15, 16], 14),
+        (&[15, 16], 15),
+        (&[16, 14], 16),
+    ];
+    let mut tree = tree();
+    let mut host = super::super::VendorHost::default();
+    // One dialog after another over the same window.
+    for (services, first) in cases {
+        host.pump(&ItemMessage::Service(CharacterMisc::ServiceBegin {
+            agent: 3,
+        }));
+        for &transaction in services {
+            host.pump(&ItemMessage::Service(CharacterMisc::ServiceBasic {
+                transaction,
+                value: 0,
+            }));
+        }
+        host.frame(
+            &mut tree,
+            None,
+            &mut StringService::unavailable(),
+            &eden_feeds::inventory_feed::InventoryHost::default(),
+            |_| None,
+            &NoTables,
+        );
+        assert_eq!(host.unlock.shown_service(), first, "{services:?}");
+        let w = host.unlock.window().expect("open");
+        assert_eq!(w.tab_frames().len(), services.len(), "{services:?}");
+        assert_eq!(w.hero_page().shown(&tree), first == 14, "{services:?}");
+        assert_eq!(w.item_page().shown(&tree), first == 15, "{services:?}");
+    }
+}
+
+/// The Priest's `196`, then `195 {14}`, `{15}`, `{16}`: three tabs, Unlock
+/// Hero / Unlock Item / Unlock Skill, the first active; the order follows
+/// arrival, and a `14` after `16` keeps the page. Fails when `14` / `15` are
+/// left to the merchant session (no tabs; the page dropped).
 #[test]
 fn the_priest_s_services_are_the_dialog_s_tabs() {
     use eden_link::game::{CharacterMisc, ItemMessage};
@@ -102,7 +145,7 @@ fn the_priest_s_services_are_the_dialog_s_tabs() {
         None,
     );
     assert_eq!(view.tabs, [0x8d6e, 0x42f, 0x435]);
-    assert_eq!(view.active_tab, 2);
+    assert_eq!(view.active_tab, 0);
 
     for m in [&begin, &basic(16), &basic(14)] {
         host.pump(m);

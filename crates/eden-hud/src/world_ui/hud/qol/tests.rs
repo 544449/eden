@@ -38,6 +38,7 @@ fn view_of(agents: Vec<TagAgent>) -> TagView {
             far: 48_000.0,
         },
         viewpoint: None,
+        viewpoint_plane: 0,
         own: None,
         agents,
         table: Vec::new(),

@@ -1063,6 +1063,14 @@ impl WorldUi {
             .is_some_and(|a| self.qol_badges_of(a).melandrus_accord())
     }
 
+    /// The played character is in Reforged Mode.
+    pub(in crate::world_ui) fn qol_reforged(&self) -> bool {
+        self.party_host.controlled().is_some_and(|a| {
+            self.qol_badges_of(a)
+                .has(eden_client::qol::beta_modes::Badge::Reforged)
+        })
+    }
+
     /// GWToolbox's Enemy Window and Bonds widget, each frame
     /// after the name tags (`sink` keeps the enemies' names; `view`: the
     /// drawn agents).

@@ -234,6 +234,122 @@ fn the_priest_draws_every_service_tab() {
     }
 }
 
+/// The trainer's page: Goodbye right of Buy at the bottom, the cost on them,
+/// the list from the top to just over it. **Fails if** room is kept for the
+/// Priest's help, balance or buttons.
+#[test]
+fn the_trainer_s_page_is_list_cost_and_buttons() {
+    let r = trainer_layout(Rect::new(0.0, 0.0, 350.0, 510.0), 12.0, 24.0);
+    assert_eq!(r.exit, Rect::new(250.0, 478.0, BUTTON_W, 32.0));
+    assert_eq!(r.buy, Rect::new(150.0, 478.0, BUTTON_W, 32.0));
+    assert_eq!(r.cost, Rect::new(0.0, 464.0, 350.0, 14.0));
+    assert_eq!(r.list, Rect::new(0.0, 0.0, 350.0, 462.0));
+}
+
+/// The trainer's window hides the Priest's parts and shows its own cost line,
+/// which follows the price; one tab draws no strip; a known row says so and an
+/// unlocked one keeps its stats; Buy and Goodbye report. **Fails if** the
+/// Priest's help shows, the cost line keeps the old price, or an unlocked
+/// skill loses its costs.
+#[test]
+fn the_trainer_s_window_shows_the_cost_and_no_priest_parts() {
+    use super::super::super::skills_window::SkillView;
+    use eden_client::skillbar::SkillId;
+    let mut t = crate::game::test_support::tree([1280, 800]);
+    let row = |id: u32, status: u32| RowView {
+        skill: SkillView {
+            skill: SkillId(id),
+            row: eden_client::skillbar::data::SkillRow::default(),
+            energy: 0,
+            icon: None,
+            locked: false,
+        },
+        selected: id == 1,
+        status: Some(StringKey::Id(status)),
+    };
+    let mut view = UnlockSkillView {
+        groups: vec![GroupRows {
+            key: 8,
+            heading: StringKey::Id(0x1008),
+            open: true,
+            rows: vec![row(1, 0x387), row(2, 0x388)],
+        }],
+        tabs: vec![trainer_text::CAPTION],
+        ..UnlockSkillView::empty()
+    };
+    let mut w = UnlockSkillWindow::open_trainer(&mut t, None, &view, Training::new(50, 1, 50));
+    let line = w.training.expect("the cost line");
+    assert!(t.visible(line));
+    let hidden: Vec<FrameId> = [w.help, w.balance, w.cost]
+        .into_iter()
+        .chain(w.professions.iter().map(|&(_, id)| id))
+        .collect();
+    assert!(hidden.iter().all(|&id| !t.visible(id)));
+    assert!(t.visible(w.list) && t.visible(w.buy));
+    let status = |t: &mut Tree, id| t.control_mut::<SkillEntry>(id).and_then(|e| e.status());
+    let (known, unlocked) = (w.rows[1].0, w.rows[2].0);
+    assert_eq!(status(&mut t, known), Some(StringKey::Id(0x387)));
+    assert_eq!(status(&mut t, unlocked), None);
+    let (buy, exit) = (w.buy, w.exit);
+    assert_eq!(
+        w.notify(&mut t, Notify::Activated(buy)),
+        UnlockSkillNotify::Consumed,
+        "greyed"
+    );
+    view.buy_enabled = true;
+    let dearer = Training::new(1_000, 0, 50);
+    w.update_trainer(&mut t, &view, dearer);
+    assert_eq!(
+        t.control_mut::<CostLine>(line).map(|l| l.cost()),
+        Some(dearer)
+    );
+    assert_eq!(
+        w.notify(&mut t, Notify::Activated(buy)),
+        UnlockSkillNotify::Buy
+    );
+    assert_eq!(
+        w.notify(&mut t, Notify::Activated(exit)),
+        UnlockSkillNotify::Exit
+    );
+}
+
+/// The hovered entry names its skill, for the tip; a header names none.
+/// **Fails if** the hover is not matched to the row.
+#[test]
+fn the_hovered_row_names_its_skill() {
+    use super::super::super::GameInput;
+    use super::super::super::skills_window::SkillView;
+    use eden_client::skillbar::SkillId;
+    let mut t = crate::game::test_support::tree([1280, 800]);
+    let view = UnlockSkillView {
+        groups: vec![GroupRows {
+            key: 8,
+            heading: StringKey::Id(0x1008),
+            open: true,
+            rows: vec![RowView {
+                skill: SkillView {
+                    skill: SkillId(7),
+                    row: eden_client::skillbar::data::SkillRow::default(),
+                    energy: 0,
+                    icon: None,
+                    locked: false,
+                },
+                selected: false,
+                status: None,
+            }],
+        }],
+        ..UnlockSkillView::empty()
+    };
+    let w = UnlockSkillWindow::open_trainer(&mut t, None, &view, Training::new(50, 1, 50));
+    let over = |t: &mut Tree, k: usize| {
+        let r = t.abs_rect(w.rows[k].0).expect("rect");
+        t.input(GameInput::PointerMoved([r.x + r.w * 0.5, r.y + r.h * 0.5]));
+        w.hovered_skill(t).map(|(s, _)| s)
+    };
+    assert_eq!(over(&mut t, 1), Some(SkillId(7)));
+    assert_eq!(over(&mut t, 0), None);
+}
+
 /// The skill list carries the Skills window's sort and
 /// view buttons at its top right (view rightmost, sort left of it, the
 /// title left of both); a press on sort opens its menu under the button,

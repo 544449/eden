@@ -128,6 +128,20 @@ impl TitlesHost {
         self.dirty |= self.book.apply(update);
     }
 
+    /// `90`: the player's row is emptied.
+    pub(crate) fn blank_player(&mut self, player: u32) {
+        if let Ok(player) = u16::try_from(player) {
+            self.book.blank_player(player);
+            self.dirty = true;
+        }
+    }
+
+    /// `409`: a new instance's players.
+    pub(crate) fn new_instance(&mut self) {
+        self.book.new_instance();
+        self.dirty = true;
+    }
+
     /// Whether a title was maxed since the last call.
     pub(crate) fn take_maxed(&mut self) -> bool {
         std::mem::take(&mut self.maxed)

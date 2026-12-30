@@ -22,8 +22,8 @@ use super::shot_names::{
     SALVAGE_ALL_RUNNING_PAGE, SALVAGE_TIP_PAGE, SELECTED_PAGE_HOVER, SHOT_MATCH_COLOUR,
     SHOT_UPTIMES_MS, SKILLS_ALL_ATTRIBS_PAGE, SKILLS_DESCRIBED_PAGE, SKILLS_MENU_PAGE,
     SKILLS_SORT_PAGE, SKILLS_TEMPLATE_LINK_PAGE, SKILLS_TEMPLATES_LOAD_PAGE, SKILLS_TEMPLATES_PAGE,
-    SKILLS_TEMPLATES_RENAME_PAGE, SKILLS_WINDOW_PAGE, TITLE_TRACK_PAGE, TRANSACT_PAGE,
-    TRANSACT_RUNNING_PAGE, doll_held_slots, doll_worn_kind,
+    SKILLS_TEMPLATES_RENAME_PAGE, SKILLS_WINDOW_PAGE, TITLE_TRACK_PAGE, TRAINER_PAGE,
+    TRAINER_SHORT_PAGE, TRANSACT_PAGE, TRANSACT_RUNNING_PAGE, doll_held_slots, doll_worn_kind,
 };
 use eden_client::agent_model::AgentKind;
 use eden_client::skill::SkillData;
@@ -193,6 +193,10 @@ pub(super) const DAILY_NICHOLAS_PAGE: &str = "daily_quests_nicholas_menu";
 pub(super) const SHARE_EXPORT_PAGE: &str = "share_export";
 /// The settings share's import window over an invented plan.
 pub(super) const SHARE_IMPORT_PAGE: &str = "share_import";
+/// The import window over an invented `GWToolbox` plan.
+pub(super) const SHARE_TOOLBOX_IMPORT_PAGE: &str = "share_toolbox_import";
+/// The first start's question about `GWToolbox`'s settings.
+pub(super) const SHARE_TOOLBOX_PAGE: &str = "share_toolbox_ask";
 /// The Daily Quests window with today's Zaishen Mission's menu open.
 pub(super) const DAILY_MENU_PAGE: &str = "daily_quests_menu";
 /// The Armory with the Head section's first piece's menu open.
@@ -654,6 +658,8 @@ impl WorldUi {
             ENTER_PROMPT_PAGE => self.enter.open_shot(tree),
             SHARE_EXPORT_PAGE => self.share.open_shot(tree),
             SHARE_IMPORT_PAGE => self.share.open_import_shot(tree),
+            SHARE_TOOLBOX_IMPORT_PAGE => self.share.open_toolbox_shot(tree),
+            SHARE_TOOLBOX_PAGE => self.share.ask_toolbox(tree),
             _ => return false,
         }
         true
@@ -672,6 +678,8 @@ impl WorldUi {
             self.open_priest_items_shot(tree, false);
         } else if name == PRIEST_HEROES_PAGE {
             self.open_priest_items_shot(tree, true);
+        } else if name == TRAINER_PAGE || name == TRAINER_SHORT_PAGE {
+            self.open_trainer_shot(name == TRAINER_SHORT_PAGE);
         } else {
             return false;
         }

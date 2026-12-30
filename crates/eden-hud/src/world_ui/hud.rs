@@ -106,7 +106,7 @@ pub struct HudHost {
     /// The party window while observing (`observe_switch`).
     observe_switch: observe_switch::ObserveSwitchHost,
     /// The merchant window (`vendor`).
-    vendor: vendor::VendorHost,
+    pub(super) vendor: vendor::VendorHost,
     /// The salvage window (`salvage`).
     salvage: salvage::SalvageHost,
     /// The upgrade session and window (`upgrade`).

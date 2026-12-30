@@ -22,6 +22,7 @@ mod eden_marks;
 mod import;
 #[cfg(test)]
 mod tests;
+pub mod toolbox;
 
 pub use import::{
     Chosen, ImportChoice, ImportError, ImportPlan, MAX_IMPORT_BYTES, MAX_VALUE_CHARS, PrefChange,
@@ -245,6 +246,7 @@ pub const CLIENT_MARKS: &[(PrefId, Mark)] = &[
     (PrefId::Value(value::PREGAME_SCENE), Mark::Yes),
     (PrefId::Value(value::FLOATER_SCALE), Mark::Yes),
     (PrefId::Value(value::INVENTORY_BAG), Mark::Yes),
+    (PrefId::Value(value::STORAGE_BAG_PAGE), Mark::Yes),
     (PrefId::Value(value::SEALED_SEED), Mark::No),
     (PrefId::Value(value::CAMERA_FOV), Mark::Yes),
     (PrefId::Value(value::CAMERA_ROTATION_SPEED), Mark::Yes),
