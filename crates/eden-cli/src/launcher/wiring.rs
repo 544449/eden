@@ -1886,6 +1886,12 @@ impl<R: Runners> LauncherHandler for Wiring<R> {
         }
     }
 
+    #[cfg(target_os = "macos")]
+    fn macos_loop_ended(&mut self) {
+        crate::exit_log::record(&format_args!("exit (macOS event loop ended)"));
+        super::crash::orderly_exit();
+    }
+
     fn close_requested(&mut self) -> LauncherAction {
         LauncherAction::Exit
     }
