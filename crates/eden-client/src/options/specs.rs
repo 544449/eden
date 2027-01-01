@@ -309,6 +309,10 @@ pub const SPECS: &[PrefSpec] = &[
     eden(EdenPref::AoHalf, "EdenAoHalf", 1, Domain::Bool),
     // OURS, off. The name is from when it was one of Day and Night's.
     eden(EdenPref::ScreenLight, "EdenDayNightScreenLight", 0, Domain::Bool),
+    // OURS, off.
+    eden(EdenPref::TracedSound, "EdenTracedSound", 0, Domain::Bool),
+    eden(EdenPref::TracedEcho, "EdenTracedEcho", 100, Domain::Range(0, 400)),
+    eden(EdenPref::TracedMuffle, "EdenTracedMuffle", 100, Domain::Range(0, 200)),
     // The environment probe: OURS, off.
     eden(EdenPref::ReflectionProbe, "EdenReflectionProbe", 0, Domain::Bool),
     // OURS, on.

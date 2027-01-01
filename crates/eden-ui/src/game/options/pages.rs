@@ -28,6 +28,8 @@ use eden_client::options::{PrefId, enum_pref, flag, value};
 pub enum Text {
     /// A client string (the coded text id).
     Client(u32),
+    /// A client string with another in its `%str1%`.
+    ClientWith(u32, u32),
     /// One of Eden's strings.
     Eden(EdenText),
 }
@@ -637,10 +639,12 @@ const SOUND: &[Row] = &[
     slider("SliderEffects", 0x584, value::VOL_EFFECT, 0, 100),
     slider("SliderDialog", 0x9731, value::VOL_DIALOG, 0, 100),
     slider("SliderUi", 0x9732, value::VOL_UI, 0, 100),
-    check_inv("CheckMuteInBackground", 0xc56f, flag::SOUND_GLOBAL_FOCUS),
     slider("SliderSoundQuality", 0x586, value::SOUND_QUALITY, 0, 4),
+    check_inv("CheckMuteInBackground", 0xc56f, flag::SOUND_GLOBAL_FOCUS),
     check("CheckSoftware3d", 0x1_3704, flag::SOUND_SOFTWARE_3D),
     check("CheckOptimizeStereo", 0x1_4614, flag::SOUND_OPTIMIZE_STEREO),
+    // "Speaker Configuration: Stereo": Eden mixes to two channels.
+    Row::Note(Text::ClientWith(0x1_460e, 0x1_460f)),
     button("BtnResetAll", 0x16, Action::SoundDefaults),
 ];
 
@@ -743,6 +747,20 @@ const fn page(tab: u32, in_world_only: bool, rows: &'static [Row]) -> Page {
         tab: c(tab),
         in_world_only,
         rows,
+    }
+}
+
+/// The client's Sound tab, whose rows [`super::layout`] sets as the client's.
+pub const SOUND_TAB: usize = 2;
+
+/// The words under a slider's label, over its left and right ends.
+pub(super) fn slider_ends(row: Row) -> Option<[Text; 2]> {
+    match row {
+        Row::Slider {
+            pref: PrefId::Value(value::SOUND_QUALITY),
+            ..
+        } => Some([c(0xc56d), c(0xc56e)]),
+        _ => None,
     }
 }
 

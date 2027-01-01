@@ -256,6 +256,8 @@ struct Built {
     control: Option<FrameId>,
     /// A slider's value label ([`values`]).
     value: Option<FrameId>,
+    /// The words over a slider's two ends ([`pages::slider_ends`]).
+    ends: Option<[FrameId; 2]>,
 }
 
 /// The open window.

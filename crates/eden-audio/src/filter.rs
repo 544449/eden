@@ -67,11 +67,111 @@ impl LowPass {
     }
 }
 
+/// The pitch [`air_loss_db`] is told at, Hz.
+const AIR_HZ: f32 = 4000.0;
+/// What a metre of air takes there, dB (ISO 9613-1, 20 °C, half humid); the
+/// loss grows with the pitch's square, as the cascade's does.
+const AIR_DB_M: f32 = 0.0297;
+/// The most a voice loses there, dB.
+const AIR_MOST_DB: f32 = 40.0;
+/// Per-frame smoothing toward the target (as the mixer's gains).
+const AIR_SMOOTHING: f32 = 1.0 / 256.0;
+
+/// What the air takes at 4 kHz, dB, from a sound `units` from the listener.
+/// The first [`crate::listener::LISTENER_PULLBACK`] are free: the listener
+/// stands that far behind the character, whose own sounds stay whole.
+#[must_use]
+pub fn air_loss_db(units: f32) -> f32 {
+    let metres = (units - crate::listener::LISTENER_PULLBACK) * crate::acoustics::METRES_PER_UNIT;
+    (metres * AIR_DB_M).clamp(0.0, AIR_MOST_DB)
+}
+
+/// (OURS, traced sound): the air between a voice and the listener, the
+/// cascade at a cutoff that moves with the distance.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct Air {
+    pass: LowPass,
+    target: f32,
+}
+
+impl Air {
+    /// The air that takes `loss_db` at 4 kHz, at once.
+    pub(crate) fn new(loss_db: f32, sample_rate: u32) -> Self {
+        let a = Self::coefficient(loss_db, sample_rate);
+        Self {
+            pass: LowPass {
+                a,
+                z: [[0.0; 2]; STAGES],
+                primed: false,
+            },
+            target: a,
+        }
+    }
+
+    /// A stage loses `10·log10(1 + (f / f0)²)`, the pair twice that; 1 (all
+    /// passes) for no loss.
+    fn coefficient(loss_db: f32, sample_rate: u32) -> f32 {
+        #[expect(clippy::cast_precision_loss, reason = "an audio sample rate")]
+        let fs = sample_rate.max(1) as f32;
+        let ratio = (10.0_f32.powf(loss_db.max(0.0) / 20.0) - 1.0).sqrt();
+        if ratio > 0.0 {
+            1.0 - (-std::f32::consts::TAU * AIR_HZ / ratio / fs).exp()
+        } else {
+            1.0
+        }
+    }
+
+    /// Moves to `loss_db`.
+    pub(crate) fn set(&mut self, loss_db: f32, sample_rate: u32) {
+        self.target = Self::coefficient(loss_db, sample_rate);
+    }
+
+    /// One stereo frame.
+    pub(crate) fn process(&mut self, frame: (f32, f32)) -> (f32, f32) {
+        self.pass.a += (self.target - self.pass.a) * AIR_SMOOTHING;
+        self.pass.process(frame)
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::LowPass;
+    use super::{Air, LowPass, air_loss_db};
 
     const RATE: u32 = 48_000;
+
+    /// What `air` takes from a sine at `freq`, dB, once settled.
+    fn lost(air: &mut Air, freq: f32) -> f32 {
+        let (mut before, mut after) = (0.0_f32, 0.0_f32);
+        for n in 0..RATE {
+            #[expect(clippy::cast_precision_loss, reason = "a sample index")]
+            let x = (std::f32::consts::TAU * freq * n as f32 / RATE as f32).sin();
+            let y = air.process((x, x)).0;
+            if n > 24_000 {
+                before += x * x;
+                after += y * y;
+            }
+        }
+        10.0 * (before / after).log10()
+    }
+
+    /// The air takes nothing near, then more with the distance and the
+    /// pitch, about the published loss. **Fails if** near sounds are dulled,
+    /// or far ones lose their mids.
+    #[test]
+    fn air_takes_the_highs_with_the_distance() {
+        assert!(air_loss_db(300.0).abs() < 1e-6);
+        let at = |units: f32, freq| lost(&mut Air::new(air_loss_db(units), RATE), freq);
+        assert!(at(300.0, 8000.0).abs() < 0.01);
+        // 4297 units: 100 m past the free stretch.
+        let (one, four, eight) = (at(4297.0, 1000.0), at(4297.0, 4000.0), at(4297.0, 8000.0));
+        assert!(one < 0.5, "{one}");
+        assert!((2.0..4.0).contains(&four), "{four}");
+        assert!((6.0..11.0).contains(&eight), "{eight}");
+        // Moved, it arrives where a new one starts.
+        let mut moved = Air::new(0.0, RATE);
+        moved.set(air_loss_db(4297.0), RATE);
+        assert!((lost(&mut moved, 8000.0) - eight).abs() < 0.05);
+    }
 
     /// The steady gain of a sine at `freq` through a fresh filter at `cutoff`,
     /// measured after the start-up has settled.

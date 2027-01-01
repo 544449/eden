@@ -28,6 +28,7 @@
 //!
 //! Behaviour follows the client's.
 
+pub mod acoustics;
 pub mod block;
 pub mod decode;
 mod decode_worker;

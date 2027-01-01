@@ -160,6 +160,10 @@ const OPTIONS_TABS: [OptionsTab; 39] = [
 pub(super) const WEATHER_END_PAGE: &str = "options_eden_graphics_weather_end";
 /// Control at its end: the pad rows.
 pub(super) const CONTROL_PAD_PAGE: &str = "options_control_pad";
+/// The client's Sound page, and at its end.
+pub(super) const SOUND_PAGE: &str = "options_sound";
+/// See [`SOUND_PAGE`].
+pub(super) const SOUND_END_PAGE: &str = "options_sound_end";
 /// Trackers > Latency (the widget's place and lock rows).
 pub(super) const LATENCY_PAGE: &str = "options_eden_trackers_latency";
 /// General > Text-to-speech at its end.
@@ -329,6 +333,13 @@ impl WorldUi {
         if name == CONTROL_PAD_PAGE {
             self.open_options_shot(tree, CONTROL_TAB, None);
             self.options.hold_at_end();
+            return;
+        }
+        if name == SOUND_PAGE || name == SOUND_END_PAGE {
+            self.open_options_shot(tree, eden_ui::game::options::pages::SOUND_TAB, None);
+            if name == SOUND_END_PAGE {
+                self.options.hold_at_end();
+            }
             return;
         }
         // Graphics > Weather at its end (the climates).

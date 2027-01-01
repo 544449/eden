@@ -135,6 +135,10 @@ pub const SETTINGS: &[Setting] = &[
     setting(EdenPref::HeroFlagNumbers, Category::Interface, PARTY, EdenText::OptionsHeroFlagNumbers, CHECK, Origin::Eden),
     // (OURS): the login screen's logo row;
     // a click on the logo cycles it too.
+    // OURS, the sound traced through the map.
+    Setting { keywords: &["sound", "audio", "ray", "reverb", "echo", "occlusion", "muffle"], ..setting(EdenPref::TracedSound, Category::Interface, EDEN_INTERFACE, EdenText::OptionsTracedSound, CHECK, Origin::Eden) },
+    Setting { keywords: &["sound", "audio", "reverb"], ..setting(EdenPref::TracedEcho, Category::Interface, EDEN_INTERFACE, EdenText::OptionsTracedEcho, slider(0, 400), Origin::Eden) },
+    Setting { keywords: &["sound", "audio", "occlusion"], ..setting(EdenPref::TracedMuffle, Category::Interface, EDEN_INTERFACE, EdenText::OptionsTracedMuffle, slider(0, 200), Origin::Eden) },
     setting(EdenPref::LoginLogo, Category::Interface, EDEN_INTERFACE, EdenText::OptionsLoginLogo, slider(0, 7), Origin::Eden),
     // GWToolbox's `PartyWindowModule` "Add custom sorting to party window".
     setting(EdenPref::PartySort, Category::Interface, PARTY, EdenText::OptionsPartySort, CHECK, gwtb("PartyWindowModule.cpp")),

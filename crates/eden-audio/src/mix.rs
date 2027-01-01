@@ -89,6 +89,8 @@ pub(crate) enum Command {
     /// The voice's occlusion muffle, low and high gains
     /// (`crate::occlusion::Shelf`).
     Occlusion { slot: u16, lf: f32, hf: f32 },
+    /// What the air takes from the voice at 4 kHz, dB (`crate::filter::Air`).
+    Air { slot: u16, loss_db: f32 },
     /// The voice's send into the reverb bus, a gain (`crate::reverb_dsp`).
     RoomSend { slot: u16, gain: f32 },
     /// The listener reverb in force.
@@ -139,6 +141,8 @@ struct Slot {
     lowpass: Option<crate::filter::LowPass>,
     /// The occlusion muffle, from the voice's first occlusion on.
     shelf: Option<crate::occlusion::Shelf>,
+    /// The air in between, from the voice's first loss on.
+    air: Option<crate::filter::Air>,
 }
 
 impl Slot {
@@ -164,6 +168,7 @@ impl Slot {
             ts: 0.0,
             lowpass: None,
             shelf: None,
+            air: None,
         }
     }
 
@@ -191,6 +196,10 @@ impl Slot {
         };
         let (l, r) = match self.shelf.as_mut() {
             Some(s) => s.process((l, r)),
+            None => (l, r),
+        };
+        let (l, r) = match self.air.as_mut() {
+            Some(air) => air.process((l, r)),
             None => (l, r),
         };
         self.gl += (self.tl - self.gl) * GAIN_SMOOTHING;
@@ -456,6 +465,14 @@ impl MixSource {
                     }
                 }
                 Command::Listener(params) => self.reverb.set(&params),
+                Command::Air { slot, loss_db } => {
+                    let out_rate = self.out_rate;
+                    if let Some(s) = self.slots.get_mut(usize::from(slot)) {
+                        s.air
+                            .get_or_insert_with(|| crate::filter::Air::new(loss_db, out_rate))
+                            .set(loss_db, out_rate);
+                    }
+                }
                 Command::Occlusion { slot, lf, hf } => {
                     let out_rate = self.out_rate;
                     if let Some(s) = self.slots.get_mut(usize::from(slot)) {

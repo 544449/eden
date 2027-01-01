@@ -66,6 +66,25 @@ pub const LF_RATIO: f32 = 0.25;
 pub trait SightRay {
     /// The first hit's share of the segment, `0..=1`.
     fn hit_fraction(&mut self, from: Vec3, to: Vec3, mask: u32) -> Option<f32>;
+
+    /// The map's surfaces within `radius` of `centre`, for the traced sound
+    /// (`crate::acoustics`), taken later on its worker. None by default:
+    /// everything is heard clear.
+    fn surfaces(&self, _centre: Vec3, _radius: f32) -> crate::acoustics::Take {
+        crate::acoustics::Take(Box::new(Vec::new))
+    }
+
+    /// Whether `at` is beneath the ground, which [`Self::surfaces`] then
+    /// leaves out.
+    fn under_ground(&self, _at: Vec3) -> bool {
+        false
+    }
+
+    /// Another number once [`Self::surfaces`] would answer differently at
+    /// one place: another map, a door moved.
+    fn surfaces_version(&self) -> u64 {
+        0
+    }
 }
 
 /// The occluded level at squared distance `d_sq`.

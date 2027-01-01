@@ -806,7 +806,7 @@ fn agents_on(
         inner: Some(Inner {
             terrain: terrain.clone(),
             loader: std::sync::Arc::new(loader),
-            pick,
+            pick: pick.map(std::sync::Arc::new),
             marker_model,
             ground: maps.footprint_ground(file_id),
             live: RefCell::new(live),

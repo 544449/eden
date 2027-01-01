@@ -1,0 +1,18 @@
+[package]
+name = "bevy-raytraced-audio"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/sagan-software/bevy-raytraced-audio"
+rust-version = "1.97.1"
+description = "CPU ray-traced acoustic propagation (Eden: the 3D core only)"
+publish = false
+
+[dependencies]
+
+# What only the 2D half and the threading used is kept as upstream has it.
+[lints.rust]
+dead_code = "allow"
+
+# The unit tests beside the sources are upstream's; Eden's workspace does not run them.
+[workspace]

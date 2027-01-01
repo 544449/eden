@@ -18,3 +18,9 @@ eden-assets = { workspace = true }
 eden-math = { workspace = true }
 rodio = { workspace = true }
 rtrb = { workspace = true }
+bevy-raytraced-audio = { workspace = true }
+
+[dev-dependencies]
+eden-client = { workspace = true }
+eden-pathing = { workspace = true }
+eden-store = { workspace = true }

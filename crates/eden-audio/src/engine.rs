@@ -459,6 +459,72 @@ struct Script {
     late: Late,
 }
 
+/// The smallest change of a traced gain sent to the device.
+const MUFFLE_STEP: f32 = 0.004;
+
+/// Sends a voice's traced `gains`, under the global occlusion `cap` (mB), and
+/// answers their middle, which its reverb send goes by. Eased gains move every frame: only a step from `last`
+/// that can be heard goes to the mixer's ring.
+fn send_muffle(
+    device: &mut dyn SoundDevice,
+    voice: VoiceId,
+    (low, high): (f32, f32),
+    cap: i32,
+    last: &mut Option<(f32, f32)>,
+) -> f32 {
+    let (cap_low, cap_high) = crate::occlusion::Shelf::gains(cap);
+    let (low, high) = (low.min(cap_low), high.min(cap_high));
+    if last.is_none_or(|(l, h)| (l - low).abs() > MUFFLE_STEP || (h - high).abs() > MUFFLE_STEP) {
+        *last = Some((low, high));
+        device.update_muffle(voice, low, high);
+    }
+    (low * high).sqrt()
+}
+
+/// Sends a voice's volume (mB) and pan where they changed.
+fn send_mix(
+    device: &mut dyn SoundDevice,
+    voice: VoiceId,
+    (mb, pan): (i32, Option<f32>),
+    last_mb: &mut i32,
+    last_pan: &mut Option<f32>,
+) {
+    if *last_mb != mb {
+        *last_mb = mb;
+        device.update_volume(voice, mb);
+    }
+    if *last_pan != pan
+        && let Some(p) = pan
+    {
+        *last_pan = pan;
+        device.update_panning(voice, p);
+    }
+}
+
+/// The smallest change of the air's loss sent to the device, dB.
+const AIR_STEP_DB: f32 = 0.05;
+
+/// Sends what the air takes from a voice on its way to `ears` (`None`:
+/// nothing, the traced sound is off), when it differs from `last` by what
+/// can be heard, and its end.
+fn send_air(
+    device: &mut dyn SoundDevice,
+    voice: VoiceId,
+    info: &Info,
+    ears: Option<(crate::acoustics::Strength, Vec3)>,
+    last: &mut f32,
+) {
+    let loss =
+        ears.filter(|_| info.flags & flags::POSITIONAL != 0)
+            .map_or(0.0, |(strength, at)| {
+                strength.aired(crate::listener::distance_sq_between(at, info.position).sqrt())
+            });
+    if (loss - *last).abs() > AIR_STEP_DB || (loss <= 0.0 && *last > 0.0) {
+        *last = loss;
+        device.update_air(voice, loss);
+    }
+}
+
 /// What a sound is.
 enum Kind {
     /// A device voice.
@@ -470,6 +536,10 @@ enum Kind {
         /// The voice's EAX occlusion state and the last mB sent.
         occlusion: crate::occlusion::VoiceOcclusion,
         last_occlusion: i32,
+        /// The last traced gains sent; `None` while the occlusion is.
+        last_muffle: Option<(f32, f32)>,
+        /// The air's last loss sent, dB.
+        last_air: f32,
         /// The last reverb send sent, mB (`crate::device::room_send_millibels`).
         last_room: i32,
     },
@@ -547,6 +617,10 @@ pub struct SoundEngine {
     occlusion_rng: u32,
     /// The listener reverb and the global occlusion cap (`crate::reverb`).
     reverb: crate::reverb::ListenerReverb,
+    /// The traced sound, while it is on (`crate::acoustics`).
+    acoustics: Option<crate::acoustics::Acoustics>,
+    /// The traced room last pushed; `None` while the scripts' is in force.
+    traced_room: Option<crate::acoustics::Room>,
 }
 
 impl std::fmt::Debug for SoundEngine {
@@ -607,6 +681,8 @@ impl SoundEngine {
             due_scratch: Vec::new(),
             occlusion_rng: 0x9e37_79b9,
             reverb: crate::reverb::ListenerReverb::default(),
+            acoustics: None,
+            traced_room: None,
         };
         engine.load_tables();
         engine
@@ -987,6 +1063,22 @@ impl SoundEngine {
         })
     }
 
+    /// Turns the traced sound (**OURS**, `crate::acoustics`) on or off. On,
+    /// it takes the place of the client's occlusion test and reverb presets
+    /// while environmental effects are on and a map is loaded.
+    pub fn set_traced(&mut self, on: bool) {
+        if on != self.acoustics.is_some() {
+            self.acoustics = on.then(crate::acoustics::Acoustics::spawn).flatten();
+        }
+    }
+
+    /// How strong the traced sound is, while it is on.
+    pub const fn set_traced_strength(&mut self, strength: crate::acoustics::Strength) {
+        if let Some(acoustics) = self.acoustics.as_mut() {
+            acoustics.strength = strength;
+        }
+    }
+
     // ---- the per-frame sound update ---------------------------------------------
 
     /// Updates sound, once per frame. See the module docs.
@@ -1032,8 +1124,10 @@ impl SoundEngine {
         self.finish_decodes();
         self.check_for_deletion();
         self.update_scripts();
-        self.update_voices(dt, eax, sight.filter(|_| eax));
-        self.update_listener_reverb(eax);
+        let sight = sight.filter(|_| eax);
+        let traced = self.update_acoustics(dt, sight.as_deref());
+        self.update_voices(dt, eax, traced, sight);
+        self.update_listener_reverb(eax, traced);
         let mut music = std::mem::take(&mut self.music);
         let mut ctx = self.music_ctx(now);
         music.update(&mut ctx);
@@ -1535,6 +1629,8 @@ impl SoundEngine {
                     last_envelope: self.now,
                     occlusion: crate::occlusion::VoiceOcclusion::default(),
                     last_occlusion: 0,
+                    last_muffle: None,
+                    last_air: 0.0,
                     last_room: MIN_MILLIBELS,
                 },
                 priority,
@@ -1729,6 +1825,29 @@ impl SoundEngine {
         }
     }
 
+    /// The traced sound's frame. Whether it is in force: on, in a map.
+    fn update_acoustics(
+        &mut self,
+        dt: u32,
+        sight: Option<&dyn crate::occlusion::SightRay>,
+    ) -> bool {
+        let (Some(acoustics), Some(sight), Some(listener)) =
+            (self.acoustics.as_mut(), sight, self.listener.as_ref())
+        else {
+            return false;
+        };
+        let voices = self
+            .sounds
+            .iter()
+            .filter(|(_, s)| {
+                matches!(s.kind, Kind::Voice { .. }) && s.info.flags & flags::POSITIONAL != 0
+            })
+            .map(|(&handle, s)| (handle, s.info.position))
+            .collect();
+        acoustics.update(sight, listener.position, voices, (self.now, dt));
+        true
+    }
+
     /// Updates the envelopes; then every voice's computed volume and pan is
     /// pushed when it changed. Computed from a borrow of each voice, in place;
     /// no handle list, no `Info` clone.
@@ -1736,6 +1855,7 @@ impl SoundEngine {
         &mut self,
         dt: u32,
         eax: bool,
+        traced: bool,
         sight: Option<&mut dyn crate::occlusion::SightRay>,
     ) {
         let envelope_ms = quality_profile(self.quality).envelope_ms;
@@ -1751,8 +1871,13 @@ impl SoundEngine {
             listener,
             device,
             occlusion_rng,
+            acoustics,
             ..
         } = self;
+        let acoustics = acoustics.as_ref().filter(|_| traced);
+        let ears = acoustics
+            .map(|a| a.strength)
+            .zip(listener.as_ref().map(|l| l.position));
         // The per-voice occlusion, while on and
         // with a listener; the frame's ray count starts at 0.
         let mut frame = match (sight, listener.as_ref()) {
@@ -1767,7 +1892,7 @@ impl SoundEngine {
             }),
             _ => None,
         };
-        for sound in sounds.values_mut() {
+        for (&handle, sound) in sounds.iter_mut() {
             let Kind::Voice {
                 voice,
                 last_mb,
@@ -1775,6 +1900,8 @@ impl SoundEngine {
                 last_envelope,
                 occlusion,
                 last_occlusion,
+                last_muffle,
+                last_air,
                 last_room,
             } = &mut sound.kind
             else {
@@ -1783,14 +1910,24 @@ impl SoundEngine {
             let positional = sound.info.flags & flags::POSITIONAL != 0;
             // A voice's occlusion is its own or the global cap, whichever
             // is deeper.
-            let occluded = match frame.as_mut() {
-                Some(f) if positional => occlusion.step(sound.info.position, f).min(cap),
+            let muffle = acoustics.and_then(|a| a.gains(handle));
+            let occluded = match (muffle, frame.as_mut()) {
+                // The cap bounds the traced gains too; the reverb send
+                // follows their middle: less than the lows, or the echo of a
+                // muffled voice would drown it.
+                (Some(gains), _) => {
+                    let middle = send_muffle(device.as_mut(), *voice, gains, cap, last_muffle);
+                    crate::mixer::range_to_millibels(middle)
+                }
+                (None, Some(f)) if positional => occlusion.step(sound.info.position, f).min(cap),
                 _ => 0,
             };
-            if *last_occlusion != occluded {
+            if muffle.is_none() && (*last_occlusion != occluded || last_muffle.is_some()) {
                 *last_occlusion = occluded;
+                *last_muffle = None;
                 device.update_occlusion(*voice, occluded);
             }
+            send_air(device.as_mut(), *voice, &sound.info, ears, last_air);
             let effects = env
                 .categories
                 .resolve(sound.info.category)
@@ -1812,17 +1949,8 @@ impl SoundEngine {
                 *last_envelope = now;
                 new_pitch = step_envelopes(info, since);
             }
-            let (mb, pan) = voice_mix(mixer, &env.categories, listener.as_ref(), info);
-            if *last_mb != mb {
-                *last_mb = mb;
-                device.update_volume(voice, mb);
-            }
-            if *last_pan != pan
-                && let Some(p) = pan
-            {
-                *last_pan = pan;
-                device.update_panning(voice, p);
-            }
+            let mix = voice_mix(mixer, &env.categories, listener.as_ref(), info);
+            send_mix(device.as_mut(), voice, mix, last_mb, last_pan);
             if let Some(p) = new_pitch
                 && p > 0.0
             {
@@ -1838,9 +1966,12 @@ impl SoundEngine {
     /// script's preset weighted by its sound's play volume (the per-handle
     /// volume, [`Self::set_sound_volume`]); a changed listener goes to the
     /// device.
-    fn update_listener_reverb(&mut self, eax: bool) {
+    ///
+    /// While the traced sound is in force (`traced`), its room stands in for
+    /// the blend, which is still kept and comes back after it.
+    fn update_listener_reverb(&mut self, eax: bool, traced: bool) {
         let sounds = &self.sounds;
-        let push = self.reverb.update(eax, |h| match sounds.get(&h) {
+        let mut push = self.reverb.update(eax, |h| match sounds.get(&h) {
             Some(Sound {
                 kind: Kind::Script(s),
                 info,
@@ -1848,6 +1979,21 @@ impl SoundEngine {
             }) => Some((s.ctx.eax_preset(), info.extra)),
             _ => None,
         });
+        let room = self
+            .acoustics
+            .as_ref()
+            .filter(|_| traced)
+            .zip(self.listener.as_ref())
+            .and_then(|(a, listener)| a.room(listener));
+        if let Some(room) = &room {
+            push = None;
+            if self.traced_room.as_ref() != Some(room) {
+                self.device.update_traced_room(room);
+            }
+        } else if self.traced_room.is_some() && push.is_none() && eax {
+            push = Some(*self.reverb.current());
+        }
+        self.traced_room = room;
         if let Some(reverb) = push {
             tracing::debug!(
                 room = reverb.room,

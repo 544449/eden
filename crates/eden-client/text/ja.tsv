@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	各ウィンドウのタイトルバーに歯車ボタン�
 HintToolboxHideOnLoading	オン: ロード画面が Toolbox のウィンドウを覆います。オフ: その上に描かれたままです。
 HintToolboxShotExplorable	各ウィンドウのタイトルバーにカメラボタンを表示します。\nクリックするとそのウィンドウだけの PNG を Captures フォルダーに保存します。\nドキュメントやバグ報告用のスクリーンショット向けです。
 HintToolboxShotOutpost	各ウィンドウのタイトルバーにカメラボタンを表示します。\nクリックするとそのウィンドウだけの PNG を Captures フォルダーに保存します。\nドキュメントやバグ報告用のスクリーンショット向けです。
+HintTracedEcho	音のレイトレーシングでの広間や洞窟の反響の大きさです。0 で反響なしになります。
+HintTracedMuffle	音のレイトレーシングで、壁や丘の向こうの音と遠くの音がこもる強さです。0 でどちらもこもらなくなります。
+HintTracedSound	壁や丘、閉じた扉の向こうの音はこもり、広間や洞窟は実際の形に応じて響きます。サウンドページの環境効果が必要です。プロセッサーを少し使います。
 HintTradeClick	他のプレイヤーと取引するときは、通常アイテムをインベントリから取引ウィンドウへドラッグする必要があります。下のオプションを有効にすると簡単になります。
 HintTradeFeedAscalon	取引チャンネル表示中のみ。ゲームが既に表示している大火災前アスカロンのアメリカ第1区域を除く。
 HintTradeFeedKamadan	取引チャンネル表示中のみ。ゲームが既に表示しているカマダンのアメリカ第1区域を除く。
@@ -1941,7 +1944,10 @@ NestPartyWindow	パーティウィンドウ
 NestPathfinding	経路探索
 NestPriceChecker	価格チェック
 NestRenderer	レンダラー
+NestSalvage	鑑定と分解
+NestScreenshots	スクリーンショット
 NestServerInfo	サーバー情報
+NestShadows	影
 NestSkillMonitor	スキルモニター
 NestSkillbar	スキルバー
 NestSpeech	読み上げ
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	歯車を表示: 前哨地
 OptionsToolboxHideOnLoading	ロード画面で Toolbox を隠す
 OptionsToolboxShotExplorable	スクリーンショットボタンを表示: 探索地
 OptionsToolboxShotOutpost	スクリーンショットボタンを表示: 前哨地
+OptionsTracedEcho	音のレイトレーシング: 反響の強さ (%)
+OptionsTracedMuffle	音のレイトレーシング: こもりの強さ (%)
+OptionsTracedSound	音のレイトレーシング
 OptionsTradeFeedAscalon	大火災前アスカロン AE1 の取引チャットを自分の取引チャットに送る (ascalon.gwtoolbox.com に接続)
 OptionsTradeFeedKamadan	カマダン AE1 の取引チャットを自分の取引チャットに送る (kamadan.gwtoolbox.com に接続)
 OptionsTradeFilterAlerts	取引アラートを含むメッセージのみ表示

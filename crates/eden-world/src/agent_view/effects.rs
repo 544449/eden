@@ -280,7 +280,11 @@ pub fn take_step_sounds(content: Option<&crate::map_load::content::MapContent>) 
 /// The camera's `Sight` caster for the audio's
 /// occlusion rays (mask `0x1c`; terrain's `0x10` is not built,
 /// `camera::sight`), over the instance states the camera last synced.
-struct AudioSight<'a>(eden_client::walk::camera::sight::CameraSight<'a>);
+struct AudioSight<'a>(
+    eden_client::walk::camera::sight::CameraSight<'a>,
+    /// The map the traced sound takes its surfaces from.
+    &'a std::sync::Arc<eden_client::pick::MapPick>,
+);
 
 impl eden_audio::occlusion::SightRay for AudioSight<'_> {
     fn hit_fraction(
@@ -297,6 +301,37 @@ impl eden_audio::occlusion::SightRay for AudioSight<'_> {
             mask,
         )
     }
+
+    fn surfaces(&self, centre: eden_audio::Vec3, radius: f32) -> eden_audio::acoustics::Take {
+        use eden_audio::acoustics::{Material, Surface};
+        let (pick, state) = (std::sync::Arc::clone(self.1), self.0.state.to_vec());
+        eden_audio::acoustics::Take(Box::new(move || {
+            let near = pick.surfaces_near([centre.x, centre.y, centre.z], radius, &state);
+            let ground = near.ground.into_iter().map(|(corners, land)| Surface {
+                corners,
+                material: Material::of_land(land),
+            });
+            let solid = near.solid.into_iter().map(|corners| Surface {
+                corners,
+                material: Material::Wall,
+            });
+            ground.chain(solid).collect()
+        }))
+    }
+
+    fn under_ground(&self, at: eden_audio::Vec3) -> bool {
+        self.1.under_ground([at.x, at.y, at.z])
+    }
+
+    /// The map by where it is held, and every instance's state.
+    fn surfaces_version(&self) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        std::sync::Arc::as_ptr(self.1).hash(&mut h);
+        self.1.map_rect().map(f32::to_bits).hash(&mut h);
+        self.0.state.hash(&mut h);
+        h.finish()
+    }
 }
 
 /// `f` with the loaded map's sight test ([`AudioSight`]); `None` without a
@@ -306,14 +341,18 @@ pub fn with_audio_sight<R>(
     f: impl FnOnce(Option<&mut dyn eden_audio::occlusion::SightRay>) -> R,
 ) -> R {
     let inner = inner_of(content);
-    let Some((chunk, inner)) = inner.and_then(|i| Some((i.pick.as_ref()?.sight()?, i))) else {
+    let Some((pick, inner)) = inner.and_then(|i| Some((i.pick.as_ref()?, i))) else {
+        return f(None);
+    };
+    let Some(chunk) = pick.sight() else {
         return f(None);
     };
     let live = inner.live.borrow();
-    let mut sight = AudioSight(eden_client::walk::camera::sight::CameraSight {
+    let sight = eden_client::walk::camera::sight::CameraSight {
         chunk,
         state: live.sight.states(),
-    });
+    };
+    let mut sight = AudioSight(sight, pick);
     f(Some(&mut sight))
 }
 

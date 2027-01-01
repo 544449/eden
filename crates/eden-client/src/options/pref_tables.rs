@@ -1213,6 +1213,9 @@ impl EdenPref {
             Self::MainShowDayNight,
             Self::BreakoutDayNight,
             Self::ScreenLight,
+            Self::TracedSound,
+            Self::TracedEcho,
+            Self::TracedMuffle,
             // append new rows above this line
         ],
     ];

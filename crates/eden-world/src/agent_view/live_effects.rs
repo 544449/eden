@@ -149,7 +149,7 @@ impl Live {
         let Some(model) = loaded else {
             return;
         };
-        let Some(pick) = inner.pick.as_ref() else {
+        let Some(pick) = inner.pick.as_deref() else {
             tracing::debug!(effect, "world effect: no pick (ground) yet");
             return;
         };
@@ -499,7 +499,7 @@ impl Live {
                 return;
             }
         };
-        let Some(pick) = inner.pick.as_ref() else {
+        let Some(pick) = inner.pick.as_deref() else {
             tracing::warn!("projectile: no pick (ground) yet");
             return;
         };

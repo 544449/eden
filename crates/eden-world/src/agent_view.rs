@@ -172,7 +172,8 @@ pub struct Inner {
     /// Shared with the window's model worker ([`model_loads`]).
     loader: std::sync::Arc<AgentLoader>,
     /// The click pick's world, or `None` when it would not load.
-    pick: Option<MapPick>,
+    /// Shared with the traced sound's worker (`effects::AudioSight`).
+    pick: Option<std::sync::Arc<MapPick>>,
     /// The walk-target marker's model (9097), loaded once: its sequence and
     /// length make the ghost (`None`: the ghost has neither).
     marker_model: Option<AgentModel>,
@@ -782,7 +783,7 @@ impl Inner {
     fn simulate(&self, live: &mut Live, dt: f32) {
         let ground = eden_base::ground::Ground::of(&self.terrain);
         let height = |p: MapPoint| ground.position((p.x, p.y)).map(|[_, _, z]| z);
-        live.simulate(dt, self.pick.as_ref(), &height);
+        live.simulate(dt, self.pick.as_deref(), &height);
     }
 }
 

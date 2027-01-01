@@ -128,6 +128,8 @@ ash = { version = "0.38", default-features = false }
 
 rodio = { version = "0.23", default-features = false, features = ["playback", "mp3", "tracing"] }
 rtrb = "0.4"
+# The traced sound's ray tracer (vendor/README.md).
+bevy-raytraced-audio = { path = "vendor/bevy-raytraced-audio-0.1.0" }
 
 rspirv = "0.13"
 

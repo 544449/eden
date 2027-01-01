@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Pokazuje przycisk z zębatką na pasku tytułu każdego ok
 HintToolboxHideOnLoading	Włączone: ekran ładowania zasłania okna toolboxa. Wyłączone: pozostają narysowane nad nim.
 HintToolboxShotExplorable	Pokazuje przycisk aparatu na pasku tytułu każdego okna.\nKliknij go, aby zapisać PNG samego tego okna w folderze Captures.\nPrzeznaczone do zrzutów do dokumentacji lub zgłoszeń błędów.
 HintToolboxShotOutpost	Pokazuje przycisk aparatu na pasku tytułu każdego okna.\nKliknij go, aby zapisać PNG samego tego okna w folderze Captures.\nPrzeznaczone do zrzutów do dokumentacji lub zgłoszeń błędów.
+HintTracedEcho	Jak głośne jest echo w salach i jaskiniach przy dźwięku śledzonym promieniami. 0 wyłącza echo.
+HintTracedMuffle	Jak mocno ściany i wzgórza tłumią to, co jest za nimi, i jak głuche stają się odległe dźwięki przy dźwięku śledzonym promieniami. 0 wyłącza jedno i drugie.
+HintTracedSound	Ściany, wzgórza i zamknięte drzwi tłumią to, co jest za nimi, a sale i jaskinie dają echo według swojego prawdziwego kształtu. Wymaga efektów środowiskowych na stronie dźwięku. Zużywa nieco czasu procesora.
 HintTradeClick	Podczas handlu z innym graczem zwykle trzeba przeciągać przedmiot z ekwipunku do okna handlu. Włącz poniższą opcję, by było łatwiej.
 HintTradeFeedAscalon	Tylko przy widocznym kanale handlu; nie w amerykańskim dystrykcie 1 Askalonu sprzed Spopielenia, gdzie gra już go pokazuje.
 HintTradeFeedKamadan	Tylko przy widocznym kanale handlu; nie w amerykańskim dystrykcie 1 Kamadanu, gdzie gra już go pokazuje.
@@ -1941,7 +1944,10 @@ NestPartyWindow	Okno drużyny
 NestPathfinding	Wyznaczanie trasy
 NestPriceChecker	Sprawdzanie cen
 NestRenderer	Renderer
+NestSalvage	Identyfikacja i rozbiórka
+NestScreenshots	Zrzuty ekranu
 NestServerInfo	Informacje o serwerze
+NestShadows	Cienie
 NestSkillMonitor	Monitor umiejętności
 NestSkillbar	Pasek umiejętności
 NestSpeech	Synteza mowy
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	Zębatka w osadzie
 OptionsToolboxHideOnLoading	Ukrywaj Toolbox na ekranach wczytywania
 OptionsToolboxShotExplorable	Przycisk zrzutu ekranu w obszarze do eksploracji
 OptionsToolboxShotOutpost	Przycisk zrzutu ekranu w osadzie
+OptionsTracedEcho	Dźwięk śledzony: siła echa (procent)
+OptionsTracedMuffle	Dźwięk śledzony: tłumienie (procent)
+OptionsTracedSound	Dźwięk śledzony promieniami
 OptionsTradeFeedAscalon	Wysyłaj czat handlowy z Askalonu sprzed Spopielenia AE1 do swojego czatu handlowego (łączy się z ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Wysyłaj czat handlowy z Kamadanu AE1 do swojego czatu handlowego (łączy się z kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	Pokazuj tylko wiadomości z alertami handlowymi

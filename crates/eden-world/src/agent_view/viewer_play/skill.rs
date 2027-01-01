@@ -189,7 +189,7 @@ impl Live {
             return;
         };
         let height = |x: f32, y: f32| {
-            inner.pick.as_ref().map_or(foot[2], |pick| {
+            inner.pick.as_deref().map_or(foot[2], |pick| {
                 pick.altitude(MapPoint::new(x, y, 0), ALTITUDE_RADIUS)
             })
         };

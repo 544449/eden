@@ -164,7 +164,7 @@ pub fn rings(
         live.ring_planes = true;
         let planes = inner
             .pick
-            .as_ref()
+            .as_deref()
             .map_or_default(eden_client::pick::MapPick::plane_triangles);
         let count = planes.len();
         let kept = renderer.set_ring_planes(planes);

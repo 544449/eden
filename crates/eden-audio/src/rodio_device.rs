@@ -415,6 +415,19 @@ impl SoundDevice for RodioDevice {
         }
     }
 
+    fn update_muffle(&mut self, voice: VoiceId, low: f32, high: f32) {
+        if let Some((slot, _)) = self.slot_of(voice) {
+            let (lf, hf) = (low, high);
+            let _ = self.send(Command::Occlusion { slot, lf, hf });
+        }
+    }
+
+    fn update_air(&mut self, voice: VoiceId, loss_db: f32) {
+        if let Some((slot, _)) = self.slot_of(voice) {
+            let _ = self.send(Command::Air { slot, loss_db });
+        }
+    }
+
     fn update_room_send(&mut self, voice: VoiceId, millibels: i32) {
         if let Some((slot, _)) = self.slot_of(voice) {
             if let Some(state) = self.slots.get_mut(usize::from(slot)) {
@@ -426,6 +439,15 @@ impl SoundDevice for RodioDevice {
 
     fn update_listener_effects(&mut self, reverb: &eden_assets::sound::Reverb) {
         let params = ReverbParams::from_listener(reverb);
+        self.listener = Some(params);
+        let _ = self.send(Command::Listener(params));
+    }
+
+    fn update_traced_room(&mut self, room: &crate::acoustics::Room) {
+        let params = ReverbParams {
+            taps: Some(room.taps),
+            ..ReverbParams::from_listener(&room.reverb)
+        };
         self.listener = Some(params);
         let _ = self.send(Command::Listener(params));
     }

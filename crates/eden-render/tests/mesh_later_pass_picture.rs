@@ -190,13 +190,14 @@ fn two_parts_row(device: &RenderDevice, direct: bool) -> Option<Vec<[u8; 3]>> {
 }
 
 /// Draws the quad, recorded `direct` or indirect, with pass 0 cut by
-/// `pass0_test` and one later pass compared with `func`; returns the centre
-/// pixel.
+/// `pass0_test` and one later pass compared with `func`, the part faded to
+/// `opacity`; returns the centre pixel.
 fn centre_pixel(
     device: &RenderDevice,
     direct: bool,
     pass0_test: Option<AlphaTest>,
     func: DepthFunc,
+    opacity: f32,
 ) -> Option<[u8; 3]> {
     let target = OffscreenTarget::with_depth(device, EXTENT).expect("a target with depth");
     let mut scene = scene_on(device, &target, direct)?;
@@ -228,6 +229,7 @@ fn centre_pixel(
         .expect("the quad uploads");
     assert!(scene.set_draw_state(id, DepthRule::OPAQUE, DrawBand::OPAQUE));
     assert!(scene.set_later_passes(id, vec![red_pass(red, func)]));
+    assert!(scene.set_opacity(id, opacity));
     scene.set_pose(Some(ScenePose {
         eye: [0.0, -1000.0, 0.0],
         target: [0.0, 0.0, 0.0],
@@ -244,8 +246,18 @@ fn centre_pixel(
 
 /// Runs both paths, checks they agree, and returns the pixel.
 fn on_both_paths(device: &RenderDevice, test: Option<AlphaTest>, func: DepthFunc) -> [u8; 3] {
-    let direct = centre_pixel(device, true, test, func).expect("the direct reference");
-    let indirect = centre_pixel(device, false, test, func).expect("the indirect record");
+    faded_on_both_paths(device, test, func, 1.0)
+}
+
+/// [`on_both_paths`] with the part faded to `opacity`.
+fn faded_on_both_paths(
+    device: &RenderDevice,
+    test: Option<AlphaTest>,
+    func: DepthFunc,
+    opacity: f32,
+) -> [u8; 3] {
+    let direct = centre_pixel(device, true, test, func, opacity).expect("the direct reference");
+    let indirect = centre_pixel(device, false, test, func, opacity).expect("the indirect record");
     assert_eq!(
         direct, indirect,
         "the indirect record and the direct reference disagree"
@@ -267,6 +279,32 @@ fn a_later_pass_blends_its_own_program_over_pass_zero() {
     assert!(
         pixel[0] > 100 && pixel[1] > 100 && pixel[2] < 20,
         "red over green at 50 % must keep both: {pixel:?}"
+    );
+}
+
+/// **A part that starts to fade keeps its later pass's own alpha**: just under
+/// full opacity it looks as at full, and at half opacity the later pass covers
+/// half of what it did (a quarter red, over green at half).
+///
+/// Fails, as pure red, when the later pass takes pass 0's negative opacity,
+/// which puts the fade in place of the texture's alpha: a rock with lava in its
+/// cracks turned lava all over as it began to fade.
+#[test]
+fn a_fading_parts_later_pass_keeps_its_own_alpha() {
+    let Some(device) = device_or_skip("fading later pass") else {
+        return;
+    };
+    let whole = on_both_paths(&device, None, DepthFunc::Equal);
+    let fading = faded_on_both_paths(&device, None, DepthFunc::Equal, 0.998);
+    let half = faded_on_both_paths(&device, None, DepthFunc::Equal, 0.5);
+    println!("whole {whole:?} fading {fading:?} half {half:?}");
+    assert!(
+        whole.iter().zip(fading).all(|(a, b)| a.abs_diff(b) <= 2),
+        "no jump as the fade starts: {whole:?} then {fading:?}"
+    );
+    assert!(
+        half[0].abs_diff(64) <= 2 && half[1].abs_diff(95) <= 2,
+        "each pass fades by its own alpha: {half:?}"
     );
 }
 

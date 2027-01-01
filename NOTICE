@@ -27,6 +27,7 @@ Third-party material included in Eden, with its licence:
 | Hash without Sine (Dave Hoskins, Shadertoy `4djSRW`) | MIT | 2014 David Hoskins | the `hash12` / `hash13` functions in `crates/eden-render/shaders/surface.glsl`, `water.frag`, `air_fog.glsl`, `fog_inject.comp` and `crates/eden-render/src/shadow/surface.rs` |
 | Noise - simplex - 2D (Inigo Quilez, Shadertoy `Msf3WH`) | MIT | 2013 Inigo Quilez | `game_simplex` in `crates/eden-render/shaders/surface.glsl` (its own gradient hash) |
 | wobble-fx (`dxu/wobble-fx` @ `8471774f`) | MIT | 2026 dxu | `crates/eden-render/shaders/water_depth.glsl`, `water_caustics.glsl`, `snow_glint.glsl` |
+| bevy-raytraced-audio (`sagan-software/bevy-raytraced-audio` @ `eed41ae2`) | MIT | 2026 The project contributors | `vendor/bevy-raytraced-audio-0.1.0/` (the traced sound's ray tracer) |
 | NVIDIA FXAA 3.11 | BSD-3-Clause | 2014-2015 NVIDIA Corporation | `crates/eden-render/shaders/fxaa.frag` |
 | OpenTyria (`ldufr/OpenTyria`) | Unlicense | public domain | table formulas in `eden-compat` and `eden-compress`, `keys.txt` layout in `crates/eden-client/src/servers.rs` |
 | symphonia 0.5.5 (four crates, unmodified, via `rodio`'s `mp3`) | MPL-2.0 | Philip Deljanov and contributors | source: `github.com/pdeljanov/Symphonia`; licence: `mozilla.org/MPL/2.0/` |

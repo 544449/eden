@@ -1,14 +1,16 @@
 //! Where the tabs, the pages and their rows go.
 
 use super::super::list_edit::ListEditor;
+use super::super::screens::char_select::text_height;
 use super::super::widgets::button::BORDER_SUM;
 use super::super::widgets::list_box::ListBox;
 use super::super::widgets::scroll_bar;
 use super::super::widgets::scroll_view::ScrollView;
+use super::super::widgets::slider::SLIDER_METRICS;
 use super::super::widgets::tab::tab_cells;
 use super::super::widgets::window_frame::client_border;
 use super::super::{FrameId, Rect, Tree, Unit};
-use super::pages::{EDEN_TAB, Row};
+use super::pages::{EDEN_TAB, Row, SOUND_TAB, slider_ends};
 use super::{
     BUTTON_ROW, BUTTON_WIDTH, Built, CHECK_ROW, COLOUR_ROW, CONTROL_MAX_WIDTH, CONTROL_ROW,
     FEATURE_GAP, FEATURE_LIST_W, LABEL_GAP, LABEL_WIDTH, MODULE_BOX, MODULE_COLUMN, NUMBER_WIDTH,
@@ -229,6 +231,65 @@ pub(super) fn page_width(page_w: Unit) -> Unit {
     (page_w - scroll_bar::BAR_WIDTH - scroll_bar::CONTENT_GAP).max(0.0)
 }
 
+/// One row of the Sound page from `y`, as the client sets it: a slider the
+/// page's width under its label, half a text line between rows, "Reset All"
+/// centred right under the speakers' line; returns the next row's `y`. The
+/// value at the right end of the label's line is Eden's.
+fn place_sound_row(
+    tree: &mut Tree,
+    built: &Built,
+    text_h: Unit,
+    mut y: Unit,
+    width: Unit,
+    value_w: Unit,
+) -> Unit {
+    let line = text_height(u32::MAX, tree.scale());
+    let gap = line * 0.5;
+    let text_h = line.max(text_h);
+    let mut set = |id: Option<FrameId>, r: Rect| {
+        if let Some(id) = id {
+            set_rect(tree, id, r);
+        }
+    };
+    match built.row {
+        Row::Slider { .. } => {
+            // The client leaves a check box's room above the quality.
+            if slider_ends(built.row).is_some() {
+                y += CHECK_ROW + gap;
+            }
+            let value_x = (width - value_w).max(0.0);
+            let label_w = (value_x - values::VALUE_GAP).max(0.0);
+            set(built.label, Rect::new(0.0, y, label_w, text_h));
+            set(built.value, Rect::new(value_x, y, value_w, text_h));
+            y += text_h;
+            if let Some([left, right]) = built.ends {
+                let half = width * 0.5;
+                set(Some(left), Rect::new(0.0, y, half, line));
+                set(Some(right), Rect::new(half, y, half, line));
+                y += line;
+            }
+            let h = SLIDER_METRICS[1];
+            set(built.control, Rect::new(0.0, y, width, h));
+            y + h + gap
+        }
+        Row::Button { .. } => {
+            let w = (text_h + BORDER_SUM[0]).min(width);
+            let h = line + BORDER_SUM[1];
+            set(built.control, Rect::new((width - w) * 0.5, y, w, h));
+            y + h
+        }
+        Row::Note(_) => {
+            set(built.label, Rect::new(0.0, y, width, text_h));
+            y + text_h
+        }
+        _ => {
+            let h = CHECK_ROW.max(text_h);
+            set(built.label.or(built.control), Rect::new(0.0, y, width, h));
+            y + h + gap
+        }
+    }
+}
+
 /// Stacks a page's rows from the top at `width`, each at least its measured
 /// text height; returns the content height. A slider with a value label
 /// leaves `value_w` and a gap for it at its right.
@@ -245,6 +306,10 @@ pub(super) fn layout_page<'a>(
     let mut y = 0.0;
     let mut rows = rows.peekable();
     while let Some((built, text_h)) = rows.next() {
+        if built.page == SOUND_TAB {
+            y = place_sound_row(tree, built, text_h, y, width, value_w);
+            continue;
+        }
         // The features' boxes: GWToolbox's columns, filled top to bottom.
         let module_box = |b: &Built| matches!(b.row, Row::Check { name, .. } if name == MODULE_BOX);
         if module_box(built) {

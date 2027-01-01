@@ -351,7 +351,7 @@ pub fn walk_frame(
     let input = camera_input(ctx, steering, live.mouse);
     let ground = eden_base::ground::Ground::of(&inner.terrain);
     let height = |p: MapPoint| ground.position((p.x, p.y)).map(|[_, _, z]| z);
-    let pick = inner.pick.as_ref();
+    let pick = inner.pick.as_deref();
     let from = orbit.as_ref().map(|o| (o.eye(), o.focus()));
     let view = live
         .advance_frame(dt, input, pick, &height)

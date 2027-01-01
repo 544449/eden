@@ -159,6 +159,14 @@ pub trait SoundDevice {
     /// `crate::occlusion`). A device without the effect ignores it.
     fn update_occlusion(&mut self, _voice: VoiceId, _millibels: i32) {}
 
+    /// The voice's muffle as its low and high gain (`crate::acoustics`), in
+    /// place of [`Self::update_occlusion`]'s.
+    fn update_muffle(&mut self, _voice: VoiceId, _low: f32, _high: f32) {}
+
+    /// What the air between the voice and the listener takes at 4 kHz, dB
+    /// (`crate::filter::air_loss_db`); `0` = none.
+    fn update_air(&mut self, _voice: VoiceId, _loss_db: f32) {}
+
     /// The voice's send into the listener reverb, mB relative to its own
     /// volume (`-10000` = none; [`room_send_millibels`]). A device without
     /// the effect ignores it.
@@ -167,6 +175,12 @@ pub trait SoundDevice {
     /// The listener reverb in force (`crate::reverb`), pushed only when it
     /// changed. A device without the effect ignores it.
     fn update_listener_effects(&mut self, _reverb: &eden_assets::sound::Reverb) {}
+
+    /// (OURS): the traced sound's room, in place of the listener reverb. A
+    /// device without its reflections plays its reverb alone.
+    fn update_traced_room(&mut self, room: &crate::acoustics::Room) {
+        self.update_listener_effects(&room.reverb);
+    }
 
     /// Once per sound update.
     fn update(&mut self);

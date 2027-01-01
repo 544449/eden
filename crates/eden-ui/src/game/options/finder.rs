@@ -152,10 +152,7 @@ impl Finder {
 
 /// The key a row's text is resolved by.
 fn key(text: Text) -> StringKey {
-    match text {
-        Text::Client(id) => StringKey::Id(id),
-        Text::Eden(text) => StringKey::Eden { text, num: None },
-    }
+    text.key()
 }
 
 /// The text a row shows, if it is a searchable option (not a note, the

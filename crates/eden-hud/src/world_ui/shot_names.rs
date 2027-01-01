@@ -394,6 +394,8 @@ const SHOT_PAGE_PARTS: &[&[&str]] = &[
         shot_pages::WEATHER_END_PAGE,
         // Control at its end (the pad rows).
         shot_pages::CONTROL_PAD_PAGE,
+        shot_pages::SOUND_PAGE,
+        shot_pages::SOUND_END_PAGE,
         // Trackers > Latency (the widget's place and lock rows).
         shot_pages::LATENCY_PAGE,
         shot_pages::SPEECH_END_PAGE,

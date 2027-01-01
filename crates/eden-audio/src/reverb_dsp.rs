@@ -20,6 +20,10 @@
 //!   at the `Reverb` level.
 //! - **Output**: early plus late at the `Room` level.
 //!
+//! **The traced sound's room** (`crate::acoustics`) brings its own early
+//! reflections, [`TAPS_MS`] after the sound with a gain to each side; they
+//! stand in for the four.
+//!
 //! **No click on a change**: every gain, loop gain and delay moves toward its
 //! new target a little each sample ([`GAIN_SMOOTHING`], [`DELAY_SLEW`]); the
 //! line lengths never change. **Silent when off**: once the room level and
@@ -48,6 +52,14 @@ const LINE_SAMPLES_48K: [f32; 4] = [1453.0, 1789.0, 2111.0, 2503.0];
 const DIFFUSER_SAMPLES_48K: [f32; 2] = [229.0, 83.0];
 /// The early taps' offsets past `ReflectionsDelay`, seconds.
 const EARLY_TAPS_S: [f32; 4] = [0.0, 0.0043, 0.0089, 0.0132];
+/// When a traced room's reflections arrive, ms after the sound. The times are
+/// fixed and only the gains move, so a walk bends no pitch.
+pub const TAPS_MS: [f32; 12] = [
+    4.0, 7.0, 11.0, 16.0, 22.0, 29.0, 37.0, 46.0, 56.0, 67.0, 79.0, 92.0,
+];
+/// Each of [`TAPS_MS`]' gains, left and right.
+pub type Taps = [[f32; 2]; TAPS_MS.len()];
+
 /// The longest pre-delay: reflections (0.3 s) + reverb (1 s) + the taps.
 const MAX_PREDELAY_S: f32 = 1.35;
 /// The diffusers' all-pass gain at full diffusion.
@@ -86,6 +98,8 @@ pub struct ReverbParams {
     pub reverb_delay: f32,
     /// `EnvironmentDiffusion`.
     pub diffusion: f32,
+    /// A traced room's reflections; the four of `reflections` without.
+    pub taps: Option<Taps>,
 }
 
 impl ReverbParams {
@@ -101,6 +115,7 @@ impl ReverbParams {
         reverb: 0.0,
         reverb_delay: 0.0,
         diffusion: 0.0,
+        taps: None,
     };
 
     /// `listener`'s millibels as gains, its times clamped as the client's
@@ -128,6 +143,7 @@ impl ReverbParams {
             reverb: gain(r.reverb),
             reverb_delay: r.reverb_delay,
             diffusion: r.diffusion,
+            taps: None,
         }
     }
 }
@@ -237,6 +253,7 @@ struct Live {
     reflections: f32,
     reverb: f32,
     diffusion: f32,
+    taps: Taps,
     /// Each line's loop gain, low and high.
     loop_lo: [f32; 4],
     loop_hi: [f32; 4],
@@ -260,6 +277,9 @@ pub struct ReverbDsp {
     a_lf: f32,
     a_hf: f32,
     early_taps: [f32; 4],
+    /// [`TAPS_MS`] in samples, and whether any of their gains is up.
+    taps_at: [f32; TAPS_MS.len()],
+    tapped: bool,
     bypassed: bool,
 }
 
@@ -292,6 +312,7 @@ impl ReverbDsp {
             reflections: 0.0,
             reverb: 0.0,
             diffusion: 0.0,
+            taps: Taps::default(),
             loop_lo: [0.0; 4],
             loop_hi: [0.0; 4],
             early: 1.0,
@@ -311,6 +332,8 @@ impl ReverbDsp {
             a_lf: one_pole(LF_REFERENCE_HZ, rate),
             a_hf: one_pole(HF_REFERENCE_HZ, rate),
             early_taps: EARLY_TAPS_S.map(|s| s * rate * ENVIRONMENT_SIZE_M / 7.5),
+            taps_at: TAPS_MS.map(|ms| ms * 0.001 * rate + 1.0),
+            tapped: false,
             bypassed: true,
         }
     }
@@ -326,7 +349,8 @@ impl ReverbDsp {
             room: p.room.max(0.0),
             room_hf: p.room_hf,
             room_lf: p.room_lf,
-            reflections: p.reflections,
+            reflections: if p.taps.is_some() { 0.0 } else { p.reflections },
+            taps: p.taps.unwrap_or_default(),
             reverb: p.reverb,
             diffusion: p.diffusion.clamp(0.0, 1.0) * DIFFUSER_GAIN,
             loop_lo: self.line_len.map(|n| loop_gain(n, decay)),
@@ -334,6 +358,7 @@ impl ReverbDsp {
             early: p.reflections_delay.max(0.0) * self.rate + 1.0,
             late: (p.reflections_delay + p.reverb_delay).max(0.0) * self.rate + 1.0,
         };
+        self.tapped |= p.taps.is_some();
         if self.bypassed && self.target.room > OFF_GAIN {
             // Waking: the read points start where they are going.
             self.bypassed = false;
@@ -377,8 +402,15 @@ impl ReverbDsp {
             *e = self.predelay.read(l.early + tap);
         }
         let [e0, e1, e2, e3] = early;
-        let early_l = (e0 + e2) * EARLY_SCALE * l.reflections;
-        let early_r = (e1 + e3) * EARLY_SCALE * l.reflections;
+        let mut early_l = (e0 + e2) * EARLY_SCALE * l.reflections;
+        let mut early_r = (e1 + e3) * EARLY_SCALE * l.reflections;
+        if self.tapped {
+            for (&at, [left, right]) in self.taps_at.iter().zip(l.taps) {
+                let x = self.predelay.read(at);
+                early_l += x * left;
+                early_r += x * right;
+            }
+        }
         // Late: diffused, into the four lines.
         let mut d = self.predelay.read(l.late);
         for ap in &mut self.diffusers {
@@ -432,6 +464,11 @@ impl ReverbDsp {
         ease(&mut l.reflections, t.reflections);
         ease(&mut l.reverb, t.reverb);
         ease(&mut l.diffusion, t.diffusion);
+        if self.tapped {
+            for (cur, to) in l.taps.iter_mut().flatten().zip(t.taps.iter().flatten()) {
+                ease(cur, *to);
+            }
+        }
         for (cur, to) in l.loop_lo.iter_mut().zip(t.loop_lo) {
             ease(cur, to);
         }
@@ -446,6 +483,7 @@ impl ReverbDsp {
     /// Off: the lines cleared once, nothing computed until a room again.
     fn sleep(&mut self) {
         self.bypassed = true;
+        self.tapped = false;
         self.live.room = 0.0;
         self.predelay.clear();
         for line in &mut self.lines {

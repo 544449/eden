@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Mostra un pulsante a ingranaggio nella barra del titolo di
 HintToolboxHideOnLoading	Attivo: la schermata di caricamento copre le finestre di toolbox. Disattivo: restano disegnate sopra.
 HintToolboxShotExplorable	Mostra un pulsante fotocamera nella barra del titolo di ogni finestra.\nCliccalo per salvare un PNG di quella sola finestra nella cartella Captures.\nPensato per catturare screenshot per documentazione o segnalazioni di bug.
 HintToolboxShotOutpost	Mostra un pulsante fotocamera nella barra del titolo di ogni finestra.\nCliccalo per salvare un PNG di quella sola finestra nella cartella Captures.\nPensato per catturare screenshot per documentazione o segnalazioni di bug.
+HintTracedEcho	Quanto forte è l'eco di sale e grotte con il suono calcolato a raggi. 0 toglie l'eco.
+HintTracedMuffle	Quanto muri e colline attutiscono ciò che sta dietro e quanto diventano cupi i suoni lontani con il suono calcolato a raggi. 0 toglie entrambi.
+HintTracedSound	Muri, colline e porte chiuse attutiscono ciò che sta dietro, e sale e grotte risuonano secondo la loro forma reale. Richiede gli effetti ambientali della pagina Audio. Usa un po' di tempo del processore.
 HintTradeClick	Commerciando con un altro giocatore, di solito devi trascinare l'oggetto dall'inventario alla finestra di scambio. Attiva un'opzione qui sotto per semplificarlo.
 HintTradeFeedAscalon	Solo con il canale commercio visibile; non nel distretto americano 1 di Ascalon prima della Bruciatura, dove il gioco lo mostra già.
 HintTradeFeedKamadan	Solo con il canale commercio visibile; non nel distretto americano 1 di Kamadan, dove il gioco lo mostra già.
@@ -1941,7 +1944,10 @@ NestPartyWindow	Finestra del gruppo
 NestPathfinding	Ricerca percorso
 NestPriceChecker	Controllo prezzi
 NestRenderer	Renderer
+NestSalvage	Identifica e recupera
+NestScreenshots	Screenshot
 NestServerInfo	Info server
+NestShadows	Ombre
 NestSkillMonitor	Monitor delle abilità
 NestSkillbar	Barra delle abilità
 NestSpeech	Sintesi vocale
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	Ingranaggio in avamposto
 OptionsToolboxHideOnLoading	Nascondi Toolbox durante le schermate di caricamento
 OptionsToolboxShotExplorable	Pulsante screenshot in area esplorabile
 OptionsToolboxShotOutpost	Pulsante screenshot in avamposto
+OptionsTracedEcho	Suono a raggi: forza dell'eco (percento)
+OptionsTracedMuffle	Suono a raggi: attenuazione (percento)
+OptionsTracedSound	Suono calcolato a raggi
 OptionsTradeFeedAscalon	Invia la chat commercio di Ascalon prima della Bruciatura AE1 alla tua chat commercio (si connette a ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Invia la chat commercio di Kamadan AE1 alla tua chat commercio (si connette a kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	Mostra solo i messaggi che contengono gli avvisi di commercio

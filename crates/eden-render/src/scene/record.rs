@@ -371,8 +371,10 @@ impl Scene {
                                 // A blended later pass draws after the composite
                                 // (its EQUAL test reads pass 0's depth), as does
                                 // any behind a pass 0 that does.
+                                // Its own alpha times the fade: only pass 0's
+                                // is replaced by it (a negative opacity).
                                 alpha: crate::DrawAlpha {
-                                    opacity: base.alpha.opacity,
+                                    opacity: base.alpha.opacity.abs(),
                                     ..crate::DrawAlpha::FULL
                                 }
                                 .late_if(oit_on && after),

@@ -272,6 +272,16 @@ fn build_row(
         | Row::Modules
         | Row::ToolboxWindow { .. } => (None, None),
     };
+    let ends = pages::slider_ends(row).map(|[left, right]| {
+        let mut end = |text: Text, side: u32| {
+            let flags = LayoutFlags(LayoutFlags::V_CENTRE | side);
+            let label = Label::new(text.label(), text.source(), u32::MAX, 0, flags);
+            let id = tree.add(view, FrameSpec::new(Rect::default(), Box::new(label)));
+            tree.set_mouse_enabled(id, false);
+            id
+        };
+        [end(left, 0), end(right, LayoutFlags::RIGHT)]
+    });
     let value = values::unit(row).map(|unit| values::add(tree, view, unit));
     out.push(Built {
         row,
@@ -279,5 +289,6 @@ fn build_row(
         label,
         control,
         value,
+        ends,
     });
 }

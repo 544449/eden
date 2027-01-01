@@ -2800,5 +2800,13 @@ pub enum EdenPref {
     /// in the picture lights the surfaces around it, with Day and Night or
     /// without.
     ScreenLight,
+    /// "Traced sound" (OURS, off): what stands between muffles a sound and
+    /// the place around the listener rings, from rays through the map
+    /// (`eden_audio::acoustics`), instead of the client's test and presets.
+    TracedSound,
+    /// Its "Echo strength", percent (100).
+    TracedEcho,
+    /// Its "Muffling strength", percent (100).
+    TracedMuffle,
     // append new rows above this line
 }

@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Show a cog button in the title bar of each window.\nClick 
 HintToolboxHideOnLoading	On: the loading screen covers the toolbox windows. Off: they stay drawn over it.
 HintToolboxShotExplorable	Show a camera button in the title bar of each window.\nClick it to save a PNG of just that window to the Captures folder.\nIntended for capturing screenshots for documentation or bug reports.
 HintToolboxShotOutpost	Show a camera button in the title bar of each window.\nClick it to save a PNG of just that window to the Captures folder.\nIntended for capturing screenshots for documentation or bug reports.
+HintTracedEcho	How loud halls and caves echo with traced sound. 0 turns the echo off.
+HintTracedMuffle	How much walls and hills muffle what is behind them, and how dull distant sounds get, with traced sound. 0 turns both off.
+HintTracedSound	Walls, hills and closed doors muffle what is behind them, and halls and caves echo by their real shape. Needs "Environmental effects" on the Sound page. Uses some processor time.
 HintTradeClick	When trading with another player, you normally have to drag an item from inventory to the trade window. Enable an option below to make it easier.
 HintTradeFeedAscalon	Only while the trade channel is shown; not in pre-Searing Ascalon's American district 1, where the game shows it already.
 HintTradeFeedKamadan	Only while the trade channel is shown; not in Kamadan's American district 1, where the game shows it already.
@@ -1953,7 +1956,10 @@ NestPartyWindow	Party window
 NestPathfinding	Pathfinding
 NestPriceChecker	Price checker
 NestRenderer	Renderer
+NestSalvage	Identify & salvage
+NestScreenshots	Screenshots
 NestServerInfo	Server info
+NestShadows	Shadows
 NestSkillMonitor	Skill Monitor
 NestSkillbar	Skill bar
 NestSpeech	Text-to-speech
@@ -2994,6 +3000,9 @@ OptionsToolboxCogOutpost	Show cog in: Outpost
 OptionsToolboxHideOnLoading	Hide toolbox on loading screens
 OptionsToolboxShotExplorable	Show screenshot button in: Explorable
 OptionsToolboxShotOutpost	Show screenshot button in: Outpost
+OptionsTracedEcho	Traced sound: echo strength (percent)
+OptionsTracedMuffle	Traced sound: muffling strength (percent)
+OptionsTracedSound	Traced sound
 OptionsTradeFeedAscalon	Send Pre-Searing Ascalon AE1 trade chat to your trade chat (connects to ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Send Kamadan AE1 trade chat to your trade chat (connects to kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	Only show messages containing the trade alerts

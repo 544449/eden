@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	각 창의 제목 표시줄에 톱니바퀴 버튼을 보�
 HintToolboxHideOnLoading	켬: 로딩 화면이 Toolbox 창을 덮습니다. 끔: 그 위에 계속 그려집니다.
 HintToolboxShotExplorable	각 창의 제목 표시줄에 카메라 버튼을 보여 줍니다.\n클릭하면 그 창만 PNG로 Captures 폴더에 저장합니다.\n문서나 버그 보고용 스크린샷을 위한 기능입니다.
 HintToolboxShotOutpost	각 창의 제목 표시줄에 카메라 버튼을 보여 줍니다.\n클릭하면 그 창만 PNG로 Captures 폴더에 저장합니다.\n문서나 버그 보고용 스크린샷을 위한 기능입니다.
+HintTracedEcho	소리 레이 트레이싱에서 홀과 동굴이 울리는 크기입니다. 0이면 울림이 꺼집니다.
+HintTracedMuffle	소리 레이 트레이싱에서 벽과 언덕이 그 뒤의 소리를 줄이는 정도와 먼 소리가 둔해지는 정도입니다. 0이면 둘 다 꺼집니다.
+HintTracedSound	벽과 언덕, 닫힌 문 뒤의 소리는 둔하게 들리고, 홀과 동굴은 실제 모양에 따라 울립니다. 사운드 페이지의 환경 효과가 필요합니다. 프로세서를 조금 사용합니다.
 HintTradeClick	다른 플레이어와 거래할 때는 보통 인벤토리에서 거래 창으로 아이템을 끌어야 합니다. 아래 옵션을 켜면 더 쉬워집니다.
 HintTradeFeedAscalon	거래 채널이 표시될 때만; 게임이 이미 보여 주는 불길의 전쟁 이전 아스칼론 미국 1구역에서는 제외.
 HintTradeFeedKamadan	거래 채널이 표시될 때만; 게임이 이미 보여 주는 카마단 미국 1구역에서는 제외.
@@ -1941,7 +1944,10 @@ NestPartyWindow	파티 창
 NestPathfinding	길찾기
 NestPriceChecker	가격 확인
 NestRenderer	렌더러
+NestSalvage	감정과 분해
+NestScreenshots	스크린샷
 NestServerInfo	서버 정보
+NestShadows	그림자
 NestSkillMonitor	스킬 모니터
 NestSkillbar	스킬 바
 NestSpeech	음성 합성
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	톱니바퀴 표시: 전진기지
 OptionsToolboxHideOnLoading	로딩 화면에서 Toolbox 숨기기
 OptionsToolboxShotExplorable	스크린샷 버튼 표시: 탐험 지역
 OptionsToolboxShotOutpost	스크린샷 버튼 표시: 전진기지
+OptionsTracedEcho	소리 레이 트레이싱: 울림 세기 (%)
+OptionsTracedMuffle	소리 레이 트레이싱: 차단 세기 (%)
+OptionsTracedSound	소리 레이 트레이싱
 OptionsTradeFeedAscalon	불길의 전쟁 이전 아스칼론 AE1 거래 채팅을 내 거래 채팅으로 보내기 (ascalon.gwtoolbox.com에 연결)
 OptionsTradeFeedKamadan	카마단 AE1 거래 채팅을 내 거래 채팅으로 보내기 (kamadan.gwtoolbox.com에 연결)
 OptionsTradeFilterAlerts	거래 알림을 포함한 메시지만 표시

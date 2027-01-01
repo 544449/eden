@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Affiche un bouton engrenage dans la barre de titre de chaq
 HintToolboxHideOnLoading	Activé : l'écran de chargement couvre les fenêtres de toolbox. Désactivé : elles restent dessinées par-dessus.
 HintToolboxShotExplorable	Affiche un bouton appareil photo dans la barre de titre de chaque fenêtre.\nCliquez dessus pour enregistrer un PNG de cette seule fenêtre dans le dossier Captures.\nPrévu pour les captures de documentation ou de rapports de bug.
 HintToolboxShotOutpost	Affiche un bouton appareil photo dans la barre de titre de chaque fenêtre.\nCliquez dessus pour enregistrer un PNG de cette seule fenêtre dans le dossier Captures.\nPrévu pour les captures de documentation ou de rapports de bug.
+HintTracedEcho	Volume de l'écho des salles et des grottes avec le son calculé par rayons. 0 coupe l'écho.
+HintTracedMuffle	À quel point les murs et les collines étouffent ce qui se trouve derrière, et les sons lointains deviennent sourds, avec le son calculé par rayons. 0 désactive les deux.
+HintTracedSound	Les murs, les collines et les portes fermées étouffent ce qui se trouve derrière, et les salles et les grottes résonnent selon leur forme réelle. Nécessite les effets environnementaux de la page Son. Utilise un peu de temps processeur.
 HintTradeClick	En échange avec un autre joueur, il faut d'ordinaire glisser l'objet de l'inventaire vers la fenêtre d'échange. Activez une option ci-dessous pour simplifier cela.
 HintTradeFeedAscalon	Seulement si le canal commerce est affiché ; pas dans la région américaine 1 d'Ascalon avant la Fournaise, où le jeu l'affiche déjà.
 HintTradeFeedKamadan	Seulement si le canal commerce est affiché ; pas dans la région américaine 1 de Kamadan, où le jeu l'affiche déjà.
@@ -1941,7 +1944,10 @@ NestPartyWindow	Fenêtre de groupe
 NestPathfinding	Recherche de chemin
 NestPriceChecker	Vérificateur de prix
 NestRenderer	Rendu
+NestSalvage	Identifier et récupérer
+NestScreenshots	Captures d'écran
 NestServerInfo	Infos serveur
+NestShadows	Ombres
 NestSkillMonitor	Moniteur de compétences
 NestSkillbar	Barre de compétences
 NestSpeech	Synthèse vocale
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	Roue dentée en avant-poste
 OptionsToolboxHideOnLoading	Masquer Toolbox pendant les écrans de chargement
 OptionsToolboxShotExplorable	Bouton de capture d'écran en zone d'exploration
 OptionsToolboxShotOutpost	Bouton de capture d'écran en avant-poste
+OptionsTracedEcho	Son par rayons : force de l'écho (pour cent)
+OptionsTracedMuffle	Son par rayons : étouffement (pour cent)
+OptionsTracedSound	Son calculé par rayons
 OptionsTradeFeedAscalon	Envoyer le chat commerce d'Ascalon avant la Fournaise AE1 dans votre chat commerce (se connecte à ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Envoyer le chat commerce de Kamadan AE1 dans votre chat commerce (se connecte à kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	N'afficher que les messages contenant les alertes de commerce

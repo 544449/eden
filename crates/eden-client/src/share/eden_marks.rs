@@ -869,6 +869,9 @@ pub const fn eden_mark(pref: EdenPref) -> Mark {
         | P::WeatherHideMapOwn
         | P::AoHalf
         | P::ScreenLight
+        | P::TracedSound
+        | P::TracedEcho
+        | P::TracedMuffle
         | P::ReflectionProbe
         | P::BreakoutBuilds
         | P::BreakoutHeroBuilds

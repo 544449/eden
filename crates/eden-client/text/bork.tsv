@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Shoo a cug boottun in zee teetle-a ber ooff iech veendoo.\
 HintToolboxHideOnLoading	Oon: zee luedeeng screee cufers zee tuulbux veendoos. Ooffff: they stey drevn oofer it.
 HintToolboxShotExplorable	Shoo a cemera boottun in zee teetle-a ber ooff iech veendoo.\nCleeck it tu sefe-a a PNG ooff joost thet veendoo tu zee Ceptoores ffulder.\nIntended ffur ceptooreeng screenshuts ffur ducoomenteshun oor boog repurts. Bork bork bork!
 HintToolboxShotOutpost	Shoo a cemera boottun in zee teetle-a ber ooff iech veendoo.\nCleeck it tu sefe-a a PNG ooff joost thet veendoo tu zee Ceptoores ffulder.\nIntended ffur ceptooreeng screenshuts ffur ducoomenteshun oor boog repurts. Bork bork bork!
+HintTracedEcho	Hoo luood hells und cefes ichu veet treced suoond. 0 toorns zee ichu ooffff.
+HintTracedMuffle	Hoo mooch vells und heells mooffffle-a vhet is beheend zeem, und hoo mooch deestunce-a dools a suoond. 0 toorns but ooffff. Bork!
+HintTracedSound	Vells, heells und clused duurs mooffffle-a vhet is beheend zeem, und hells und cefes ichu by zeeur reel shepe-a. Needs zee infurunmentel iffffects oon zee Suoond pege-a. Bork bork bork!
 HintTradeClick	Vhee tredeeng veet unuzeer pleyer, yuoo nurmelly hefe-a tu dreg un item frum infentury tu zee trede-a veendoo. Ineble-a un oopshun beloo tu meke-a it ieseeer.
 HintTradeFeedAscalon	Oonly veele-a zee tredee-a chunnel is shoon; nut in pre-Seaereeng Aescaelun's Emereecun deestreect 1, vhere-a zee geme-a shoos it elreedy.
 HintTradeFeedKamadan	Oonly veele-a zee tredee-a chunnel is shoon; nut in Kemedun's Emereecun deestreect 1, vhere-a zee geme-a shoos it elreedy.
@@ -1941,7 +1944,10 @@ NestPartyWindow	Perty veendoo
 NestPathfinding	Pethfeending
 NestPriceChecker	Preece-a checker
 NestRenderer	Renderer bork
+NestSalvage	Identeeffy & selwege-a
+NestScreenshots	Screenshuts
 NestServerInfo	Serfer inffu
+NestShadows	Shedoos
 NestSkillMonitor	Skeell Muneetur
 NestSkillbar	Skeell ber
 NestSpeech	Text-tu-speech
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	Shoo cug in: Ooootpust
 OptionsToolboxHideOnLoading	Heede-a tuulbux oon luedeeng screens
 OptionsToolboxShotExplorable	Shoo screenshut boottun in: Ixplureble-a
 OptionsToolboxShotOutpost	Shoo screenshut boottun in: Ooootpust
+OptionsTracedEcho	Treced suoond: ichu strengt (percent)
+OptionsTracedMuffle	Treced suoond: mooffffling (percent)
+OptionsTracedSound	Treced suoond
 OptionsTradeFeedAscalon	Send Pre-Seaereeng Aescaelun AE1 tredee-a cheet tu yuoor tredee-a cheet (cunnects tu ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Send Kemedun AE1 tredee-a cheet tu yuoor tredee-a cheet (cunnects tu kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	Oonly shoo messeges cunteeeeneeng zee tredde-a elerts

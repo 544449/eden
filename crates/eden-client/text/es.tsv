@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Muestra un botón de engranaje en la barra de título de c
 HintToolboxHideOnLoading	Activado: la pantalla de carga tapa las ventanas de toolbox. Desactivado: siguen dibujadas encima.
 HintToolboxShotExplorable	Muestra un botón de cámara en la barra de título de cada ventana.\nHaz clic en él para guardar un PNG solo de esa ventana en la carpeta Captures.\nPensado para capturas de documentación o informes de error.
 HintToolboxShotOutpost	Muestra un botón de cámara en la barra de título de cada ventana.\nHaz clic en él para guardar un PNG solo de esa ventana en la carpeta Captures.\nPensado para capturas de documentación o informes de error.
+HintTracedEcho	Volumen del eco de salas y cuevas con el sonido por trazado de rayos. 0 quita el eco.
+HintTracedMuffle	Cuánto amortiguan los muros y las colinas lo que hay detrás y cuánto se apagan los sonidos lejanos con el sonido por trazado de rayos. 0 quita ambas cosas.
+HintTracedSound	Los muros, las colinas y las puertas cerradas amortiguan lo que hay detrás, y las salas y cuevas resuenan según su forma real. Requiere los efectos ambientales de la página de sonido. Usa algo de tiempo de procesador.
 HintTradeClick	Al comerciar con otro jugador, normalmente hay que arrastrar el objeto del inventario a la ventana de comercio. Activa una opción de abajo para facilitarlo.
 HintTradeFeedAscalon	Solo con el canal de comercio visible; no en el distrito americano 1 de Ascalon antes de la Devastación, donde el juego ya lo muestra.
 HintTradeFeedKamadan	Solo con el canal de comercio visible; no en el distrito americano 1 de Kamadan, donde el juego ya lo muestra.
@@ -1941,7 +1944,10 @@ NestPartyWindow	Ventana de grupo
 NestPathfinding	Búsqueda de ruta
 NestPriceChecker	Comprobador de precios
 NestRenderer	Renderizador
+NestSalvage	Identificar y recuperar
+NestScreenshots	Capturas de pantalla
 NestServerInfo	Info del servidor
+NestShadows	Sombras
 NestSkillMonitor	Monitor de habilidades
 NestSkillbar	Barra de habilidades
 NestSpeech	Texto a voz
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	Engranaje en puesto fronterizo
 OptionsToolboxHideOnLoading	Ocultar Toolbox en las pantallas de carga
 OptionsToolboxShotExplorable	Botón de captura en zona explorable
 OptionsToolboxShotOutpost	Botón de captura en puesto fronterizo
+OptionsTracedEcho	Sonido trazado: fuerza del eco (por ciento)
+OptionsTracedMuffle	Sonido trazado: amortiguación (por ciento)
+OptionsTracedSound	Sonido por trazado de rayos
 OptionsTradeFeedAscalon	Enviar el chat de comercio de Ascalon antes de la Devastación AE1 a tu chat de comercio (se conecta a ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Enviar el chat de comercio de Kamadan AE1 a tu chat de comercio (se conecta a kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	Mostrar solo los mensajes que contienen las alertas de comercio

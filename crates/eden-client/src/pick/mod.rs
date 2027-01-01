@@ -40,6 +40,7 @@
 pub mod camera;
 pub mod marker;
 pub mod model;
+pub mod surfaces;
 pub mod walk;
 
 mod load;
@@ -93,6 +94,9 @@ struct Terrain {
     rows: u32,
     /// The terrain rect, not the map rect.
     rect: [f32; 4],
+    /// Each cell's land type (`TileFlags::land_type`), row by row,
+    /// `columns - 1` a row; empty when the map has none.
+    land: Vec<u8>,
     /// The sea clamp and the sea plane.
     has_water: bool,
     /// `None` for a grid that is not whole chunks, which no retail map is.
@@ -158,11 +162,21 @@ impl MapPick {
             columns,
             rows,
             rect,
+            land: Vec::new(),
             has_water,
             bounds: None,
         };
         terrain.bounds = terrain.grid().as_ref().and_then(ChunkBounds::compute);
         self.terrain = Some(terrain);
+        self
+    }
+
+    /// The terrain's land types, one a cell, row by row from the top.
+    #[must_use]
+    pub fn with_land(mut self, land: Vec<u8>) -> Self {
+        if let Some(terrain) = self.terrain.as_mut() {
+            terrain.land = land;
+        }
         self
     }
 

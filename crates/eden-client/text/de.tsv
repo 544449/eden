@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	Zeigt ein Zahnrad in der Titelleiste jedes Fensters.\nEin 
 HintToolboxHideOnLoading	An: der Ladebildschirm verdeckt die Toolbox-Fenster. Aus: sie bleiben darüber.
 HintToolboxShotExplorable	Zeigt eine Kamera-Schaltfläche in der Titelleiste jedes Fensters.\nEin Klick speichert ein PNG nur dieses Fensters im Aufnahmeordner.\nGedacht für Screenshots für Dokumentation oder Fehlerberichte.
 HintToolboxShotOutpost	Zeigt eine Kamera-Schaltfläche in der Titelleiste jedes Fensters.\nEin Klick speichert ein PNG nur dieses Fensters im Aufnahmeordner.\nGedacht für Screenshots für Dokumentation oder Fehlerberichte.
+HintTracedEcho	Wie laut Hallen und Höhlen beim berechneten Raumklang hallen. 0 schaltet den Hall aus.
+HintTracedMuffle	Wie stark beim berechneten Raumklang Wände und Hügel dämpfen, was hinter ihnen liegt, und wie dumpf ferne Geräusche werden. 0 schaltet beides aus.
+HintTracedSound	Wände, Hügel und geschlossene Türen dämpfen, was hinter ihnen liegt, und Hallen und Höhlen hallen nach ihrer wirklichen Form. Braucht die Umgebungseffekte auf der Sound-Seite. Kostet etwas Prozessorzeit.
 HintTradeClick	Beim Handeln mit einem anderen Spieler müsst Ihr Gegenstände normalerweise aus dem Inventar ins Handelsfenster ziehen. Aktiviert eine Option unten, um es einfacher zu machen.
 HintTradeFeedAscalon	Nur bei sichtbarem Handelskanal; nicht in Ascalons amerikanischem Distrikt 1 vor dem Großen Feuer, wo das Spiel ihn bereits zeigt.
 HintTradeFeedKamadan	Nur bei sichtbarem Handelskanal; nicht in Kamadans amerikanischem Distrikt 1, wo das Spiel ihn bereits zeigt.
@@ -1941,7 +1944,10 @@ NestPartyWindow	Gruppenfenster
 NestPathfinding	Wegfindung
 NestPriceChecker	Preisprüfer
 NestRenderer	Renderer
+NestSalvage	Identifizieren & Wiederverwerten
+NestScreenshots	Screenshots
 NestServerInfo	Serverinfo
+NestShadows	Schatten
 NestSkillMonitor	Fertigkeitenmonitor
 NestSkillbar	Fertigkeitsbalken
 NestSpeech	Sprachausgabe
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	Zahnrad in: Außenposten
 OptionsToolboxHideOnLoading	Toolbox auf Ladebildschirmen verbergen
 OptionsToolboxShotExplorable	Screenshot-Knopf in: Erforschbar
 OptionsToolboxShotOutpost	Screenshot-Knopf in: Außenposten
+OptionsTracedEcho	Raumklang: Hallstärke (Prozent)
+OptionsTracedMuffle	Raumklang: Dämpfung (Prozent)
+OptionsTracedSound	Berechneter Raumklang
 OptionsTradeFeedAscalon	Handelschat aus Ascalon AE1 vor dem Großen Feuer in Euren Handelschat senden (verbindet mit ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	Handelschat aus Kamadan AE1 in Euren Handelschat senden (verbindet mit kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	Nur Nachrichten mit den Handelsalarmen anzeigen

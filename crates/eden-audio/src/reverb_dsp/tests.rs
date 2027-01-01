@@ -9,7 +9,7 @@
 
 use eden_assets::sound::reverb::Reverb;
 
-use super::{ReverbDsp, ReverbParams, rt60};
+use super::{ReverbDsp, ReverbParams, Taps, rt60};
 
 const RATE: u32 = 48_000;
 
@@ -26,6 +26,7 @@ fn late_only(decay_time: f32) -> ReverbParams {
         reverb: 1.0,
         reverb_delay: 0.01,
         diffusion: 1.0,
+        taps: None,
     }
 }
 
@@ -160,4 +161,39 @@ fn the_bus_stays_inside_its_cpu_budget() {
     let spent = began.elapsed();
     eprintln!("1 s of audio: {} us (sum {sink})", spent.as_micros());
     assert!(spent < std::time::Duration::from_millis(100), "{spent:?}");
+}
+
+/// A traced room's reflection comes out at its time, on its side only, and
+/// is gone once the client's own listener is back.
+#[test]
+fn a_traced_reflection_keeps_its_time_and_side() {
+    let mut taps = Taps::default();
+    if let Some(tap) = taps.get_mut(4) {
+        *tap = [0.5, 0.0];
+    }
+    let params = ReverbParams {
+        room: 1.0,
+        taps: Some(taps),
+        ..ReverbParams::OFF
+    };
+    let heard = super::impulse_response(&params, 48_000, 0.1);
+    let loudest = heard
+        .iter()
+        .enumerate()
+        .max_by(|a, b| a.1.0.abs().total_cmp(&b.1.0.abs()))
+        .map(|(i, _)| i);
+    assert_eq!(loudest, Some(1056), "22 ms at 48 kHz");
+    assert!(heard.iter().all(|(_, right)| right.abs() < 1.0e-6));
+    let none = ReverbParams {
+        taps: None,
+        ..params
+    };
+    let mut dsp = ReverbDsp::new(48_000);
+    dsp.set(&params);
+    dsp.set(&none);
+    let left: f32 = (0..48_000)
+        .map(|_| dsp.process(0.1).0.abs())
+        .skip(40_000)
+        .sum();
+    assert!(left < 1.0e-3, "{left}");
 }

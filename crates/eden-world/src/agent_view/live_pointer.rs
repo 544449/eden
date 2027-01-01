@@ -11,7 +11,7 @@ impl Live {
     /// This frame's clicks through `view`.
     #[allow(clippy::too_many_lines, reason = "one click sequence")]
     pub(super) fn apply_clicks(&mut self, inner: &Inner, view: &ClickView) {
-        let Some(pick) = inner.pick.as_ref() else {
+        let Some(pick) = inner.pick.as_deref() else {
             self.clicks.clear();
             eden_base::report(&format_args!("click: no pick for this map"));
             return;
@@ -201,7 +201,8 @@ impl Live {
         if self.pointer_released() {
             return;
         }
-        if let (HoverPointer::Over { pixel, .. }, Some(pick)) = (self.pointer, inner.pick.as_ref())
+        if let (HoverPointer::Over { pixel, .. }, Some(pick)) =
+            (self.pointer, inner.pick.as_deref())
             && let Some(ray) = view.camera.ray(PickCamera::pixel_ndc(pixel, view.window))
         {
             self.pointer_ground = pick
@@ -241,7 +242,7 @@ impl Live {
             HoverPointer::Elsewhere
         };
         self.hover = hover_step(&mut counter, pointer, hover, |pixel| {
-            let pick = inner.pick.as_ref()?;
+            let pick = inner.pick.as_deref()?;
             let ray = view.camera.ray(PickCamera::pixel_ndc(pixel, view.window))?;
             let (agents, posed) = self.agent_targets();
             let model_hit = |i: usize, t_max: f32| {

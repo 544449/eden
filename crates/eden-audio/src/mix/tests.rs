@@ -33,6 +33,7 @@ const HALL: ReverbParams = ReverbParams {
     reverb: 0.6,
     reverb_delay: 0.03,
     diffusion: 1.0,
+    taps: None,
 };
 
 /// One click (a 4-frame mono burst) through the mixer with the given room

@@ -30,6 +30,9 @@ struct Heard {
     pans: Vec<(VoiceId, f32)>,
     ended: BTreeSet<u64>,
     rooms: Vec<(VoiceId, i32)>,
+    occlusions: Vec<i32>,
+    muffles: Vec<(f32, f32)>,
+    airs: Vec<f32>,
     listeners: Vec<eden_assets::sound::Reverb>,
 }
 
@@ -61,6 +64,15 @@ impl SoundDevice for Recorder {
     fn update_frequency(&mut self, _: VoiceId, _: f32) {}
     fn update_panning(&mut self, voice: VoiceId, pan: f32) {
         self.0.borrow_mut().pans.push((voice, pan));
+    }
+    fn update_occlusion(&mut self, _: VoiceId, millibels: i32) {
+        self.0.borrow_mut().occlusions.push(millibels);
+    }
+    fn update_muffle(&mut self, _: VoiceId, low: f32, high: f32) {
+        self.0.borrow_mut().muffles.push((low, high));
+    }
+    fn update_air(&mut self, _: VoiceId, loss_db: f32) {
+        self.0.borrow_mut().airs.push(loss_db);
     }
     fn update_room_send(&mut self, voice: VoiceId, millibels: i32) {
         self.0.borrow_mut().rooms.push((voice, millibels));
@@ -364,6 +376,91 @@ fn environmental_effects_switch_the_reverb_and_room_sends() {
         Some(&eden_assets::sound::Reverb::OFF)
     );
     assert_eq!(last_room(&heard), Some(crate::mixer::MIN_MILLIBELS));
+}
+
+/// A map of one wall between the listener and everything past x = 500. The
+/// client's own test never finds it.
+struct Wall;
+
+impl crate::occlusion::SightRay for Wall {
+    fn hit_fraction(&mut self, _: Vec3, _: Vec3, _: u32) -> Option<f32> {
+        None
+    }
+    fn surfaces(&self, _: Vec3, _: f32) -> crate::acoustics::Take {
+        let [a, b, c, d] = [
+            [500.0, -3000.0, -3000.0],
+            [500.0, 3000.0, -3000.0],
+            [500.0, 3000.0, 3000.0],
+            [500.0, -3000.0, 3000.0],
+        ];
+        crate::acoustics::Take(Box::new(move || {
+            [[a, b, c], [a, c, d]]
+                .map(|corners| crate::acoustics::Surface {
+                    corners,
+                    material: crate::acoustics::Material::Wall,
+                })
+                .to_vec()
+        }))
+    }
+}
+
+/// The traced sound on: the voice behind the wall takes the traced gains and
+/// the listener the traced room, and the air dulls it once. Off again: the client's occlusion (none
+/// here) is sent once more and its reverb is back. **Fails if** the last
+/// muffle or room stays on the device after the switch, or a
+/// still voice is sent its gains every frame.
+#[test]
+fn the_traced_sound_takes_over_and_gives_back() {
+    let heard = Rc::new(RefCell::new(Heard::default()));
+    let mut engine = SoundEngine::new(
+        Box::new(Recorder(Rc::clone(&heard))),
+        Box::new(OneFile(silent_mp3())),
+    );
+    engine.set_listener(Some(Listener {
+        position: Vec3::ZERO,
+        direction: Vec3::new(1.0, 0.0, 0.0),
+    }));
+    engine.set_traced(true);
+    engine
+        .play_3d(FILE, 1, Vec3::new(1000.0, 0.0, 0.0), 0.0)
+        .expect("a handle while the decode runs");
+    let began = Instant::now();
+    while heard.borrow().muffles.is_empty() && began.elapsed() < Duration::from_secs(5) {
+        engine.update_effects(true, Some(&mut Wall));
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    {
+        let heard = heard.borrow();
+        assert!(heard.muffles.last().is_some_and(|m| m.1 < 0.5), "muffled");
+        assert!(
+            heard.rooms.last().is_some_and(|r| r.1 < -1000),
+            "a voice behind a wall fed the room: {:?}",
+            heard.rooms.last()
+        );
+        assert_ne!(
+            heard.listeners.last(),
+            Some(&eden_assets::sound::Reverb::DEFAULT),
+            "the traced room"
+        );
+        assert_eq!(heard.occlusions, [0_i32; 0]);
+        assert_eq!(heard.airs, [crate::filter::air_loss_db(1000.0)]);
+    }
+    // A voice that stays where it is settles and is sent no more.
+    for _ in 0..200 {
+        engine.update_effects(true, Some(&mut Wall));
+    }
+    let sent = heard.borrow().muffles.len();
+    assert!(sent < 20, "sent {sent} times");
+    engine.set_traced(false);
+    engine.update_effects(true, Some(&mut Wall));
+    let heard = heard.borrow();
+    assert_eq!(heard.occlusions, [0]);
+    assert_eq!(heard.airs.len(), 2);
+    assert_eq!(heard.airs.last(), Some(&0.0), "no air left");
+    assert_eq!(
+        heard.listeners.last(),
+        Some(&eden_assets::sound::Reverb::DEFAULT)
+    );
 }
 
 /// Each higher sound-quality level allows more decodes in flight and more

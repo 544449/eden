@@ -1467,6 +1467,9 @@ HintToolboxCogOutpost	在每个窗口的标题栏显示齿轮按钮。\n点击�
 HintToolboxHideOnLoading	开: 载入画面会盖住 Toolbox 窗口。关: 它们保持绘制在载入画面上方。
 HintToolboxShotExplorable	在每个窗口的标题栏显示相机按钮。\n点击可将仅该窗口的 PNG 保存到 Captures 文件夹。\n用于为文档或错误报告截图。
 HintToolboxShotOutpost	在每个窗口的标题栏显示相机按钮。\n点击可将仅该窗口的 PNG 保存到 Captures 文件夹。\n用于为文档或错误报告截图。
+HintTracedEcho	使用声音光线追踪时大厅和洞穴回声的音量。0 为关闭回声。
+HintTracedMuffle	使用声音光线追踪时墙壁和山丘使其后声音变闷以及远处声音变闷的程度。0 为两者都关闭。
+HintTracedSound	墙壁、山丘和关闭的门会使其后的声音变闷，大厅和洞穴按真实形状产生回声。需要开启声音页面的环境效果。会占用少量处理器时间。
 HintTradeClick	与其他玩家交易时, 通常需要把物品从背包拖到交易窗口。启用下方的选项可以更方便。
 HintTradeFeedAscalon	仅在交易频道显示时；不包括游戏已显示的灼晶之灾前阿斯卡隆美洲第 1 分线。
 HintTradeFeedKamadan	仅在交易频道显示时；不包括游戏已显示的卡玛丹美洲第 1 分线。
@@ -1941,7 +1944,10 @@ NestPartyWindow	队伍窗口
 NestPathfinding	寻路
 NestPriceChecker	价格查询
 NestRenderer	渲染器
+NestSalvage	鉴定与拆解
+NestScreenshots	截图
 NestServerInfo	服务器信息
+NestShadows	阴影
 NestSkillMonitor	技能监视器
 NestSkillbar	技能栏
 NestSpeech	文字转语音
@@ -2982,6 +2988,9 @@ OptionsToolboxCogOutpost	显示齿轮: 前哨站
 OptionsToolboxHideOnLoading	在载入画面中隐藏 Toolbox
 OptionsToolboxShotExplorable	显示截图按钮: 探索区域
 OptionsToolboxShotOutpost	显示截图按钮: 前哨站
+OptionsTracedEcho	声音光线追踪: 回声强度 (百分比)
+OptionsTracedMuffle	声音光线追踪: 阻隔强度 (百分比)
+OptionsTracedSound	声音光线追踪
 OptionsTradeFeedAscalon	将灼晶之灾前阿斯卡隆 AE1 交易聊天发送到你的交易聊天 (连接至 ascalon.gwtoolbox.com)
 OptionsTradeFeedKamadan	将卡玛丹 AE1 交易聊天发送到你的交易聊天 (连接至 kamadan.gwtoolbox.com)
 OptionsTradeFilterAlerts	仅显示包含交易提醒的消息

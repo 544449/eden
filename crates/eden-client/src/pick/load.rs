@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use eden_assets::map::{ChunkTag, MapChunks, PropInstance, SightChunk, TerrainChunk};
+use eden_assets::map::{ChunkTag, MapChunks, PropInstance, SightChunk, TerrainChunk, TileFlags};
 use eden_store::AssetSource;
 
 use super::MapPick;
@@ -61,7 +61,13 @@ impl MapPick {
             }
             let rect = terrain_rect([r.min_x, r.min_y, r.max_x, r.max_y], dim_x, dim_y);
             let water = crate::map_content::foliage::sea_clamp(params.flags);
-            pick = pick.with_terrain(heights, columns, rows, rect, water);
+            let land = (0..dim_y)
+                .flat_map(|y| (0..dim_x).map(move |x| (x, y)))
+                .map(|(x, y)| terrain.tile_flags_at(x, y).map_or(0, TileFlags::land_type))
+                .collect();
+            pick = pick
+                .with_terrain(heights, columns, rows, rect, water)
+                .with_land(land);
         }
 
         // The `Sight` chunk the camera pulls in against: the last data chunk that parses (a stage-1

@@ -232,22 +232,66 @@ pub fn on_frame(
     game: &dyn Fn([f32; 2]) -> Option<[f32; 2]>,
     world: &dyn Fn(WorldMapPos) -> Option<[f32; 2]>,
 ) -> Vec<SurfaceLine> {
+    placed(prims, game, world, None)
+}
+
+/// [`on_frame`] on a frame `size` units across, from `(0, 0)`: a line wholly
+/// past one of its sides is left out (a map's navmesh has many edges, a
+/// zoomed-in world map shows few of them).
+///
+/// Source: GWToolbox `WorldMapWidget.cpp` (`WorldMapWidget::Draw`).
+#[must_use]
+pub fn on_frame_within(
+    prims: &[OverlayPrim],
+    game: &dyn Fn([f32; 2]) -> Option<[f32; 2]>,
+    world: &dyn Fn(WorldMapPos) -> Option<[f32; 2]>,
+    size: [f32; 2],
+) -> Vec<SurfaceLine> {
+    placed(prims, game, world, Some(size))
+}
+
+/// The least a line reaches past its points when it is tested against the
+/// frame, frame units: a thin line is drawn a whole pixel wide.
+const LINE_REACH: f32 = 2.0;
+
+fn placed(
+    prims: &[OverlayPrim],
+    game: &dyn Fn([f32; 2]) -> Option<[f32; 2]>,
+    world: &dyn Fn(WorldMapPos) -> Option<[f32; 2]>,
+    size: Option<[f32; 2]>,
+) -> Vec<SurfaceLine> {
     let ppg = pixels_per_gwinch([0.0, 0.0], game);
     prims
         .iter()
         .filter_map(OverlayPrim::outline)
         .filter_map(|p| {
-            let points = p
-                .points
-                .iter()
-                .map(|&[x, y]| match p.space {
-                    Space::Game => game([x, y]),
-                    Space::WorldMap => world(WorldMapPos { x, y }),
-                })
-                .collect::<Option<Vec<_>>>()?;
+            let place = |&[x, y]: &[f32; 2]| match p.space {
+                Space::Game => game([x, y]),
+                Space::WorldMap => world(WorldMapPos { x, y }),
+            };
+            let width_px = p.width.on_surface(ppg);
+            if let Some([w, h]) = size {
+                let reach = width_px.max(LINE_REACH);
+                // Past the left, right, bottom, top side: every point so far.
+                let mut past = [true; 4];
+                for at in &p.points {
+                    let [x, y] = place(at)?;
+                    past[0] &= x < -reach;
+                    past[1] &= x > w + reach;
+                    past[2] &= y < -reach;
+                    past[3] &= y > h + reach;
+                    if past == [false; 4] {
+                        break;
+                    }
+                }
+                if past.contains(&true) {
+                    return None;
+                }
+            }
+            let points = p.points.iter().map(place).collect::<Option<Vec<_>>>()?;
             (points.len() >= 2).then_some(SurfaceLine {
                 points,
-                width_px: p.width.on_surface(ppg),
+                width_px,
                 rgba: p.rgba,
             })
         })
@@ -488,6 +532,42 @@ mod tests {
         let partly = [line(&[[0.0, 0.0], [1.0, 0.0], [10.0, 0.0]], Space::Game)];
         let near = |p: [f32; 2]| (p[0] < 5.0).then_some(p);
         assert_eq!(on_frame(&partly, &near, &|_| None), vec![]);
+    }
+
+    /// A line is left out only when all of it is past one side of the
+    /// frame. Fails when a line is judged by its ends being outside (one that
+    /// crosses the frame disappears) or without its width (one along the
+    /// border loses its visible half).
+    #[test]
+    fn only_lines_wholly_past_a_side_are_left_out() {
+        let size = [100.0, 50.0];
+        let id = |p: [f32; 2]| Some(p);
+        let kept = |points: &[[f32; 2]]| {
+            let prims = [line(points, Space::Game)];
+            let all = on_frame(&prims, &id, &|_| None);
+            let seen = on_frame_within(&prims, &id, &|_| None, size);
+            assert!(seen.is_empty() || seen == all, "a kept line is unchanged");
+            !seen.is_empty()
+        };
+        assert!(kept(&[[10.0, 10.0], [20.0, 20.0]]), "inside");
+        assert!(
+            kept(&[[-50.0, 25.0], [150.0, 25.0]]),
+            "across, ends outside"
+        );
+        assert!(kept(&[[-50.0, 25.0], [50.0, 90.0]]), "round a corner");
+        assert!(kept(&[[-1.0, 0.0], [-1.0, 50.0]]), "along the border");
+        assert!(
+            kept(&[[-50.0, 10.0], [-40.0, 10.0], [50.0, 10.0]]),
+            "comes in at its last point"
+        );
+        for outside in [
+            [[-50.0, 10.0], [-10.0, 20.0]],
+            [[110.0, 10.0], [150.0, 20.0]],
+            [[10.0, -50.0], [20.0, -10.0]],
+            [[10.0, 60.0], [20.0, 90.0]],
+        ] {
+            assert!(!kept(&outside), "{outside:?}");
+        }
     }
 
     /// **A ring and a polygon draw their outline closed and their fill**:

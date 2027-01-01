@@ -51,6 +51,9 @@ pub const fn hint(pref: EdenPref) -> Option<T> {
         P::AmbientOcclusion => T::HintAmbientOcclusion,
         P::AoHalf => T::HintAoHalf,
         P::ScreenLight => T::HintScreenLight,
+        P::TracedSound => T::HintTracedSound,
+        P::TracedEcho => T::HintTracedEcho,
+        P::TracedMuffle => T::HintTracedMuffle,
         P::ReflectionProbe => T::HintReflectionProbe,
         P::AgentShadowCut => T::HintAgentShadowCut,
         P::WaterReflections => T::HintWaterReflections,
@@ -1248,11 +1251,8 @@ const fn eden(text: T) -> StringKey {
     StringKey::Eden { text, num: None }
 }
 
-const fn text_key(text: Text) -> StringKey {
-    match text {
-        Text::Client(id) => StringKey::Id(id),
-        Text::Eden(t) => eden(t),
-    }
+fn text_key(text: Text) -> StringKey {
+    text.key()
 }
 
 /// The line of `pref`'s default in `prefs`, its device class's (inverted rows

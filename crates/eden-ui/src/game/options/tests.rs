@@ -338,6 +338,7 @@ fn a_wrapped_row_label_grows_its_row() {
             label: matches!(row, Row::Note(_)).then_some(id),
             control: matches!(row, Row::Check { .. }).then_some(id),
             value: None,
+            ends: None,
         }
     };
     let check = Row::Check {
@@ -1247,6 +1248,7 @@ fn a_slider_leaves_its_value_column_free() {
         label: None,
         control: Some(slider),
         value: Some(label),
+        ends: None,
     }];
     for (width, value_w) in [(400.0, 60.0), (400.0, 120.0), (900.0, 60.0)] {
         layout_page(&mut t, built.iter().zip([0.0]), width, value_w, &[]);
@@ -2453,7 +2455,7 @@ fn the_text_language_list_names_each_language_in_itself() {
         .iter()
         .map(|&(name, v)| match name {
             Text::Eden(name) => (template(name, Language(8)), v),
-            Text::Client(id) => panic!("the client's string {id:#x}"),
+            Text::Client(id) | Text::ClientWith(id, _) => panic!("the client's string {id:#x}"),
         })
         .collect();
     assert_eq!(shown.len(), 12);
@@ -2490,4 +2492,45 @@ fn the_text_language_list_names_each_language_in_itself() {
     assert_eq!(event, OptionsEvent::Changed(vec![pref]));
     assert_eq!(prefs.get(pref), 3);
     w.close(&mut t);
+}
+
+/// The Sound page stands as the client's: each slider the page's width under
+/// its label, the quality's words over its ends and no number, then the mute
+/// box, the speakers' line and a centred "Reset All". **Fails if** a slider
+/// goes beside its label again or the rows change order.
+#[test]
+fn the_sound_page_stands_as_the_clients() {
+    let mut t = tree();
+    let w = open_tab(&mut t, &OptionsPrefs::new(), pages::SOUND_TAB);
+    let rows: Vec<&Built> = w
+        .rows
+        .iter()
+        .filter(|b| b.page == pages::SOUND_TAB)
+        .collect();
+    let rect = |id: Option<FrameId>| t.rect(id.expect("a frame")).expect("rect");
+    let mut below = 0.0;
+    for b in &rows {
+        let first = rect(b.label.or(b.control));
+        assert!(first.y + 1e-3 >= below, "{:?} overlaps", b.row);
+        let last = rect(b.control.or(b.label));
+        below = last.y + last.h;
+        if matches!(b.row, Row::Slider { .. }) {
+            assert!(last.y + 1e-3 >= first.y + first.h, "{:?} beside", b.row);
+            assert!(last.x.abs() < 1e-3);
+        }
+    }
+    let at = |name: &str| {
+        rows.iter()
+            .position(|b| b.control == Some(control(&w, name)))
+    };
+    let quality = at("SliderSoundQuality").unwrap();
+    assert!(Some(quality) < at("CheckMuteInBackground"));
+    assert_eq!(rows[quality].value, None);
+    let slider = rect(rows[quality].control);
+    let [left, right] = rows[quality].ends.expect("its words");
+    let (left, right) = (rect(Some(left)), rect(Some(right)));
+    assert!(left.x.abs() < 1e-3 && left.y + left.h <= slider.y + 1e-3);
+    assert!((right.x + right.w - slider.w).abs() < 1e-3);
+    let reset = rect(rows.last().unwrap().control);
+    assert!((reset.x * 2.0 + reset.w - slider.w).abs() < 1e-3, "centred");
 }

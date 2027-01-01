@@ -8,7 +8,7 @@ use super::super::widgets::tab::Tab;
 use super::super::widgets::window_frame::client_border;
 use super::super::{FrameId, Rect, Resources, Tree, Unit};
 use super::layout::{feature_width, nest_rect, page_width};
-use super::pages::{EDEN_TAB, Row, Text};
+use super::pages::{EDEN_TAB, Row, SOUND_TAB, Text};
 use super::{
     Built, HEADER_STYLE, LABEL_WIDTH, MODULE_BOX, MODULE_COLUMN, MeasureKey, OptionsWindow,
     PAGE_INSET, WINDOW_STYLE, finder, values,
@@ -167,6 +167,11 @@ impl OptionsWindow {
                     ..
                 } => (text, u32::MAX, MODULE_COLUMN - CHECK_SIZE - CHECK_GAP),
                 Row::Check { text, .. } => (text, u32::MAX, check_w),
+                // The Sound page's label stands over its slider.
+                Row::Slider { text, .. } if b.page == SOUND_TAB => {
+                    let value_w = values::widest(b.row, res, &scale) + values::VALUE_GAP;
+                    (text, u32::MAX, (width - value_w).max(0.0))
+                }
                 Row::Drop { text, .. }
                 | Row::Slider { text, .. }
                 | Row::Number { text, .. }

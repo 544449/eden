@@ -120,6 +120,8 @@ pub enum Feature {
     Search,
     Notifications,
     Audio,
+    /// The traced sound and its two strengths.
+    TracedSound,
     Speech,
     Hints,
     HideNames,
@@ -161,6 +163,7 @@ pub enum Feature {
     NameTags,
     Dialogs,
     AutoActions,
+    Screenshots,
     Experience,
     WindowFocus,
     /// GWToolbox's `PlaystyleRestrictionsWindow`.
@@ -198,6 +201,8 @@ pub enum Feature {
     PartyBroadcast,
     // Items
     Inventory,
+    /// Identify All and Salvage All.
+    Salvage,
     Tooltip,
     Drops,
     Pcons,
@@ -247,6 +252,8 @@ pub enum Feature {
     /// GWToolbox's `GwForeverWindow` ("Day and Night").
     DayNight,
     Renderer,
+    /// The renderer's shadow rows.
+    Shadows,
     GameEffects,
     /// GWToolbox's `AgentAppearanceWindow`.
     AgentAppearance,
@@ -263,7 +270,7 @@ pub enum Feature {
 
 impl Feature {
     /// Every one, in list order.
-    pub const ALL: [Self; 103] = {
+    pub const ALL: [Self; 107] = {
         use Feature as F;
         [
             F::MainWindow,
@@ -272,6 +279,7 @@ impl Feature {
             F::Search,
             F::Notifications,
             F::Audio,
+            F::TracedSound,
             F::Speech,
             F::Hints,
             F::HideNames,
@@ -290,6 +298,7 @@ impl Feature {
             F::NameTags,
             F::Dialogs,
             F::AutoActions,
+            F::Screenshots,
             F::Experience,
             F::WindowFocus,
             F::Playstyle,
@@ -325,6 +334,7 @@ impl Feature {
             F::Teamspeak,
             F::Twitch,
             F::Inventory,
+            F::Salvage,
             F::Tooltip,
             F::Drops,
             F::Pcons,
@@ -362,6 +372,7 @@ impl Feature {
             F::Weather,
             F::DayNight,
             F::Renderer,
+            F::Shadows,
             F::GameEffects,
             F::AgentAppearance,
             F::Fps,
@@ -389,7 +400,7 @@ impl Feature {
             | F::PacketLogger
             | F::Info
             | F::StringDecoder
-            | F::SkillList
+            | F::WindowFocus
             | F::GamePreferences
             | F::Backup
             | F::DownloadSpeed
@@ -398,14 +409,16 @@ impl Feature {
             | F::NameTags
             | F::Dialogs
             | F::AutoActions
+            | F::Screenshots
             | F::Experience
-            | F::WindowFocus
             | F::Playstyle => Section::Gameplay,
             F::PartyWindow
             | F::HeroPanels
             | F::PartySearch
             | F::Builds
             | F::HeroBuilds
+            // Off General, as Target Info.
+            | F::SkillList
             | F::Reroll => Section::Party,
             F::Skillbar
             | F::SkillMonitor
@@ -418,7 +431,7 @@ impl Feature {
             | F::Damage
             | F::PartyStats
             | F::Floaters
-            // Off General (at most 13 entries a section).
+            // Off General (at most 14 entries a section).
             | F::TargetInfo => Section::Combat,
             F::Chat
             | F::Commands
@@ -435,6 +448,7 @@ impl Feature {
             | F::Teamspeak
             | F::Twitch => Section::Chat,
             F::Inventory
+            | F::Salvage
             | F::Tooltip
             | F::Drops
             | F::Pcons
@@ -470,10 +484,11 @@ impl Feature {
             | F::BountyKills
             | F::FactionLeaderboard
             | F::Duping => Section::Trackers,
-            F::Audio | F::Speech => Section::Audio,
+            F::Audio | F::TracedSound | F::Speech => Section::Audio,
             F::Weather
             | F::DayNight
             | F::Renderer
+            | F::Shadows
             | F::GameEffects
             | F::AgentAppearance
             | F::Fps
@@ -504,6 +519,7 @@ impl Feature {
             F::Search => T::TradeWindowSearch,
             F::Notifications => T::NestNotifications,
             F::Audio => T::AudioTitle,
+            F::TracedSound => T::OptionsTracedSound,
             F::Speech => T::NestSpeech,
             F::Hints => T::NestHints,
             F::HideNames => T::NestHideNames,
@@ -526,6 +542,7 @@ impl Feature {
             F::NameTags => T::NestNameTags,
             F::Dialogs => T::NestDialogs,
             F::AutoActions => T::NestAutoActions,
+            F::Screenshots => T::NestScreenshots,
             F::Experience => T::OptionsExperienceHeader,
             F::WindowFocus => T::NestWindowFocus,
             F::PartyWindow => T::NestPartyWindow,
@@ -555,6 +572,7 @@ impl Feature {
             F::Market => T::MarketWindowTitle,
             F::PartyBroadcast => T::NestPartyBroadcast,
             F::Inventory => return Text::Client(0x351),
+            F::Salvage => T::NestSalvage,
             F::Tooltip => T::NestTooltip,
             F::Drops => T::NestDrops,
             F::Pcons => T::PconsTitle,
@@ -590,6 +608,7 @@ impl Feature {
             F::Weather => T::NestWeather,
             F::DayNight => T::DayNightTitle,
             F::Renderer => T::NestRenderer,
+            F::Shadows => T::NestShadows,
             F::GameEffects => T::NestGameEffects,
             F::Fps => T::NestFps,
             F::SkillRings => T::OptionsSkillRingsHeader,
@@ -734,28 +753,23 @@ pub const fn feature_of_pref(pref: P) -> Option<Feature> {
         | P::SkipFactionDonateName
         | P::LimitSignetsOfCapture
         | P::EnterPrompt => F::Dialogs,
-        P::AutoAcceptInvites
-        | P::AutoAcceptJoinRequests
-        | P::AutoSetAway
-        | P::AutoSetAwayDelay
-        | P::AutoSetOnline
-        | P::RememberOnlineStatus
-        | P::RetryMapTravel
-        | P::ShotOnVanquish
+        P::FactionWarn
+        | P::FactionWarnPercent
+        | P::AutoSkipCinematic
+        | P::AutoReturnOnDefeat => F::AutoActions,
+        P::ShotOnVanquish
         | P::ShotOnMission
         | P::ShotOnDungeon
         | P::ShotOnTitleMaxed
-        | P::ShotOnBossKill
-        | P::FactionWarn
-        | P::FactionWarnPercent
-        | P::AutoSkipCinematic
-        | P::AutoReturnOnDefeat
-        | P::AutoAcceptFriends
-        | P::AutoAcceptGuild
-        | P::AutoAcceptAlliance => F::AutoActions,
+        | P::ShotOnBossKill => F::Screenshots,
         P::XpProgressLabel => F::Experience,
         P::HealthBarWidth | P::HealthBarHeight => F::NameTags,
         // Party.
+        P::AutoAcceptInvites
+        | P::AutoAcceptJoinRequests
+        | P::AutoAcceptFriends
+        | P::AutoAcceptGuild
+        | P::AutoAcceptAlliance => F::PartyWindow,
         P::HeroPanelSnap | P::LockAlliesOnCall => F::HeroPanels,
         // Trackers.
         P::CompletionHomFetch => F::Completion,
@@ -785,9 +799,15 @@ pub const fn feature_of_pref(pref: P) -> Option<Feature> {
         | P::RemoveMinSkillWarmup
         | P::DropUaOnCast => F::Skillbar,
         // Chat.
-        P::FriendLogin | P::FriendLogout | P::FriendJoinOutpost | P::FriendLeaveOutpost => {
-            F::FriendList
-        }
+        P::FriendLogin
+        | P::FriendLogout
+        | P::FriendJoinOutpost
+        | P::FriendLeaveOutpost
+        // One's own online status, as its window sets it.
+        | P::AutoSetAway
+        | P::AutoSetAwayDelay
+        | P::AutoSetOnline
+        | P::RememberOnlineStatus => F::FriendList,
         P::PlayerJoinParty
         | P::PlayerLeaveParty
         | P::PlayerJoinOutpost
@@ -804,8 +824,22 @@ pub const fn feature_of_pref(pref: P) -> Option<Feature> {
         | P::ShorthandItemPing
         | P::AutoChestKey
         | P::AutoChestLockpick => F::Inventory,
+        P::IdentifyAllMenu
+        | P::SalvageAllMenu
+        | P::IdentifyAllCtrlClick
+        | P::SalvageAllCtrlClick
+        | P::SalvageFromBackpack
+        | P::SalvageFromBeltPouch
+        | P::SalvageFromBag1
+        | P::SalvageFromBag2
+        | P::ReuseSalvageKit
+        | P::ReuseIdKit
+        | P::SalvageRareMats
+        | P::SalvageNicholasItems
+        | P::IdentifyGreens => F::Salvage,
         P::MaterialPricesWindow => F::MaterialPrices,
         // Maps.
+        P::RetryMapTravel => F::Travel,
         // The compass rows; beside them the pathing map's and the Vanquish
         // overlay's.
         P::CompassFlagLayout
@@ -882,6 +916,7 @@ pub const fn feature_of_pref(pref: P) -> Option<Feature> {
         // The lock beside them.
         P::BreakoutSnap => F::MainWindow,
         // Graphics.
+        P::TracedSound | P::TracedEcho | P::TracedMuffle => F::TracedSound,
         P::Weather | P::WeatherVolumetric | P::SnowGlint => F::Weather,
         P::FrameCap => F::Fps,
         P::CollectorsEditionEmotes
@@ -900,14 +935,14 @@ pub const fn feature_of_pref(pref: P) -> Option<Feature> {
         | P::ShadowFarHalf
         | P::ShadowTransmit
         | P::ContactShadows
-        | P::Oit
+        | P::AgentShadowCut => F::Shadows,
+        P::Oit
         | P::AmbientOcclusion
         | P::AoHalf
         | P::ScreenLight
         | P::WaterReflections
         | P::WaterDepth
         | P::ReflectionProbe
-        | P::AgentShadowCut
         | P::HeatHaze
         | P::Particles
         | P::TerrainGloss
@@ -1407,7 +1442,7 @@ mod tests {
                 };
                 let shown = match text {
                     Text::Eden(t) => eden_text::template(t, Language::ENGLISH).to_owned(),
-                    Text::Client(id) => format!("client {id:#x}"),
+                    Text::Client(id) | Text::ClientWith(id, _) => format!("client {id:#x}"),
                 };
                 if seen.contains(&shown) {
                     twice.push((entry.label, shown.clone()));

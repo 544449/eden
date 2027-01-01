@@ -228,7 +228,7 @@ pub const fn routing_status(routing: bool) -> Option<StringKey> {
 
 /// The map-mod lines on the world map, frame-local y up: game points
 /// through the zone's rect (the world-map position), then world to frame;
-/// none on a degenerate zone rect.
+/// none on a degenerate zone rect, nor a line outside the frame.
 pub fn mod_lines(view: &WorldMapView, map_rect: Rect4f, prims: &[OverlayPrim]) -> Vec<SurfaceLine> {
     if prims.is_empty() {
         return Vec::new();
@@ -236,7 +236,7 @@ pub fn mod_lines(view: &WorldMapView, map_rect: Rect4f, prims: &[OverlayPrim]) -
     let zone = view.zone_rect();
     let world = |w| view.world_to_frame(w);
     let game = |p: [f32; 2]| world(mods::game_to_world(zone, map_rect, p)?);
-    mods::on_frame(prims, &game, &world)
+    mods::on_frame_within(prims, &game, &world, view.frame_size())
 }
 
 /// The Cartographer's layer. Projected

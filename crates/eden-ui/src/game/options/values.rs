@@ -78,6 +78,8 @@ pub enum ValueUnit {
 #[must_use]
 pub fn unit(row: Row) -> Option<ValueUnit> {
     match row {
+        // The client's words stand over its ends instead.
+        Row::Slider { .. } if super::pages::slider_ends(row).is_some() => None,
         Row::Slider { pref, .. } => Some(pref_unit(pref).unwrap_or(ValueUnit::Plain)),
         Row::Quality => Some(ValueUnit::Plain),
         Row::Gamma => Some(ValueUnit::Gamma),
@@ -149,6 +151,8 @@ pub const fn pref_unit(pref: PrefId) -> Option<ValueUnit> {
             | E::HealthBarWidth
             | E::HealthBarHeight
             | E::FactionWarnPercent
+            | E::TracedEcho
+            | E::TracedMuffle
             | E::QuestLineFog
             | E::DupingSoulsPercent
             | E::DupingWatersPercent

@@ -53,7 +53,7 @@ To all developers and contributors of the Guild Wars Dev Hub ([gwdevhub](https:/
 [GWToolbox++](https://github.com/gwdevhub/GWToolboxpp) and GWCA, and of the other projects listed in
 [`NOTICE`](NOTICE): Headquarter, OpenTyria, Kryta, gMod, lz4_flex,
 ambient-occlusion, XeGTAO, NVIDIA FXAA, Hash without Sine (Dave Hoskins), Noise - simplex - 2D (Inigo Quilez),
-symphonia, vulkano, winit, Source Sans Pro and Font Awesome.
+bevy-raytraced-audio, symphonia, vulkano, winit, Source Sans Pro and Font Awesome.
 
 ## Licence
 

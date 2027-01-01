@@ -38,7 +38,7 @@ pub(crate) use crate::world_types::MEMORY_FILE_BASE;
 use eden_audio::map_sound::{MapSound, MapSoundData, Region};
 use eden_audio::music_director::MusicDirector;
 use eden_audio::{SoundEngine, SoundFiles, SoundType, flags};
-use eden_client::options::{OptionsPrefs, PrefId, flag, value, wire};
+use eden_client::options::{EdenPref, OptionsPrefs, PrefId, flag, value, wire};
 use eden_ui::game::UiSound;
 
 impl crate::world_ui::audio_settings::PreviewAudio for Audio {
@@ -1038,6 +1038,17 @@ impl Audio {
         engine.set_global_focus(prefs.on(PrefId::Flag(flag::SOUND_GLOBAL_FOCUS)));
         engine.set_quality(prefs.get(PrefId::Value(value::SOUND_QUALITY)));
         self.environmental_effects = prefs.on(PrefId::Flag(flag::SOUND_SOFTWARE_3D));
+        engine.set_traced(
+            self.environmental_effects && prefs.on(PrefId::Eden(EdenPref::TracedSound)),
+        );
+        let share = |pref| {
+            let percent = u16::try_from(prefs.get(PrefId::Eden(pref))).unwrap_or(100);
+            f32::from(percent) / 100.0
+        };
+        engine.set_traced_strength(eden_audio::acoustics::Strength {
+            echo: share(EdenPref::TracedEcho),
+            muffle: share(EdenPref::TracedMuffle),
+        });
     }
 }
 

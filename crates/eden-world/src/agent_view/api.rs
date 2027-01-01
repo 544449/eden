@@ -101,7 +101,7 @@ pub fn set_world_flags(
     let Some(inner) = inner_of(content) else {
         return;
     };
-    let Some(pick) = inner.pick.as_ref() else {
+    let Some(pick) = inner.pick.as_deref() else {
         return;
     };
     let mut live = inner.live.borrow_mut();
@@ -234,7 +234,7 @@ pub fn spawn_blocked_drops(content: Option<&crate::map_load::content::MapContent
 
 /// The loaded map's pick (the quest ribbon's heights); `None` without one.
 pub fn map_pick(content: Option<&crate::map_load::content::MapContent>) -> Option<&MapPick> {
-    inner_of(content)?.pick.as_ref()
+    inner_of(content)?.pick.as_deref()
 }
 
 pub use eden_base::frame_timing::AgentStages;
@@ -372,7 +372,7 @@ pub fn set_loot_beacons(
 /// The loaded map's rect, for the compass terrain
 /// (`eden_maps::maps_hud`); `None` without a pick.
 pub fn map_rect(content: Option<&crate::map_load::content::MapContent>) -> Option<[f32; 4]> {
-    inner_of(content)?.pick.as_ref().map(MapPick::map_rect)
+    inner_of(content)?.pick.as_deref().map(MapPick::map_rect)
 }
 
 /// Whether the map's agent layer is there to stage the Effect viewer on.

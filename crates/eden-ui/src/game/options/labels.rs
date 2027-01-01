@@ -1,10 +1,12 @@
 //! What an option is called and how its value reads.
 
 use super::super::TextSource;
+use super::super::strings::TextSlot;
 use super::super::text::LabelText;
 use super::pages::{PAGES, Row, Text};
 use super::registry;
 use eden_client::options::PrefId;
+use eden_client::ui_strings::StringKey;
 
 /// An option's name as the Options window labels it: an Eden row's label,
 /// else the client page row's; `None` for an option no row shows (the
@@ -69,10 +71,22 @@ fn pref_row(id: PrefId) -> Option<Row> {
 }
 
 impl Text {
+    /// The key it is resolved by.
+    pub(super) fn key(self) -> StringKey {
+        match self {
+            Self::Client(id) => StringKey::Id(id),
+            Self::ClientWith(id, with) => {
+                StringKey::nested(id, &[with]).unwrap_or(StringKey::Id(id))
+            }
+            Self::Eden(text) => StringKey::Eden { text, num: None },
+        }
+    }
+
     /// The label it draws.
     pub(super) fn label(self) -> LabelText {
         match self {
             Self::Client(id) => LabelText::client(id),
+            Self::ClientWith(..) => LabelText::Client(TextSlot::new(self.key())),
             Self::Eden(text) => LabelText::eden(text),
         }
     }
@@ -80,7 +94,7 @@ impl Text {
     /// What the probe says it is.
     pub(super) fn source(self) -> TextSource {
         match self {
-            Self::Client(id) => TextSource::Authored(id),
+            Self::Client(id) | Self::ClientWith(id, _) => TextSource::Authored(id),
             Self::Eden(_) => TextSource::None,
         }
     }

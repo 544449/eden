@@ -561,7 +561,7 @@ impl Live {
             self.viewer_stop();
             match command {
                 ViewerCommand::Stage([x, y]) => {
-                    let z = inner.pick.as_ref().map_or(0.0, |pick| {
+                    let z = inner.pick.as_deref().map_or(0.0, |pick| {
                         pick.altitude(MapPoint::new(x, y, 0), ALTITUDE_RADIUS)
                     });
                     self.viewer.foot = Some([x, y, z]);
@@ -620,7 +620,7 @@ impl Live {
             .filter(|_| self.viewer.look.ab)
             .map(|foot| {
                 let [x, y] = stage::ab_xy(foot, self.viewer.facing());
-                let z = inner.pick.as_ref().map_or(foot[2], |pick| {
+                let z = inner.pick.as_deref().map_or(foot[2], |pick| {
                     pick.altitude(MapPoint::new(x, y, 0), ALTITUDE_RADIUS)
                 });
                 [x, y, z]
@@ -683,7 +683,7 @@ impl Live {
             ViewerEffect::Ground(_) => {
                 let [x, y, _] = foot;
                 let at = [x + facing[0] * GROUND_REACH, y + facing[1] * GROUND_REACH];
-                let z = inner.pick.as_ref().map_or(foot[2], |pick| {
+                let z = inner.pick.as_deref().map_or(foot[2], |pick| {
                     pick.altitude(MapPoint::new(at[0], at[1], 0), ALTITUDE_RADIUS)
                 });
                 [at[0], at[1], z]

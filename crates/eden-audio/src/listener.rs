@@ -135,7 +135,14 @@ pub fn pan_toward(listener: &Listener, direction: Vec3) -> f32 {
 #[must_use]
 #[allow(clippy::arithmetic_side_effects, reason = "f32 vector maths")]
 pub fn distance_sq(listener: &Listener, position: Vec3) -> f32 {
-    (position - listener.position).length_sq()
+    distance_sq_between(listener.position, position)
+}
+
+/// Squared distance between two points.
+#[must_use]
+#[allow(clippy::arithmetic_side_effects, reason = "f32 vector maths")]
+pub fn distance_sq_between(a: Vec3, b: Vec3) -> f32 {
+    (b - a).length_sq()
 }
 
 #[cfg(test)]
