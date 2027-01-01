@@ -283,6 +283,11 @@ pub trait LauncherHandler {
         LauncherAction::Exit
     }
 
+    /// The macOS event loop finished game and clipboard cleanup.
+    /// `AppKit` may now exit without returning to the caller of `run_launcher`.
+    #[cfg(target_os = "macos")]
+    fn macos_loop_ended(&mut self) {}
+
     /// The launcher window's close button.
     fn close_requested(&mut self) -> LauncherAction;
 
@@ -1096,6 +1101,13 @@ impl<L: LauncherHandler> ApplicationHandler for LauncherApp<'_, L> {
         }
         // Before the display it speaks over is closed.
         crate::clipboard::release();
+        // AppKit closes windows before applicationWillTerminate finishes.
+        // Destroying the game window can itself set event_loop.exiting(),
+        // so that flag cannot distinguish Quit from a normal window close.
+        #[cfg(target_os = "macos")]
+        if !std::thread::panicking() {
+            self.launcher.macos_loop_ended();
+        }
     }
 }
 

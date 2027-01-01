@@ -60,7 +60,7 @@ fn tier_defaults_never_override_a_saved_value() {
     );
 }
 
-/// The mobile tier: half the sides, no anti-aliasing, the shadow baked, no
+/// The mobile tier: half the sides except on macOS, no anti-aliasing, the shadow baked, no
 /// contact shadow, AO, OIT or water reflection, no reflection detail, no
 /// anisotropic filtering.
 #[test]
@@ -68,8 +68,13 @@ fn tier_m_matches_the_android_defaults() {
     let mut p = OptionsPrefs::new();
     p.set_tier(Some(HwTier::Mobile));
     let eden = |pref| EdenPref::env_text(pref, p.get(PrefId::Eden(pref)));
-    assert_eq!(eden(EdenPref::RenderScale), "50");
-    assert_eq!(p.get(PrefId::Eden(EdenPref::RenderScale)), RENDER_SCALE_50);
+    let scale = if cfg!(target_os = "macos") {
+        super::super::RENDER_SCALE_OFF
+    } else {
+        RENDER_SCALE_50
+    };
+    assert_eq!(eden(EdenPref::RenderScale), scale.to_string());
+    assert_eq!(p.get(PrefId::Eden(EdenPref::RenderScale)), scale);
     assert_eq!(eden(EdenPref::Shadows), "baked");
     for pref in [
         EdenPref::ContactShadows,

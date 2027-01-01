@@ -3,7 +3,7 @@ name = "eden-cli"
 description = "The Eden program: the windowed client, the map viewer, shots and the data bootstrap."
 # Eden's version, 0.<yymmdd>.<release of that day>, the same for every platform;
 # the one place it is written.
-version = "0.270101.1"
+version = "0.270101.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

@@ -177,6 +177,11 @@ impl RenderDevice {
                 enabled_extensions,
                 enabled_features: DeviceFeatures {
                     sampler_anisotropy: sampler_anisotropy.is_some(),
+                    // Shadow maps bind comparison samplers at descriptor update time.
+                    mutable_comparison_samplers: enabled_extensions.khr_portability_subset
+                        && physical_device
+                            .supported_features()
+                            .mutable_comparison_samplers,
                     // The OIT pair's two attachment blends (`crate::oit`):
                     // core-optional, asked, never assumed.
                     independent_blend: physical_device.supported_features().independent_blend,

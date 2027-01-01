@@ -349,7 +349,7 @@ impl<'cfg, H: SurfaceHandler> SurfaceApp<'cfg, H> {
         };
         // What a borderless window's own frame needs to know
         // (`FrameOutput::window`): no resize edges while maximised.
-        let maximised = window.winit().is_maximized() || self.monitor_max.covering();
+        let maximised = os_maximised(window.winit()) || self.monitor_max.covering();
         input
             .viewports
             .entry(input.viewport_id)
@@ -861,7 +861,7 @@ impl<H: SurfaceHandler> ApplicationHandler for SurfaceApp<'_, H> {
                 self.handler.window_state(crate::OsWindowState {
                     position,
                     size,
-                    maximised: w.is_maximized() || self.monitor_max.covering(),
+                    maximised: os_maximised(w) || self.monitor_max.covering(),
                 });
             }
         }
@@ -891,7 +891,7 @@ impl<H: SurfaceHandler> SurfaceApp<'_, H> {
     /// The window moved or resized: its rect is kept while it is normal (not
     /// maximised, covering or minimised, and not zero-sized).
     fn note_normal(&mut self, w: &winit::window::Window) {
-        if w.is_maximized() || self.monitor_max.covering() || w.is_minimized() == Some(true) {
+        if os_maximised(w) || self.monitor_max.covering() || w.is_minimized() == Some(true) {
             return;
         }
         let size = w.inner_size();
@@ -993,7 +993,7 @@ impl<H: SurfaceHandler> SurfaceApp<'_, H> {
         }
         let size = w.inner_size();
         if on {
-            let maximised = w.is_maximized();
+            let maximised = os_maximised(w);
             if maximised {
                 w.set_maximized(false);
             }
@@ -1024,6 +1024,13 @@ impl<H: SurfaceHandler> SurfaceApp<'_, H> {
             }
         }
     }
+}
+
+/// On macOS winit temporarily adds a title bar to query a borderless
+/// window's zoom state. That queues more resize events on every query.
+/// Eden already tracks borderless maximisation in [`MonitorMaximise`].
+fn os_maximised(w: &winit::window::Window) -> bool {
+    (!cfg!(target_os = "macos") || w.is_decorated()) && w.is_maximized()
 }
 
 /// A borderless window's maximise covers its whole monitor, the taskbar
@@ -1061,7 +1068,7 @@ impl MonitorMaximise {
         }
         // Only with a monitor to cover; without one `cover`
         // falls back to the OS maximise, which would land here again.
-        if w.is_maximized() && w.current_monitor().is_some() {
+        if os_maximised(w) && w.current_monitor().is_some() {
             w.set_maximized(false);
             self.cover(w);
             return;
@@ -1089,7 +1096,7 @@ impl MonitorMaximise {
 
     /// Restore: back to the kept rect.
     fn restore(&mut self, w: &winit::window::Window) {
-        if w.is_maximized() {
+        if os_maximised(w) {
             w.set_maximized(false);
         }
         if let Some((pos, size)) = self.covered.take() {

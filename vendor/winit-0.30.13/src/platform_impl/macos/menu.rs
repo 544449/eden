@@ -63,14 +63,9 @@ pub fn initialize(app: &NSApplication) {
     // Separator menu item
     let sep = NSMenuItem::separatorItem(mtm);
 
-    // Quit application menu item
+    // Eden: keep Quit in the menu without letting a gameplay key chord end the session.
     let quit_item_title = ns_string!("Quit ").stringByAppendingString(&process_name);
-    let quit_item = menu_item(
-        mtm,
-        &quit_item_title,
-        Some(sel!(terminate:)),
-        Some(KeyEquivalent { key: ns_string!("q"), masks: None }),
-    );
+    let quit_item = menu_item(mtm, &quit_item_title, Some(sel!(terminate:)), None);
 
     app_menu.addItem(&about_item);
     app_menu.addItem(&sep_first);

@@ -118,8 +118,8 @@ pub const fn tier_default(id: PrefId, tier: HwTier) -> Option<u32> {
             _,
         ) => on(matches!(tier, D)),
         (PrefId::Eden(EdenPref::DayNightAuroraMode), M) => AURORA_NEVER,
-        // The phone's half the sides.
-        (PrefId::Eden(EdenPref::RenderScale), M) => RENDER_SCALE_50,
+        // The phone's half the sides; a Mac of this tier draws them whole.
+        (PrefId::Eden(EdenPref::RenderScale), M) if !cfg!(target_os = "macos") => RENDER_SCALE_50,
         _ => return None,
     })
 }
