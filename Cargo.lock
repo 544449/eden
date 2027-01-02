@@ -718,7 +718,7 @@ dependencies = [
 
 [[package]]
 name = "eden-cli"
-version = "0.270101.2"
+version = "0.270102.1"
 dependencies = [
  "eden-account",
  "eden-assets",

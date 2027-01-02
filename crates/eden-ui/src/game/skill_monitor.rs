@@ -304,6 +304,12 @@ impl Control for MonitorFrame {
         }
     }
 
+    /// The cast bar's, the one window this frame is itself
+    /// ([`super::skill_warmup::warmup_height`]); the monitor's rows are a child.
+    fn size_query(&self, [w, h]: [Unit; 2]) -> Option<[Unit; 2]> {
+        Some([w, super::skill_warmup::warmup_height(w, h)])
+    }
+
     /// Only a row takes the pointer: the frame's empty part (a boost row
     /// alone leaves the top-left free) lets a press reach the world.
     fn hit_test(&self, local: [Unit; 2], size: [Unit; 2]) -> bool {

@@ -229,6 +229,9 @@ impl PartyHost {
                 }
                 PartyFeedItem::Henchman(fact) => self.henchmen.apply(fact),
                 PartyFeedItem::PlayerAgent { player, agent } => {
+                    // An agent id is used again once its player has left:
+                    // it is the newest player's alone.
+                    self.agents.retain(|_, held| *held != agent);
                     self.agents.insert(player, agent);
                     changed = true;
                 }

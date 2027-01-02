@@ -53,7 +53,7 @@ impl WarmupWindow {
         let root = tree.root();
         let frame = tree.add(
             root,
-            FrameSpec::new(rect, Box::new(MonitorFrame::sized([w, h]))),
+            FrameSpec::new(rect, Box::new(MonitorFrame::default())),
         );
         tree.set_identity(frame, Some(0x75), Some("SkillWarmup"));
         // Its saved row, preference-window id `0x1b`.

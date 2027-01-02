@@ -484,11 +484,10 @@ impl DialogueWindow {
         let scale = *tree.scale();
         let line = super::screens::char_select::text_height(u32::MAX, &scale);
         let [left, top, right, bottom] = BORDER;
-        // The mobile interface gives the panel its width.
-        let w = match tree.rect(self.window).filter(|_| tree.is_mobile()) {
-            Some(r) => r.w.max(left + right + 2.0 * PORTRAIT + PORTRAIT_GAP),
-            None => WINDOW_RECT.w,
-        };
+        // The window's width: its place's, a resize's or the mobile interface's.
+        let w = tree.rect(self.window).map_or(WINDOW_RECT.w, |r| {
+            r.w.max(left + right + 2.0 * PORTRAIT + PORTRAIT_GAP)
+        });
         let mut tallest: Unit = 0.0;
         for i in &self.items {
             let inner_w = w - left - right;
@@ -605,6 +604,13 @@ mod tests {
         let px = t.rect(item.portrait).map(|r| r.x);
         assert_eq!(px, Some(WINDOW_RECT.w - BORDER[2] - PORTRAIT), "right");
         let fb = item.frame;
+        // A customize resize, or a saved place's width.
+        let r = t.rect(w.window).expect("placed");
+        let at = Rect::new(r.x, r.y, 360.0, r.h);
+        let at = super::super::layout::FramePosition::from_rect(at, t.scale().screen, TOP);
+        t.set_position(w.window, at);
+        w.layout(&mut t, &mut res);
+        assert_eq!(t.rect(fb).map(|r| r.w), Some(360.0), "its window's width");
         assert!(w.close_clicked(&mut t, fb));
         assert!(t.rect(fb).is_none());
         assert_eq!(w.current(), None);

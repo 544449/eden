@@ -200,6 +200,8 @@ pub struct MapsHud {
     quest_points: BTreeMap<u32, [f32; 2]>,
     /// The quest locator's phase.
     locator_phase: f32,
+    /// The stars on the locator after its point is set.
+    quest_stars: quest_stars::QuestStars,
     /// The mission map shows the custom marker as its quest point.
     marker_on_mission_map: bool,
     /// Each quest's `mapTo` (the selected challenge's mission; assumed to be
@@ -619,6 +621,10 @@ impl MapsHud {
             let values = match action {
                 world::menu::MarkerAction::Place(m) => {
                     self.quest_route.marker_placed(self.active_quest);
+                    // Next frame's goal; a marker on another map shows none.
+                    self.quest_stars.hush();
+                    self.quest_stars
+                        .set(eden_client::quest_path::CUSTOM_MARKER, [m.at.x, m.at.y]);
                     let [w, x, y] = m.to_prefs();
                     [1, w, x, y]
                 }
@@ -943,6 +949,7 @@ mod pathing;
 pub mod prefs;
 pub mod pump;
 pub mod quest_route;
+mod quest_stars;
 pub mod ribbon;
 pub mod skill_rings;
 mod strip;

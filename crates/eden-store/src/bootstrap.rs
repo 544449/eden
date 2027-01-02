@@ -41,6 +41,7 @@ use eden_network::transport::FileTransport;
 use eden_network::transport::dial::LiveDial;
 use eden_network::transport::tcp::TcpTransport;
 
+use crate::behind::BehindArchive;
 use crate::depend_source::DependConvertingSource;
 use crate::error::StoreError;
 use crate::legacy_source::LegacyArchiveSource;
@@ -708,7 +709,8 @@ pub fn bootstrap_source(source: Arc<dyn AssetSource>) -> ReadOnlyProvisioning {
     }
 }
 
-/// The chains served on demand, by resolved container root, each with its
+/// The chains served on demand, by resolved container root (or the archive
+/// they stand behind, [`serve_behind_archive`]), each with its
 /// registration's number.
 static ON_DEMAND: std::sync::Mutex<Vec<OnDemandEntry>> = std::sync::Mutex::new(Vec::new());
 /// One on-demand registration: resolved root, registration number, chain.
@@ -782,13 +784,23 @@ pub fn serve_on_demand(
     Ok(OnDemand { number })
 }
 
+/// While it lives, every [`bootstrap_container_then_legacy`] over the archive
+/// at `archive` asks `source` for the files the archive's directory does not
+/// name. The archive is not written.
+pub fn serve_behind_archive(archive: &Path, source: Arc<dyn AssetSource>) -> OnDemand {
+    let number = ON_DEMAND_NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    on_demand_registry().push((archive.to_path_buf(), number, source));
+    OnDemand { number }
+}
+
 /// Eden's container first, a retail archive behind it, and **no network
 /// arm**. The pregame and the viewer's card and
 /// scene paths read the container when there is one.
 ///
-/// **The one exception:** with no `game_dat`, a container
+/// **The two exceptions:** with no `game_dat`, a container
 /// a session serves on demand ([`serve_on_demand`]) answers with that
-/// session's chain, network arm and all.
+/// session's chain, network arm and all; and a `game_dat` a session serves
+/// ([`serve_behind_archive`]) has that session's source behind it.
 ///
 /// ```text
 ///   CompositeSource
@@ -962,7 +974,11 @@ pub fn bootstrap_container_then_legacy(
             (Some(container), local)
         }
         Some(path) => {
-            let legacy: Arc<dyn AssetSource> = Arc::new(LegacyArchiveSource::open(path)?);
+            let mut legacy: Arc<dyn AssetSource> = Arc::new(LegacyArchiveSource::open(path)?);
+            if let Some(behind) = on_demand_for(path) {
+                let archive = legacy;
+                legacy = Arc::new(BehindArchive { archive, behind });
+            }
             if resolved.join("SUPERBLOCK").exists() {
                 match open_container_arm(&resolved) {
                     Ok((container, local)) => {

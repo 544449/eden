@@ -24,7 +24,7 @@ use super::templates::{Dialog, TYPE_EQUIPMENT, TYPE_SKILL, TemplatesDialog};
 use super::upgrade::{UpgradeView, UpgradeWindow};
 use super::vendor::guild_faction::{GuildFactionView, GuildFactionWindow};
 use super::vendor::skill_tome::{SkillTomeView, SkillTomeWindow};
-use super::{FrameId, LayoutFile, Rect, ScaleInputs, Tree, UiScale, UiScaleLevel, WindowKey};
+use super::{FrameId, LayoutFile, Rect, ScaleInputs, Tree, UiScale, UiScaleLevel, Unit, WindowKey};
 
 /// Made-up rows of the equipment pane and the trade window, enough to open
 /// both.
@@ -330,5 +330,36 @@ fn the_client_s_twenty_dialogs_alone_keep_a_visible_bit_on_open_and_close() {
             kept.then_some(true),
             "{name}: a frame hide is no close"
         );
+    }
+}
+
+/// A client window grows on exactly the axes its style lets it, by its
+/// bottom-right grip.
+/// **Fails if** a resizable window's grip does nothing, or a fixed one grows.
+#[test]
+fn each_window_is_resized_by_its_grip_as_its_style_says() {
+    use super::{GameInput, MouseButton};
+    const BY: Unit = 40.0;
+    for (name, _, open) in windows() {
+        let mut tree = tree([1600, 1200]);
+        let id = open(&mut tree);
+        let axes = tree.resizable(id);
+        let size = tree.rect(id).expect("placed");
+        tree.set_window_rect(id, Rect::new(20.0, 20.0, size.w, size.h));
+        let from = tree.abs_rect(id).expect("placed");
+        let ppu = tree.scale().px_per_unit;
+        let grip = [(from.right() - 3.0) * ppu, (from.bottom() - 3.0) * ppu];
+        let to = [grip[0] + BY * ppu, grip[1] + BY * ppu];
+        let button = |pos, pressed| GameInput::Button {
+            pos,
+            button: MouseButton::Primary,
+            pressed,
+        };
+        let _ = tree.input(button(grip, true));
+        let _ = tree.input(GameInput::PointerMoved(to));
+        let _ = tree.input(button(to, false));
+        let now = tree.abs_rect(id).expect("placed");
+        let grew = [now.w - from.w, now.h - from.h].map(|by| by > BY * 0.5);
+        assert_eq!(grew, axes, "{name}: {from:?} -> {now:?}");
     }
 }

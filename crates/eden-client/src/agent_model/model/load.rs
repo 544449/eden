@@ -37,6 +37,49 @@ fn cape_piece(data: &CompositeData, appearance: u32) -> Option<WornPiece> {
     Some(WornPiece { item_id, dye: None })
 }
 
+/// Leaves out the pieces that cannot be drawn: no composite record, or a
+/// geometry file the source does not serve (**Eden's**). A worn piece hides
+/// the body part under it, so a chest without its file left a figure with
+/// nothing between its head and its hands; left out, the part under it shows.
+/// The files read here stay in `cache` for the decode.
+fn keep_readable(
+    source: &dyn AssetSource,
+    data: &CompositeData,
+    appearance: u32,
+    pieces: &mut Vec<WornPiece>,
+    cache: &mut LoadCache,
+) {
+    pieces.retain(|piece| {
+        let item_id = piece.item_id;
+        if data.item(u32::from(item_id)).is_none() {
+            tracing::warn!(item_id, "a worn piece has no record: left out");
+            return false;
+        }
+        // An appearance that will not resolve is the caller's error.
+        let Ok(alone) = resolve_dyed(data, appearance, std::slice::from_ref(piece), 0) else {
+            return true;
+        };
+        let Some(part) = alone.parts.iter().find(|part| {
+            part.composite_type.is_none() && part.item_id == item_id && part.geometry != 0
+        }) else {
+            return true;
+        };
+        match cache.form(source, part.geometry) {
+            Ok(_) => true,
+            Err(error) => {
+                let (file_id, reason) = (part.geometry, error.reason());
+                tracing::warn!(
+                    item_id,
+                    file_id,
+                    reason,
+                    "a worn piece has no file: left out"
+                );
+                false
+            }
+        }
+    });
+}
+
 /// Every texture the parts draw with: each base texture, then every texture
 /// their stage programs name (any pass, both mod2x variants, the `DX9S`
 /// technique), as `map_content::geometry::load_prop_textures` collects a prop's; then
@@ -376,6 +419,9 @@ impl AgentModel {
         if cape.is_some() {
             pieces.extend(cape_piece(&data, appearance).filter(|p| !worn.contains(p)));
         }
+        LoadPhases::time(&mut phases.geometry, || {
+            keep_readable(source, &data, appearance, &mut pieces, cache);
+        });
         let model = LoadPhases::time(&mut phases.resolve, || {
             resolve_dyed(&data, appearance, &pieces, 0)
         })
@@ -484,5 +530,92 @@ impl AgentModel {
     ) {
         self.phases.animations = animations;
         self.phases.total = total;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+    use std::sync::mpsc::SyncSender;
+
+    use eden_core::AssetId;
+    use eden_store::{Asset, BoxFuture, Completion, FetchRequest, Presence, StoreError};
+
+    use super::*;
+    use crate::armory::costume_tables::COSTUME_BODY;
+
+    /// The archive without some of its files.
+    #[derive(Debug)]
+    struct Without(eden_store::LegacyArchiveSource, BTreeSet<u64>);
+
+    impl AssetSource for Without {
+        fn name(&self) -> &'static str {
+            "without"
+        }
+
+        fn fetch(&self, req: FetchRequest) -> BoxFuture<'_, Result<Asset, StoreError>> {
+            if self.1.contains(&req.id.raw()) {
+                let origin = "without";
+                return Box::pin(async move { Err(StoreError::NotFound { id: req.id, origin }) });
+            }
+            self.0.fetch(req)
+        }
+
+        fn probe(&self, id: AssetId) -> Presence {
+            self.0.probe(id)
+        }
+
+        fn fetch_many(&self, ids: Vec<AssetId>, out: SyncSender<Completion>) -> BoxFuture<'_, ()> {
+            self.0.fetch_many(ids, out)
+        }
+    }
+
+    /// **A costume whose files are not in the archive leaves a whole body**:
+    /// the figure is the one without the costume, and so is the figure of a
+    /// piece with no record. **Fails if** a piece that cannot be drawn still
+    /// hides the body under it.
+    #[test]
+    #[ignore = "retail measurement: needs EDEN_GAME_DAT"]
+    fn retail_a_costume_without_its_files_leaves_the_body() {
+        const WARRIOR: u32 = 1 << 20;
+        let Some((source, _archive)) = super::super::super::survey::open() else {
+            return;
+        };
+        let bytes = fetch(&source, eden_assets::composite::COMPOSITE_DATA_FILE_ID).expect("data");
+        let data = CompositeData::parse(&bytes).expect("the composite data");
+        let worn: Vec<WornPiece> = COSTUME_BODY[0][0]
+            .iter()
+            .filter_map(|&id| u16::try_from(id).ok())
+            .map(|item_id| WornPiece { item_id, dye: None })
+            .collect();
+        let resolved = resolve_dyed(&data, WARRIOR, &worn, 0).expect("the costume resolves");
+        let files: BTreeSet<u64> = resolved
+            .parts
+            .iter()
+            .filter(|part| part.composite_type.is_none() && part.geometry != 0)
+            .map(|part| u64::from(part.geometry))
+            .collect();
+        assert!(!files.is_empty(), "the costume has files");
+        let shape = |source: &dyn AssetSource, worn: Vec<WornPiece>| {
+            let kind = AgentKind::Player {
+                appearance: WARRIOR,
+                worn,
+            };
+            let model = AgentModel::load(source, &kind).expect("the player loads");
+            model
+                .parts
+                .iter()
+                .map(|part| part.vertices.len())
+                .collect::<Vec<_>>()
+        };
+        let bare = shape(&source, Vec::new());
+        assert_ne!(shape(&source, worn.clone()), bare, "the costume shows");
+        let unknown = WornPiece {
+            item_id: u16::MAX,
+            dye: None,
+        };
+        assert_eq!(shape(&source, vec![unknown]), bare, "no record");
+        let without = Without(source, files);
+        assert_eq!(shape(&without, worn), bare, "no files");
     }
 }

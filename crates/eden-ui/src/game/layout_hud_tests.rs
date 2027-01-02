@@ -570,3 +570,61 @@ fn the_experience_bar_is_dragged_by_its_handle() {
     );
     assert!(tree.placements().rows.contains_key(&hud::LEVEL_PROGRESS));
 }
+
+/// Every listed window takes the size its handle's bottom-right grip is
+/// dragged to, and keeps it in its row.
+/// **Fails if** a piece answers a size of its own, whatever is asked.
+#[test]
+fn every_hud_window_is_resized_by_its_handle() {
+    use super::{GameInput, MouseButton};
+    const BY: Unit = 60.0;
+    for hud in &super::options::pages::HUD_WINDOWS {
+        let mut tree = Tree::new(scale([1600, 1000]));
+        let _ = open_all(&mut tree);
+        let root = tree.root();
+        // The windows opened by other crates' hosts are not here.
+        let Some(piece) = tree.find_child_by_name(root, hud.name) else {
+            continue;
+        };
+        tree.set_visible(piece, true);
+        let key = tree.hud_key(piece).expect("keyed");
+        // Clear of the screen's edges, at its own size.
+        let own = tree.rect(piece).expect("placed");
+        let mut file = LayoutFile::default();
+        let at = Rect::new(300.0, 300.0, own.w, own.h);
+        let screen = tree.scale().screen;
+        file.rows
+            .insert(key, layout::to_placement(at, screen, true));
+        tree.apply_placements(&file);
+        let target = super::place::PlaceTarget {
+            frame: piece,
+            title: None,
+            force_edge: false,
+        };
+        let mut handles = super::place::PlaceHandles::open(&mut tree, &[target]);
+        let from = tree.abs_rect(piece).expect("placed");
+        let ppu = tree.scale().px_per_unit;
+        let grip = [from.right() * ppu, from.bottom() * ppu];
+        let to = [grip[0] + BY * ppu, grip[1] + BY * ppu];
+        let button = |pos, pressed| GameInput::Button {
+            pos,
+            button: MouseButton::Primary,
+            pressed,
+        };
+        let mut notes = tree.input(button(grip, true));
+        notes.extend(tree.input(GameInput::PointerMoved(to)));
+        handles.sync(&mut tree);
+        notes.extend(tree.input(button(to, false)));
+        for n in notes {
+            let _ = handles.on_notify(&mut tree, n);
+        }
+        let now = tree.abs_rect(piece).expect("placed");
+        // The weapon bar folds into a taller grid instead of a wider one.
+        let grew = (now.w - from.w).max(now.h - from.h);
+        assert!(grew > BY * 0.5, "{}: {from:?} -> {now:?}", hud.name);
+        let saved = tree.placements().clone();
+        tree.apply_placements(&saved);
+        let again = tree.abs_rect(piece).expect("placed");
+        assert!((again.w - now.w).abs() <= 1.0, "{}: {again:?}", hud.name);
+    }
+}

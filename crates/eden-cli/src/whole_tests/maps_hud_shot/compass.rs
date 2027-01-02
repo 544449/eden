@@ -19,7 +19,7 @@ use super::{
 use crate::ui_demo::Content;
 
 /// The pages, as file stems.
-pub(super) const PAGES: [&str; 25] = [
+pub(super) const PAGES: [&str; 26] = [
     "compass_turned",
     "compass_locked",
     "compass_terrain",
@@ -66,6 +66,9 @@ pub(super) const PAGES: [&str; 25] = [
     // Page 2's agents as the seeded Agent Appearance rules draw them
     // (GWToolbox's markers: shapes, sizes, the target's border).
     "compass_appearance",
+    // The stars of a newly set quest point, half a second in, on the rim's
+    // arrow.
+    "compass_quest_effect",
 ];
 
 pub(super) struct CompassShot {
@@ -529,6 +532,19 @@ impl Content for CompassShot {
             CompassModel {
                 markers: appearance_markers(basis),
                 ring,
+                terrain: self.terrain(res, basis),
+                ..model
+            }
+        } else if page == 25 {
+            use eden_client::maps::compass::{locator::QuestLocator, quest_effect::QuestEffect};
+            let point = GamePos {
+                x: 4200.0,
+                y: 4300.0,
+            };
+            CompassModel {
+                locator: Some(QuestLocator::at(point, at, basis, 0.0)),
+                quest_effect: (0..30)
+                    .try_fold(QuestEffect::default(), |e, _| e.advance(1.0 / 60.0)),
                 terrain: self.terrain(res, basis),
                 ..model
             }

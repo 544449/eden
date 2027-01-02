@@ -1198,3 +1198,86 @@ fn a_doll_rests_while_its_window_is_shut() {
     assert_eq!(super::doll::step_of(&mut moved, at(40), false), None);
     assert_eq!(super::doll::step_of(&mut moved, at(41), true), Some(0.25));
 }
+
+/// **Every profession's doll moves**, for both sexes, with empty hands, a bow
+/// and a sword: some point of the figure is elsewhere during the first second
+/// of its idle. The Assassin's idles are in the model's additional animation
+/// files. **Fails if** such an idle is refused and the doll stands in its rest
+/// pose, arms out.
+#[test]
+#[ignore = "retail measurement: needs EDEN_GAME_DAT"]
+fn retail_every_professions_doll_moves() {
+    use eden_client::agent_model::emitter_vertices::PartVertices;
+    use eden_client::agent_model::pregame_idle::{
+        DOLL_SEQUENCE_FLAGS_CUT, select_animation_sequence,
+    };
+    use eden_client::agent_model::sequences::DEFAULT_WIELD;
+    use eden_client::agent_model::wield::item_type;
+    use eden_client::agent_model::{AgentFrame, AgentKind, AgentScene, Placement};
+    /// The face, hair and race bits of the demo player.
+    const LOOKS: u32 = 0x7ffe;
+    let Some(dat) = std::env::var_os("EDEN_GAME_DAT") else {
+        assert!(
+            !std::env::var("EDEN_REQUIRE_GAME_DAT").is_ok_and(|v| v == "1"),
+            "EDEN_REQUIRE_GAME_DAT=1 and EDEN_GAME_DAT is unset"
+        );
+        println!("SKIPPED -- NOT A PASS: EDEN_GAME_DAT unset");
+        return;
+    };
+    let loader = PregameLoader::open_legacy_archive(dat.as_ref()).expect("the archive");
+    let base = eden_client::agent_model::synthetic::demo_scene::PLAYER_APPEARANCE & LOOKS;
+    let mut still = Vec::new();
+    for (profession, sex) in (1..=10_u32).flat_map(|p| [(p, 0), (p, 1)]) {
+        let kind = AgentKind::Player {
+            appearance: base | sex | (profession << 20),
+            worn: Vec::new(),
+        };
+        for lead in [None, Some(item_type::BOW), Some(item_type::SWORD)] {
+            let model = loader.agent_model(&kind.clone().into()).expect("loads");
+            let index = model
+                .skeleton()
+                .and_then(|s| select_animation_sequence(&s, lead))
+                .expect("an idle");
+            let mut slot = Some(model);
+            let mut scene = AgentScene::default();
+            let _ = scene.sync_ready(
+                |_| slot.take().map(Ok),
+                &[AgentFrame {
+                    agent_id: 1,
+                    kind: kind.clone(),
+                    placement: Placement {
+                        position: [0.0; 3],
+                        facing: [0.0, 1.0],
+                        scale: 1.0,
+                    },
+                    state: None,
+                    wield: DEFAULT_WIELD,
+                    cape: None,
+                }],
+            );
+            scene.set_sequence_index(1, index, DOLL_SEQUENCE_FLAGS_CUT);
+            scene.advance(0.0);
+            let points = |scene: &AgentScene| -> Vec<[f32; 3]> {
+                let model = scene.agent_model(1).expect("the figure");
+                let pose = scene.pose(1).expect("its pose");
+                let vertices = PartVertices::new(model, &pose.palettes);
+                (0..pose.palettes.len())
+                    .flat_map(|part| vertices.positions(part))
+                    .collect()
+            };
+            let first = points(&scene);
+            let mut moved = 0.0_f32;
+            for _ in 0..4 {
+                scene.advance(0.25);
+                for (a, b) in first.iter().zip(points(&scene)) {
+                    moved = moved.max(dist(*a, b));
+                }
+            }
+            println!("profession {profession} sex {sex} {lead:?}: {index} moves {moved:.2}");
+            if moved < 0.05 {
+                still.push((profession, sex, lead, index));
+            }
+        }
+    }
+    assert!(still.is_empty(), "these stand still: {still:?}");
+}

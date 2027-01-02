@@ -64,6 +64,7 @@
 //! ```
 
 pub mod asset;
+mod behind;
 pub mod bootstrap;
 pub mod census;
 pub mod check;
@@ -93,7 +94,7 @@ pub use bootstrap::{
     bootstrap_network_only_with_transport, bootstrap_read_only, bootstrap_read_only_or_network,
     bootstrap_read_only_with_transport, bootstrap_served_then_legacy, bootstrap_source,
     bootstrap_with_transport, bootstrap_with_transport_storing, recorded_download, recorded_origin,
-    serve_on_demand, stored_executable,
+    serve_behind_archive, serve_on_demand, stored_executable,
 };
 pub use census::ContainerCensus;
 pub use check::check_container;

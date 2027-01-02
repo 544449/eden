@@ -363,6 +363,9 @@ impl MapView {
             // The quest QOL hand-offs: the quest log's double clicks
             // to the maps' travel, the world map's "Set active quest" back.
             maps.quest_log_travels(ui.take_quest_travels());
+            if let Some((quest, by_hand)) = ui.take_quest_picked() {
+                maps.quest_chosen(quest, by_hand);
+            }
             work::part("timers and the maps' data");
             maps.frame(tree, res, service, view.as_ref(), map_rect);
             work::part("compass and maps");

@@ -1393,3 +1393,80 @@ fn an_archive_that_names_no_dependency_table_is_refused_before_anything_is_writt
     drop(container);
     assert!(tree(&root) == before, "nothing is written");
 }
+
+/// The file service of [`a_file_the_archive_lacks_comes_from_the_source_behind_it`].
+#[derive(Debug, Default)]
+struct Behind(Mutex<Vec<u64>>);
+
+impl eden_store::AssetSource for Behind {
+    fn name(&self) -> &'static str {
+        "behind"
+    }
+
+    fn fetch(
+        &self,
+        req: FetchRequest,
+    ) -> eden_store::BoxFuture<'_, Result<eden_store::Asset, StoreError>> {
+        if let Ok(mut asked) = self.0.lock() {
+            asked.push(req.id.raw());
+        }
+        Box::pin(async move {
+            Ok(eden_store::Asset {
+                id: req.id,
+                bytes: Arc::from(&b"served"[..]),
+                provenance: Provenance::Fixture,
+                verification: eden_store::Verification::Unchecked,
+            })
+        })
+    }
+
+    fn probe(&self, _id: AssetId) -> eden_store::Presence {
+        eden_store::Presence::Unknown
+    }
+
+    fn fetch_many(
+        &self,
+        _ids: Vec<AssetId>,
+        _out: std::sync::mpsc::SyncSender<eden_store::Completion>,
+    ) -> eden_store::BoxFuture<'_, ()> {
+        Box::pin(async {})
+    }
+}
+
+/// While a source is served behind an archive, the files the archive does not
+/// name come from it, one by one and in a batch; the archive's own do not, and
+/// neither does a stream one of them lacks. The archive is not written, and
+/// another archive has nothing behind it. **Fails if** the source is asked for
+/// what the archive holds, or stays after its guard.
+#[test]
+fn a_file_the_archive_lacks_comes_from_the_source_behind_it() {
+    let dir = TempDir::new("behind");
+    let root = dir.path().join("container");
+    let (dat, other) = (dir.path().join("Gw.dat"), dir.path().join("Other.dat"));
+    write_archive(&dat, &[(7, b"archived")]);
+    write_archive(&other, &[(7, b"archived")]);
+    let before = std::fs::read(&dat).expect("the archive");
+    let behind = Arc::new(Behind::default());
+    let serving = eden_store::serve_behind_archive(&dat, Arc::<Behind>::clone(&behind));
+    let open = |dat: &Path| {
+        let chain = bootstrap_container_then_legacy(Some(&root), Some(dat)).expect("the chain");
+        Arc::clone(chain.source())
+    };
+    let get = |source: &Arc<dyn eden_store::AssetSource>, id: u64| {
+        block_on(source.fetch(FetchRequest::one_off(AssetId::from_raw(id))))
+            .map(|asset| asset.bytes.to_vec())
+    };
+    let source = open(&dat);
+    assert_eq!(get(&source, 7).expect("held"), b"archived");
+    assert!(block_on(source.fetch_stream(AssetId::from_raw(7), 9)).is_err());
+    assert_eq!(*behind.0.lock().expect("asked"), Vec::<u64>::new());
+    assert_eq!(get(&source, 99).expect("served"), b"served");
+    let (out, got) = std::sync::mpsc::sync_channel(2);
+    block_on(source.fetch_many([7, 98].map(AssetId::from_raw).to_vec(), out));
+    assert_eq!(got.iter().filter(|done| done.result.is_ok()).count(), 2);
+    assert_eq!(*behind.0.lock().expect("asked"), [99, 98]);
+    assert!(get(&open(&other), 99).is_err(), "another archive");
+    drop(serving);
+    assert!(get(&open(&dat), 99).is_err(), "no longer served");
+    assert_eq!(std::fs::read(&dat).expect("the archive"), before);
+}

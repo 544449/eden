@@ -279,6 +279,18 @@ impl WorldUi {
         self.hud.quests.take_travels()
     }
 
+    /// The quest log's row that became the active one since the last call
+    /// (the quest, `None` for the mission's), and whether the player chose it.
+    pub fn take_quest_picked(&mut self) -> Option<(Option<u32>, bool)> {
+        use eden_client::quest_log::QuestTag;
+        let (tag, by_hand) = self.hud.quests.take_picked()?;
+        let quest = match tag {
+            QuestTag::Quest(id) => Some(id),
+            QuestTag::Mission => None,
+        };
+        Some((quest, by_hand))
+    }
+
     /// The world map's "Set active quest": the quest log's own row
     /// click, so `CtoS 20` goes out with the next frame's commands.
     pub fn select_quest(&mut self, id: u32) {

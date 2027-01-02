@@ -13,6 +13,7 @@ pub mod catalogue;
 pub mod check;
 // The download screen "Download game data" on a worker thread.
 pub mod download;
+pub mod gaps;
 pub mod import;
 // The launcher's one-line field (Win32 EDIT behaviour).
 pub mod line_edit;

@@ -779,6 +779,39 @@ fn selecting_a_stranger_fills_the_invite_prompt() {
     }
 }
 
+/// A player left and another got their agent id: `+` invites the newcomer.
+/// **Fails if** the agent still names the player who had it first.
+#[test]
+fn plus_invites_the_player_who_has_the_agent_now() {
+    const NEWCOMER: u16 = 99;
+    const SHARED_AGENT: u32 = 50;
+    // The one who left has the lower number, then the higher one.
+    for left in [98, 100] {
+        let mut tree = tree();
+        let mut host = PartyHost::default();
+        host.pump(&mut tree, mock_party(AGENT));
+        for player in [left, u32::from(NEWCOMER)] {
+            host.pump(
+                &mut tree,
+                vec![PartyFeedItem::PlayerAgent {
+                    player,
+                    agent: SHARED_AGENT,
+                }],
+            );
+        }
+        let button = host.window.as_ref().expect("open").invite_button();
+        host.set_selected(&mut tree, Some(SHARED_AGENT), 0);
+        let _ = host.take_commands();
+        assert_eq!(host.on_notify(&mut tree, Notify::Activated(button)), None);
+        assert_eq!(
+            host.take_commands(),
+            vec![PartyCommand::InviteMember(NEWCOMER)],
+            "player {left} left"
+        );
+        assert_eq!(host.agent_of(left), None);
+    }
+}
+
 /// `+` with nothing typed invites the manual target
 /// (`CtoS 160 {player}`), `+` is enabled by the target alone, and a second
 /// press within 1 s sends nothing. Fails if the press takes the typed name

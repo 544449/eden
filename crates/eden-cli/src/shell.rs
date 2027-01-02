@@ -1685,6 +1685,28 @@ pub(crate) fn run(
     outcome
 }
 
+/// The files `archive` lacks, from the file service when one is first needed.
+/// Nothing is dialled here; without a runtime or a permit the archive stands
+/// alone. Called inside the session's runtime.
+fn archive_gaps(
+    archive: &std::path::Path,
+    selection: eden_link::net::LiveSelection,
+) -> Option<eden_client::setup::gaps::ArchiveGaps> {
+    use eden_client::setup::{download::OnDemandSession, gaps};
+    let runtime = tokio::runtime::Handle::try_current().ok()?;
+    let (container, _) = crate::launcher::profile::game_data()?;
+    let permit = ui_flow::live::live_permit(selection).ok()?;
+    let open = move |root: &std::path::Path| {
+        let _entered = runtime.enter();
+        OnDemandSession::open_live(Some(root), &permit)
+    };
+    Some(gaps::ArchiveGaps::serve(
+        archive,
+        gaps::gaps_root(container),
+        Box::new(open),
+    ))
+}
+
 /// The live session's window for the launcher, built
 /// inside the launcher's loop (`eden_platform::run_launcher`) rather than
 /// run: [`run`]'s live path with the launcher's pick as the selection. The
@@ -1703,7 +1725,11 @@ pub(crate) fn launched_live(
     // downloads - the container served on demand from the file service,
     // opened before any reader, at the one mint (assumed: always, as the client
     // streams; a complete container is asked for nothing).
-    let on_demand = if crate::launcher::profile::game_dat().is_some() {
+    let archive = crate::launcher::profile::game_dat();
+    let gaps = archive
+        .as_deref()
+        .and_then(|archive| archive_gaps(archive, selection));
+    let on_demand = if archive.is_some() {
         None
     } else {
         if runtime.is_none() {
@@ -1746,7 +1772,11 @@ pub(crate) fn launched_live(
     Ok(eden_platform::GameStart {
         config,
         egui_ctx: ctx,
-        handler: Box::new(crate::launcher::Entered::new(runtime, shell).keeping(on_demand)),
+        handler: Box::new(
+            crate::launcher::Entered::new(runtime, shell)
+                .keeping(on_demand)
+                .filling(gaps),
+        ),
     })
 }
 

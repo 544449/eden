@@ -7,7 +7,7 @@
 //! | [`QuestLocator::at`] | Shown while the quest point is not `(+INF, +INF)` |
 //! | [`step_phase`] | `phase −= dt · 2π / 16`, wrapped into `[0, 2π)` |
 //!
-//! Not done: the sound a newly set point plays.
+//! A newly set point's stars and sound are [`super::quest_effect`]'s.
 
 use crate::maps::transform::{
     COMPASS_INV_SPAN, COMPASS_RIM_SQ, CompassBasis, CompassCanvas, GamePos,

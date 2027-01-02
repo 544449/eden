@@ -50,7 +50,7 @@ use super::content::{Canvas, Content, Geometry, Item, Pass, TexTransform};
 use super::layout::frame_flags;
 use super::{
     Blend, ButtonEvent, Control, DrawList, FrameEvent, FrameId, FrameSpec, FrameView, Notify, Rect,
-    Resources, TextureRef, Tree, UiScale, Unit,
+    Resources, TextureRef, Tree, UiScale, UiSound, Unit,
 };
 
 /// The compass's HUD window: `779,0 245×269`, locked `tr`, at 1024 × 768.
@@ -88,7 +88,7 @@ pub mod layer {
     pub const OVERLAY: u8 = 8;
     /// The hero-command cancel button.
     pub const BUTTON_CANCEL: u8 = 2;
-    /// Markers.
+    /// Markers; the quest effect over everything else.
     pub const MARKERS: u8 = 9;
 }
 
@@ -134,6 +134,8 @@ pub struct CompassModel {
     pub fills: Vec<SurfaceFill>,
     /// The quest locator.
     pub locator: Option<eden_client::maps::compass::locator::QuestLocator>,
+    /// The stars on the locator after its point was set.
+    pub quest_effect: Option<eden_client::maps::compass::quest_effect::QuestEffect>,
     /// The pathing map, cut at the disc (**OURS**, off by default), and its
     /// ground's ramp image when the height gradient is on.
     pub pathing: Option<(PathingDraw, Option<TextureRef>)>,
@@ -169,6 +171,7 @@ impl Default for CompassModel {
             lines: Vec::new(),
             fills: Vec::new(),
             locator: None,
+            quest_effect: None,
             pathing: None,
             vanquish: None,
             symbols: eden_client::maps::compass::symbols::Triangles::default(),
@@ -393,10 +396,18 @@ pub fn content(model: &CompassModel, frame: Rect, scale: &UiScale, res: &mut Res
         geometry: Geometry::canvas_quad(&canvas),
         passes,
     });
+    // Over the rose: the flags, the quest locator, the facing arrow.
+    for item in flag_icons {
+        out.add(item);
+    }
+    let locator = model.locator.as_ref();
+    if let Some(item) = locator.and_then(|l| locator_item(l, &canvas, res)) {
+        out.add(item);
+    }
     if let Some(item) = model.arrow.and_then(|a| arrow_item(&a, &canvas, res)) {
         out.add(item);
     }
-    for item in flag_icons {
+    for item in effect_items(model, &canvas, res) {
         out.add(item);
     }
     out
@@ -503,14 +514,6 @@ fn dot_items(model: &CompassModel, canvas: &Canvas, res: &mut Resources) -> Vec<
             }],
         });
     }
-    // The quest locator after the ring (they sort alike).
-    if let Some(l) = model
-        .locator
-        .as_ref()
-        .and_then(|l| locator_item(l, canvas, res))
-    {
-        items.push(l);
-    }
     items
 }
 
@@ -537,7 +540,7 @@ fn locator_item(
         [[u, 0.0], [u + 0.5, 0.0], [u, 1.0], [u + 0.5, 1.0]],
     );
     Some(Item {
-        layer: layer::MAP,
+        layer: layer::OVERLAY,
         geometry,
         passes: vec![Pass {
             texture,
@@ -546,6 +549,45 @@ fn locator_item(
             colour: [0xff, 0xff, 0xff, l.alpha],
         }],
     })
+}
+
+/// The quest effect's stars centred on the locator, over the whole compass
+/// and not cut at its frame.
+fn effect_items(model: &CompassModel, canvas: &Canvas, res: &mut Resources) -> Vec<Item> {
+    use eden_client::maps::compass::quest_effect::{EFFECT_OP, EFFECT_RGB, EFFECT_TEXTURE};
+    let (Some(effect), Some(at)) = (model.quest_effect, model.locator) else {
+        return Vec::new();
+    };
+    let (Some((texture, _)), Some(blend)) =
+        (res.image(EFFECT_TEXTURE), Blend::from_tex_op(EFFECT_OP))
+    else {
+        return Vec::new();
+    };
+    let [x, y] = canvas.from_unit([at.pos.u, at.pos.v]);
+    let [red, green, blue] = EFFECT_RGB;
+    effect
+        .stars()
+        .into_iter()
+        .map(|star| {
+            // Clockwise on the screen; frame units are top-down.
+            let (sin, cos) = star.angle.sin_cos();
+            let h = star.half;
+            let corner = |cx: f32, cy: f32| [x + cx * cos - cy * sin, y + cx * sin + cy * cos];
+            Item {
+                layer: layer::MARKERS,
+                geometry: Geometry::quad(
+                    [corner(-h, -h), corner(h, -h), corner(-h, h), corner(h, h)],
+                    [[0.0, 1.0], [1.0, 1.0], [0.0, 0.0], [1.0, 0.0]],
+                ),
+                passes: vec![Pass {
+                    texture,
+                    transform: None,
+                    blend,
+                    colour: [red, green, blue, effect.alpha()],
+                }],
+            }
+        })
+        .collect()
 }
 
 /// Others' strokes on layer 4 — drawn **after** the terrain disc — and the pings on layer 8, ring
@@ -747,6 +789,8 @@ pub struct CompassFrame {
     inputs: Vec<CompassInput>,
     /// The pointer between presses, frame-local.
     pointer: Option<[Unit; 2]>,
+    /// Sounds the tree has not taken yet.
+    sounds: Vec<UiSound>,
 }
 
 impl Control for CompassFrame {
@@ -821,6 +865,10 @@ impl Control for CompassFrame {
         None
     }
 
+    fn take_sounds(&mut self, out: &mut Vec<UiSound>) {
+        out.append(&mut self.sounds);
+    }
+
     /// The disc, and the shown buttons.
     fn hit_test(&self, local: [Unit; 2], size: [Unit; 2]) -> bool {
         let c = canvas_point(local, size);
@@ -880,6 +928,13 @@ impl Compass {
         }
     }
 
+    /// Plays `sound` with the next frame.
+    pub fn play(&self, tree: &mut Tree, sound: UiSound) {
+        if let Some(c) = tree.control_mut::<CompassFrame>(self.frame) {
+            c.sounds.push(sound);
+        }
+    }
+
     /// Removes the frame.
     pub fn close(self, tree: &mut Tree) {
         tree.remove(self.frame);
@@ -889,6 +944,50 @@ impl Compass {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The quest arrow at the disc's rim lies under the bezel's ring.
+    /// **Fails if** the locator is drawn before the rose.
+    #[test]
+    fn the_quest_locator_is_over_the_rose() {
+        use eden_client::maps::compass::locator::{LOCATOR_TEXTURE, QuestLocator};
+        let mut res = crate::game::test_support::resources();
+        for file_id in [LOCATOR_TEXTURE]
+            .into_iter()
+            .chain(ROSE_LAYERS.iter().map(|l| l.file))
+        {
+            res.insert_image(eden_client::ui_art::UiImage {
+                file_id,
+                width: 1,
+                height: 1,
+                rgba: std::sync::Arc::from(vec![0xff_u8; 4]),
+            });
+        }
+        let (locator, _) = res.image(LOCATOR_TEXTURE).expect("the sheet");
+        let model = CompassModel {
+            locator: Some(QuestLocator {
+                pos: CompassCanvas { u: 0.406, v: 0.0 },
+                half: 0.05,
+                angle: 0.0,
+                alpha: 0xff,
+                arrow: true,
+            }),
+            ..CompassModel::default()
+        };
+        let scale = UiScale::new(
+            crate::game::ScaleInputs::desktop(crate::game::UiScaleLevel::Normal),
+            &crate::game::test_support::heights(),
+            [1280, 800],
+        );
+        let content = content(&model, Rect::new(0.0, 0.0, 245.0, 269.0), &scale, &mut res);
+        let order: Vec<&Item> = content.ordered().collect();
+        let arrow = order
+            .iter()
+            .position(|i| i.passes.iter().any(|p| p.texture == locator));
+        let rose = order
+            .iter()
+            .position(|i| i.layer == layer::ROSE && !i.passes.is_empty());
+        assert!(rose.is_some() && arrow > rose, "{rose:?} {arrow:?}");
+    }
 
     /// The target ring is drawn in the ring model's yellow,
     /// not white. **Fails if** the ring pass goes back to a white tint.

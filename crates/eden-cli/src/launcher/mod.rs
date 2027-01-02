@@ -61,11 +61,12 @@ pub(crate) use profile::FILE_MANAGER;
 /// A game window's handler and the tokio runtime its loads are bound to,
 /// entered around each of its calls, as `run_map_explorer` and
 /// `shell::run` hold theirs across `eden_platform::run`. The handler is
-/// declared first, then the on-demand session, so both
-/// drop before the runtime their transport is bound to.
+/// declared first, then the on-demand session or the archive's missing files,
+/// so all drop before the runtime their transport is bound to.
 pub(crate) struct Entered<H> {
     handler: H,
     on_demand: Option<eden_client::setup::download::OnDemandSession>,
+    gaps: Option<eden_client::setup::gaps::ArchiveGaps>,
     runtime: Option<tokio::runtime::Runtime>,
 }
 
@@ -75,6 +76,7 @@ impl<H> Entered<H> {
         Self {
             handler,
             on_demand: None,
+            gaps: None,
             runtime,
         }
     }
@@ -86,6 +88,12 @@ impl<H> Entered<H> {
         session: Option<eden_client::setup::download::OnDemandSession>,
     ) -> Self {
         self.on_demand = session;
+        self
+    }
+
+    /// Keeps `gaps` (the archive's missing files) for the window's life.
+    pub(crate) fn filling(mut self, gaps: Option<eden_client::setup::gaps::ArchiveGaps>) -> Self {
+        self.gaps = gaps;
         self
     }
 }

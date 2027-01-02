@@ -63,6 +63,9 @@ pub(crate) struct QuestHost {
     window: Option<QuestLogWindow>,
     chosen: Option<QuestTag>,
     commands: Vec<QuestCommand>,
+    /// The last row that became the active quest, for the maps, and whether
+    /// the player chose it.
+    picked: Option<(QuestTag, bool)>,
     /// Quests whose description was asked for.
     pulled: BTreeSet<u32>,
     /// The collapsed groups (session memory).
@@ -301,8 +304,7 @@ impl QuestHost {
         if !self.keep_current || self.observing {
             return;
         }
-        self.commands
-            .extend(self.log.click(QuestTag::Quest(before)));
+        self.click(QuestTag::Quest(before), false);
     }
 
     /// Whether the map is still loading, each frame
@@ -377,7 +379,7 @@ impl QuestHost {
             }
             QuestLogNotify::Chosen(tag) => {
                 self.chosen = Some(tag);
-                self.commands.extend(self.log.click(tag));
+                self.click(tag, true);
                 // GWToolbox's `QuestModule.cpp:68-86`: a quest row's second
                 // click within 250 ms asks for its `mapTo`'s nearest outpost.
                 let now_ms = self.now_ms();
@@ -499,8 +501,22 @@ impl QuestHost {
     /// (`QuestLog::click`: active set first, `CtoS 20 {id, needMarker}`).
     pub(crate) fn select(&mut self, id: u32) {
         if self.log.get(id).is_some() {
-            self.commands.extend(self.log.click(QuestTag::Quest(id)));
+            self.click(QuestTag::Quest(id), true);
         }
+    }
+
+    /// A row's click: the log's own change, what it sends, and the maps'.
+    fn click(&mut self, tag: QuestTag, by_hand: bool) {
+        if let Some(c) = self.log.click(tag) {
+            self.commands.push(c);
+            self.picked = Some((tag, by_hand));
+        }
+    }
+
+    /// The row that became the active quest since the last call, and whether
+    /// the player chose it.
+    pub(crate) fn take_picked(&mut self) -> Option<(QuestTag, bool)> {
+        self.picked.take()
     }
 
     /// The commands since the last call.
@@ -1213,9 +1229,15 @@ mod qol_tests {
                 need_marker: true
             }]
         );
+        assert_eq!(
+            h.take_picked(),
+            Some((QuestTag::Quest(6), true)),
+            "to the maps"
+        );
         h.select(6);
         h.select(99);
         assert_eq!(h.take_commands(), vec![], "active or unknown: nothing");
+        assert_eq!(h.take_picked(), None);
     }
 
     fn accept(h: &mut QuestHost, id: u32) {
@@ -1259,6 +1281,7 @@ mod qol_tests {
         h.set_qol(true, false);
         accept(&mut h, 7);
         assert_eq!(selects(&mut h), vec![6], "back to the one before");
+        assert_eq!(h.take_picked(), Some((QuestTag::Quest(6), false)));
         assert_eq!(h.log.active, 6);
         h.set_observing(true);
         accept(&mut h, 8);

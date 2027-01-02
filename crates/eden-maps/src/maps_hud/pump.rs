@@ -48,13 +48,13 @@ impl MapsHud {
                 self.active_quest = Some(*id);
                 self.quest_points.insert(*id, pt(marker));
                 self.quest_maps.insert(*id, u32::from(marker.map_to));
-                self.mission_map.on_quest_point(*id, pt(marker));
+                self.quest_point_set(*id, pt(marker));
             }
             Q::Point { id, marker } | Q::Earned { id, marker } => {
                 self.quest_points.insert(*id, pt(marker));
                 self.quest_maps.insert(*id, u32::from(marker.map_to));
                 if self.active_quest == Some(*id) {
-                    self.mission_map.on_quest_point(*id, pt(marker));
+                    self.quest_point_set(*id, pt(marker));
                 }
             }
             Q::Remove { id } | Q::Complete { id } => {
@@ -66,6 +66,33 @@ impl MapsHud {
                 self.mission_map.on_quest_removed(*id);
             }
             _ => {}
+        }
+    }
+
+    /// The active quest's point, new or the same again: to the mission map,
+    /// and the compass's stars and sound unless it has none.
+    fn quest_point_set(&mut self, id: u32, p: [f32; 2]) {
+        self.mission_map.on_quest_point(id, p);
+        self.quest_stars.set(id, p);
+    }
+
+    /// A row chosen in the quest log (`None`: the mission's), before the
+    /// server answers; `by_hand` unless Eden chose it. It is the active quest at
+    /// once; one whose point is not known yet has no marker, stars or sound
+    /// until the server sends the point.
+    pub fn quest_chosen(&mut self, quest: Option<u32>, by_hand: bool) {
+        if !by_hand {
+            self.quest_stars.hush();
+        }
+        let before = std::mem::replace(&mut self.active_quest, quest);
+        let point = quest.and_then(|id| Some((id, *self.quest_points.get(&id)?)));
+        match point.filter(|(_, p)| p.iter().all(|v| v.is_finite())) {
+            Some((id, p)) => self.quest_point_set(id, p),
+            None => {
+                if let Some(before) = before {
+                    self.mission_map.on_quest_removed(before);
+                }
+            }
         }
     }
 
@@ -416,5 +443,78 @@ mod compass_ping_tests {
             }]);
             assert_eq!(hud.strokes.pings().len(), pings, "hide {hide}: a drawing");
         }
+    }
+}
+
+#[cfg(test)]
+mod quest_tests {
+    use super::*;
+    use eden_link::game::{ItemMessage, QuestMarker, QuestMessage};
+
+    fn marker(x: f32, y: f32) -> QuestMarker {
+        QuestMarker {
+            x_bits: x.to_bits(),
+            y_bits: y.to_bits(),
+            ..QuestMarker::default()
+        }
+    }
+
+    fn send(hud: &mut MapsHud, q: QuestMessage) {
+        hud.pump_items(&[ItemMessage::Quest(q)]);
+    }
+
+    /// The stars' sound on the active quest, one frame on.
+    fn sounds(hud: &mut MapsHud) -> bool {
+        hud.quest_stars.frame(hud.active_quest, 0.01)
+    }
+
+    /// **Fails if** a clicked quest waits for the server's answer, one whose
+    /// point comes with that answer stays silent, a quest without a point
+    /// starts the stars, another quest's point does, or the mission's row
+    /// leaves the old quest's marker.
+    #[test]
+    fn a_chosen_quest_sets_the_compass_at_once() {
+        let mut hud = MapsHud::default();
+        for (id, x) in [(1, 100.0), (2, 200.0), (3, f32::INFINITY)] {
+            let marker = marker(x, x);
+            send(&mut hud, QuestMessage::Select { id, marker });
+        }
+        assert!(!sounds(&mut hud), "no point, no stars");
+        hud.quest_chosen(Some(1), true);
+        assert_eq!(hud.active_quest, Some(1));
+        assert!(sounds(&mut hud));
+        let marker_of = |id, x| QuestMessage::Select {
+            id,
+            marker: marker(x, x),
+        };
+        send(&mut hud, marker_of(1, 100.0));
+        assert!(sounds(&mut hud), "the server's answer, the same point");
+        let moved = marker(5.0, 5.0);
+        send(
+            &mut hud,
+            QuestMessage::Point {
+                id: 2,
+                marker: moved,
+            },
+        );
+        hud.quest_chosen(Some(3), true);
+        assert!(
+            !sounds(&mut hud),
+            "another quest's point, and none of its own"
+        );
+        assert_eq!(hud.active_quest, Some(3));
+        for id in [3, 4] {
+            hud.quest_chosen(Some(id), true);
+            assert!(!sounds(&mut hud), "{id}: no point yet");
+            let marker = marker(7.0, 7.0);
+            send(&mut hud, QuestMessage::Point { id, marker });
+            assert!(sounds(&mut hud), "{id}: its point, on the first click");
+        }
+        hud.quest_chosen(Some(2), false);
+        assert!(!sounds(&mut hud), "Eden's own choice");
+        send(&mut hud, marker_of(2, 5.0));
+        assert!(!sounds(&mut hud), "and its answer");
+        hud.quest_chosen(None, true);
+        assert_eq!(hud.active_quest, None);
     }
 }

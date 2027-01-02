@@ -303,6 +303,7 @@ pub mod locator;
 // GWToolbox's agent markers (the agent appearance rules' shapes).
 pub mod markers;
 pub mod pathing;
+pub mod quest_effect;
 // GWToolbox's conditional range circles.
 pub mod ranges;
 // The shadow-step marker and lines.

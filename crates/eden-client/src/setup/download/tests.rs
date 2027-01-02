@@ -54,7 +54,12 @@ struct Service {
     states: Mutex<Vec<eden_store::DownloadState>>,
     /// File transfers still to fail, as a dropped connection fails them.
     fail_next: Mutex<u32>,
+    /// A file the service does not have, and how often it was asked for.
+    refused: Mutex<(u64, u32)>,
 }
+
+/// One session serves in the process: the tests that open one take turns.
+static SERVING: Mutex<()> = Mutex::new(());
 
 fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
@@ -92,6 +97,14 @@ impl Service {
 
     fn serve(&self, id: AssetId) -> Result<Asset, StoreError> {
         let raw = id.raw();
+        {
+            let mut refused = lock(&self.refused);
+            if raw != 0 && refused.0 == raw {
+                refused.1 += 1;
+                let origin = "scripted";
+                return Err(StoreError::NotFound { id, origin });
+            }
+        }
         let bytes = if raw == u64::from(TABLE) {
             self.table()
         } else {
@@ -587,6 +600,7 @@ fn a_model_is_stored_as_served_even_when_its_bloat_would_refuse() {
 /// the session's reads.
 #[test]
 fn data_on_demand_session_fills_in_the_background_on_one_writer() {
+    let _turn = lock(&SERVING);
     let root = TempDir::new("on-demand");
     let service = Service::new(6, true);
     let chain = {
@@ -650,6 +664,90 @@ fn data_on_demand_session_fills_in_the_background_on_one_writer() {
         Some(&1),
         "file 3: read once, then held"
     );
+}
+
+/// The gaps of an archive, kept under `root`, over `service`; how often it was
+/// dialled, and the gate each dialling waits for.
+fn gaps_over(
+    service: &Arc<Service>,
+    root: &std::path::Path,
+) -> (
+    crate::setup::gaps::ArchiveGaps,
+    Arc<Mutex<u32>>,
+    std::sync::mpsc::Sender<()>,
+) {
+    let dialled = Arc::new(Mutex::new(0));
+    let (gate, opens) = std::sync::mpsc::channel();
+    let opens = Mutex::new(opens);
+    let (service, count) = (Arc::clone(service), Arc::clone(&dialled));
+    let open = move |root: &std::path::Path| {
+        *lock(&count) += 1;
+        let _ = lock(&opens).recv();
+        let source: Arc<dyn AssetSource> = Arc::new(Source(Arc::clone(&service)));
+        let service = Arc::clone(&service);
+        super::OnDemandSession::serve(Box::new(Chain { service, source }), Some(root))
+    };
+    let gaps = crate::setup::gaps::ArchiveGaps::serve(
+        std::path::Path::new("no such archive"),
+        root.to_path_buf(),
+        Box::new(open),
+    );
+    (gaps, dialled, gate)
+}
+
+/// An archive's missing files: nothing is dialled before the first; a reader
+/// that only polls is never held up while the connection opens; every later
+/// file uses the one connection; a file the service does not have is asked for
+/// once; the session's end closes it once and leaves no source. **Fails if**
+/// the connection is opened early, in the poll, or again.
+#[test]
+fn a_missing_file_dials_the_service_once_and_only_then() {
+    const REFUSED: AssetId = AssetId::from_raw(77);
+    let _turn = lock(&SERVING);
+    let root = TempDir::new("gaps");
+    let service = Service::new(6, true);
+    lock(&service.refused).0 = REFUSED.raw();
+    let (gaps, dialled, gate) = gaps_over(&service, root.path());
+    let source = gaps.source();
+    let ask = |id| FetchRequest::one_off(id);
+    assert_eq!(source.probe(AssetId::from_raw(3)), Presence::Unknown);
+    assert_eq!(*lock(&dialled), 0, "nothing is missing yet");
+    let mut first = source.fetch(ask(AssetId::from_raw(3)));
+    let mut cx = std::task::Context::from_waker(std::task::Waker::noop());
+    assert!(first.as_mut().poll(&mut cx).is_pending(), "still opening");
+    gate.send(()).expect("the opening waits");
+    assert_eq!(eden_store::block_on(first).expect("had").bytes.len(), 32);
+    eden_store::block_on(source.fetch(ask(AssetId::from_raw(4)))).expect("had");
+    for _ in 0..2 {
+        let got = eden_store::block_on(source.fetch(ask(REFUSED)));
+        assert!(matches!(got, Err(StoreError::NotFound { .. })), "{got:?}");
+    }
+    assert_eq!(lock(&service.refused).1, 1, "asked for once");
+    assert_eq!(source.probe(REFUSED), Presence::Absent);
+    assert_eq!(*lock(&dialled), 1);
+    drop(gaps);
+    assert_eq!(*lock(&service.closed), 1, "closed with the session");
+    let after = eden_store::block_on(source.fetch(ask(AssetId::from_raw(5))));
+    assert!(matches!(after, Err(StoreError::NotFound { .. })));
+    assert_eq!(*lock(&dialled), 1);
+}
+
+/// Without the service a missing file is not found, as with the archive
+/// alone, and the next one does not dial again at once. **Fails if** a failed
+/// connection is an error of its own or is tried for every file.
+#[test]
+fn a_missing_file_without_the_service_is_not_found() {
+    let _turn = lock(&SERVING);
+    let root = TempDir::new("gaps-offline");
+    let service = Service::new(6, false);
+    let (gaps, dialled, gate) = gaps_over(&service, root.path());
+    gate.send(()).expect("the opening waits");
+    let source = gaps.source();
+    for id in [3, 4] {
+        let got = eden_store::block_on(source.fetch(FetchRequest::one_off(AssetId::from_raw(id))));
+        assert!(matches!(got, Err(StoreError::NotFound { .. })), "{got:?}");
+    }
+    assert_eq!(*lock(&dialled), 1);
 }
 
 /// A stage-1 map holding one prop instance whose model must be read for its

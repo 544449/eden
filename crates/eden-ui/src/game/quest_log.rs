@@ -538,15 +538,16 @@ impl Control for QuestSummary {
 /// The task tracker's default top-left at 1024 × 768 (`10,150`, anchor `lt`;
 /// the form's size is 0, the frame sizes itself).
 pub const TRACKER_AT: [Unit; 2] = [10.0, 150.0];
-/// The task tracker's size query: `275 × 32`.
+/// The task tracker's own size: `275 × 32`.
 pub const TRACKER_SIZE: [Unit; 2] = [275.0, 32.0];
+/// The narrowest the tracker gets (**OURS**): the picture and a few words.
+const TRACKER_MIN_W: Unit = 150.0;
 /// The task label's text style (effects `0x10`)…
 const TASK_STYLE: u32 = 7;
-/// …and its size: the label's widest, wherever it starts…
-const TASK_LABEL_W: Unit = 243.0;
 /// …where it starts beside a picture on the left…
 const TASK_LABEL_X: Unit = 42.0;
-/// …and the picture's side, also the task's least height.
+/// …and the picture's side, also the task's least height; the label is as
+/// wide as the tracker less this, wherever it starts.
 const TASK_PICTURE_SIDE: Unit = 32.0;
 
 /// What the task tracker shows (`eden_client::quest_log::task`).
@@ -562,8 +563,8 @@ pub struct Task {
 
 /// The task: its picture and, in one paragraph, its text. The picture is on
 /// the side of the screen's nearer edge, level with the text's top; the text
-/// keeps clear of its place also without one. A text taller than the picture
-/// grows up from the tracker's bottom.
+/// keeps clear of its place also without one. It starts at the tracker's top;
+/// one taller than the tracker grows up from its bottom.
 #[derive(Debug, Default)]
 struct TaskFrame {
     task: Option<Task>,
@@ -617,10 +618,12 @@ impl Control for TaskFrame {
         "task_tracker"
     }
 
-    /// The tracker's size query: always [`TRACKER_SIZE`], whatever a saved
-    /// place or a customize drag asks for.
-    fn size_query(&self, _: [Unit; 2]) -> Option<[Unit; 2]> {
-        Some(TRACKER_SIZE)
+    /// **OURS**: a saved place or a customize drag sizes the tracker (the
+    /// client's keeps [`TRACKER_SIZE`]); one saved without a width has its own.
+    fn size_query(&self, [w, h]: [Unit; 2]) -> Option<[Unit; 2]> {
+        let [own_w, own_h] = TRACKER_SIZE;
+        let w = if w < 1.0 { own_w } else { w.max(TRACKER_MIN_W) };
+        Some([w, h.max(own_h)])
     }
 
     fn draw(&self, view: &FrameView<'_>, out: &mut DrawList, res: &mut Resources) {
@@ -637,7 +640,7 @@ impl Control for TaskFrame {
         let mut rich = name.rich().clone();
         let stepped = join_steps(&mut rich, steps);
         let r = view.rect;
-        let [width, _] = TRACKER_SIZE;
+        let width = r.w;
         let left = r.x + width * 0.5 < view.scale.screen[0] * 0.5;
         let (picture_x, label_x) = if left {
             (r.x, r.x + TASK_LABEL_X)
@@ -647,7 +650,7 @@ impl Control for TaskFrame {
         let slots = name.slots();
         let mut req = TextRequest {
             text: &rich,
-            rect: Rect::new(label_x, r.y, TASK_LABEL_W, 0.0),
+            rect: Rect::new(label_x, r.y, (width - TASK_PICTURE_SIDE).max(0.0), 0.0),
             style: TASK_STYLE,
             extra_effects: effect::SHADOW,
             colour: None,
@@ -659,7 +662,7 @@ impl Control for TaskFrame {
         };
         req.rect.h = text::measure(res, &req, view.scale)[1];
         if !self.down {
-            req.rect.y = r.y + r.h - req.rect.h.max(TASK_PICTURE_SIDE);
+            req.rect.y = r.y + r.h - req.rect.h.max(r.h).max(TASK_PICTURE_SIDE);
         }
         let at = Rect::new(picture_x, req.rect.y, TASK_PICTURE_SIDE, TASK_PICTURE_SIDE);
         let _ = text::frame_text(out, res, &req, view);
@@ -1378,7 +1381,8 @@ mod tests {
 
     use super::{
         HEADING_STYLE, LINE_H, QuestLogView, QuestLogWindow, SUMMARY_HEADING, ScrollView,
-        SummaryLine, TRACKER_SIZE, Task, TaskTracker, WINDOW_MIN, join_steps, plain_chars,
+        SummaryLine, TRACKER_MIN_W, TRACKER_SIZE, Task, TaskTracker, WINDOW_MIN, join_steps,
+        plain_chars,
     };
     use crate::game::overflow::{self, OverflowKind};
     use crate::game::screens::char_select::text_height;
@@ -1575,17 +1579,18 @@ mod tests {
         crate::game::test_support::land(res.strings(), StringKey::Id(id), text);
     }
 
-    /// A saved place without a height, and a customize handle dragged to
-    /// another size, leave the tracker at its own size at that place.
+    /// A saved place without a size leaves the tracker at its own; a customize
+    /// handle sizes it, and its text wraps at the new width.
     ///
-    /// Fails without the size query: it takes the size asked for.
+    /// Fails with a fixed size query, or with none (a row without a height
+    /// leaves nothing to grab).
     #[test]
-    fn the_tracker_keeps_its_size_wherever_it_is_placed() {
+    fn the_tracker_takes_the_size_it_is_dragged_to() {
         use crate::game::layout::{LayoutFile, hud, to_placement};
         use crate::game::place::{PlaceHandles, PlaceTarget};
         let (mut tree, _) = glyphs();
         let w = TaskTracker::open(&mut tree);
-        let saved = Rect::new(10.0, 150.0, 275.0, 0.0);
+        let saved = Rect::new(10.0, 150.0, 0.0, 0.0);
         let mut file = LayoutFile::default();
         let row = to_placement(saved, tree.scale().screen, false);
         file.rows.insert(hud::TASK_TRACKER, row);
@@ -1605,19 +1610,27 @@ mod tests {
         tree.set_rect(handle, Rect::new(60.0, 300.0, 400.0, 90.0));
         handles.sync(&mut tree);
         let moved = tree.rect(w.window).expect("placed");
-        assert_eq!([moved.x, moved.bottom()], [60.0, 390.0]);
-        assert_eq!([moved.w, moved.h], TRACKER_SIZE);
+        assert_eq!(moved, Rect::new(60.0, 300.0, 400.0, 90.0));
+        tree.set_rect(handle, Rect::new(60.0, 300.0, 20.0, 10.0));
+        handles.sync(&mut tree);
+        let least = tree.rect(w.window).expect("placed");
+        assert_eq!([least.w, least.h], [TRACKER_MIN_W, TRACKER_SIZE[1]]);
     }
 
     /// The tracker at `x` with a text of one line or of many: the text's ink
     /// and the frame, device pixels.
     fn tracker_ink(x: f32, mobile: bool, long: bool) -> (DeviceRect, DeviceRect) {
+        sized_tracker_ink(Rect::new(x, 300.0, 275.0, 32.0), mobile, long)
+    }
+
+    /// [`tracker_ink`] with the tracker at `at`.
+    fn sized_tracker_ink(at: Rect, mobile: bool, long: bool) -> (DeviceRect, DeviceRect) {
         let (mut tree, mut res) = glyphs();
         if mobile {
             tree.set_mobile_places(&[]);
         }
         let w = TaskTracker::open(&mut tree);
-        tree.set_rect(w.window, Rect::new(x, 300.0, 275.0, 32.0));
+        tree.set_rect(w.window, at);
         let task = Task {
             text: StringKey::Id(7),
             status: None,
@@ -1659,6 +1672,10 @@ mod tests {
         assert!(long.w <= 243.0 * k + 1.0, "wraps at 243: {long:?}");
         assert!(long.y < frame.y - frame.h, "{long:?} {frame:?}");
         assert!(long.y + long.h <= frame.y + frame.h + 1.0, "{long:?}");
+        let wide = Rect::new(10.0, 300.0, 475.0, 300.0);
+        let (ink, frame) = sized_tracker_ink(wide, false, true);
+        assert!(ink.w > long.w + 100.0 * k, "wraps at its width: {ink:?}");
+        assert!(ink.h < long.h && near(ink.y, frame.y), "{ink:?} {frame:?}");
         let (down, frame) = tracker_ink(10.0, true, true);
         assert!(near(down.y, frame.y), "{down:?} {frame:?}");
     }

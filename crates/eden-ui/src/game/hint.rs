@@ -42,6 +42,8 @@ pub const WINDOW_RECT: Rect = Rect {
     w: 250.0,
     h: 200.0,
 };
+/// The least width a resize leaves.
+const WIDTH_MIN: Unit = 250.0;
 /// The chrome's nine-slice.
 pub const SKIN: u32 = 151_817;
 /// The close box's image list.
@@ -407,8 +409,10 @@ impl HintWindow {
         let left_half = tree
             .abs_rect(self.window)
             .is_some_and(|r| r.x + r.w * 0.5 < scale.screen[0] * 0.5);
+        let w = tree
+            .rect(self.window)
+            .map_or(WINDOW_RECT.w, |r| r.w.max(WIDTH_MIN));
         for i in &self.items {
-            let w = WINDOW_RECT.w;
             let inner_w = w - 2.0 * BORDER_SIDE;
             let side = if i.image.is_some() {
                 IMAGE + IMAGE_GAP
@@ -490,6 +494,12 @@ mod tests {
         );
         let f1 = w.frames()[0].1;
         assert!(t.is_fading(f1));
+        // As wide as its window is made, no narrower than its least.
+        for (width, drawn) in [(400.0, 400.0), (100.0, WIDTH_MIN)] {
+            t.set_rect(w.window, Rect::new(10.0, 135.0, width, 200.0));
+            w.layout(&mut t, &mut res);
+            assert_eq!(t.rect(f1).map(|r| r.w), Some(drawn));
+        }
         let mut step = |w: &mut HintWindow, t: &mut Tree, s: f32| {
             let e = w.advance(t, &mut res, s);
             t.advance(s);

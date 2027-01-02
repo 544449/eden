@@ -403,6 +403,21 @@ impl MapsHud {
                     self.locator_phase,
                 )
             });
+        // A set point's stars and sound, on the goal the locator shows; a
+        // point that arrives while the map loads starts neither.
+        let shown = if locator.is_none() || self.foreign_map {
+            None
+        } else if marker_turn {
+            Some(eden_client::quest_path::CUSTOM_MARKER)
+        } else {
+            self.active_quest
+        };
+        if self.quest_stars.frame(shown, dt)
+            && let Some(compass) = self.compass.as_ref()
+        {
+            let file_id = eden_client::maps::compass::quest_effect::EFFECT_SOUND;
+            compass.play(tree, eden_ui::game::UiSound { file_id });
+        }
         let pathing = self.pathing.on_compass(pathing_mode, origin, basis);
         // The Vanquish overlay on the compass (off by default).
         let vanquish = self
@@ -431,6 +446,7 @@ impl MapsHud {
             pathing,
             vanquish,
             locator,
+            quest_effect: self.quest_stars.effect(),
             lines,
             fills,
             dots,

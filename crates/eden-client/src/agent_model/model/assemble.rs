@@ -308,6 +308,10 @@ impl AgentModel {
                     .and_then(|b| SkeletonData::parse(Arc::clone(b)).ok())
             })
             .collect();
+        // A figure no animation tables resolve (a doll) plays its chosen
+        // sequence through this set, which may live in one of these files.
+        self.animations =
+            std::mem::take(&mut self.animations).with_additional(self.additional_loaded());
         let loaded = self.additional.iter().filter(|s| s.is_some()).count();
         tracing::debug!(
             files = self.additional.len(),
